@@ -66,6 +66,10 @@ Your development environment will be initialized via the
     nvm install
     ```
 
+    Under Linux, including WSL, the official binaries of Node.js 25 and later
+    [need the `libatomic` runtime][nodejs-libatomic]. On Debian and Ubuntu,
+    install the `libatomic1` package.
+
     To [install under Windows][nodejs-win], use [nvm-windows][], which doesn't
     read `.nvmrc` itself; the following command feeds it the pinned version. We
     recommend using `cmd` and not Windows PowerShell:
@@ -247,6 +251,7 @@ npm run check:code-excerpts
 [gitpod.io/workspaces]: https://gitpod.io/workspaces
 [hugo]: https://gohugo.io
 [localhost:1313]: http://localhost:1313
+[nodejs-libatomic]: https://github.com/nodejs/node/blob/main/BUILDING.md#official-binary-platforms-and-toolchains
 [nodejs-rel]: https://nodejs.org/en/about/previous-releases
 [nodejs-win]: https://docs.microsoft.com/windows/dev-environment/javascript/nodejs-on-windows
 [nvm-windows]: https://github.com/coreybutler/nvm-windows
