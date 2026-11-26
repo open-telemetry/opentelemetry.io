@@ -9,7 +9,7 @@ what-next: >
   website files. For details on how to submit changes, see [Submitting
   content](../pull-requests).
 weight: 60
-cSpell:ignore: TOCSS
+cSpell:ignore: libatomic TOCSS
 ---
 
 > [!WARNING] Supported build environments
