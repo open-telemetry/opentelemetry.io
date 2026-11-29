@@ -33016,9 +33016,10 @@
     "via": "double-check",
   },
   "https://www.npmjs.com/search?q=%40cspell%2Fdict": {
-    "result": "error",
-    "when": "2026-11-29T15:00:29Z",
-    "via": "lychee",
+    "result": 200,
+    "when": "2026-11-29T15:19:23Z",
+    "via": "manual",
+    "expires": "2028-06-05",
   },
   "https://www.nuget.org/packages/Azure.Monitor.OpenTelemetry.Exporter": {
     "result": 200,
