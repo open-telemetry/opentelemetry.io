@@ -50,10 +50,17 @@ retried in a visible browser window.
 
 ## Chrome
 
-The probe requires Chrome: either set `CHROME_PATH`, or let the tooling install
-a Puppeteer-managed copy.
+The probe requires Chrome:
+
+- With `CHROME_PATH` set, it launches that Chrome.
+- Otherwise it installs, on demand, the current Stable build of [Chrome for
+  Testing][] (`puppeteer browsers install chrome@stable`) and launches that,
+  rather than the build that the locked `puppeteer` pins, which trails Stable
+  and its security fixes. A failed lookup or install fails the probe: there is
+  no fallback to the pinned build.
 
 <!-- prettier-ignore-start -->
+[Chrome for Testing]: https://googlechromelabs.github.io/chrome-for-testing/
 [docs]: ../../../content/en/site/build/link-checking.md
 [link-cache]: https://github.com/chalin/link-cache#readme
 [Lychee]: https://lychee.cli.rs/
