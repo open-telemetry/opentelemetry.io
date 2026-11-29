@@ -48,16 +48,16 @@ system, using the expectations above.
 ## Count workflow milestones
 
 Workflow counters provide an aggregate view of progress. With
-[code-based instrumentation](https://opentelemetry.io/docs/concepts/instrumentation/code-based), the application increments one
-counter when it accepts an item and another when that item reaches a final
-outcome. The count of items still in progress includes queued work and anything
-waiting for a retry.
+[code-based instrumentation](/docs/concepts/instrumentation/code-based), the
+application increments one counter when it accepts an item and another when that
+item reaches a final outcome. The count of items still in progress includes
+queued work and anything waiting for a retry.
 
 These measurements need to cover the same set of jobs. For example, the queue
 can report waiting jobs while workers report their own active jobs. Adding
 several workers' observations of the same shared queue would count those jobs
 more than once. An
-[observable UpDownCounter](https://opentelemetry.io/docs/concepts/signals/metrics/#metric-instruments)
+[observable UpDownCounter](/docs/concepts/signals/metrics/#metric-instruments)
 fits existing counts that can be added across instances. An observable gauge can
 report a shared total, provided queries avoid adding repeated observations of
 that total.
@@ -110,27 +110,27 @@ needed.
 
 Keep metric attributes to a small, fixed set of values, such as workflow type or
 outcome. File identifiers and trace IDs don't belong in metric attributes. See
-[metric cardinality limits](https://opentelemetry.io/docs/concepts/signals/metrics/#cardinality-limits)
+[metric cardinality limits](/docs/concepts/signals/metrics/#cardinality-limits)
 for what happens to queries when there are too many attribute combinations.
 
 ## Use traces and logs to investigate gaps
 
 When counters show a gap, available traces and logs can help locate it. Spans
 around upload, queueing, processing, and writing the result show the steps that
-were observed. [Context propagation](https://opentelemetry.io/docs/concepts/context-propagation)
+were observed. [Context propagation](/docs/concepts/context-propagation)
 connects those steps across services. For queued work, the context travels with
 the message. A worker that starts a separate trace can use
-[span links](https://opentelemetry.io/docs/concepts/signals/traces/#span-links) to preserve the
+[span links](/docs/concepts/signals/traces/#span-links) to preserve the
 connection to the request that caused it.
 
 Trace context in logs lets you correlate available records for an affected item.
 An application identifier, such as a file ID, can also connect those logs to
 application state when your data handling policy permits recording it. The
-guidance on [handling sensitive data](https://opentelemetry.io/docs/security/handling-sensitive-data)
+guidance on [handling sensitive data](/docs/security/handling-sensitive-data)
 applies to identifiers and payload details recorded for this purpose.
 
 A missing span doesn't mean the step didn't run.
-[Sampling](https://opentelemetry.io/docs/concepts/sampling) or filtering might have dropped it. That's
+[Sampling](/docs/concepts/sampling) or filtering might have dropped it. That's
 why updates to workflow counters need to be independent of trace sampling.
 Retained application records can provide additional evidence, but they might not
 describe every intermediate step.
@@ -158,14 +158,14 @@ evidence the check expects.
   production backend received it.
 
 For more on debugging the Collector side, see the
-[pipeline troubleshooting checklist](https://opentelemetry.io/docs/collector/troubleshooting/#checklist-for-debugging-complex-pipelines).
+[pipeline troubleshooting checklist](/docs/collector/troubleshooting/#checklist-for-debugging-complex-pipelines).
 
 ## Monitor the telemetry pipeline
 
 The telemetry pipeline can fail even while the application is processing work
 normally. Its health needs a separate set of checks.
 
-- Collector [data flow](https://opentelemetry.io/docs/collector/internal-telemetry/#data-flow), along
+- Collector [data flow](/docs/collector/internal-telemetry/#data-flow), along
   with its queue and export failure metrics.
 - Whether those metrics themselves keep arriving. An observation path that
   doesn't depend on the application's telemetry pipeline can keep reporting when
@@ -174,4 +174,4 @@ normally. Its health needs a separate set of checks.
   successful export don't guarantee that a record was stored or made queryable.
 
 For an overview of these patterns, see
-[When Missing Telemetry Is the Signal](https://opentelemetry.io/blog/2026/when-missing-telemetry-is-the-signal).
+[When Missing Telemetry Is the Signal](/blog/2026/when-missing-telemetry-is-the-signal).
