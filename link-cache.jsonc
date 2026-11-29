@@ -34225,9 +34225,10 @@
     "via": "double-check",
   },
   "https://www.linkedin.com/in/richardchukwu1/": {
-    "result": "error",
-    "when": "2026-11-29T05:38:31Z",
-    "via": "lychee",
+    "result": 200,
+    "when": "2026-11-29T14:36:57Z",
+    "via": "manual",
+    "expires": "2028-06-05",
   },
   "https://www.linkedin.com/posts/killenko_opentelemetry-observability-fintech-activity-7416735796872785920-XHER": {
     "result": 200,
