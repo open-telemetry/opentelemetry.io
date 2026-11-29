@@ -1,8 +1,7 @@
 ---
 title: Exporters
 weight: 50
-default_lang_commit: f49ec57e5a0ec766b07c7c8e8974c83531620af3
-drifted_from_default: true
+default_lang_commit: e54edb9d673c8f70765acdaab44485e8d00896b8
 description: Processe e exporte seus dados de telemetria
 cSpell:ignore: csps
 ---
@@ -246,7 +245,7 @@ Se você seguiu o guia em
 exportador de console instalado.
 
 O `ConsoleSpanExporter` está incluído no pacote
-[`@opentelemetry/sdk-trace-node`](https://www.npmjs.com/package/@opentelemetry/sdk-trace-node),
+[`@opentelemetry/sdk-trace`](https://www.npmjs.com/package/@opentelemetry/sdk-trace),
 e o `ConsoleMetricExporter` está incluído no pacote
 [`@opentelemetry/sdk-metrics`](https://www.npmjs.com/package/@opentelemetry/sdk-metrics):
 
@@ -357,7 +356,7 @@ sdk.start();
 
 {{% /tab %}} {{< /tabpane >}}
 
-{{% include "exporters/outro.md" `https://open-telemetry.github.io/opentelemetry-js/interfaces/_opentelemetry_sdk-trace-base.SpanExporter.html` %}}
+{{% include "exporters/outro.md" `https://open-telemetry.github.io/opentelemetry-js/interfaces/_opentelemetry_sdk-trace.SpanExporter.html` %}}
 
 {{< tabpane text=true >}} {{% tab TypeScript %}}
 

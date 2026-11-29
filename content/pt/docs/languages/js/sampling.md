@@ -2,8 +2,7 @@
 title: Amostragem
 weight: 80
 description: Reduza a quantidade de telemetria criada
-default_lang_commit: 06837fe15457a584f6a9e09579be0f0400593d57
-drifted_from_default: true
+default_lang_commit: e54edb9d673c8f70765acdaab44485e8d00896b8
 ---
 
 [Amostragem](/docs/concepts/sampling/) é um processo que restringe a quantidade
@@ -41,7 +40,7 @@ exemplo para Node.js:
 {{< tabpane text=true >}} {{% tab TypeScript %}}
 
 ```ts
-import { TraceIdRatioBasedSampler } from '@opentelemetry/sdk-trace-node';
+import { TraceIdRatioBasedSampler } from '@opentelemetry/sdk-trace';
 
 const samplePercentage = 0.1;
 
@@ -54,7 +53,7 @@ const sdk = new NodeSDK({
 {{% /tab %}} {{% tab JavaScript %}}
 
 ```js
-const { TraceIdRatioBasedSampler } = require('@opentelemetry/sdk-trace-node');
+const { TraceIdRatioBasedSampler } = require('@opentelemetry/sdk-trace');
 
 const samplePercentage = 0.1;
 
@@ -75,13 +74,13 @@ exemplo para aplicações de navegador:
 
 ```ts
 import {
-  WebTracerProvider,
+  TracerProvider,
   TraceIdRatioBasedSampler,
-} from '@opentelemetry/sdk-trace-web';
+} from '@opentelemetry/sdk-trace';
 
 const samplePercentage = 0.1;
 
-const provider = new WebTracerProvider({
+const tracerProvider = new TracerProvider({
   sampler: new TraceIdRatioBasedSampler(samplePercentage),
 });
 ```
@@ -90,13 +89,13 @@ const provider = new WebTracerProvider({
 
 ```js
 const {
-  WebTracerProvider,
+  TracerProvider,
   TraceIdRatioBasedSampler,
-} = require('@opentelemetry/sdk-trace-web');
+} = require('@opentelemetry/sdk-trace');
 
 const samplePercentage = 0.1;
 
-const provider = new WebTracerProvider({
+const tracerProvider = new TracerProvider({
   sampler: new TraceIdRatioBasedSampler(samplePercentage),
 });
 ```
