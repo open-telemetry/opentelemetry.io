@@ -19741,8 +19741,8 @@
     "via": "double-check",
   },
   "https://github.com/open-telemetry/opentelemetry-specification/blob/fd43145dde7e5192ebc59a20992d98a3e6af5553/oteps/4430-span-event-api-deprecation-plan.md": {
-    "result": "error",
-    "when": "2026-11-29T21:37:05Z",
+    "result": 200,
+    "when": "2026-11-29T21:56:57Z",
     "via": "lychee",
   },
   "https://github.com/open-telemetry/opentelemetry-specification/blob/main/development/trace/zpages.md": {
@@ -20471,8 +20471,8 @@
     "via": "lychee",
   },
   "https://github.com/open-telemetry/opentelemetry-specification/tree/v1.63.0/oteps/0066-separate-context-propagation.md": {
-    "result": "error",
-    "when": "2026-11-29T21:37:05Z",
+    "result": 200,
+    "when": "2026-11-29T21:56:59Z",
     "via": "lychee",
   },
   "https://github.com/open-telemetry/opentelemetry-specification/tree/v1.63.0/oteps/0152-telemetry-schemas.md": {
@@ -20486,8 +20486,8 @@
     "via": "lychee",
   },
   "https://github.com/open-telemetry/opentelemetry-specification/tree/v1.63.0/oteps/0232-maturity-of-otel.md": {
-    "result": "error",
-    "when": "2026-11-29T21:37:05Z",
+    "result": 200,
+    "when": "2026-11-29T21:56:59Z",
     "via": "lychee",
   },
   "https://github.com/open-telemetry/opentelemetry-specification/tree/v1.63.0/oteps/entities/0264-resource-and-entities.md": {
@@ -20521,8 +20521,8 @@
     "via": "double-check",
   },
   "https://github.com/open-telemetry/opentelemetry-specification/tree/v1.63.0/oteps/metrics/0003-measure-metric-type.md": {
-    "result": "error",
-    "when": "2026-11-29T21:37:05Z",
+    "result": 200,
+    "when": "2026-11-29T21:57:00Z",
     "via": "lychee",
   },
   "https://github.com/open-telemetry/opentelemetry-specification/tree/v1.63.0/oteps/metrics/0008-metric-observer.md": {
@@ -20611,8 +20611,8 @@
     "via": "lychee",
   },
   "https://github.com/open-telemetry/opentelemetry-specification/tree/v1.63.0/oteps/trace/0205-messaging-semantic-conventions-context-propagation.md": {
-    "result": "error",
-    "when": "2026-11-29T21:37:05Z",
+    "result": 200,
+    "when": "2026-11-29T21:56:59Z",
     "via": "lychee",
   },
   "https://github.com/open-telemetry/opentelemetry-specification/tree/v1.63.0/oteps/trace/0220-messaging-semantic-conventions-span-structure.md": {
