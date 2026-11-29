@@ -311,6 +311,8 @@ function getChromePath() {
     return process.env.CHROME_PATH;
   }
 
+  // `@stable`: Chrome for Testing's current Stable build rather than the build
+  // the locked puppeteer pins, which trails Stable and its security fixes.
   const puppeteerChromeInstallArgs = [
     'exec',
     '--no',
@@ -318,7 +320,7 @@ function getChromePath() {
     'puppeteer',
     'browsers',
     'install',
-    'chrome',
+    'chrome@stable',
   ];
 
   try {
