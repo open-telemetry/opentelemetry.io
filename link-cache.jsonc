@@ -3684,15 +3684,21 @@
     "when": "2026-11-24T05:38:25Z",
     "via": "lychee",
   },
+  // Held: bot-blocked by Cloudflare (403 challenge); verified manually in a
+  // browser on 2026-11-29. Assumed relatively stable.
   "https://en.cppreference.com/w/cpp/container/set.html": {
-    "result": "error",
-    "when": "2026-11-29T15:35:44Z",
-    "via": "lychee",
+    "result": 200,
+    "when": "2026-11-29T17:07:00Z",
+    "via": "manual",
+    "expires": "2027-02-28",
   },
+  // Held: bot-blocked by Cloudflare (403 challenge); verified manually in a
+  // browser on 2026-11-29. Assumed relatively stable.
   "https://en.cppreference.com/w/cpp/container/vector.html": {
-    "result": "error",
-    "when": "2026-11-29T15:35:44Z",
-    "via": "lychee",
+    "result": 200,
+    "when": "2026-11-29T17:07:00Z",
+    "via": "manual",
+    "expires": "2027-02-28",
   },
   "https://en.wikipedia.org/": {
     "result": 200,
@@ -26360,13 +26366,13 @@
     "via": "lychee",
   },
   "https://medium.com/@cijo.thomas/dont-wrap-opentelemetry-you-re-probably-hurting-more-than-helping-96795803abeb": {
-    "result": "error",
-    "when": "2026-11-29T15:35:44Z",
-    "via": "lychee",
+    "result": 206,
+    "when": "2026-11-29T16:15:28Z",
+    "via": "double-check",
   },
   "https://medium.com/@horovits/fcc6c10c4987": {
-    "result": "error",
-    "when": "2026-11-29T15:35:44Z",
+    "result": 200,
+    "when": "2026-11-29T16:16:26Z",
     "via": "lychee",
   },
   "https://medium.com/inside-picpay/observabilidade-com-hyperf-e-opentelemetry-dd698844eda": {
@@ -26375,19 +26381,19 @@
     "via": "double-check",
   },
   "https://medium.com/mercadolibre-tech/building-a-large-scale-observability-ecosystem-1edf654b249e": {
-    "result": "error",
-    "when": "2026-11-29T15:35:44Z",
-    "via": "lychee",
+    "result": 206,
+    "when": "2026-11-29T16:15:28Z",
+    "via": "double-check",
   },
   "https://medium.com/opentracing/merging-opentracing-and-opencensus-f0fe9c7ca6f0": {
-    "result": "error",
-    "when": "2026-11-29T15:35:44Z",
-    "via": "lychee",
+    "result": 206,
+    "when": "2026-11-29T16:15:28Z",
+    "via": "double-check",
   },
   "https://medium.com/p/42337e994b63": {
-    "result": "error",
-    "when": "2026-11-29T15:35:44Z",
-    "via": "lychee",
+    "result": 206,
+    "when": "2026-11-29T16:15:28Z",
+    "via": "double-check",
   },
   "https://medium.com/sicreditech/sicredis-path-for-opentelemetry-adoption-3564fc8a743a": {
     "result": 206,
@@ -31665,9 +31671,9 @@
     "via": "lychee",
   },
   "https://www.britannica.com/dictionary/pipeline": {
-    "result": "error",
-    "when": "2026-11-29T15:35:44Z",
-    "via": "lychee",
+    "result": 206,
+    "when": "2026-11-29T16:15:28Z",
+    "via": "double-check",
   },
   "https://www.buoyant.io/mtls-guide": {
     "result": 200,
@@ -32249,10 +32255,13 @@
     "when": "2026-11-27T05:39:32Z",
     "via": "lychee",
   },
+  // Held: bot-blocked by Cloudflare (403 challenge); verified manually in a
+  // browser on 2026-11-29. Assumed relatively stable.
   "https://www.iso.org/iso-8601-date-and-time-format.html": {
-    "result": "error",
-    "when": "2026-11-29T15:35:44Z",
-    "via": "lychee",
+    "result": 200,
+    "when": "2026-11-29T17:07:00Z",
+    "via": "manual",
+    "expires": "2027-02-28",
   },
   "https://www.itu.int/ITU-T/studygroups/com17/oid.html": {
     "result": 200,
