@@ -44,12 +44,12 @@ Calling this a capacity incident doesn't tell you the cause, and calling it an
 attack doesn't tell you the intent. Start by recording what changed and where,
 then check each explanation against more data.
 
-| Shared observation                         | Reliability investigation                     | Security investigation                          |
-| ------------------------------------------ | --------------------------------------------- | ----------------------------------------------- |
-| More requests reach an expensive operation | Demand growth or retry behavior               | Abuse of a costly operation                     |
-| Authorization denials increase             | Broken client configuration or policy rollout | Attempts to use unavailable privileges          |
-| Workers contact a new dependency           | Release or routing change                     | Unexpected destination or unauthorized behavior |
-| Completed work falls behind accepted work  | Backlog, failure, or lost work                | Disruption or interference with processing      |
+| Shared observation                                         | Reliability investigation                     | Security investigation                          |
+| ---------------------------------------------------------- | --------------------------------------------- | ----------------------------------------------- |
+| More requests reach an expensive operation                 | Demand growth or retry behavior               | Abuse of a costly operation                     |
+| Authorization denials increase                             | Broken client configuration or policy rollout | Attempts to use unavailable privileges          |
+| Workers contact a new dependency                           | Release or routing change                     | Unexpected destination or unauthorized behavior |
+| Fewer jobs complete than are accepted in the same interval | Backlog, failure, or lost work                | Disruption or interference with processing      |
 
 Each row is a lead to follow. None of them proves an attack on its own.
 
@@ -62,11 +62,17 @@ can hide a sharp rise in one expensive operation.
 
 For the report service, the application measurements worth recording are
 accepted jobs, completed jobs, authorization outcomes, queue age, and processing
-duration. Record these with the
-[OpenTelemetry metrics API](/docs/concepts/signals/metrics/), and use existing
+duration. Record these as
+[OpenTelemetry metrics](/docs/concepts/signals/metrics/), and use existing
 [semantic conventions](/docs/concepts/semantic-conventions/) where they apply.
 Measurements like accepted and completed jobs are specific to your application,
 so write down what each one means.
+
+Here, accepted means successfully queued, and completed means the report is
+ready for retrieval. Count jobs rather than processing attempts, and document
+how retries affect the counts. Compare the same operation and interval,
+accounting for queued, running, failed, or canceled jobs before interpreting a
+gap as lost work.
 
 Count authorization outcomes in the component that makes the authorization
 decision. A denied request is worth counting even when the service handled it
@@ -83,19 +89,25 @@ controls, and only when you have a reason to record them.
 
 ## Use traces to locate expensive work
 
-A representative trace might show that accepting a request stays fast while the
-worker spends most of its time in a database query. Another might show several
-retries before processing starts. Either one narrows down where to look.
+An example trace might show that accepting a request stays fast while the worker
+spends most of its time in a database query. Another might show several retries
+before processing starts. Either one narrows down where to look.
 
 [Distributed traces](/docs/concepts/signals/traces/) connect instrumented
 operations through context propagation, so they can show whether slow requests
 share a dependency, an operation, or a deployment version. They can't tell you
 why the caller sent the request.
 
-Traces are also a sample. [Sampling](/docs/concepts/sampling/) might drop the
-request you want to inspect, and a trace that wasn't kept can't be recovered
-later by changing a query. Count outcomes with application metrics instead of
-counting sampled spans as if they represented every request.
+For queued work, carry trace context with the message and instrument worker
+processing. The worker can continue the trace or use
+[span links](/docs/concepts/signals/traces/#span-links) to connect processing in
+a separate trace to the original request.
+
+[Sampling](/docs/concepts/sampling/) might omit the request you want to inspect.
+A trace that wasn't kept can't be recovered later by changing a query. Policies
+that favor slow or failed requests can make those cases appear more common in
+the retained traces. Count outcomes with application metrics instead of counting
+sampled spans as if they represented every request.
 
 ## Add the decision that the trace cannot infer
 
@@ -105,10 +117,11 @@ decision: the action category, the outcome, a reason category from a fixed list,
 and the policy version, as long as those details are safe to keep.
 
 When the log is emitted with an active trace context through a logging
-integration that supports it, the record includes the trace ID and span ID. An
-investigator can then go from the decision to the request that triggered it.
-Correlation depends on your SDK, logging bridge, and backend, so confirm that it
-actually works in yours.
+integration that supports it, the record can include the trace ID and span ID.
+When the corresponding trace is retained and accessible, an investigator can
+follow those IDs from the decision to the related processing path. Correlation
+depends on your SDK, logging bridge, and backend, so confirm that it actually
+works in yours.
 
 Record the decision as the responsible service made it. An incoming header that
 says a request is trusted doesn't make it trusted. A trace ID helps you
@@ -154,4 +167,4 @@ happened.
 
 Start with one workflow and one behavior that matters to both teams, and agree
 on what each measurement means. Then connect the changes you see in metrics to
-representative traces and to the decisions your services logged.
+retained traces and to the decisions your services logged.
