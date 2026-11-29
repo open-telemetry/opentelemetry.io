@@ -56,8 +56,8 @@ The probe requires Chrome:
 - Otherwise it installs, on demand, the current Stable build of [Chrome for
   Testing][] (`puppeteer browsers install chrome@stable`) and launches that,
   rather than the build that the locked `puppeteer` pins, which trails Stable
-  and its security fixes. A failed lookup or install fails the probe: there is
-  no fallback to the pinned build.
+  and its security fixes. Nothing falls back to the pinned build: an attempt
+  whose lookup or install fails reports no status for the URL.
 
 <!-- prettier-ignore-start -->
 [Chrome for Testing]: https://googlechromelabs.github.io/chrome-for-testing/
