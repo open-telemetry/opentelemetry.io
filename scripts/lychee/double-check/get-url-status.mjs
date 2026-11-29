@@ -311,8 +311,6 @@ function getChromePath() {
     return process.env.CHROME_PATH;
   }
 
-  // `@stable`: Chrome for Testing's current Stable build rather than the build
-  // the locked puppeteer pins, which trails Stable and its security fixes.
   const puppeteerChromeInstallArgs = [
     'exec',
     '--no',
@@ -324,8 +322,8 @@ function getChromePath() {
   ];
 
   try {
-    // Install Chrome if not present, or just return the path if already
-    // installed.
+    // Checks online which build is Stable (at every call), then downloads that
+    // build unless it is already installed. Why Stable: ./README.md#chrome.
     const output = execFileSync('npm', puppeteerChromeInstallArgs, {
       encoding: 'utf-8',
       stdio: ['pipe', 'pipe', 'ignore'],

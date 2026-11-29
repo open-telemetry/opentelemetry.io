@@ -50,14 +50,13 @@ retried in a visible browser window.
 
 ## Chrome
 
-The probe requires Chrome:
-
-- With `CHROME_PATH` set, it launches that Chrome.
-- Otherwise it installs, on demand, the current Stable build of [Chrome for
-  Testing][] (`puppeteer browsers install chrome@stable`) and launches that,
-  rather than the build that the locked `puppeteer` pins, which trails Stable
-  and its security fixes. Nothing falls back to the pinned build: an attempt
-  whose lookup or install fails reports no status for the URL.
+- With `CHROME_PATH` set, the probe launches that Chrome.
+- Otherwise it launches the current Stable build of [Chrome for Testing][]. At
+  every launch, it checks online which build that is, and downloads the build
+  unless it is already installed. A new Stable release, with its security fixes,
+  is therefore in use from the next run, without a `puppeteer` update.
+- Nothing falls back to the build that the locked `puppeteer` pins: an attempt
+  whose check or download fails reports no status for the URL.
 
 <!-- prettier-ignore-start -->
 [Chrome for Testing]: https://googlechromelabs.github.io/chrome-for-testing/
