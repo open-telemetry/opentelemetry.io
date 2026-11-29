@@ -121,7 +121,8 @@ For a complete list of available target systems, see:
 - [Java agent predefined target systems](https://github.com/open-telemetry/opentelemetry-java-instrumentation/blob/main/instrumentation/jmx-metrics/README.md#predefined-metrics)
 - [JMX Scraper predefined target systems](https://github.com/open-telemetry/opentelemetry-java-contrib/tree/main/jmx-scraper#configuration-reference)
 
-You can specify multiple target systems by separating them with commas.
+You can specify multiple metric name patterns (or target systems when using the
+JMX Scraper) by separating them with commas.
 
 ### Remote JMX Connections
 
@@ -161,8 +162,9 @@ java -Dotel.jmx.service.url=service:jmx:rmi:///jndi/rmi://tomcat.example.com:999
   -jar opentelemetry-jmx-scraper.jar
 ```
 
-You can configure the scraper using the same properties as the Java agent
-(target system, collection interval, etc.).
+The scraper shares common JMX properties with the Java agent (such as
+`otel.jmx.config` and collection interval), while selecting predefined metric
+sets with `otel.jmx.target.system`.
 
 For more details, see the
 [JMX Scraper documentation](https://github.com/open-telemetry/opentelemetry-java-contrib/tree/main/jmx-scraper).
