@@ -14,28 +14,32 @@ explanations:
 - Work started but stopped before it reached an instrumented step.
 - The work ran and was recorded, but the telemetry never reached your backend.
 
-From a dashboard, all three look the same. To tell them apart, you need to know
-what activity you expected, and you need instrumentation at the points in the
-workflow where you can confirm progress.
+An empty query alone doesn't distinguish these cases. Expectations about when
+work should happen give you a starting point. Instrumentation at the workflow's
+boundaries then helps you check how far that work progressed.
 
-This page uses a file processing service as a running example. A caller uploads
-a file, the service queues it, and a worker processes it.
+Consider a service that processes files. A caller uploads a file, the service
+queues it, and a worker processes it. The examples below follow that file from
+acceptance to a result the caller can retrieve.
 
 ## Define expected activity
 
-Before you can say something is missing, you need to know what normal looks
-like. A scheduled job is the easy case, because it should run at a known time
-and finish within a known window. A request-driven service is harder, because a
-quiet period overnight might be completely normal. Deployments and planned
-maintenance also cause gaps that aren't failures, so take those into account
-before you treat an empty query as a problem.
+Whether a quiet period is a problem depends on the application. A scheduled job
+has a known start time and an expected completion window. A service driven by
+requests might have no work overnight, while a deployment or planned maintenance
+can explain a gap at another time. Those expectations determine when an empty
+query is worth investigating.
 
-Be precise about what "done" means. For the file service, the job isn't done
-when the upload succeeds, or even when a worker finishes computing the result.
-It's done when the caller can read the result from its destination. Then write
-down two delays separately, because they can go wrong independently: how long
-processing normally takes, from acceptance to completion, and how long telemetry
-about that work takes to become queryable in your backend.
+For the file service, completion means the caller can read the result from its
+destination. A successful upload or a finished computation is an earlier
+milestone. This leaves two delays to document separately.
+
+- The time from accepting a file to making its result available to the caller.
+- The time for telemetry about that work to become queryable in the backend.
+
+A slow worker affects the first delay. A delayed telemetry export affects the
+second. Using one window for both can make it harder to tell which path needs
+attention.
 
 OpenTelemetry records and exports signals, but it doesn't know what you expect.
 Missing-data alerts and their evaluation windows are set up in your monitoring
@@ -43,20 +47,26 @@ system, using the expectations above.
 
 ## Count workflow milestones
 
-The most direct way to notice missing work is to count items as they move
-through the workflow. With [code-based instrumentation](../code-based/), record
-a counter when an item is accepted and another when it reaches a final outcome.
-Also track how many items are still in progress, including anything queued or
-waiting for a retry. If your application already holds that number in memory, an
-[observable gauge](/docs/concepts/signals/metrics/#metric-instruments) can
-report it directly without a separate counter.
+Workflow counters provide an aggregate view of progress. With
+[code-based instrumentation](../code-based/), the application increments one
+counter when it accepts an item and another when that item reaches a final
+outcome. The count of items still in progress includes queued work and anything
+waiting for a retry.
 
-Decide up front which items count. In the file service, a file rejected at
-upload never entered the workflow, so it isn't counted. A file that was accepted
-and then failed validation did enter, so it counts as accepted with an
-unsuccessful outcome. If the workflow supports cancellation or expiry, count
-those as unsuccessful outcomes too. Each item is counted once when it's accepted
-and once when it finishes.
+These measurements need to cover the same set of jobs. For example, the queue
+can report waiting jobs while workers report their own active jobs. Adding
+several workers' observations of the same shared queue would count those jobs
+more than once. An
+[observable UpDownCounter](/docs/concepts/signals/metrics/#metric-instruments)
+fits existing counts that can be added across instances. An observable gauge can
+report a shared total, provided queries avoid adding repeated observations of
+that total.
+
+In this example, a file rejected at upload never entered the workflow, so it
+isn't counted. A file that was accepted and then failed validation did enter, so
+it counts as accepted with an unsuccessful outcome. Cancellation and expiry are
+unsuccessful outcomes too, if the service supports them. Each item is counted
+once when it's accepted and once when it finishes.
 
 Over any interval, the counts for a workflow should balance:
 
@@ -70,32 +80,33 @@ For example, suppose 10 files are in progress at the start and 100 are accepted
 during the interval. If 92 complete and 3 end unsuccessfully, 15 should still be
 in progress at the end.
 
-A few situations can throw the counts off if you don't plan for them:
+A few workflow behaviors need explicit counting rules.
 
-- **Retries.** A retry is another attempt at the same item, not a new item.
-  Don't count it as accepted again, and don't record a final outcome until the
-  last attempt.
-- **Duplicate deliveries.** If your queue can deliver the same message twice,
-  deduplicate before counting it as new work.
-- **Fan-out.** If one input produces several outputs, give the outputs their own
-  counters instead of comparing them with the input count.
+- **Retries.** A retry is another attempt at the same item, not a new item. It
+  doesn't add another acceptance, and the final outcome is recorded only when
+  the item succeeds or no further attempts remain.
+- **Duplicate deliveries.** Deduplication keeps a repeated queue message from
+  being counted as new work or producing a second final outcome.
+- **Fan-out.** When one input produces several outputs, separate output counters
+  keep those measurements distinct from the input count.
 
-To check the balance, use how much each counter changed over the interval and
-the in-progress value at the start and end. Small differences are normal and
-usually resolve on their own:
+Checking the balance requires each counter's increase over the interval and the
+in-progress count at both ends. For cumulative counters, the backend's
+calculation of interval increases must account for resets after process
+restarts. A rate measures items per unit of time, so it must be converted to an
+interval count before it can be used in this equation.
 
-- Process restarts reset counters to zero, so use your backend's rate or
-  increase functions, which handle resets, instead of subtracting raw values.
-- Collection delays mean the most recent values might not have arrived yet.
-- Items change state while you're measuring.
+Collection delays can cause a temporary mismatch while recent samples are still
+arriving. Jobs can also change state between measurements. Allowing for the
+documented observation delay helps separate these timing effects from a
+sustained mismatch that needs investigation.
 
-Compare the same workflow over the same time window. If a mismatch is still
-there after the delay you wrote down, investigate it.
-
-These counts help you spot problems, but they aren't an exact ledger. If a
-process fails between updating application state and incrementing a counter, the
-two will disagree. When you need an exact answer, check the application's own
-records.
+Even with those allowances, metrics provide an approximate check. A process can
+fail between updating application state and incrementing a counter, or before an
+increment is exported. Accounting for a counter reset cannot recover
+measurements that were never observed. The application's own retained records
+are the place to investigate when the counts disagree or an exact answer is
+needed.
 
 Keep metric attributes to a small, fixed set of values, such as workflow type or
 outcome. File identifiers and trace IDs don't belong in metric attributes. See
@@ -104,60 +115,63 @@ for what happens to queries when there are too many attribute combinations.
 
 ## Use traces and logs to investigate gaps
 
-Counters tell you that something is off. Traces and logs help you find out
-where. Create spans around each processing step, such as upload, queueing,
-processing, and writing the result. Use
-[context propagation](/docs/concepts/context-propagation/) to connect work
-across services. When a queue worker starts a new trace, use
-[span links](/docs/concepts/signals/traces/#span-links) to connect it back to
-the request that caused it.
+When counters show a gap, available traces and logs can help locate it. Spans
+around upload, queueing, processing, and writing the result show the steps that
+were observed. [Context propagation](/docs/concepts/context-propagation/)
+connects those steps across services. For queued work, the context travels with
+the message. A worker that starts a separate trace can use
+[span links](/docs/concepts/signals/traces/#span-links) to preserve the
+connection to the request that caused it.
 
-Include trace context in logs so you can see every recorded step for an affected
-item. If you can, also log the application's own ID for the item, such as a file
-ID, so you can match logs against application state. Follow your data handling
-policy when recording identifiers or payload details.
+Trace context in logs lets you correlate available records for an affected item.
+An application identifier, such as a file ID, can also connect those logs to
+application state when your data handling policy permits recording it. The
+guidance on [handling sensitive data](/docs/security/handling-sensitive-data/)
+applies to identifiers and payload details recorded for this purpose.
 
 A missing span doesn't mean the step didn't run.
 [Sampling](/docs/concepts/sampling/) or filtering might have dropped it. That's
-why you record workflow counters for every item, whether or not the trace was
-sampled. Application state fills in what sampling left out.
+why updates to workflow counters need to be independent of trace sampling.
+Retained application records can provide additional evidence, but they might not
+describe every intermediate step.
 
 ## Test the workflow end to end
 
-One way to confirm the whole path works is to send a test file through the
-service and check that the result arrives at the destination in time. Use test
-data, and an isolated destination if the test could affect real users. Then
-check separately that the test's telemetry reached your backend.
+An end to end test sends a file through the service and checks that its result
+can be read at the destination within the expected window. The test's telemetry
+has a separate arrival window to check. Test data and, where needed, an isolated
+destination help avoid affecting real users.
 
-Synthetic tests have limits:
+The result of a synthetic test depends on which path it exercises and what
+evidence the check expects.
 
-- Make sure sampling and filtering won't drop test telemetry. Otherwise its
-  absence looks like a failure when it isn't.
-- A test only covers the route it takes. Passing doesn't show that all
-  application work is being observed.
+- If a check depends on a particular telemetry record, the configured sampling
+  and filtering policies need to retain it. Otherwise its absence could be an
+  expected collection decision.
+- A passing test covers the route it takes. It doesn't show that all application
+  work is being observed.
 - Sending test data straight to a Collector checks the pipeline from the
   Collector onward, but not whether your application emits telemetry when real
   work runs.
-- Seeing data in a local debug exporter tells you the SDK produced it, not that
-  your production backend received it.
+- Data in the Collector's debug exporter confirms that it reached that point in
+  the pipeline. It doesn't establish that an SDK produced it or that the
+  production backend received it.
 
 For more on debugging the Collector side, see the
 [pipeline troubleshooting checklist](/docs/collector/troubleshooting/#checklist-for-debugging-complex-pipelines).
 
 ## Monitor the telemetry pipeline
 
-The telemetry pipeline can fail on its own, so monitor it separately from the
-application. Things worth watching:
+The telemetry pipeline can fail even while the application is processing work
+normally. Its health needs a separate set of checks.
 
 - Collector [data flow](/docs/collector/internal-telemetry/#data-flow), along
   with its queue and export failure metrics.
-- Whether those metrics themselves keep arriving. If the monitoring goes quiet,
-  it looks the same as everything being fine. If possible, send these metrics
-  through a path that doesn't depend on the application's telemetry pipeline, so
-  they still report when it breaks.
-- Whether data can actually be queried in the backend, if that's part of what
-  "done" means for you. A healthy Collector and a successful export don't
-  guarantee that the record was stored.
+- Whether those metrics themselves keep arriving. An observation path that
+  doesn't depend on the application's telemetry pipeline can keep reporting when
+  that pipeline fails.
+- Whether expected data can be queried in the backend. A healthy Collector and a
+  successful export don't guarantee that a record was stored or made queryable.
 
-For code examples of these patterns, see
+For an overview of these patterns, see
 [When Missing Telemetry Is the Signal](/blog/2026/when-missing-telemetry-is-the-signal/).
