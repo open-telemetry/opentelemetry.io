@@ -10,7 +10,7 @@ cSpell:ignore: anarwal
 
 _This is the second post in a series on observing the same system with
 OpenTelemetry. The first post,
-[When Missing Telemetry Is the Signal](https://opentelemetry.io/blog/2026/when-missing-telemetry-is-the-signal),
+[When Missing Telemetry Is the Signal](/blog/2026/when-missing-telemetry-is-the-signal),
 covers how to tell when you've lost visibility._
 
 A queue starts growing, requests take longer, and workers use more CPU. The
@@ -63,10 +63,11 @@ can hide a sharp rise in one expensive operation.
 For the report service, the application measurements worth recording are
 accepted jobs, completed jobs, authorization outcomes, queue age, and processing
 duration. Record these as
-[OpenTelemetry metrics](https://opentelemetry.io/docs/concepts/signals/metrics), and use existing
-[semantic conventions](https://opentelemetry.io/docs/concepts/semantic-conventions) where they apply.
-Measurements like accepted and completed jobs are specific to your application,
-so write down what each one means.
+[OpenTelemetry metrics](/docs/concepts/signals/metrics),
+and use existing
+[semantic conventions](/docs/concepts/semantic-conventions)
+where they apply. Measurements like accepted and completed jobs are specific to
+your application, so write down what each one means.
 
 Here, accepted means successfully queued, and completed means the report is
 ready for retrieval. Count jobs rather than processing attempts, and document
@@ -83,8 +84,8 @@ you which policy denied the request or why.
 Keep metric attributes to a small, fixed set of values. An operation category or
 a decision outcome is enough to compare before and after. User IDs, request IDs,
 raw URLs, and free-form reason strings create
-[too many combinations](https://opentelemetry.io/docs/concepts/signals/metrics/#cardinality-limits). If
-an investigation needs those details, keep them in logs or traces with access
+[too many combinations](/docs/concepts/signals/metrics/#cardinality-limits).
+If an investigation needs those details, keep them in logs or traces with access
 controls, and only when you have a reason to record them.
 
 ## Use traces to locate expensive work
@@ -93,21 +94,21 @@ An example trace might show that accepting a request stays fast while the worker
 spends most of its time in a database query. Another might show several retries
 before processing starts. Either one narrows down where to look.
 
-[Distributed traces](https://opentelemetry.io/docs/concepts/signals/traces/) connect instrumented
-operations through context propagation, so they can show whether slow requests
-share a dependency, an operation, or a deployment version. They can't tell you
-why the caller sent the request.
+[Distributed traces](/docs/concepts/signals/traces/)
+connect instrumented operations through context propagation, so they can show
+whether slow requests share a dependency, an operation, or a deployment version.
+They can't tell you why the caller sent the request.
 
 For queued work, carry trace context with the message and instrument worker
 processing. The worker can continue the trace or use
-[span links](https://opentelemetry.io/docs/concepts/signals/traces/#span-links) to connect processing in
-a separate trace to the original request.
+[span links](/docs/concepts/signals/traces/#span-links)
+to connect processing in a separate trace to the original request.
 
-[Sampling](https://opentelemetry.io/docs/concepts/sampling/) might omit the request you want to inspect.
-A trace that wasn't kept can't be recovered later by changing a query. Policies
-that favor slow or failed requests can make those cases appear more common in
-the retained traces. Count outcomes with application metrics instead of counting
-sampled spans as if they represented every request.
+[Sampling](/docs/concepts/sampling/) might omit the
+request you want to inspect. A trace that wasn't kept can't be recovered later
+by changing a query. Policies that favor slow or failed requests can make those
+cases appear more common in the retained traces. Count outcomes with application
+metrics instead of counting sampled spans as if they represented every request.
 
 ## Add the decision that the trace cannot infer
 
@@ -160,7 +161,7 @@ compromised application can emit false data, Collectors can drop records, and
 retention can expire before anyone starts looking.
 
 Telemetry can also go missing without anyone noticing, which is what the
-[first post in this series](https://opentelemetry.io/blog/2026/when-missing-telemetry-is-the-signal/)
+[first post in this series](/blog/2026/when-missing-telemetry-is-the-signal/)
 covers. A healthy application doesn't mean its telemetry is reaching you, so
 check delivery before you treat a quiet dashboard as proof that nothing
 happened.
