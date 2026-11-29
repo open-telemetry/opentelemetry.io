@@ -14,11 +14,6 @@ cSpell:ignore: autoexport chan fatalln funcs intn itoa otelhttp rolldice stdoutt
 
 シンプルなアプリケーションに対して手動で計装を行い、[トレース][traces]、[メトリクス][metrics]、[ログ][logs]をコンソールに出力する方法を学ぶことができます。
 
-> [!NOTE]
->
-> ログシグナルは現在も実験的な段階にあります。
-> 将来のバージョンで破壊的変更が加えられる可能性があります。
-
 ## 前提条件 {#prerequisites}
 
 以下がローカルにインストールされていることを確認してください。

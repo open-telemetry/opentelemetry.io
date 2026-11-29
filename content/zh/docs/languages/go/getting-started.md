@@ -15,10 +15,6 @@ cSpell:ignore: autoexport chan fatalln funcs intn itoa otelhttp rolldice stdoutt
 
 你将学习如何手动为一个简单的应用程序进行插桩，并且使其能将 [traces][]、[metrics][] 和 [logs][] 输出到终端。
 
-> [!NOTE] 注意
->
-> 日志信号仍处于实验阶段，在未来版本可能会引入不兼容的更改。
-
 ## 前置条件{#prerequisites}
 
 确保你本地已经安装了：

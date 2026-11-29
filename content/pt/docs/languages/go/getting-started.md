@@ -17,11 +17,6 @@ Você aprenderá como instrumentar manualmente uma aplicação simples, de modo 
 os [rastros][traces], [métricas][metrics] e [logs][logs] sejam emitidos no
 console.
 
-> [!NOTE]
->
-> Os sinais de logs ainda são experimentais. Alterações que quebrem a
-> compatibilidade podem ser introduzidas em versões futuras.
-
 ## Pré-requisitos {#prerequisites}
 
 Certifique-se de que você tenha a seguinte instalação localmente:
