@@ -52,9 +52,10 @@ retried in a visible browser window.
 
 - With `CHROME_PATH` set, the probe launches that Chrome.
 - Otherwise it launches the current Stable build of [Chrome for Testing][]. At
-  every launch, it checks online which build that is, and downloads the build
-  unless it is already installed. A new Stable release, with its security fixes,
-  is therefore in use from the next run, without a `puppeteer` update.
+  every launch, it checks online which build that is, and downloads the build to
+  Puppeteer's cache unless it is already there. A new Stable release, with its
+  security fixes, is therefore in use from the next run, without a `puppeteer`
+  update.
 - Nothing falls back to the build that the locked `puppeteer` pins: an attempt
   whose check or download fails reports no status for the URL.
 

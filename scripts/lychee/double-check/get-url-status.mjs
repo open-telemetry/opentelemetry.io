@@ -322,8 +322,7 @@ function getChromePath() {
   ];
 
   try {
-    // Checks online which build is Stable (at every call), then downloads that
-    // build unless it is already installed. Why Stable: ./README.md#chrome.
+    // Which build this installs, and when it goes online: ./README.md#chrome.
     const output = execFileSync('npm', puppeteerChromeInstallArgs, {
       encoding: 'utf-8',
       stdio: ['pipe', 'pipe', 'ignore'],
