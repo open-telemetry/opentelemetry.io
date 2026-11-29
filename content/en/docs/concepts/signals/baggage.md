@@ -50,6 +50,9 @@ log data.
 
 ## Baggage security considerations
 
+Instrumentation propagates Baggage automatically. Entries you add can reach
+services you don't control, and Baggage you receive can come from them.
+
 ### Sending Baggage
 
 Automatic instrumentation can add Baggage to outgoing HTTP headers. Any service
@@ -64,24 +67,25 @@ your network.
   third-party APIs and other external services. You can do this in the code that
   makes the request, or in a proxy or gateway at the edge of your network.
 
-For more on trust boundaries, see the
-[privacy considerations](https://www.w3.org/TR/baggage/#privacy-considerations)
-in the W3C Baggage specification.
-
 ### Reading incoming Baggage
 
 Baggage has no built-in integrity checks. Any service along the way can add,
 change, or remove entries. Treat Baggage that arrives with a request like any
-other request input. Use these checks for requests from outside your network.
+other request input, and don't use Baggage values for authentication,
+authorization, or other security decisions, wherever the request comes from. Use
+these checks for requests from outside your network.
 
 - Read only the keys you expect, and drop the rest.
 - Validate values before you use them. For example, check the format and length
   of a `clientId` before you add it as an attribute.
-- Don't use Baggage values for authentication, authorization, or other security
-  decisions.
 - If you copy Baggage entries to attributes, for example with a Baggage Span
   Processor, limit it to the keys you expect. Otherwise a caller can add
   arbitrary attributes to your telemetry.
+
+For more on trust boundaries, see the
+[security](https://www.w3.org/TR/baggage/#security-considerations) and
+[privacy](https://www.w3.org/TR/baggage/#privacy-considerations) considerations
+in the W3C Baggage specification.
 
 ## Baggage is not the same as attributes
 

@@ -34759,6 +34759,11 @@
     "when": "2026-10-27T05:46:36Z",
     "via": "lychee",
   },
+  "https://www.w3.org/TR/baggage/#security-considerations": {
+    "result": 200,
+    "when": "2026-11-29T23:18:07Z",
+    "via": "lychee",
+  },
   "https://www.w3.org/TR/trace-context-1": {
     "result": 200,
     "when": "2026-10-22T05:45:19Z",
