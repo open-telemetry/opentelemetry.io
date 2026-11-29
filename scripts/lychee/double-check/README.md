@@ -56,6 +56,8 @@ retried in a visible browser window.
   Puppeteer's cache unless it is already there. A new Stable release, with its
   security fixes, is therefore in use from the next run, without a `puppeteer`
   update.
+- Behind a firewall (an agent's, for one), allow `googlechromelabs.github.io`
+  for that check and `storage.googleapis.com` for the download.
 - Nothing falls back to the build that the locked `puppeteer` pins: an attempt
   whose check or download fails reports no status for the URL.
 
