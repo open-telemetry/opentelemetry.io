@@ -1,3 +1,5 @@
+<!-- cSpell:ignore googlechromelabs -->
+
 # Double-check of failing links
 
 A browser-grade second opinion on link failures reported by [Lychee][]: some
@@ -51,15 +53,15 @@ retried in a visible browser window.
 ## Chrome
 
 - With `CHROME_PATH` set, the probe launches that Chrome.
-- Otherwise it launches the current Stable build of [Chrome for Testing][]. At
-  every launch, it checks online which build that is, and downloads the build to
-  Puppeteer's cache unless it is already there. A new Stable release, with its
-  security fixes, is therefore in use from the next run, without a `puppeteer`
-  update.
-- Behind a firewall (an agent's, for one), allow `googlechromelabs.github.io`
-  for that check and `storage.googleapis.com` for the download.
-- Nothing falls back to the build that the locked `puppeteer` pins: an attempt
-  whose check or download fails reports no status for the URL.
+- Otherwise it launches the current Stable build of [Chrome for Testing][]:
+  - At every launch, it checks online which build that is, and downloads the
+    build to Puppeteer's cache unless it is already there.
+  - A new Stable release, with its security fixes, is in use from the next run,
+    without a `puppeteer` update.
+  - Behind a firewall, allow `googlechromelabs.github.io` for that check and
+    `storage.googleapis.com` for the download.
+  - Nothing falls back to the build that the locked `puppeteer` pins: an attempt
+    whose check or download fails reports no status.
 
 <!-- prettier-ignore-start -->
 [Chrome for Testing]: https://googlechromelabs.github.io/chrome-for-testing/
