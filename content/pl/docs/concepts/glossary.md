@@ -34,7 +34,7 @@ lub dla innych aplikacji.
 
 ### APM {#apm}
 
-Monitorowanie Wydajności Aplikacji (ang. Application Performance Monitoring)
+Monitorowanie Wydajności Aplikacji (ang. _Application Performance Monitoring_)
 obejmuje monitorowanie aplikacji, ich wydajności (szybkości, niezawodności,
 dostępności itp.) w celu wykrywania problemów, ostrzeganie o nich oraz narzędzia
 do znajdowania pierwotnych przyczyn problemów
@@ -157,7 +157,7 @@ konwencję nazewnictwa i są nośnikiem zestawu danych w określonej strukturze.
 ### Eksporter (ang. _exporter_) {#exporter}
 
 Zapewnia funkcjonalność wysyłania telemetrii do odbiorców. Eksportery mogą
-działać w trybie wysyłania (push) lub udostępniania (pull).
+działać w trybie wysyłania (_push_) lub udostępniania (_pull_).
 
 ### Pole (ang. _field_) {#field}
 
@@ -329,7 +329,7 @@ Niezależne od języka typy interfejsów. Zobacz [opentelemetry-proto][].
 
 Termin używany przez [Kolektor](/docs/collector/configuration/#receivers) do
 określenia sposobu odbierania danych telemetrycznych. Odbiorniki mogą działać w
-trybie wysyłania (push) lub udostępniania (pull). Zobacz [Receiver][].
+trybie wysyłania (_push_) lub udostępniania (_pull_). Zobacz [Receiver][].
 
 ### Żądanie (ang. _request_) {#request}
 
