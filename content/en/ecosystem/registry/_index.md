@@ -16,6 +16,10 @@ weight: 20
 
 aliases: [/registry/*]
 outputs: [HTML, markdown, JSON]
+link_check_exclude_path:
+  # Frozen ecosystem lists:
+  # https://github.com/open-telemetry/opentelemetry.io/issues/11377
+  - ^(../)?ecosystem/(adopters|distributions|integrations|registry|vendors)/
 
 # TODO(chalin): move the following comment into the site docs, then add a link
 # to it here. Old /ecosystem/registry/<component> URLs are handled by the

@@ -20,7 +20,7 @@ ignorePaths:
   - data/collector
   - public/_redirects
   - link-cache.jsonc
-  # Frozen ecosystem lists are no longer checked. For details, see:
+  # Frozen ecosystem lists:
   # https://github.com/open-telemetry/opentelemetry.io/issues/11377
   - content/*/ecosystem/{adopters,distributions,integrations,vendors}.md
   - content/*/ecosystem/registry
