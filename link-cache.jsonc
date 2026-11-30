@@ -33824,9 +33824,19 @@
     "when": "2026-11-29T15:36:29Z",
     "via": "lychee",
   },
+  "https://www.w3.org/TR/baggage/#privacy-considerations": {
+    "result": 200,
+    "when": "2026-11-04T06:29:01Z",
+    "via": "lychee",
+  },
   "https://www.w3.org/TR/baggage/#property": {
     "result": 200,
     "when": "2026-11-26T19:06:08Z",
+    "via": "lychee",
+  },
+  "https://www.w3.org/TR/baggage/#security-considerations": {
+    "result": 200,
+    "when": "2026-11-29T23:18:07Z",
     "via": "lychee",
   },
   "https://www.w3.org/TR/trace-context-1": {
