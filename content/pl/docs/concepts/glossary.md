@@ -329,7 +329,8 @@ Niezależne od języka typy interfejsów. Zobacz [opentelemetry-proto][].
 
 Termin używany przez [Kolektor](/docs/collector/configuration/#receivers) do
 określenia sposobu odbierania danych telemetrycznych. Odbiorniki mogą działać w
-trybie wysyłania (ang. _push_) lub udostępniania (ang. _pull_). Zobacz [Receiver][].
+trybie wysyłania (ang. _push_) lub udostępniania (ang. _pull_). Zobacz
+[Receiver][].
 
 ### Żądanie (ang. _request_) {#request}
 
