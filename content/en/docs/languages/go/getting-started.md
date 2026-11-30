@@ -18,7 +18,7 @@ way that [traces][], [metrics][], and [logs][] are emitted to the console.
 
 Ensure that you have the following installed locally:
 
-- [Go](https://go.dev/) 1.23 or greater
+- [Go](https://go.dev/) 1.26 or greater
 
 ## Example application
 
