@@ -17,10 +17,15 @@ ignorePaths:
   - content/en/blog/202[0-4]/**/*.md
   - content/{ja,zh}
   - data/community/members.yaml
-  - data/ecosystem/vendors.yaml
   - data/collector
   - public/_redirects
   - link-cache.jsonc
+  # Frozen ecosystem lists are no longer checked. For details, see:
+  # https://github.com/open-telemetry/opentelemetry.io/issues/11377
+  - content/*/ecosystem/{adopters,distributions,integrations,vendors}.md
+  - content/*/ecosystem/registry
+  - data/ecosystem
+  - data/registry
 patterns:
   - name: CodeBlock
     pattern: |
