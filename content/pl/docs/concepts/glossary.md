@@ -15,7 +15,7 @@ pomocne. Przykłady: [OpenTelemetry](#opentelemetry) i [OTel](#otel).
 
 ## Terminy {#terms}
 
-### Agregacja {#aggregation}
+### Agregacja (ang. _aggregation_) {#aggregation}
 
 Proces łączenia wielu pomiarów w dokładne lub szacunkowe statystyki dotyczące
 pomiarów wykonanych w określonym przedziale czasowym podczas działania programu.
@@ -27,7 +27,7 @@ Application Programming Interface. W projekcie OpenTelemetry używane do
 definiowania sposobu generowania danych telemetrycznych dla każdego
 [źródła danych](#data-source).
 
-### Aplikacja {#application}
+### Aplikacja (ang. _application_) {#application}
 
 Jedna lub więcej [usług](#service) zaprojektowanych dla użytkowników końcowych
 lub dla innych aplikacji.
@@ -39,27 +39,27 @@ obejmuje monitorowanie aplikacji, ich wydajności (szybkości, niezawodności,
 dostępności itp.) w celu wykrywania problemów, ostrzeganie o nich oraz narzędzia
 do znajdowania pierwotnych przyczyn problemów
 
-### Atrybut {#attribute}
+### Atrybut (ang. _attribute_) {#attribute}
 
 Termin OpenTelemetry oznaczający [metadane](#metadata). Dodaje pary
 klucz-wartość do encji wytwarzającej telemetrię. Stosowany we wszystkich
 [sygnałach](#signal) i [zasobach](#resource). Zobacz [specyfikację
 atrybutów][attribute].
 
-### Automatyczna instrumentacja {#automatic-instrumentation}
+### Automatyczna instrumentacja (ang. _automatic instrumentation_) {#automatic-instrumentation}
 
 Odnosi się do metod zbierania telemetrii, które nie wymagają od użytkownika
 końcowego modyfikacji kodu źródłowego aplikacji. Metody różnią się w zależności
 od języka programowania; przykłady obejmują wstrzykiwanie kodu bajtowego lub
 dynamiczną modyfikację kodu wykonywanego, tzw. "monkey patching".
 
-### Bagaż {#baggage}
+### Bagaż (ang. _baggage_) {#baggage}
 
 Mechanizm propagacji [metadanych](#metadata) ułatwiający ustalenie związku
 przyczynowego między zdarzeniami i usługami. Zobacz [specyfikację
 bagażu][baggage].
 
-### Liczebność {#cardinality}
+### Liczebność (ang. _cardinality_) {#cardinality}
 
 Liczba unikalnych wartości dla danego [atrybutu](#attribute) lub zestawu
 atrybutów. Wysoka liczebność oznacza wiele unikalnych wartości, co może wpływać
@@ -68,7 +68,7 @@ przez SDK [metryk](#metric). Na przykład atrybut `user_id` miałby wysoką
 liczebność, natomiast atrybut `status_code` z wartościami takimi jak "200",
 "404", "500" miałby niską liczebność.
 
-### Limit liczebności {#cardinality-limit}
+### Limit liczebności (ang. _cardinality limit_) {#cardinality-limit}
 
 Konfigurowalny limit liczby unikalnych kombinacji atrybutów śledzonych przez SDK
 [metryk](#metric). Ogranicza zużycie pamięci i obowiązuje dla każdego strumienia
@@ -77,18 +77,18 @@ punkt danych sygnalizujący przepełnienie i oznaczony atrybutem
 `otel.metric.overflow=true`. Zobacz
 [Limity liczebności](/docs/concepts/signals/metrics/#cardinality-limits).
 
-### Biblioteka kliencka {#client-library}
+### Biblioteka kliencka (ang. _client library_) {#client-library}
 
 Zobacz [bibliotekę instrumentowaną](#instrumented-library).
 
-### Aplikacja po stronie klienta {#client-side-app}
+### Aplikacja po stronie klienta (ang. _client-side app_) {#client-side-app}
 
 Komponent [aplikacji](#application), który nie działa wewnątrz prywatnej
 infrastruktury i jest zazwyczaj używany bezpośrednio przez użytkowników
 końcowych. Przykłady: aplikacje przeglądarkowe, aplikacje mobilne oraz aplikacje
 działające na urządzeniach IoT.
 
-### Kolektor {#collector}
+### Kolektor (ang. _Collector_) {#collector}
 
 [OpenTelemetry Collector][] (w skrócie: Kolektor) to implementacja niezależna od
 dostawcy, która odbiera, przetwarza i eksportuje dane telemetryczne. Pojedynczy
@@ -107,7 +107,7 @@ plik binarny, który można wdrożyć jako agenta lub bramę.
 repozytorium contrib z funkcjami dodatkowymi, w tym Eksportery różnych
 dostawców.
 
-### Propagacja kontekstu {#context-propagation}
+### Propagacja kontekstu (ang. _context propagation_) {#context-propagation}
 
 Umożliwia wszystkim [źródłom danych](#data-source) współdzielenie mechanizmu
 kontekstu do przechowywania stanu i dostępu do danych w całym cyklu życia
@@ -118,16 +118,16 @@ kontekstu][context propagation].
 
 [Skierowany graf acykliczny][dag] (ang. Directed Acyclic Graph).
 
-### Źródło danych {#data-source}
+### Źródło danych (ang. _data source_) {#data-source}
 
 Zobacz [Sygnał](#signal).
 
-### Wymiar {#dimension}
+### Wymiar (ang. _dimension_) {#dimension}
 
 Termin używany wyłącznie w kontekście [metryk](#metric). Zobacz
 [Atrybut](#attribute).
 
-### Trasowanie rozproszone {#distributed-tracing}
+### Trasowanie rozproszone (ang. _distributed tracing_) {#distributed-tracing}
 
 Trasowanie rozproszone śledzi przebieg pojedynczego [żądania](#request), zwanego
 [trasą](#trace), w miarę jak jest obsługiwane przez [usługi](#service)
@@ -136,30 +136,30 @@ i zabezpieczeń.
 
 Zobacz [Trasowanie rozproszone][distributed tracing].
 
-### Dystrybucja {#distribution}
+### Dystrybucja (ang. _distribution_) {#distribution}
 
 Dystrybucja to dostosowana wersja repozytorium nadrzędnego OpenTelemetry. Zobacz
 [Dystrybucje][distributions].
 
-### Encja {#entity}
+### Encja (ang. _entity_) {#entity}
 
 Zbiór [atrybutów](#attribute) identyfikujących i opisujących obiekt fizyczny lub
 logiczny. Encje są zazwyczaj powiązane z telemetrią. Na przykład encja CPU
 opisuje fizyczny procesor, podczas gdy encja usługi opisuje logiczną grupę
 procesów składających się na usługę HTTP lub inną.
 
-### Zdarzenie {#event}
+### Zdarzenie (ang. _event_) {#event}
 
 Zdarzenie to [rekord logu](#log-record) z nazwą zdarzenia i dobrze znaną
 strukturą. Na przykład zdarzenia przeglądarki w OpenTelemetry stosują określoną
 konwencję nazewnictwa i są nośnikiem zestawu danych w określonej strukturze.
 
-### Eksporter {#exporter}
+### Eksporter (ang. _exporter_) {#exporter}
 
 Zapewnia funkcjonalność wysyłania telemetrii do odbiorców. Eksportery mogą
 działać w trybie wysyłania (push) lub udostępniania (pull).
 
-### Pole {#field}
+### Pole (ang. _field_) {#field}
 
 Termin używany specyficznie przez [rekordy logów](#log-record).
 [Metadane](#metadata) można dodać przez zdefiniowane pola, w tym
@@ -176,13 +176,13 @@ Wydajny, otwartoźródłowy uniwersalny framework [RPC](#rpc). Zobacz
 
 Skrót od [Hypertext Transfer Protocol][http].
 
-### Biblioteka instrumentowana {#instrumented-library}
+### Biblioteka instrumentowana (ang. _instrumented library_) {#instrumented-library}
 
 Oznacza [bibliotekę](#library), dla której zbierane są sygnały telemetryczne
 ([trasy](#trace), [metryki](#metric), [logi](#log)). Zobacz [bibliotekę
 instrumentowaną][instrumented library].
 
-### Biblioteka instrumentacji {#instrumentation-library}
+### Biblioteka instrumentacji (ang. _instrumentation library_) {#instrumentation-library}
 
 Oznacza [bibliotekę](#library), która dostarcza instrumentację dla danej
 [biblioteki instrumentowanej](#instrumented-library).
@@ -195,16 +195,16 @@ Oznacza [bibliotekę](#library), która dostarcza instrumentację dla danej
 
 Skrót od [JavaScript Object Notation][json].
 
-### Etykieta {#label}
+### Etykieta (ang. _label_) {#label}
 
 Termin używany wyłącznie w kontekście [metryk](#metric). Zobacz
 [Metadane](#metadata).
 
-### Język {#language}
+### Język (ang. _language_) {#language}
 
 Język programowania.
 
-### Biblioteka {#library}
+### Biblioteka (ang. _library_) {#library}
 
 Specyficzna dla języka kolekcja zachowań wywoływanych przez interfejs.
 
@@ -215,20 +215,20 @@ niejednoznaczny, ponieważ ludzie czasami używają [Log](#log) także w odniesi
 do pojedynczego [rekordu logu](#log-record). Gdy możliwa jest niejednoznaczność,
 użyj dodatkowych określeń, na przykład `rekord logu`. Zobacz [Log][].
 
-### Rekord logu {#log-record}
+### Rekord logu (ang. _log record_) {#log-record}
 
 Zapis danych ze znacznikiem czasu i stopniem ważności. Może również zawierać
 identyfikatory [trasy](#trace) i [odcinka](#span), gdy jest skorelowany z trasą.
 Zobacz [rekord logu][log record].
 
-### Metadane {#metadata}
+### Metadane (ang. _metadata_) {#metadata}
 
 Para klucz-wartość, na przykład `foo="bar"`, dodana do encji wytwarzającej
 telemetrię. OpenTelemetry nazywa te pary [atrybutami](#attribute). Ponadto
 [metryki](#metric) mają [wymiary](#dimension) i [etykiety](#label), a
 [logi](#log) mają [pola](#field).
 
-### Metryka {#metric}
+### Metryka (ang. _metric_) {#metric}
 
 Rejestruje punkt danych — surowe pomiary lub wstępnie zdefiniowaną agregację —
 jako szereg czasowy z [metadanymi](#metadata). Zobacz [Metryka][metric].
@@ -237,14 +237,14 @@ jako szereg czasowy z [metadanymi](#metadata). Zobacz [Metryka][metric].
 
 Skrót od [OpenCensus](#opencensus).
 
-### Backend obserwowalności {#observability-backend}
+### Backend obserwowalności (ang. _observability backend_) {#observability-backend}
 
 Komponent platformy obserwowalności odpowiedzialny za odbieranie, przetwarzanie,
 przechowywanie i wykonywanie zapytań na danych telemetrycznych. Przykłady
 obejmują narzędzia otwartoźródłowe takie jak [Jaeger][] i [Prometheus][], a
 także rozwiązania komercyjne. OpenTelemetry nie jest backendem obserwowalności.
 
-### Frontend obserwowalności {#observability-frontend}
+### Frontend obserwowalności (ang. _observability frontend_) {#observability-frontend}
 
 Komponent platformy obserwowalności dostarczający interfejsy użytkownika do
 wizualizacji i analizy danych telemetrycznych. Często może być częścią backendu
@@ -315,7 +315,7 @@ Skrót od [OpenTelemetry Protocol](/docs/specs/otlp/).
 Skrót od
 [OpenTelemetry Transformation Language](https://github.com/open-telemetry/opentelemetry-collector-contrib/blob/main/pkg/ottl/README.md).
 
-### Propagatory {#propagators}
+### Propagatory (ang. _propagators_) {#propagators}
 
 Służą do serializacji i deserializacji określonych części danych
 telemetrycznych, takich jak kontekst odcinka i [bagaż](#baggage) w
@@ -325,17 +325,17 @@ telemetrycznych, takich jak kontekst odcinka i [bagaż](#baggage) w
 
 Niezależne od języka typy interfejsów. Zobacz [opentelemetry-proto][].
 
-### Odbiornik {#receiver}
+### Odbiornik (ang. _receiver_) {#receiver}
 
 Termin używany przez [Kolektor](/docs/collector/configuration/#receivers) do
 określenia sposobu odbierania danych telemetrycznych. Odbiorniki mogą działać w
 trybie wysyłania (push) lub udostępniania (pull). Zobacz [Receiver][].
 
-### Żądanie {#request}
+### Żądanie (ang. _request_) {#request}
 
 Zobacz [Trasowanie rozproszone](#distributed-tracing).
 
-### Zasób {#resource}
+### Zasób (ang. _resource_) {#resource}
 
 Zbiór [encji](#entity) lub [atrybutów](#attribute) identyfikujących lub
 opisujących obiekt fizyczny lub logiczny wytwarzający telemetrię.
@@ -348,7 +348,7 @@ Skrót od [Representational State Transfer][rest].
 
 Skrót od [Remote Procedure Call][rpc].
 
-### Próbkowanie {#sampling}
+### Próbkowanie (ang. _sampling_) {#sampling}
 
 Mechanizm kontroli ilości eksportowanych danych. Najczęściej używany ze
 [źródłem danych](#data-source) typu [trasa](#trace). Zobacz
@@ -359,35 +359,35 @@ Mechanizm kontroli ilości eksportowanych danych. Najczęściej używany ze
 Skrót od Software Development Kit. Oznacza SDK telemetrii —
 [bibliotekę](#library) implementującą API OpenTelemetry.
 
-### Konwencje semantyczne {#semantic-conventions}
+### Konwencje semantyczne (ang. _semantic conventions_) {#semantic-conventions}
 
 Definiują standardowe nazwy i wartości [metadanych](#metadata) w celu
 dostarczenia danych telemetrycznych niezależnych od dostawcy.
 
-### Usługa {#service}
+### Usługa (ang. _service_) {#service}
 
 Komponent [aplikacji](#application). Zazwyczaj wdraża się wiele instancji
 [usługi](#service) dla wysokiej dostępności i skalowalności. [Usługa](#service)
 może być wdrożona w wielu lokalizacjach.
 
-### Sygnał {#signal}
+### Sygnał (ang. _signal_) {#signal}
 
 Sygnałem jest [trasa](#trace), [metryka](#metric) lub [log](#log). Zobacz
 [Sygnały][signals].
 
-### Odcinek {#span}
+### Odcinek (ang. _span_) {#span}
 
 Reprezentuje pojedynczą operację w ramach [trasy](#trace). Zobacz
 [Odcinek][span].
 
-### Powiązanie między odcinkami {#span-link}
+### Powiązanie między odcinkami (ang. _span link_) {#span-link}
 
 Powiązanie między odcinkami to powiązanie między przyczynowo związanymi
 odcinkami. Szczegóły w
 [Linkach między odcinkami](/docs/specs/otel/overview#links-between-spans) oraz
 [Określaniu linków](/docs/specs/otel/trace/api#specifying-links).
 
-### Specyfikacja {#specification}
+### Specyfikacja (ang. _specification_) {#specification}
 
 Opisuje wymagania i oczekiwania międzyjęzykowe dla wszystkich implementacji.
 Zobacz [Specyfikacja][specification].
@@ -401,16 +401,16 @@ Wynik operacji. Zazwyczaj używany do wskazania, czy wystąpił błąd. Zobacz
 
 Zobacz [Metadane](#metadata).
 
-### Trasa {#trace}
+### Trasa (ang. _trace_) {#trace}
 
 [DAG](#dag) [odcinków](#span), gdzie krawędzie między [odcinkami](#span) są
 zdefiniowane jako relacja rodzic-dziecko. Zobacz [Trasy][traces].
 
-### Traser {#tracer}
+### Traser (ang. _tracer_) {#tracer}
 
 Odpowiedzialny za tworzenie [odcinków](#span). Zobacz [Tracer][].
 
-### Transakcja {#transaction}
+### Transakcja (ang. _transaction_) {#transaction}
 
 Zobacz [Trasowanie rozproszone](#distributed-tracing).
 
