@@ -14,16 +14,11 @@ This page will show you how to get started with OpenTelemetry in Go.
 You will learn how you can instrument a simple application manually, in such a
 way that [traces][], [metrics][], and [logs][] are emitted to the console.
 
-> [!NOTE]
->
-> The logs signal is still experimental. Breaking changes may be introduced in
-> future versions.
-
 ## Prerequisites
 
 Ensure that you have the following installed locally:
 
-- [Go](https://go.dev/) 1.23 or greater
+- [Go](https://go.dev/) 1.26 or greater
 
 ## Example application
 
@@ -180,7 +175,6 @@ import (
 	"go.opentelemetry.io/otel/exporters/stdout/stdoutlog"
 	"go.opentelemetry.io/otel/exporters/stdout/stdoutmetric"
 	"go.opentelemetry.io/otel/exporters/stdout/stdouttrace"
-	"go.opentelemetry.io/otel/log/global"
 	"go.opentelemetry.io/otel/propagation"
 	"go.opentelemetry.io/otel/sdk/log"
 	"go.opentelemetry.io/otel/sdk/metric"
@@ -239,7 +233,7 @@ func setupOTelSDK(ctx context.Context) (func(context.Context) error, error) {
 		return shutdown, err
 	}
 	shutdownFuncs = append(shutdownFuncs, loggerProvider.Shutdown)
-	global.SetLoggerProvider(loggerProvider)
+	otel.SetLoggerProvider(loggerProvider)
 
 	return shutdown, err
 }
