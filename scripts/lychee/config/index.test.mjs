@@ -7,6 +7,7 @@ import assert from 'node:assert/strict';
 
 import {
   EXCLUDE_MARKER,
+  EXCLUDE_PATH_MARKER,
   FRONT_MATTER_KEY,
   driftedIgnoreDirOf,
   excludePathPatternsOf,
@@ -16,6 +17,7 @@ import {
   toExcludePaths,
   translate,
   withFragmentExcludes,
+  withPageExcludes,
 } from './index.mjs';
 
 describe('frontMatterOf()', () => {
@@ -279,6 +281,28 @@ describe('withFragmentExcludes()', () => {
     assert.throws(
       () => withFragmentExcludes(`${base}${EXCLUDE_MARKER}\n`, []),
       /marker/,
+    );
+  });
+});
+
+describe('withPageExcludes()', () => {
+  test("splices the entries after the base's own", () => {
+    const base = [
+      'exclude_path = [',
+      "  '/public/static/',",
+      EXCLUDE_PATH_MARKER,
+      ']',
+      '',
+    ].join('\n');
+    assert.equal(
+      withPageExcludes(base, ['/public/xx/docs/a/index\\.html$']),
+      [
+        'exclude_path = [',
+        "  '/public/static/',",
+        "  '/public/xx/docs/a/index\\.html$',",
+        ']',
+        '',
+      ].join('\n'),
     );
   });
 });

@@ -74,6 +74,9 @@ exclusions computed from two front-matter fields:
     fallbacks][] still link to those sections. Implementation:
     `toExcludePaths()` in `scripts/lychee/config/index.mjs`.
 
+For a set of pages that no single page owns, such as the frozen ecosystem lists,
+add the exclusion to the base file's own `exclude_path` array instead.
+
 Stored drift statuses lag English changes until the next [Housekeeping][] status
 sync is merged, so the generator also treats **drift-pending** pages as drifted:
 
