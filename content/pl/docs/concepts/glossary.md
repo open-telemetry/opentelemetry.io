@@ -116,7 +116,7 @@ kontekstu][context propagation].
 
 ### DAG {#dag}
 
-[Skierowany graf acykliczny][dag] (ang. Directed Acyclic Graph).
+[Skierowany graf acykliczny][dag] (ang. _Directed Acyclic Graph_).
 
 ### Źródło danych (ang. _data source_) {#data-source}
 
