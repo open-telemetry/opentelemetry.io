@@ -157,7 +157,7 @@ konwencję nazewnictwa i są nośnikiem zestawu danych w określonej strukturze.
 ### Eksporter (ang. _exporter_) {#exporter}
 
 Zapewnia funkcjonalność wysyłania telemetrii do odbiorców. Eksportery mogą
-działać w trybie wysyłania (_push_) lub udostępniania (_pull_).
+działać w trybie wysyłania (ang. _push_) lub udostępniania (ang. _pull_).
 
 ### Pole (ang. _field_) {#field}
 
@@ -329,7 +329,7 @@ Niezależne od języka typy interfejsów. Zobacz [opentelemetry-proto][].
 
 Termin używany przez [Kolektor](/docs/collector/configuration/#receivers) do
 określenia sposobu odbierania danych telemetrycznych. Odbiorniki mogą działać w
-trybie wysyłania (_push_) lub udostępniania (_pull_). Zobacz [Receiver][].
+trybie wysyłania (ang. _push_) lub udostępniania (ang. _pull_). Zobacz [Receiver][].
 
 ### Żądanie (ang. _request_) {#request}
 
