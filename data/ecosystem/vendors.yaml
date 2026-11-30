@@ -167,6 +167,12 @@
   contact:
   oss: true
   commercial: true
+- name: Flowhawk
+  nativeOTLP: true
+  url: https://flowhawk.dev/docs/sending-data
+  contact: hello@flowhawk.dev
+  oss: false
+  commercial: true
 - name: Google Cloud Platform
   nativeOTLP: true
   url: https://github.com/open-telemetry/opentelemetry-collector-contrib/tree/main/exporter/googlecloudexporter
