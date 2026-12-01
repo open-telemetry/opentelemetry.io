@@ -290,25 +290,16 @@ completes, you might want to add data from the operation to your telemetry.
 
 ### Span Links
 
-Links exist so that you can associate one span with one or more spans, implying
-a causal relationship. For example, let’s say we have a distributed system where
-some operations are tracked by a trace.
+A span link records a causal relationship to another span using that span's
+[span context](#span-context). A span can link to multiple spans within the same
+trace or across different traces.
 
-In response to some of these operations, an additional operation is queued to be
-executed, but its execution is asynchronous. We can track this subsequent
-operation with a trace as well.
+For example, a consumer can process several messages in a single batch. The
+processing span can link to each message's creation context, recording which
+messages contributed to the batch even when they were created in different
+traces.
 
-We would like to associate the trace for the subsequent operations with the
-first trace, but we cannot predict when the subsequent operations will start. We
-need to associate these two traces, so we will use a span link.
-
-You can link the last span from the first trace to the first span in the second
-trace. Now, they are causally associated with one another.
-
-Links are optional but serve as a good way to associate trace spans with one
-another.
-
-For more information see [Span Links](/docs/specs/otel/trace/api/#link).
+For more information, see [Span Links](/docs/specs/otel/trace/api/#link).
 
 ### Span Status
 
@@ -341,12 +332,9 @@ cases, it is not necessary to explicitly mark a span as `Ok`.
 ### Span Kind
 
 When a span is created, it is one of `Client`, `Server`, `Internal`, `Producer`,
-or `Consumer`. This span kind provides a hint to the tracing backend as to how
-the trace should be assembled. According to the OpenTelemetry specification, the
-parent of a server span is often a remote client span, and the child of a client
-span is usually a server span. Similarly, the parent of a consumer span is
-always a producer and the child of a producer span is always a consumer. If not
-provided, the span kind is assumed to be internal.
+or `Consumer`. The span kind describes the role of the operation. The parent of
+a server span is often a remote client span, and the child of a client span is
+usually a server span. The default span kind is `Internal`.
 
 For more information regarding SpanKind, see
 [SpanKind](/docs/specs/otel/trace/api/#spankind).
@@ -377,8 +365,14 @@ a local job handled by an event listener.
 
 #### Consumer
 
-Consumer spans represent the processing of a job created by a producer and may
-start long after the producer span has already ended.
+Consumer spans describe the processing of a job or message. Processing can start
+after the producer span has already ended.
+
+The
+[messaging conventions](/docs/specs/semconv/messaging/messaging-spans/#consumer-spans)
+use links to associate consumer spans with message creation contexts by default.
+When processing a single message, instrumentation may use its creation context
+as the parent of the processing span.
 
 ## Specification
 
