@@ -22,16 +22,12 @@ const PLUGIN_SRC = /\/js\/plugins\/otel-benchmarks[.\w-]*\.js/;
 // Any version: the pin is hugo.yaml's business; vendoring with SRI is ours.
 const CHARTJS_SRC = /\/js\/vendor\/chart-\d[.\w-]*\.js/;
 const ANY_CHARTJS_SRC = /chart/i;
-const INLINE_ID = /<script\b[^>]*\bid=["']?main-script(?=["'\s>])/g;
-const STOCK_CSS =
-  /<link\b[^>]*\bhref=["']?\/css\/benchmarks\.css(?=["'\s>])[^>]*>/g;
 const HOOK = /<div\b[^>]*\bdata-otel-benchmarks(?=[\s>=])[^>]*>/g;
 const PLUGIN_CSS =
   /<link\b[^>]*\bhref=["']?[^"'\s>]*\/scss\/plugins\/otel-benchmarks[.\w-]*\.css(?=["'\s>])[^>]*>/g;
 
 const GH_PAGES = 'https://open-telemetry.github.io';
-// The benchmarks pages, each with the languages whose own copy still carries
-// the stock renderer inline (their conversion: issue #12266).
+// The benchmarks pages.
 const PAGES = [
   {
     path: 'docs/collector/benchmarks',
@@ -41,19 +37,16 @@ const PAGES = [
       group_separator: '/',
       series_separator: ' - ',
     },
-    inline: [],
   },
   {
     path: 'docs/languages/js/benchmarks',
     dataUrl: `${GH_PAGES}/opentelemetry-js/benchmarks/data.js`,
     options: {},
-    inline: [],
   },
   {
     path: 'docs/languages/python/benchmarks',
     dataUrl: `${GH_PAGES}/opentelemetry-python/benchmarks/data.js`,
     options: {},
-    inline: [],
   },
 ];
 // Languages without their own copy serve the en content as fallback
@@ -98,12 +91,10 @@ if (!fs.existsSync(path.join(publicDir, 'index.html'))) {
     const name = page.path.split('/').slice(-2, -1)[0];
     const DATA_SRC = dataSrc(page);
     for (const lang of LANGS) {
-      const converted = !page.inline.includes(lang);
       test(`${name} ${lang}: exactly one delivery mode`, () => {
         const html = read(htmlPage(page, lang));
         const plugin = tagsWithSrc(html, PLUGIN_SRC).length;
-        const inline = count(html, INLINE_ID);
-        assert.equal(plugin + inline, 1, 'one of plugin or inline script');
+        assert.equal(plugin, 1, 'plugin script loads once');
         assert.deepEqual(
           tagsWithSrc(html, ANY_DATA_SRC).map((t) => attr(t, 'src')),
           [page.dataUrl],
@@ -119,19 +110,7 @@ if (!fs.existsSync(path.join(publicDir, 'index.html'))) {
           1,
           'one Chart.js tag, vendored or the stock CDN',
         );
-        assert.equal(
-          plugin,
-          converted ? 1 : 0,
-          'plugin on converted pages only',
-        );
-        assert.equal(
-          count(html, STOCK_CSS),
-          inline,
-          'stock stylesheet accompanies the inline script, and only it',
-        );
       });
-
-      if (!converted) continue;
 
       test(`${name} ${lang}: the plugin's file set, in order, synchronously`, () => {
         const html = read(htmlPage(page, lang));

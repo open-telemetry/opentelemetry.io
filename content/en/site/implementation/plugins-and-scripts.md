@@ -92,14 +92,11 @@ The `otel-benchmarks` plugin behind the shortcode is a fork of the action's
   renderer, `index.js`, and its helpers for the legend, the content a point
   shows in the tooltip and the popover, and the popover itself.
 - **Stylesheet**, `assets/scss/plugins/otel-benchmarks.scss` ([Plugin files][]):
-  the charts' layout, scoped to the container. The inline copies keep the stock
-  page's `static/css/benchmarks.css`, whose bare `main`, `button` and `footer`
-  selectors also reach Docsy's chrome.
+  the charts' layout, scoped to the container.
 - **Registration**, `config/_default/hugo.yaml` ([Configuration reference][]):
   one site-level entry, since the shim decides per page.
 - **Tests**, `tests/public/otel-benchmarks.test.mjs`: delivery on each page's
-  built copies; its `PAGES` table is the inventory of the pages on the plugin
-  and of the localized copies still inline, whose conversion [#12266][] tracks.
+  built copies; its `PAGES` table is the inventory of the pages on the plugin.
 
 ## Body-end scripts
 
@@ -143,7 +140,6 @@ after fetching the nav, too late for a body-end script. With JavaScript
 disabled, the sidebar stays hidden.
 
 <!-- prettier-ignore-start -->
-[#12266]: https://github.com/open-telemetry/opentelemetry.io/issues/12266
 [Adjust a plugin per page]: https://www.docsy.dev/docs/content/plugins/#adjust-a-plugin-per-page
 [Collector benchmarks]: /docs/collector/benchmarks/
 [Configuration reference]: https://www.docsy.dev/docs/content/plugins/#configuration-reference
