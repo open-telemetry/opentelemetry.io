@@ -62,6 +62,8 @@ exclusions computed from two front-matter fields:
   example, see [`content/en/blog/_index.md`][blog-index].
   - To cover every locale, start a pattern with `^(../)?`: the optional `../`
     matches a two-letter locale path segment such as `ja/`.
+  - When no single page owns the pages to skip, add the rule to the
+    `exclude_path` array of [`lychee.base.toml`][] instead.
 - **`drifted_from_default`**: marks [drifted localized pages][drifted], with
   status `true` (EN counterpart changed) or `file not found` (EN counterpart
   deleted).
@@ -73,9 +75,6 @@ exclusions computed from two front-matter fields:
     counterpart has since gained, and English pages shown as [locale
     fallbacks][] still link to those sections. Implementation:
     `toExcludePaths()` in `scripts/lychee/config/index.mjs`.
-
-For a set of pages that no single page owns, such as the frozen ecosystem lists,
-add the exclusion to the base file's own `exclude_path` array instead.
 
 Stored drift statuses lag English changes until the next [Housekeeping][] status
 sync is merged, so the generator also treats **drift-pending** pages as drifted:

@@ -133,7 +133,6 @@ exclude_path = [
   '/public/(../)?ecosystem/(adopters|distributions|integrations|registry|vendors)/',
 
   # Pages excluded through their front matter (`link_check_exclude_path`) or
-  # their drift status: GENERATED, one entry per pattern or page, in place of
-  # the marker line.
+  # their drift status: GENERATED, in place of the marker line.
   # --- GENERATED: page excludes ---
 ]

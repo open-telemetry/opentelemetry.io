@@ -248,64 +248,42 @@ describe('fragmentExcludeOf()', () => {
   });
 });
 
-describe('withFragmentExcludes()', () => {
-  const base = ['exclude = [', "  '/api/?$',", EXCLUDE_MARKER, ']', ''].join(
-    '\n',
-  );
+for (const [name, withExcludes, marker] of [
+  ['withFragmentExcludes()', withFragmentExcludes, EXCLUDE_MARKER],
+  ['withPageExcludes()', withPageExcludes, EXCLUDE_PATH_MARKER],
+]) {
+  describe(name, () => {
+    const base = ['key = [', "  '/api/?$',", marker, ']', ''].join('\n');
 
-  test('replaces the marker line with the entries', () => {
-    assert.equal(
-      withFragmentExcludes(base, ['/public/a(/(index\\.html)?)?#']),
-      [
-        'exclude = [',
-        "  '/api/?$',",
-        "  '/public/a(/(index\\.html)?)?#',",
-        ']',
-        '',
-      ].join('\n'),
-    );
-  });
+    test('replaces the marker line with the entries', () => {
+      assert.equal(
+        withExcludes(base, ['/public/a(/(index\\.html)?)?#']),
+        [
+          'key = [',
+          "  '/api/?$',",
+          "  '/public/a(/(index\\.html)?)?#',",
+          ']',
+          '',
+        ].join('\n'),
+      );
+    });
 
-  test('removes the marker line when there are no entries', () => {
-    assert.equal(
-      withFragmentExcludes(base, []),
-      ['exclude = [', "  '/api/?$',", ']', ''].join('\n'),
-    );
-  });
+    test('removes the marker line when there are no entries', () => {
+      assert.equal(
+        withExcludes(base, []),
+        ['key = [', "  '/api/?$',", ']', ''].join('\n'),
+      );
+    });
 
-  test('throws when the marker is missing', () => {
-    assert.throws(() => withFragmentExcludes('exclude = []\n', []), /marker/);
-  });
+    test('throws when the marker is missing', () => {
+      assert.throws(() => withExcludes('key = []\n', []), /marker/);
+    });
 
-  test('throws when the marker appears more than once', () => {
-    assert.throws(
-      () => withFragmentExcludes(`${base}${EXCLUDE_MARKER}\n`, []),
-      /marker/,
-    );
+    test('throws when the marker appears more than once', () => {
+      assert.throws(() => withExcludes(`${base}${marker}\n`, []), /marker/);
+    });
   });
-});
-
-describe('withPageExcludes()', () => {
-  test("splices the entries after the base's own", () => {
-    const base = [
-      'exclude_path = [',
-      "  '/public/static/',",
-      EXCLUDE_PATH_MARKER,
-      ']',
-      '',
-    ].join('\n');
-    assert.equal(
-      withPageExcludes(base, ['/public/xx/docs/a/index\\.html$']),
-      [
-        'exclude_path = [',
-        "  '/public/static/',",
-        "  '/public/xx/docs/a/index\\.html$',",
-        ']',
-        '',
-      ].join('\n'),
-    );
-  });
-});
+}
 
 describe('toExcludePaths()', () => {
   const page = (fm) => `---\n${fm}\n---\n\nBody.\n`;

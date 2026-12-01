@@ -116,10 +116,9 @@ export function fragmentExcludeOf(dir) {
   return `/public/${escaped}(/(index\\.html)?)?#`;
 }
 
-// Placeholder lines in `lychee.base.toml` for the generated entries: fragment
-// excludes in its `exclude` array, page excludes in its `exclude_path` array.
-// TOML allows each key only once, so generated entries can't be appended as a
-// second array.
+// Marker lines in `lychee.base.toml` that the generated entries replace:
+// fragment excludes in its `exclude` array, page excludes in its
+// `exclude_path` array.
 export const EXCLUDE_MARKER =
   '# --- GENERATED: drifted-page fragment excludes ---';
 export const EXCLUDE_PATH_MARKER = '# --- GENERATED: page excludes ---';
