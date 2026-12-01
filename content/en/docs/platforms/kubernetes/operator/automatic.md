@@ -287,7 +287,7 @@ example uses `http://demo-collector:4318`, which connects to the `http/protobuf`
 port of the `otlpreceiver` of the Collector created in the previous step.
 
 The Go auto-instrumentation does not support disabling any instrumentation.
-[See the Go Auto-Instrumentation repository for more details.](https://github.com/open-telemetry/opentelemetry-go-instrumentation)
+[See the OpenTelemetry eBPF Instrumentation repository for more details.](https://github.com/open-telemetry/opentelemetry-ebpf-instrumentation)
 
 ### Java
 
