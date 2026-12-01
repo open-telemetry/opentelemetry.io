@@ -10342,7 +10342,7 @@
   },
   "https://github.com/open-telemetry/opentelemetry-collector-contrib/blob/67129c049a4dd07ad76349a669b5a85783ad3b2e/CHANGELOG.md": {
     "result": "error",
-    "when": "2026-12-01T17:19:35Z",
+    "when": "2026-12-01T18:44:31Z",
     "via": "lychee",
   },
   "https://github.com/open-telemetry/opentelemetry-collector-contrib/blob/67129c049a4dd07ad76349a669b5a85783ad3b2e/processor/transformprocessor/README.md#advanced-config": {
