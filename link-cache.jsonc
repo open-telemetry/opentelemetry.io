@@ -21425,6 +21425,21 @@
     "when": "2026-11-27T17:20:57Z",
     "via": "lychee",
   },
+  "https://github.com/open-telemetry/semantic-conventions/blob/main/CONTRIBUTING.md#3-check-new-convention": {
+    "result": 200,
+    "when": "2026-12-01T15:52:32Z",
+    "via": "lychee",
+  },
+  "https://github.com/open-telemetry/semantic-conventions/blob/main/CONTRIBUTING.md#5-changelog": {
+    "result": 200,
+    "when": "2026-12-01T15:52:32Z",
+    "via": "lychee",
+  },
+  "https://github.com/open-telemetry/semantic-conventions/blob/main/CONTRIBUTING.md#discuss-the-change": {
+    "result": 200,
+    "when": "2026-12-01T15:52:32Z",
+    "via": "lychee",
+  },
   "https://github.com/open-telemetry/semantic-conventions/blob/main/docs/exceptions/exceptions-spans.md": {
     "result": 200,
     "when": "2026-11-28T05:38:17Z",
