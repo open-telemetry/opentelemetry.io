@@ -41,13 +41,13 @@ const PAGES = [
       group_separator: '/',
       series_separator: ' - ',
     },
-    inline: ['zh'],
+    inline: [],
   },
   {
     path: 'docs/languages/js/benchmarks',
     dataUrl: `${GH_PAGES}/opentelemetry-js/benchmarks/data.js`,
     options: {},
-    inline: ['zh'],
+    inline: [],
   },
   {
     path: 'docs/languages/python/benchmarks',
