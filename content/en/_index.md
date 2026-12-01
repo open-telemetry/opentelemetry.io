@@ -127,7 +127,7 @@ stability and community-driven evolution. {{< /homepage/otel-feature >}}
 {{< homepage/ecosystem-stats title="The OpenTelemetry Ecosystem" >}}
 {{< homepage/stat type="languages" label="Languages" >}}
 {{< homepage/stat type="collector" label="Collector Components" >}}
-{{< homepage/stat type="integrations" label="Integrations" >}}
+{{< homepage/stat type="integrations" label="Components and Integrations" >}}
 {{< /homepage/ecosystem-stats >}}
 
 {{< homepage/adopters-showcase
