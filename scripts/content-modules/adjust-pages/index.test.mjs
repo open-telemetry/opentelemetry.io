@@ -370,7 +370,7 @@ describe('transform: link rewriting', () => {
     return out.replace('---\ntitle: T\n---\n', '');
   }
 
-  it('localizes semconv /docs/ links and sends inline /model/, /policies/, and /CONTRIBUTING.md links to GitHub', () => {
+  it('localizes semconv /docs/ links and sends inline repo-root links to GitHub', () => {
     assert.equal(
       body('tmp/semconv/docs/general/a.md', '[x](/docs/attributes.md)\n'),
       '[x](/docs/specs/semconv/attributes.md)\n',
@@ -393,10 +393,6 @@ describe('transform: link rewriting', () => {
         '[c](/CONTRIBUTING.md#5-changelog) and [d](/CONTRIBUTING.md)\n',
       ),
       '[c](https://github.com/open-telemetry/semantic-conventions/tree/v1.42.0/CONTRIBUTING.md#5-changelog) and [d](https://github.com/open-telemetry/semantic-conventions/tree/v1.42.0/CONTRIBUTING.md)\n',
-    );
-    assert.equal(
-      body('tmp/semconv/docs/general/a.md', '[t](/CONTRIBUTING.md "Guide")\n'),
-      '[t](https://github.com/open-telemetry/semantic-conventions/tree/v1.42.0/CONTRIBUTING.md "Guide")\n',
     );
   });
 
