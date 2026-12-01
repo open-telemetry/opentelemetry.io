@@ -3,7 +3,7 @@ title: Supported libraries
 description: Libraries and frameworks instrumented out of the box.
 weight: 10
 # prettier-ignore
-cSpell:ignore: amqp anthropics clickhouse genai gocql gofiber gonic labstack linode linodego logrus olivere openai opensearch rabbitmq runtimemetrics segmentio sirupsen uber
+cSpell:ignore: amqp anthropics clickhouse genai gocql gofiber gonic labstack linode linodego logrus olivere openai rabbitmq runtimemetrics segmentio sirupsen uber
 ---
 
 Compile-time instrumentation packages are hosted in the
