@@ -3539,6 +3539,11 @@
     "when": "2026-11-27T05:38:57Z",
     "via": "lychee",
   },
+  "https://download.geonames.org/export/dump/readme.txt": {
+    "result": 200,
+    "when": "2026-12-01T10:34:50Z",
+    "via": "lychee",
+  },
   "https://dprovenance.dev/": {
     "result": 200,
     "when": "2026-11-26T19:06:27Z",
@@ -10598,6 +10603,11 @@
   "https://github.com/open-telemetry/opentelemetry-collector-contrib/blob/v0.150.0/receiver/kubeletstatsreceiver/documentation.md": {
     "result": 200,
     "when": "2026-11-28T05:39:37Z",
+    "via": "lychee",
+  },
+  "https://github.com/open-telemetry/opentelemetry-collector-contrib/blob/v0.165.1/receiver/kubeletstatsreceiver/documentation.md": {
+    "result": 200,
+    "when": "2026-12-01T10:34:50Z",
     "via": "lychee",
   },
   "https://github.com/open-telemetry/opentelemetry-collector-contrib/issues": {
@@ -32153,6 +32163,11 @@
   "https://www.fulcrumapp.com/": {
     "result": 200,
     "when": "2026-11-29T15:35:49Z",
+    "via": "lychee",
+  },
+  "https://www.geonames.org/": {
+    "result": 200,
+    "when": "2026-12-01T10:34:50Z",
     "via": "lychee",
   },
   "https://www.gnupg.org/gph/en/manual.html#AEN161": {
