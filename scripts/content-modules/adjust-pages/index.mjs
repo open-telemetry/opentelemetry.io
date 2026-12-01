@@ -322,9 +322,10 @@ export function buildBodyPipeline(v) {
       search: /(\]:\s*)\/docs\//,
       replace: `$1${specBasePath}/semconv/`,
     },
+    // Repo-root paths, which the site doesn't publish: link to GitHub
     {
       when: /^tmp\/semconv/,
-      search: /\(\/((?:model|policies)\/.*?)\)/g,
+      search: /\(\/((?:model|policies)\/.*?|CONTRIBUTING\.md(?:#[^)]*)?)\)/g,
       replace: `(${semconvSpecRepoUrl}/tree/v${v.semconv}/$1)`,
     },
 
