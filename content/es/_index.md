@@ -4,7 +4,8 @@ description: El estándar abierto para telemetría
 developer_note:
   La macro para los bloques/portada usa como imagen de fondo cualquier archivo
   de imagen que contenga la palabra "background" en su nombre.
-default_lang_commit: 3aa0f7a25cd2f7878cad1665e67937c5e9c70694
+default_lang_commit: 3aa0f7a25cd2f7878cad1665e67937c5e9c70694 # patched
+drifted_from_default: true
 params:
   btn-lg: class="btn btn-lg btn-{1}" role="button"
   show_banner: true
@@ -135,8 +136,7 @@ comunidad. {{< /homepage/otel-feature >}}
 {{< homepage/ecosystem-stats title="El ecosistema de OpenTelemetry" >}}
 {{< homepage/stat type="languages" label="Lenguajes" url="/docs/languages/" >}}
 {{< homepage/stat type="collector" label="Componentes del Collector" url="/docs/collector/" >}}
-{{< homepage/stat type="registry" label="Integraciones" url="/ecosystem/registry/" >}}
-{{< homepage/stat type="vendors" label="Proveedores" url="/ecosystem/vendors/" >}}
+{{< homepage/stat type="integrations" label="Integraciones" url="/ecosystem/registry/" >}}
 {{< /homepage/ecosystem-stats >}}
 
 {{< homepage/adopters-showcase
