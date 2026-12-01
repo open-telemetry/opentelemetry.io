@@ -394,6 +394,10 @@ describe('transform: link rewriting', () => {
       ),
       '[c](https://github.com/open-telemetry/semantic-conventions/tree/v1.42.0/CONTRIBUTING.md#5-changelog) and [d](https://github.com/open-telemetry/semantic-conventions/tree/v1.42.0/CONTRIBUTING.md)\n',
     );
+    assert.equal(
+      body('tmp/semconv/docs/general/a.md', '[t](/CONTRIBUTING.md "Guide")\n'),
+      '[t](https://github.com/open-telemetry/semantic-conventions/tree/v1.42.0/CONTRIBUTING.md "Guide")\n',
+    );
   });
 
   it('localizes GitHub links to OTel spec pages (main and pinned tag)', () => {

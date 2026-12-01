@@ -84,12 +84,13 @@
   minVers: 1.45.0
   maxVers: 1.46.0
   file: ^tmp/semconv/docs/how-to-write-conventions/README\.md$
-  search: '(?<pre>/semantic-conventions/tree/)v[\d.]+(?<post>/CONTRIBUTING\.md#)'
-  replace: '$<pre>main$<post>'
+  search: '(?<pre>github\.com/open-telemetry/semantic-conventions/)tree/v[\d.]+(?<post>/CONTRIBUTING\.md#)'
+  replace: '$<pre>blob/main$<post>'
   flags: g
   notes: >-
     open-telemetry/semantic-conventions#4213 links to repo-root CONTRIBUTING.md
     anchors; the repo-root path rule of index.mjs sends them to the pinned
     release tag, but the "Discuss the change" section postdates v1.45.0. Body
     patches run after that rule, so this retargets the links to main until
-    v1.46.0 ships the section.
+    v1.46.0 ships the section. It uses blob/ because the link checker skips
+    semconv tree/main URLs.
