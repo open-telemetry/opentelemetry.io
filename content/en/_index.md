@@ -15,11 +15,9 @@ params:
 ![OpenTelemetry](/img/logos/opentelemetry-horizontal-color.svg)
 {.otel-logo}
 
-<!-- prettier-ignore -->
 {{% param description %}}
 {.display-6}
 
-<!-- prettier-ignore -->
 <div class="td-cta-buttons my-5">
   <a {{% _param btn-lg primary %}} href="docs/what-is-opentelemetry/">
     Learn More
