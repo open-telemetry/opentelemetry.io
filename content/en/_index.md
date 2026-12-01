@@ -126,11 +126,15 @@ stability and community-driven evolution. {{< /homepage/otel-feature >}}
 
 {{< /homepage/otel-features >}}
 
+<!-- markdownlint-disable MD034 -->
+
 {{< homepage/ecosystem-stats title="The OpenTelemetry Ecosystem" >}}
 {{< homepage/stat type="languages" label="Languages" url="/docs/languages/" >}}
 {{< homepage/stat type="collector" label="Collector Components" url="/docs/collector/" >}}
 {{< homepage/stat type="registry" label="Integrations" url="https://explorer.opentelemetry.io/" >}}
 {{< /homepage/ecosystem-stats >}}
+
+<!-- markdownlint-enable MD034 -->
 
 {{< homepage/adopters-showcase
     title="Trusted by Industry Leaders"
