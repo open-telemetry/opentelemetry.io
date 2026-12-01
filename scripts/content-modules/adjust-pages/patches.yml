@@ -78,3 +78,18 @@
     old URL now 404s. Upstreamed fix: open-telemetry/semantic-conventions#4318,
     merged after v1.45.0 and awaiting a release, so the patch stays live through
     1.45.x.
+
+- id: 2026-12-01-semconv-contributing-anchor-at-main
+  module: semconv
+  minVers: 1.45.0
+  maxVers: 1.46.0
+  file: ^tmp/semconv/docs/how-to-write-conventions/README\.md$
+  search: '(?<pre>/semantic-conventions/tree/)v[\d.]+(?<post>/CONTRIBUTING\.md#)'
+  replace: '$<pre>main$<post>'
+  flags: g
+  notes: >-
+    open-telemetry/semantic-conventions#4213 links to repo-root CONTRIBUTING.md
+    anchors; the repo-root path rule of index.mjs sends them to the pinned
+    release tag, but the "Discuss the change" section postdates v1.45.0. Body
+    patches run after that rule, so this retargets the links to main until
+    v1.46.0 ships the section.

@@ -324,7 +324,7 @@ export function buildBodyPipeline(v) {
     },
     {
       when: /^tmp\/semconv/,
-      search: /\(\/((?:model|policies)\/.*?)\)/g,
+      search: /\(\/((?:model|policies)\/.*?|CONTRIBUTING\.md(?:#[^)]*)?)\)/g,
       replace: `(${semconvSpecRepoUrl}/tree/v${v.semconv}/$1)`,
     },
 
