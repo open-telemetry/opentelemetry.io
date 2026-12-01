@@ -3,6 +3,7 @@ title: Web
 description: >-
   ウェブブラウザ上で動作するアプリで OpenTelemetry を使う
 default_lang_commit: da8c5447f8c016ed7dd05903cb169274ff5c1378
+drifted_from_default: true
 ---
 
 OpenTelemetry Browser は、ウェブアプリケーション向けの SDK と計装を提供します。

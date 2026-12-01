@@ -3,6 +3,7 @@ title: バゲッジ
 weight: 4
 description: シグナル間でやり取りされるコンテキスト情報
 default_lang_commit: fc509b751d6882b99824ea78a1dd8e638dd9055a
+drifted_from_default: true
 ---
 
 OpenTelemetryでは、バゲッジ（Baggage）はコンテキストの隣にあるコンテキスト情報です。
