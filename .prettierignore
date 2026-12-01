@@ -10,6 +10,16 @@
 /content/en/blog/2019
 /content/en/blog/202[0-4]
 
+# Frozen ecosystem lists:
+# https://github.com/open-telemetry/opentelemetry.io/issues/11377
+/content/*/ecosystem/adopters.md
+/content/*/ecosystem/distributions.md
+/content/*/ecosystem/integrations.md
+/content/*/ecosystem/vendors.md
+/content/*/ecosystem/registry
+/data/ecosystem
+/data/registry
+
 /content/bn
 
 # The following locales are processed by Prettier but without prose wrap.
