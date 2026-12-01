@@ -14,12 +14,25 @@ const regularAliasPath = '/site/testing/tests/regular-alias/';
 const noMarkdownAliasPath = '/site/testing/tests/no-md-alias/';
 const GROUPED_LIVE_CHECK_ENV = 'SITE_LIVE_CHECK_GROUPED';
 
-async function fetchRedirect(path, method = 'GET') {
+// The Ecosystem section's pages are still published, so a redirect from one of
+// them also shows that its rule is forced.
+const explorerUrl = 'https://explorer.opentelemetry.io/';
+const ecosystemRedirects = [
+  ['/ecosystem/', explorerUrl],
+  ['/ecosystem/registry/adding/', explorerUrl],
+  ['/ecosystem/registry/no-such-entry', explorerUrl],
+  ['/ecosystem/demo/', '/docs/demo/'],
+  ['/ecosystem/distributions/', '/docs/collector/distributions/'],
+  ['/ja/ecosystem/registry/', explorerUrl],
+  ['/ja/ecosystem/demo/', '/ja/docs/demo/'],
+];
+
+async function fetchRedirect(path, method = 'GET', accept = 'text/html') {
   const ref = baseRef();
   const url = absUrl(path, ref);
   const res = await fetch(url, {
     method,
-    headers: { accept: 'text/html' },
+    headers: { accept },
     redirect: 'manual',
   });
 
@@ -86,6 +99,27 @@ export function registerLiveChecks(registerTest = test) {
       );
     },
   );
+
+  for (const [path, target] of ecosystemRedirects) {
+    for (const accept of ['text/html', 'text/markdown']) {
+      registerTest(
+        `GET ${path} (${accept}) → redirect to ${target}`,
+        async () => {
+          const { res, url } = await fetchRedirect(path, 'GET', accept);
+
+          assert.strictEqual(res.status, 302, 'HTTP status');
+
+          const loc = res.headers.get('location');
+          assert.ok(loc, 'Location');
+          assert.strictEqual(
+            new URL(loc, url).href,
+            new URL(target, url).href,
+            'Location',
+          );
+        },
+      );
+    }
+  }
 }
 
 if (process.env[GROUPED_LIVE_CHECK_ENV] !== '1') {
