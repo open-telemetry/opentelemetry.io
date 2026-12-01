@@ -129,15 +129,13 @@ stability and community-driven evolution. {{< /homepage/otel-feature >}}
 {{< homepage/ecosystem-stats title="The OpenTelemetry Ecosystem" >}}
 {{< homepage/stat type="languages" label="Languages" url="/docs/languages/" >}}
 {{< homepage/stat type="collector" label="Collector Components" url="/docs/collector/" >}}
-{{< homepage/stat type="registry" label="Integrations" url="/ecosystem/registry/" >}}
-{{< homepage/stat type="vendors" label="Vendors" url="/ecosystem/vendors/" >}}
+{{< homepage/stat type="registry" label="Integrations" url="https://explorer.opentelemetry.io/" >}}
 {{< /homepage/ecosystem-stats >}}
 
 {{< homepage/adopters-showcase
     title="Trusted by Industry Leaders"
     limit="10"
-    ctaText="View all adopters"
-    ctaUrl="/ecosystem/adopters/" >}}
+    showCta=false >}}
 
 {{% blocks/section color="secondary" type="cncf" %}}
 
