@@ -14,14 +14,12 @@ const regularAliasPath = '/site/testing/tests/regular-alias/';
 const noMarkdownAliasPath = '/site/testing/tests/no-md-alias/';
 const GROUPED_LIVE_CHECK_ENV = 'SITE_LIVE_CHECK_GROUPED';
 
-// The Ecosystem section's pages are still published, so a redirect from one of
-// them also shows that its rule is forced.
 const explorerUrl = 'https://explorer.opentelemetry.io/';
 const ecosystemRedirects = [
-  ['/ecosystem/', explorerUrl],
+  ['/ecosystem', explorerUrl],
   ['/ecosystem/registry/adding/', explorerUrl],
   ['/ecosystem/registry/no-such-entry', explorerUrl],
-  ['/ecosystem/demo/', '/docs/demo/'],
+  ['/ecosystem/demo', '/docs/demo/'],
   ['/ecosystem/distributions/', '/docs/collector/distributions/'],
   ['/ja/ecosystem/registry/', explorerUrl],
   ['/ja/ecosystem/demo/', '/ja/docs/demo/'],

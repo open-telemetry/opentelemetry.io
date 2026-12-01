@@ -1,9 +1,6 @@
-// Checks the Ecosystem-section rules in the generated Netlify `_redirects`
-// file. Netlify applies the first matching rule, and only a forced rule
-// overrides a published page, so presence isn't enough: each rule must be
-// forced, and the Demo and distributions rules must precede the catch-all.
-//
-// It reads the built site, so it skips when `public/` is absent.
+// This suite checks the Ecosystem redirect rules in the built site's
+// `_redirects` file. For the rules' rationale, see
+// `layouts/_partials/redirects/ecosystem.txt`.
 
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
@@ -26,15 +23,17 @@ const IN_SITE_TARGETS = {
   distributions: '/docs/collector/distributions/',
 };
 
-if (!fs.existsSync(redirectsPath)) {
+if (!fs.existsSync(path.join(publicDir, 'index.html'))) {
   test(
     'ecosystem redirects (skipped: no build)',
     { skip: 'run `npm run build` first' },
     () => {},
   );
 } else {
-  const rules = fs
-    .readFileSync(redirectsPath, 'utf8')
+  const redirects = fs.existsSync(redirectsPath)
+    ? fs.readFileSync(redirectsPath, 'utf8')
+    : '';
+  const rules = redirects
     .split('\n')
     .map((line) => line.trim().split(/\s+/))
     .filter(([from]) => from && !from.startsWith('#'));
@@ -46,36 +45,35 @@ if (!fs.existsSync(redirectsPath)) {
     .map((entry) => entry.name);
   const sitePrefixes = ['', ...locales.map((lang) => `/${lang}`)];
 
-  test('every site is covered', () => {
+  test('rules and locales are found', () => {
+    assert.ok(rules.length > 0, '_redirects has rules');
     assert.ok(locales.length > 0, 'locales are discovered under content/');
   });
 
   for (const prefix of sitePrefixes) {
     const section = `${prefix}/ecosystem`;
-    const expected = [[section, EXPLORER]];
-    for (const [page, target] of Object.entries(IN_SITE_TARGETS)) {
-      expected.push([`${section}/${page}`, `${prefix}${target}`]);
-    }
+    const catchAll = `${section}/*`;
+    const pageRules = Object.entries(IN_SITE_TARGETS).map(([page, target]) => [
+      `${section}/${page}/*`,
+      `${prefix}${target}`,
+    ]);
 
-    test(`${section} paths are redirected by forced rules`, () => {
-      for (const [from, to] of expected) {
-        for (const pattern of [from, `${from}/*`]) {
-          assert.deepStrictEqual(
-            rules[indexOfRule(pattern)],
-            [pattern, to, '302!'],
-            `${pattern} is redirected to ${to}`,
-          );
-        }
+    test(`${section} has forced redirect rules`, () => {
+      for (const [from, to] of [...pageRules, [catchAll, EXPLORER]]) {
+        assert.deepStrictEqual(
+          rules[indexOfRule(from)],
+          [from, to, '302!'],
+          `${from} rule`,
+        );
       }
     });
 
     test(`${section} page rules precede the catch-all`, () => {
-      const catchAll = indexOfRule(`${section}/*`);
-      for (const page of Object.keys(IN_SITE_TARGETS)) {
-        const pageRule = indexOfRule(`${section}/${page}/*`);
+      for (const [from] of pageRules) {
+        const pageRule = indexOfRule(from);
         assert.ok(
-          pageRule >= 0 && pageRule < catchAll,
-          `${section}/${page}/* precedes ${section}/*`,
+          pageRule >= 0 && pageRule < indexOfRule(catchAll),
+          `${from} precedes ${catchAll}`,
         );
       }
     });

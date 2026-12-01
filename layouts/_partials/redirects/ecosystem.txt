@@ -1,7 +1,7 @@
 {{/*
-  Generates the rules that retire the Ecosystem section in every site, see
-  https://github.com/open-telemetry/opentelemetry.io/issues/11377. The rules are
-  forced (`!`) because the section's pages are still published, and the page
+  Generates the rules that redirect Ecosystem-section requests in every site,
+  see https://github.com/open-telemetry/opentelemetry.io/issues/11377. The rules
+  are forced (`!`) because the section's pages are still published, and the page
   rules come first because Netlify applies the first match.
 */ -}}
 
@@ -11,10 +11,7 @@
   {{ $section := print .LanguagePrefix "/ecosystem" -}}
   {{ $docs := print .LanguagePrefix "/docs" -}}
 
-  {{ $section }}/demo             {{ $docs }}/demo/ 302!
   {{ $section }}/demo/*           {{ $docs }}/demo/ 302!
-  {{ $section }}/distributions    {{ $docs }}/collector/distributions/ 302!
   {{ $section }}/distributions/*  {{ $docs }}/collector/distributions/ 302!
-  {{ $section }}                  {{ $explorer }} 302!
   {{ $section }}/*                {{ $explorer }} 302!
 {{ end -}}
