@@ -8,9 +8,14 @@
 {{ $type := .Get "type" -}}
 {{ $label := .Get "label" -}}
 
+{{ if not $label -}}
+  {{ errorf "homepage/stat: missing label: %s" $.Position -}}
+{{ end -}}
+
 {{ with index $stats $type -}}
-  {{/* The link's text carries the label, hidden from view, so that assistive
-       technology doesn't read the number alone. */ -}}
+  {{/* Assistive technology gets the label as part of the link's text, so that
+       the link isn't named by its number alone, and not from the visible
+       label, so that it isn't read twice. */ -}}
   {{ $text := printf `%s<span class="visually-hidden"> %s</span>` .number (htmlEscape $label) | safeHTML -}}
   {{ $anchor := partial "hooks/render-link.html" (dict
       "ctx" (dict
