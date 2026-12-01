@@ -18,7 +18,7 @@ application produces.
 
 | Command         | Purpose                                                                                             |
 | --------------- | --------------------------------------------------------------------------------------------------- |
-| `otelc go …`    | Run a `go` command (such as `go build`) with instrumentation applied                                |
+| `otelc go …`    | Run a `go` command (such as `go build`, `go install`, `go run`, or `go test`) with instrumentation  |
 | `otelc setup`   | Set up the environment for instrumentation                                                          |
 | `otelc pin`     | Generate or update `otel.instrumentation.go` to pin instrumentation packages for the current module |
 | `otelc cleanup` | Remove all artifacts created by the setup and build phases                                          |
@@ -26,17 +26,60 @@ application produces.
 
 Flags are passed before the subcommand:
 
-| Flag               | Environment variable | Purpose                                              |
-| ------------------ | -------------------- | ---------------------------------------------------- |
-| `--rules <file>`   |                      | Use a custom instrumentation rules file              |
-| `--debug`, `-d`    | `OTELC_DEBUG=1`      | Enable debug logging for the build                   |
-| `--work-dir`, `-w` | `OTELC_WORK_DIR`     | Directory for working files written during the build |
+| Flag                   | Environment variable  | Purpose                                                              |
+| ---------------------- | --------------------- | -------------------------------------------------------------------- |
+| `--rules <file>`       | `OTELC_RULES`         | Use a custom instrumentation rules file or directory                 |
+| `--debug`, `-d`        | `OTELC_DEBUG=1`       | Enable debug logging for the build                                   |
+| `--work-dir`, `-w`     | `OTELC_WORK_DIR`      | Directory for working files written during the build                 |
+| `--timeout <duration>` | `OTELC_BUILD_TIMEOUT` | Limit the entire `otelc go` invocation (setup, `go`, and `toolexec`) |
 
 For example, to build with a custom rules file and debug output:
 
 ```sh
 otelc --rules my-rules.yaml --debug go build -o myapp .
 ```
+
+To fail fast if a build exceeds a fixed duration (added in `otelc v1.3.0`):
+
+```sh
+otelc --timeout 10m go build -o myapp .
+```
+
+> [!NOTE] For `otelc go test`, `--timeout` bounds the entire `otelc` invocation
+> including setup. Prefer `go test -timeout` to bound individual tests.
+
+## Pinning instrumentations (`otelc pin`)
+
+By default, `otelc` discovers applicable instrumentations from the
+[`opentelemetry-go-compile-contrib`](https://github.com/open-telemetry/opentelemetry-go-compile-contrib)
+manifest at build time. For reproducible, source-controlled builds, run
+`otelc pin` in your module directory:
+
+```sh
+otelc pin
+```
+
+`otelc pin` discovers applicable instrumentation packages for your module's
+dependencies, creates or updates `otel.instrumentation.go` (or the alias
+`otelc.tool.go`) next to `go.mod`, and runs `go mod tidy`:
+
+```go
+//go:build tools
+
+package tools
+
+import (
+	_ "go.opentelemetry.io/otelc-contrib/instrumentation/go.opentelemetry.io/otel/init"
+	_ "go.opentelemetry.io/otelc-contrib/instrumentation/net/http/otelchttp/client"
+	_ "go.opentelemetry.io/otelc-contrib/instrumentation/net/http/otelchttp/server"
+)
+```
+
+Because `otel.instrumentation.go` uses standard Go blank imports guarded by
+`//go:build tools`, your instrumentations are tracked, pinned, audited, and
+updated in `go.mod` and `go.sum` just like regular Go module dependencies. When
+`otel.instrumentation.go` is present, `otelc` loads only the rules from the
+declared packages and skips automatic discovery.
 
 ## Runtime environment variables
 
@@ -86,3 +129,16 @@ wrapping, and file addition. For the complete schema and rule type reference,
 see the
 [instrumentation rules documentation](https://github.com/open-telemetry/opentelemetry-go-compile-instrumentation/blob/main/docs/rules.md)
 in the repository.
+
+### Source directives (`//otelc:ignore`)
+
+You can exclude specific functions, files, or call sites from instrumentation by
+annotating your Go source code directly (with **no space after `//`**):
+
+- **Ignore a function**: place `//otelc:ignore` directly above the function or
+  method declaration.
+- **Ignore a file**: place `//otelc:ignore` in the leading comment block before
+  the `package` clause. Use `//otelc:instrument` above a specific function in
+  that file to opt it back into function rules.
+- **Ignore a call site**: place `//otelc:ignore` directly above a single-call
+  statement (such as `db, err := sql.Open(...)`).
