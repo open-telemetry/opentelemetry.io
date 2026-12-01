@@ -1,45 +1,44 @@
+{{/* Each tile's number and link are pinned here, by type, so that they are the
+     same in every locale. */ -}}
+
 {{ $type := .Get "type" -}}
 {{ $label := .Get "label" -}}
-{{ $url := .Get "url" -}}
-{{ $number := .Get "number" -}}
+{{ $number := "" -}}
+{{ $url := "" -}}
 
-{{- if $type -}}
-  {{- if eq $type "languages" -}}
-    {{- $languageDirs := readDir "content/en/docs/languages" -}}
-    {{- $count := 0 -}}
-    {{- range $languageDirs -}}
-      {{- if and .IsDir (not (eq .Name "_includes")) (not (eq .Name "other")) (not (eq .Name "sdk-configuration")) -}}
-        {{- $count = add $count 1 -}}
-      {{- end -}}
-    {{- end -}}
-    {{- $number = printf "%d+" $count -}}
-  {{- else if eq $type "vendors" -}}
-    {{- $vendors := hugo.Data.ecosystem.vendors -}}
-    {{- $number = printf "%d+" (len $vendors) -}}
-  {{- else if eq $type "registry" -}}
-    {{- $registryFiles := readDir "data/registry" -}}
-    {{- $count := 0 -}}
-    {{- range $registryFiles -}}
-      {{- if and (not .IsDir) (or (strings.HasSuffix .Name ".yml") (strings.HasSuffix .Name ".yaml")) -}}
-        {{- $count = add $count 1 -}}
-      {{- end -}}
-    {{- end -}}
-    {{- $number = printf "%d+" $count -}}
-  {{- else if eq $type "collector" -}}
-    {{- $number = "200+" -}}
-  {{- end -}}
-{{- end -}}
+{{ if eq $type "languages" -}}
+  {{ $languageDirs := readDir "content/en/docs/languages" -}}
+  {{ $count := 0 -}}
+  {{ range $languageDirs -}}
+    {{ if and .IsDir (not (eq .Name "_includes")) (not (eq .Name "other")) (not (eq .Name "sdk-configuration")) -}}
+      {{ $count = add $count 1 -}}
+    {{ end -}}
+  {{ end -}}
+  {{ $number = printf "%d+" $count -}}
+  {{ $url = "/docs/languages/" -}}
+{{ else if eq $type "collector" -}}
+  {{ $number = "200+" -}}
+  {{ $url = "/docs/collector/" -}}
+{{ else if eq $type "integrations" -}}
+  {{ $number = "1000+" -}}
+  {{ $url = "https://explorer.opentelemetry.io/" -}}
+{{ else -}}
+  {{ errorf "homepage/stat: unknown type %q: %s" $type .Position -}}
+{{ end -}}
 
+{{/* The link's text carries the label, hidden from view, so that assistive
+     technology doesn't read the number alone. */ -}}
+{{ $text := printf `%s<span class="visually-hidden"> %s</span>` $number (htmlEscape $label) | safeHTML -}}
 {{ $anchor := partial "hooks/render-link.html" (dict
     "ctx" (dict
       "Destination" $url
       "PageInner" .Page
-      "Text" $number))
+      "Text" $text))
 -}}
 
 <div class="ecosystem-stat">
-  <div class="ecosystem-stat__number">
+  <div class="ecosystem-stat__number hk-no-external-icon">
     {{- $anchor -}}
   </div>
-  <div class="ecosystem-stat__label">{{ $label }}</div>
+  <div class="ecosystem-stat__label" aria-hidden="true">{{ $label }}</div>
 </div>
