@@ -41,19 +41,19 @@ const PAGES = [
       group_separator: '/',
       series_separator: ' - ',
     },
-    inline: ['ja', 'zh'],
+    inline: ['zh'],
   },
   {
     path: 'docs/languages/js/benchmarks',
     dataUrl: `${GH_PAGES}/opentelemetry-js/benchmarks/data.js`,
     options: {},
-    inline: ['ja', 'zh'],
+    inline: ['zh'],
   },
   {
     path: 'docs/languages/python/benchmarks',
     dataUrl: `${GH_PAGES}/opentelemetry-python/benchmarks/data.js`,
     options: {},
-    inline: ['ja'],
+    inline: [],
   },
 ];
 // Languages without their own copy serve the en content as fallback
