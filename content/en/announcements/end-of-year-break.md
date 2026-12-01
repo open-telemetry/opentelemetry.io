@@ -3,7 +3,7 @@ title: OpenTelemetry end-of-year break
 linkTitle: End-of-year break
 date: 2026-12-01
 expiryDate: 2027-01-02
-weight: 20261221
+weight: 20270101
 params:
   issueUrl: https://github.com/open-telemetry/community/issues/3855
 ---
