@@ -67,6 +67,6 @@ variables.
 
 ## Storefront Assistant Route
 
-Requests to `/api/assistant` are routed to the `frontend` cluster with a 120s
-route timeout so buffered responses from the agent service do not hit Envoy's
-default 15s route timeout.
+Requests to `/api/assistant` are routed to the `frontend` cluster with
+`timeout: 0s` to disable Envoy's default 15s route timeout so the frontend can
+enforce its own two-minute deadline on buffered agent responses.
