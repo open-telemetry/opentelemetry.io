@@ -136,8 +136,7 @@ Only traces need trace-aware routing, so metrics go from the agents straight to
 the gateway tier. Logs do not pass through the Collectors: they keep flowing
 directly to the log backend through the existing log pipeline, and the
 `trace_id` the Java agent puts into every log line is what joins them with
-traces. Coremetry queries the log backend by trace ID to show the logs of a
-trace next to its spans.
+traces.
 
 Applications only ever know their node-local endpoint, so sampling, processing
 and export settings change in one place without touching thousands of
@@ -234,10 +233,7 @@ services. The colored, animated arrows show telemetry: OTLP from the workloads
 in gray, traces in green, metrics in blue, logs in yellow and Coremetry's reads
 in purple.
 
-Each trace backend receives its own sampled stream (see below). When an engineer
-follows a trace ID from a log line or an Oracle error row, Coremetry looks in
-its own store first and falls back to the trace backend, which receives a larger
-share of traces.
+Each trace backend receives its own sampled stream (see below).
 
 ### Deployment and lifecycle management
 
