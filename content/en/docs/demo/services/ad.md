@@ -18,8 +18,47 @@ line arguments are added through the `JAVA_TOOL_OPTIONS` in the `Dockerfile`,
 and leveraged during the automatically generated Gradle startup script.
 
 ```dockerfile
-ENV JAVA_TOOL_OPTIONS=-javaagent:/app/opentelemetry-javaagent.jar
+ENV JAVA_TOOL_OPTIONS="-javaagent:/usr/src/app/opentelemetry-javaagent.jar -Xmx200m"
 ```
+
+### Declarative configuration
+
+Instead of `OTEL_*` environment variables, the Java agent is configured with a
+[declarative configuration file](/docs/zero-code/java/agent/declarative-configuration/):
+the `otel-config.yml` file at the root of the demo repository, which is shared
+with the [Product Catalog service](../product-catalog/). Docker Compose mounts
+the file into the container and points the agent at it through
+`OTEL_CONFIG_FILE`:
+
+```yaml
+ad:
+  environment:
+    - OTEL_CONFIG_FILE=/otel-config.yml
+  volumes:
+    - ./otel-config.yml:/otel-config.yml
+```
+
+The file references environment variables such as `OTEL_EXPORTER_OTLP_ENDPOINT`,
+`OTEL_SERVICE_NAME`, and `OTEL_RESOURCE_ATTRIBUTES`, so those still need to be
+set. Its `instrumentation/development.java` section holds settings specific to
+the Java agent:
+
+```yaml
+instrumentation/development:
+  java:
+    log4j_appender:
+      mdc_attributes/development:
+        included:
+          - demo.ad.request_type
+          - demo.ad.response_type
+    otel_sdk:
+      internal_telemetry_version: latest
+```
+
+- `log4j_appender` captures the listed Log4j context (MDC) entries as log record
+  attributes. See [Logs](#logs).
+- `otel_sdk.internal_telemetry_version` enables the experimental SDK
+  self-observability metrics (`otel.sdk.*`).
 
 ## Traces
 
@@ -188,6 +227,8 @@ The following auto-instrumented metrics are available for the application:
 
 - [Runtime metrics for the JVM](/docs/specs/semconv/runtime/jvm-metrics/).
 - [Latency metrics for RPCs](/docs/specs/semconv/rpc/rpc-metrics/#rpc-server)
+- SDK self-observability metrics (`otel.sdk.*`), enabled through the
+  [declarative configuration](#declarative-configuration).
 
 ## Logs
 
@@ -195,3 +236,18 @@ Ad Service uses Log4J, which is automatically configured by the OTel Java agent.
 
 It includes the trace context in log records, enabling log correlation with
 traces.
+
+When serving ads, the `getAds` function puts the request and response types into
+the Log4j context before logging:
+
+```java
+try (CloseableThreadContext.Instance ignored =
+    CloseableThreadContext.put("demo.ad.request_type", adRequestType.name())
+        .put("demo.ad.response_type", adResponseType.name())) {
+  logger.info("Served {} ads for context keys {} in {} ms", allAds.size(), req.getContextKeysList(), durationMs);
+}
+```
+
+The Java agent is configured to capture these context entries as log record
+attributes through the `log4j_appender` section of the
+[declarative configuration](#declarative-configuration).
