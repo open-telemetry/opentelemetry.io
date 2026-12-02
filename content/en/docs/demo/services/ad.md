@@ -226,8 +226,18 @@ The following auto-instrumented metrics are available for the application:
 
 - [Runtime metrics for the JVM](/docs/specs/semconv/runtime/jvm-metrics/).
 - [Latency metrics for RPCs](/docs/specs/semconv/rpc/rpc-metrics/#rpc-server)
-- SDK self-observability metrics (`otel.sdk.*`), enabled through the
-  [declarative configuration](#declarative-configuration).
+- SDK self-observability metrics (`otel.sdk.*`).
+
+The SDK self-observability metrics are experimental and enabled through the
+`otel_sdk` section of the
+[declarative configuration](#declarative-configuration):
+
+```yaml
+instrumentation/development:
+  java:
+    otel_sdk:
+      internal_telemetry_version: latest
+```
 
 ## Logs
 
@@ -249,4 +259,14 @@ try (CloseableThreadContext.Instance ignored =
 
 The Java agent is configured to capture these context entries as log record
 attributes through the `log4j_appender` section of the
-[declarative configuration](#declarative-configuration).
+[declarative configuration](#declarative-configuration):
+
+```yaml
+instrumentation/development:
+  java:
+    log4j_appender:
+      mdc_attributes/development:
+        included:
+          - demo.ad.request_type
+          - demo.ad.response_type
+```
