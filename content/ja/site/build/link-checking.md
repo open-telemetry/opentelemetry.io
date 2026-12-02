@@ -3,6 +3,7 @@ title: リンクチェック
 weight: 12
 description: ローカルおよび CI でのサイトのリンクチェック方法。
 default_lang_commit: 2cc7b050cecdab1a7daadb6b78ce51b15a18bec8
+drifted_from_default: true
 ---
 
 サイトのリンクチェックには **[Lychee][]** を使用しており、コミット済みの[外部リンクのチェック結果のキャッシュ](#link-cache)によって裏付けられています。
