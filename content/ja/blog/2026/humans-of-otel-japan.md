@@ -1,5 +1,5 @@
 ---
-title: The Humans of OpenTelemetry - KubeCon Japan 2026
+title: OpenTelemetry の人々 - KubeCon Japan 2026
 linkTitle: Humans of OTel Japan 2026
 date: 2026-10-15
 author: >-
@@ -10,7 +10,9 @@ default_lang_commit: 70612b2970f039954416fdbb7abe4ad5b29f1321
 cSpell:ignore: chikahisa fujikane kohei loglass mikata mixi ohira okamoto sugimoto yoshi yoshiki yuzuru
 ---
 
-[Humans of OpenTelemetry](/blog/2025/humans-of-otel-eu/) の第5弾が戻ってきました。今回は初めて日本からお届けします！横浜で開催された KubeCon + CloudNativeCon Japan 2026 で、日本のクラウドネイティブコミュニティの OpenTelemetry エンドユーザーと実践者の皆さんにインタビューし、どのように OTel に関わるようになったのかを伺いました。
+[Humans of OpenTelemetry](/blog/2025/humans-of-otel-eu/) の第5弾が戻ってきました。
+今回は初めて日本からお届けします！
+横浜で開催された KubeCon + CloudNativeCon Japan 2026 で、日本のクラウドネイティブコミュニティの OpenTelemetry エンドユーザーと実践者の皆さんにインタビューし、どのように OTel に関わるようになったのかを伺いました。
 
 - [Yuzuru Ohira](https://github.com/yuzujoe) (LayerX)
 - [Chikahisa Mikata](https://github.com/chmikata) (Loglass)
@@ -18,15 +20,17 @@ cSpell:ignore: chikahisa fujikane kohei loglass mikata mixi ohira okamoto sugimo
 - [Takashi Okamoto](https://github.com/okamototk) (NTT DATA)
 - [Kohei Sugimoto](https://github.com/kohbis) (MIXI)
 
-インタビューは日本語で行われ、以下の書き起こしはその英訳です。動画の録画が公開され次第、この記事に追加します。
+インタビューは日本語で行われ、以下の書き起こしはその英訳です。
+動画の録画が公開され次第、この記事に追加します。
 
-これまでに OpenTelemetry に貢献してくださったすべての皆さんに感謝いたします。2026年以降も引き続きのご貢献を楽しみにしています！ 🎉
+これまでに OpenTelemetry に貢献してくださったすべての皆さんに感謝いたします。
+2026年以降も引き続きのご貢献を楽しみにしています！ 🎉
 
-## Transcript
+## 書き起こし {#transcript}
 
 皆さんの話をご紹介します。
 
-### 1- Meet the Humans of OTel
+### 1- OTel の人々との出会い {#1--meet-the-humans-of-otel}
 
 **YUZURU OHIRA:** 大平譲です。LayerX でエンジニアリングマネージャーをしています。
 
@@ -38,19 +42,19 @@ cSpell:ignore: chikahisa fujikane kohei loglass mikata mixi ohira okamoto sugimo
 
 **KOHEI SUGIMOTO:** 杉本航平と申します。MIXI で SRE をしています。
 
-### 2- How did you get involved in OpenTelemetry?
+### 2- OpenTelemetry にどう関わるようになりましたか？ {#2--how-did-you-get-involved-in-opentelemetry}
 
 **YUZURU OHIRA:** 以前オブザーバビリティの会社に勤めていて、そこで OpenTelemetry に取り組んでいました。今の会社でも実際に OpenTelemetry を使いながら、関わり続けています。
 
 **MIKATA CHIKAHISA:** Grafana スタックを導入するプロジェクトがあって、それが OpenTelemetry との最初の出会いでした。
 
-**YOSHIKI FUJIKANE:** 社内で運用しているプラットフォームのオブザーバビリティを改善するために、Datadog のような SaaS ツールを使っています。今は特に OpenTelemetry Collector を採用したい段階に来ていて、現在は評価フェーズです。その評価のために使い始めたことが、関わるきっかけになりました。
+**YOSHIKI FUJIKANE:** 社内で運用しているプラットフォームのオブザーバビリティを改善するために、Datadog のような SaaS ツールを使っています。今は特に OpenTelemetry コレクターを採用したい段階に来ていて、現在は評価フェーズです。その評価のために使い始めたことが、関わるきっかけになりました。
 
 **TAKASHI OKAMOTO:** オブザーバビリティを始めた当初は、ベンダーごとにやり方がバラバラでしたが、OpenTelemetry で標準化されました。それがすごくいいなと思って、関わるようになりました。
 
 **KOHEI SUGIMOTO:** オブザーバビリティの SaaS 製品を使っている中で、自分たちにもっと合うものを探していて、OpenTelemetry に出会いました。
 
-### 3- What is the meaning of observability?
+### 3- オブザーバビリティの意味とは？ {#3--what-is-the-meaning-of-observability}
 
 **YUZURU OHIRA:** 私にとっては、システムアーキテクチャの一部です。自分が書くコードのアーキテクチャの一部として設計するものだと思っています。
 
@@ -62,7 +66,7 @@ cSpell:ignore: chikahisa fujikane kohei loglass mikata mixi ohira okamoto sugimo
 
 **KOHEI SUGIMOTO:** 自分のシステムを正しく理解し、正しい方向に改善していくための手段だと思います。
 
-### 4- What is OpenTelemetry to you?
+### 4- あなたにとって OpenTelemetry とは？ {#4--what-is-opentelemetry-to-you}
 
 **YUZURU OHIRA:** OpenTelemetry は、オブザーバビリティを設計するときの最も基本的な考え方です。私にとっては教科書のようなもので、自分の実装を作るときに OpenTelemetry の実装を参照しています。
 
@@ -74,7 +78,7 @@ cSpell:ignore: chikahisa fujikane kohei loglass mikata mixi ohira okamoto sugimo
 
 **KOHEI SUGIMOTO:** オブザーバビリティにはたくさんの難しさがありますが、OpenTelemetry はその中で指針を与えてくれるものだと思います。
 
-### 5- What is your favorite telemetry signal?
+### 5- 好きなテレメトリーシグナルは？ {#5--what-is-your-favorite-telemetry-signal}
 
 **YUZURU OHIRA:** トレーシングが大好きです。
 
@@ -86,13 +90,16 @@ cSpell:ignore: chikahisa fujikane kohei loglass mikata mixi ohira okamoto sugimo
 
 **KOHEI SUGIMOTO:** メトリクスです。たくさんの種類のテレメトリデータの中で、メトリクスは他のものをうまく吸収できて、コストの最適化や要約のようなことにも貢献できます。
 
-## Wrapping up
+## まとめ {#wrapping-up}
 
-KubeCon + CloudNativeCon Japan からお届けする初めての Humans of OpenTelemetry でした。オブザーバビリティベンダーでの勤務、Grafana スタックの導入、Collector の評価、ベンダー間の共通標準への歓迎、SaaS ツールよりも合うものの探索と、5人それぞれ異なる道のりで OpenTelemetry にたどり着きました。好きなシグナルは5人中3人がトレースで、メトリクスと Generative AI セマンティック規約も票を集めました。
+KubeCon + CloudNativeCon Japan からお届けする初めての Humans of OpenTelemetry でした。
+オブザーバビリティベンダーでの勤務、Grafana スタックの導入、コレクターの評価、ベンダー間の共通標準への歓迎、SaaS ツールよりも合うものの探索と、5人それぞれ異なる道のりで OpenTelemetry にたどり着きました。
+好きなシグナルは5人中3人がトレースで、メトリクスと Generative AI セマンティック規約も票を集めました。
 
-物語を共有してくださった Yuzuru、Mikata、Yoshiki、Takashi、Kohei の皆さんに心から感謝いたします。今後のイベントでも Humans of OpenTelemetry を日本に届けられることを願っています！
+物語を共有してくださった Yuzuru、Mikata、Yoshiki、Takashi、Kohei の皆さんに心から感謝いたします。
+今後のイベントでも Humans of OpenTelemetry を日本に届けられることを願っています！
 
-## Join us!
+## 参加しましょう！ {#join-us}
 
 あなたの組織で OpenTelemetry をどう活用しているか、ぜひお聞かせください！共有の方法はこちらです。
 
