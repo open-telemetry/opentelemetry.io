@@ -2,7 +2,7 @@
 title: 'Akbank: OpenTelemetry across an on-premises banking platform'
 linkTitle: Akbank
 # prettier-ignore
-cSpell:ignore: Akbank atilsensalduz Atıl Sensalduz Cirit emrullahcirit Emrullah otelbin coremetry loadbalancing Cenk sattributes spanmetrics Çil cilcenk Coremetry cosretr OperatorHub VictoriaMetrics Türkiye WildFly
+cSpell:ignore: Akbank atilsensalduz Atıl Sensalduz Cirit emrullahcirit Emrullah otelbin coremetry loadbalancing Cenk sattributes spanmetrics Çil cilcenk Coremetry cosretr OperatorHub Türkiye WildFly
 ---
 
 By [Cenk Çil](https://github.com/cilcenk) (Akbank),
@@ -42,14 +42,14 @@ workloads are onboarded with a pod annotation.
 | Instrumented pods        | More than 20,000 production pods instrumented with OpenTelemetry                                                                 |
 | Scale                    | Billions of spans per day, even after tail sampling                                                                              |
 | Collector fleet          | A DaemonSet agent on every node of every cluster; ~20 load-balancing and ~30 gateway pods in a central cluster                   |
-| Observability backend(s) | Grafana Tempo, VictoriaMetrics, Elasticsearch (logs), Coremetry (Apache-2.0, ClickHouse)                                         |
+| Observability backend(s) | A trace backend, a metrics backend, a log backend and Coremetry (in-house APM)                                                   |
 
 ## Why OpenTelemetry
 
 Before OpenTelemetry, telemetry at the bank was split across tools that did not
-share identifiers: application logs in Elasticsearch, metrics in a separate
-stack, and tracing from a commercial APM product licensed for a limited number
-of hosts. Only some pods ran its agent, so every request that crossed an
+share identifiers: application logs in one system, metrics in a separate stack,
+and tracing from a commercial APM product licensed for a limited number of
+hosts. Only some pods ran its agent, so every request that crossed an
 unmonitored host lost its trace, and no transaction could be followed end to
 end. Incident calls often started with "which system has the data?" rather than
 "what is broken?", and each tool came with its own agents and license terms, so
@@ -134,10 +134,10 @@ load-balancing and gateway tiers in a central cluster:
 
 Only traces need trace-aware routing, so metrics go from the agents straight to
 the gateway tier. Logs do not pass through the Collectors: they keep flowing
-directly to Elasticsearch through the existing log pipeline, and the `trace_id`
-the Java agent puts into every log line is what joins them with traces.
-Coremetry queries Elasticsearch by trace ID to show the logs of a trace next to
-its spans.
+directly to the log backend through the existing log pipeline, and the
+`trace_id` the Java agent puts into every log line is what joins them with
+traces. Coremetry queries the log backend by trace ID to show the logs of a
+trace next to its spans.
 
 Applications only ever know their node-local endpoint, so sampling, processing
 and export settings change in one place without touching thousands of
@@ -155,7 +155,7 @@ OpenTelemetry Collector Helm chart.
 **Coremetry** is an APM tool the bank built in-house and released as open source
 ([github.com/cosretr/coremetry](https://github.com/cosretr/coremetry)). It is
 one of the observability backends behind the gateway tier: it receives traces
-over OTLP and reads metrics from VictoriaMetrics.
+over OTLP and reads metrics from the metrics backend.
 
 ## Architecture
 
@@ -180,10 +180,10 @@ flowchart LR
     LB["fa:fa-scale-balanced<br/>Load-balancing Collectors<br/>route by trace ID"]:::node
     G["fa:fa-filter<br/>Gateway Collectors<br/>span metrics +<br/>per-backend tail sampling"]:::node
   end
-  T[("fa:fa-diagram-project<br/>Grafana Tempo")]:::store
-  C[("fa:fa-magnifying-glass<br/>Coremetry<br/>ClickHouse")]:::store
-  M[("fa:fa-chart-line<br/>VictoriaMetrics")]:::store
-  E[("fa:fa-file-lines<br/>Elasticsearch<br/>logs, keyed by trace_id")]:::store
+  T[("fa:fa-diagram-project<br/>Trace backend")]:::store
+  C[("fa:fa-magnifying-glass<br/>Coremetry")]:::store
+  M[("fa:fa-chart-line<br/>Metrics backend")]:::store
+  E[("fa:fa-file-lines<br/>Log backend<br/>logs, keyed by trace_id")]:::store
 
   J L_J_A@== OTLP ==> A
   N L_N_A@== OTLP ==> A
@@ -236,7 +236,7 @@ in purple.
 
 Each trace backend receives its own sampled stream (see below). When an engineer
 follows a trace ID from a log line or an Oracle error row, Coremetry looks in
-its own ClickHouse store first and falls back to Tempo, which receives a larger
+its own store first and falls back to the trace backend, which receives a larger
 share of traces.
 
 ### Deployment and lifecycle management
@@ -263,7 +263,7 @@ own `tail_sampling` processor:
 
 - **Coremetry:** traces with an error are always kept, plus a 5% probabilistic
   share; one known noisy service is dropped.
-- **Grafana Tempo:** most services at 100%; the highest-volume mobile-path
+- **Trace backend:** most services at 100%; the highest-volume mobile-path
   services at 10% plus all errors; a batch service family only when it writes
   (`db.operation = UPDATE`); non-error traces from a group of noisy external
   hosts are dropped.
@@ -526,7 +526,7 @@ config:
             type: probabilistic,
             probabilistic: { sampling_percentage: 5 },
           }
-    tail_sampling/tempo:
+    tail_sampling/trace-backend:
       decision_wait: 15s
       num_traces: 200000
       policies:
@@ -583,12 +583,12 @@ config:
       endpoint: dns:///coremetry-ingest-headless.coremetry.svc.cluster.local:4317
       balancer_name: round_robin # client-side gRPC balancing across ingest pods
       tls: { insecure: true }
-    otlp/tempo:
-      endpoint: tempo-distributor.tempo.svc.cluster.local:4317
+    otlp/trace-backend:
+      endpoint: trace-backend.example.internal:4317
       sending_queue: { enabled: true, num_consumers: 10, queue_size: 500000 }
       tls: { insecure: true }
-    otlphttp/victoriametrics:
-      metrics_endpoint: https://victoriametrics.example.internal/opentelemetry/v1/metrics
+    otlphttp/metrics-backend:
+      metrics_endpoint: https://metrics-backend.example.internal/v1/metrics
   service:
     pipelines:
       traces/in:
@@ -600,21 +600,22 @@ config:
         processors:
           [tail_sampling/coremetry, resource/drop, attributes/drop, batch]
         exporters: [otlp/coremetry]
-      traces/tempo:
+      traces/trace-backend:
         receivers: [forward/traces]
-        processors: [tail_sampling/tempo, resource/drop, attributes/drop, batch]
-        exporters: [otlp/tempo]
+        processors:
+          [tail_sampling/trace-backend, resource/drop, attributes/drop, batch]
+        exporters: [otlp/trace-backend]
       traces/spanmetrics:
         receivers: [forward/traces]
         exporters: [spanmetrics]
       metrics/spanmetrics:
         receivers: [spanmetrics]
         processors: [memory_limiter, resource/drop, batch]
-        exporters: [otlphttp/victoriametrics]
+        exporters: [otlphttp/metrics-backend]
       metrics:
         receivers: [otlp]
         processors: [memory_limiter, resource/drop, batch]
-        exporters: [otlphttp/victoriametrics]
+        exporters: [otlphttp/metrics-backend]
 ```
 
 </details>
@@ -627,7 +628,7 @@ config:
   accurate.
 - **One sampling policy does not fit every backend.** A `forward` connector with
   one pipeline per backend let each store keep the share it needs: full traces
-  in Tempo, errors plus a small baseline elsewhere.
+  in the trace backend, errors plus a small baseline elsewhere.
 - **Tail sampling needs trace-aware load balancing.** Spans of one trace come
   from many services on many nodes and clusters. Without routing by trace ID
   they land on different gateway pods, and each pod decides on a fragment.
@@ -676,4 +677,4 @@ Based on Akbank's experience, a few lessons stand out:
 [lb-otelbin]:
   https://www.otelbin.io/#config=receivers%3A*N__otlp%3A*N____protocols%3A*N______grpc%3A_%7B_endpoint%3A_0.0.0.0%3A4317_%7D*N______http%3A_%7B_endpoint%3A_0.0.0.0%3A4318_%7D*Nexporters%3A*N__loadbalancing/traces%3A*N____routing*_key%3A_traceID_*H_all_spans_of_a_trace_-%3E_same_gateway_pod*N____protocol%3A*N______otlp%3A*N________tls%3A_%7B_insecure%3A_true_%7D*N________timeout%3A_15s*N________sending*_queue%3A_%7B_enabled%3A_true%2C_num*_consumers%3A_20%2C_queue*_size%3A_3000_%7D*N________retry*_on*_failure%3A*N__________%7B*N____________enabled%3A_true%2C*N____________initial*_interval%3A_5s%2C*N____________max*_interval%3A_30s%2C*N____________max*_elapsed*_time%3A_60s%2C*N__________%7D*N____resolver%3A*N______k8s%3A*N________service%3A_otel-gateway-collector-headless*N________ports%3A_%5B4317%5D*Nprocessors%3A*N__memory*_limiter%3A*N____%7B_check*_interval%3A_1s%2C_limit*_percentage%3A_85%2C_spike*_limit*_percentage%3A_25_%7D*N__batch%3A_%7B_send*_batch*_size%3A_2048%2C_send*_batch*_max*_size%3A_4096%2C_timeout%3A_5s_%7D*Nservice%3A*N__pipelines%3A*N____traces%3A*N______receivers%3A_%5Botlp%5D*N______processors%3A_%5Bmemory*_limiter%2C_batch%5D*N______exporters%3A_%5Bloadbalancing/traces%5D
 [gateway-otelbin]:
-  https://www.otelbin.io/#config=receivers%3A*N__otlp%3A*N____protocols%3A*N______grpc%3A_%7B_endpoint%3A_0.0.0.0%3A4317_%7D*N______http%3A_%7B_endpoint%3A_0.0.0.0%3A4318_%7D*Nconnectors%3A*N__forward/traces%3A_%7B%7D_*H_one_input%2C_fan-out_to_per-backend_pipelines*N__spanmetrics%3A_*H_RED_metrics_from_every_span%2C_before_sampling*N____histogram%3A*N______explicit%3A*N________%7B_buckets%3A_%5B5ms%2C_10ms%2C_50ms%2C_100ms%2C_250ms%2C_500ms%2C_1s%2C_2s%2C_5s%2C_10s%5D_%7D*N______unit%3A_s*N____dimensions%3A*N______-_%7B_name%3A_http.request.method%2C_default%3A_GET_%7D*N______-_name%3A_http.response.status*_code*N______-_name%3A_http.route*N______-_name%3A_server.address*N____exemplars%3A_%7B_enabled%3A_true_%7D*N____metrics*_flush*_interval%3A_60s*N____metrics*_expiration%3A_15m*Nprocessors%3A*N__memory*_limiter%3A*N____%7B_check*_interval%3A_5s%2C_limit*_percentage%3A_80%2C_spike*_limit*_percentage%3A_25_%7D*N__resource/drop%3A*N____%7B_attributes%3A_%5B%7B_key%3A_service.instance.id%2C_action%3A_delete_%7D%5D_%7D*N__attributes/drop%3A*N____actions%3A*N______-_%7B_key%3A_messaging.kafka.message.offset%2C_action%3A_delete_%7D*N______-_%7B_key%3A_thread.id%2C_action%3A_delete_%7D*N__tail*_sampling/coremetry%3A*N____decision*_wait%3A_15s*N____num*_traces%3A_200000*N____policies%3A*N______-_%7B*N__________name%3A_errors%2C*N__________type%3A_status*_code%2C*N__________status*_code%3A_%7B_status*_codes%3A_%5BERROR%5D_%7D%2C*N________%7D*N______-_%7B*N__________name%3A_baseline%2C*N__________type%3A_probabilistic%2C*N__________probabilistic%3A_%7B_sampling*_percentage%3A_5_%7D%2C*N________%7D*N__tail*_sampling/tempo%3A*N____decision*_wait%3A_15s*N____num*_traces%3A_200000*N____policies%3A*N______-_name%3A_hot-path-10pct_*H_highest-volume_mobile-path_services*N________type%3A_and*N________and%3A*N__________and*_sub*_policy%3A*N____________-_%7B*N________________name%3A_hot-path%2C*N________________type%3A_string*_attribute%2C*N________________string*_attribute%3A*N__________________%7B*N____________________key%3A_service.name%2C*N____________________values%3A_%5B%27mobile-.**%27%5D%2C*N____________________enabled*_regex*_matching%3A_true%2C*N__________________%7D%2C*N______________%7D*N____________-_%7B*N________________name%3A_ten-pct%2C*N________________type%3A_probabilistic%2C*N________________probabilistic%3A_%7B_sampling*_percentage%3A_10_%7D%2C*N______________%7D*N______-_name%3A_hot-path-errors*N________type%3A_and*N________and%3A*N__________and*_sub*_policy%3A*N____________-_%7B*N________________name%3A_hot-path%2C*N________________type%3A_string*_attribute%2C*N________________string*_attribute%3A*N__________________%7B*N____________________key%3A_service.name%2C*N____________________values%3A_%5B%27mobile-.**%27%5D%2C*N____________________enabled*_regex*_matching%3A_true%2C*N__________________%7D%2C*N______________%7D*N____________-_%7B*N________________name%3A_errors%2C*N________________type%3A_status*_code%2C*N________________status*_code%3A_%7B_status*_codes%3A_%5BERROR%5D_%7D%2C*N______________%7D*N______-_name%3A_everything-else_*H_all_other_services%2C_kept_in_full*N________type%3A_string*_attribute*N________string*_attribute%3A*N__________%7B*N____________key%3A_service.name%2C*N____________values%3A_%5B%27mobile-.**%27%5D%2C*N____________enabled*_regex*_matching%3A_true%2C*N____________invert*_match%3A_true%2C*N__________%7D*N__batch%3A_%7B_send*_batch*_size%3A_8192%2C_send*_batch*_max*_size%3A_16384%2C_timeout%3A_10s_%7D*Nexporters%3A*N__otlp/coremetry%3A*N____endpoint%3A_dns%3A///coremetry-ingest-headless.coremetry.svc.cluster.local%3A4317*N____balancer*_name%3A_round*_robin_*H_client-side_gRPC_balancing_across_ingest_pods*N____tls%3A_%7B_insecure%3A_true_%7D*N__otlp/tempo%3A*N____endpoint%3A_tempo-distributor.tempo.svc.cluster.local%3A4317*N____sending*_queue%3A_%7B_enabled%3A_true%2C_num*_consumers%3A_10%2C_queue*_size%3A_500000_%7D*N____tls%3A_%7B_insecure%3A_true_%7D*N__otlphttp/victoriametrics%3A*N____metrics*_endpoint%3A_https%3A//victoriametrics.example.internal/opentelemetry/v1/metrics*Nservice%3A*N__pipelines%3A*N____traces/in%3A*N______receivers%3A_%5Botlp%5D*N______processors%3A_%5Bmemory*_limiter%5D*N______exporters%3A_%5Bforward/traces%5D*N____traces/coremetry%3A*N______receivers%3A_%5Bforward/traces%5D*N______processors%3A*N________%5Btail*_sampling/coremetry%2C_resource/drop%2C_attributes/drop%2C_batch%5D*N______exporters%3A_%5Botlp/coremetry%5D*N____traces/tempo%3A*N______receivers%3A_%5Bforward/traces%5D*N______processors%3A_%5Btail*_sampling/tempo%2C_resource/drop%2C_attributes/drop%2C_batch%5D*N______exporters%3A_%5Botlp/tempo%5D*N____traces/spanmetrics%3A*N______receivers%3A_%5Bforward/traces%5D*N______exporters%3A_%5Bspanmetrics%5D*N____metrics/spanmetrics%3A*N______receivers%3A_%5Bspanmetrics%5D*N______processors%3A_%5Bmemory*_limiter%2C_resource/drop%2C_batch%5D*N______exporters%3A_%5Botlphttp/victoriametrics%5D*N____metrics%3A*N______receivers%3A_%5Botlp%5D*N______processors%3A_%5Bmemory*_limiter%2C_resource/drop%2C_batch%5D*N______exporters%3A_%5Botlphttp/victoriametrics%5D
+  https://www.otelbin.io/#config=receivers%3A*N__otlp%3A*N____protocols%3A*N______grpc%3A_%7B_endpoint%3A_0.0.0.0%3A4317_%7D*N______http%3A_%7B_endpoint%3A_0.0.0.0%3A4318_%7D*Nconnectors%3A*N__forward/traces%3A_%7B%7D_*H_one_input%2C_fan-out_to_per-backend_pipelines*N__spanmetrics%3A_*H_RED_metrics_from_every_span%2C_before_sampling*N____histogram%3A*N______explicit%3A*N________%7B_buckets%3A_%5B5ms%2C_10ms%2C_50ms%2C_100ms%2C_250ms%2C_500ms%2C_1s%2C_2s%2C_5s%2C_10s%5D_%7D*N______unit%3A_s*N____dimensions%3A*N______-_%7B_name%3A_http.request.method%2C_default%3A_GET_%7D*N______-_name%3A_http.response.status*_code*N______-_name%3A_http.route*N______-_name%3A_server.address*N____exemplars%3A_%7B_enabled%3A_true_%7D*N____metrics*_flush*_interval%3A_60s*N____metrics*_expiration%3A_15m*Nprocessors%3A*N__memory*_limiter%3A*N____%7B_check*_interval%3A_5s%2C_limit*_percentage%3A_80%2C_spike*_limit*_percentage%3A_25_%7D*N__resource/drop%3A*N____%7B_attributes%3A_%5B%7B_key%3A_service.instance.id%2C_action%3A_delete_%7D%5D_%7D*N__attributes/drop%3A*N____actions%3A*N______-_%7B_key%3A_messaging.kafka.message.offset%2C_action%3A_delete_%7D*N______-_%7B_key%3A_thread.id%2C_action%3A_delete_%7D*N__tail*_sampling/coremetry%3A*N____decision*_wait%3A_15s*N____num*_traces%3A_200000*N____policies%3A*N______-_%7B*N__________name%3A_errors%2C*N__________type%3A_status*_code%2C*N__________status*_code%3A_%7B_status*_codes%3A_%5BERROR%5D_%7D%2C*N________%7D*N______-_%7B*N__________name%3A_baseline%2C*N__________type%3A_probabilistic%2C*N__________probabilistic%3A_%7B_sampling*_percentage%3A_5_%7D%2C*N________%7D*N__tail*_sampling/trace-backend%3A*N____decision*_wait%3A_15s*N____num*_traces%3A_200000*N____policies%3A*N______-_name%3A_hot-path-10pct_*H_highest-volume_mobile-path_services*N________type%3A_and*N________and%3A*N__________and*_sub*_policy%3A*N____________-_%7B*N________________name%3A_hot-path%2C*N________________type%3A_string*_attribute%2C*N________________string*_attribute%3A*N__________________%7B*N____________________key%3A_service.name%2C*N____________________values%3A_%5B%27mobile-.**%27%5D%2C*N____________________enabled*_regex*_matching%3A_true%2C*N__________________%7D%2C*N______________%7D*N____________-_%7B*N________________name%3A_ten-pct%2C*N________________type%3A_probabilistic%2C*N________________probabilistic%3A_%7B_sampling*_percentage%3A_10_%7D%2C*N______________%7D*N______-_name%3A_hot-path-errors*N________type%3A_and*N________and%3A*N__________and*_sub*_policy%3A*N____________-_%7B*N________________name%3A_hot-path%2C*N________________type%3A_string*_attribute%2C*N________________string*_attribute%3A*N__________________%7B*N____________________key%3A_service.name%2C*N____________________values%3A_%5B%27mobile-.**%27%5D%2C*N____________________enabled*_regex*_matching%3A_true%2C*N__________________%7D%2C*N______________%7D*N____________-_%7B*N________________name%3A_errors%2C*N________________type%3A_status*_code%2C*N________________status*_code%3A_%7B_status*_codes%3A_%5BERROR%5D_%7D%2C*N______________%7D*N______-_name%3A_everything-else_*H_all_other_services%2C_kept_in_full*N________type%3A_string*_attribute*N________string*_attribute%3A*N__________%7B*N____________key%3A_service.name%2C*N____________values%3A_%5B%27mobile-.**%27%5D%2C*N____________enabled*_regex*_matching%3A_true%2C*N____________invert*_match%3A_true%2C*N__________%7D*N__batch%3A_%7B_send*_batch*_size%3A_8192%2C_send*_batch*_max*_size%3A_16384%2C_timeout%3A_10s_%7D*Nexporters%3A*N__otlp/coremetry%3A*N____endpoint%3A_dns%3A///coremetry-ingest-headless.coremetry.svc.cluster.local%3A4317*N____balancer*_name%3A_round*_robin_*H_client-side_gRPC_balancing_across_ingest_pods*N____tls%3A_%7B_insecure%3A_true_%7D*N__otlp/trace-backend%3A*N____endpoint%3A_trace-backend.example.internal%3A4317*N____sending*_queue%3A_%7B_enabled%3A_true%2C_num*_consumers%3A_10%2C_queue*_size%3A_500000_%7D*N____tls%3A_%7B_insecure%3A_true_%7D*N__otlphttp/metrics-backend%3A*N____metrics*_endpoint%3A_https%3A//metrics-backend.example.internal/v1/metrics*Nservice%3A*N__pipelines%3A*N____traces/in%3A*N______receivers%3A_%5Botlp%5D*N______processors%3A_%5Bmemory*_limiter%5D*N______exporters%3A_%5Bforward/traces%5D*N____traces/coremetry%3A*N______receivers%3A_%5Bforward/traces%5D*N______processors%3A*N________%5Btail*_sampling/coremetry%2C_resource/drop%2C_attributes/drop%2C_batch%5D*N______exporters%3A_%5Botlp/coremetry%5D*N____traces/trace-backend%3A*N______receivers%3A_%5Bforward/traces%5D*N______processors%3A*N________%5Btail*_sampling/trace-backend%2C_resource/drop%2C_attributes/drop%2C_batch%5D*N______exporters%3A_%5Botlp/trace-backend%5D*N____traces/spanmetrics%3A*N______receivers%3A_%5Bforward/traces%5D*N______exporters%3A_%5Bspanmetrics%5D*N____metrics/spanmetrics%3A*N______receivers%3A_%5Bspanmetrics%5D*N______processors%3A_%5Bmemory*_limiter%2C_resource/drop%2C_batch%5D*N______exporters%3A_%5Botlphttp/metrics-backend%5D*N____metrics%3A*N______receivers%3A_%5Botlp%5D*N______processors%3A_%5Bmemory*_limiter%2C_resource/drop%2C_batch%5D*N______exporters%3A_%5Botlphttp/metrics-backend%5D
