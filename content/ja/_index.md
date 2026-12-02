@@ -6,7 +6,8 @@ developer_note: blocks/coverコラム（以下で使用）は、ファイル名�
 params:
   btn-lg: class="btn btn-lg btn-{1}" role="button"
   show_banner: true
-default_lang_commit: 5104763b7206dc4feff8e3c995d5b4f09066a36c
+default_lang_commit: 5104763b7206dc4feff8e3c995d5b4f09066a36c # patched
+drifted_from_default: true
 ---
 
 {{% blocks/cover image_anchor="top" height="max td-below-navbar" %}}
@@ -120,8 +121,7 @@ CNCF による透明性の高いガバナンスにより、長期的な安定性
 {{< homepage/ecosystem-stats title="OpenTelemetry エコシステム" >}}
 {{< homepage/stat type="languages" label="言語" url="/docs/languages/" >}}
 {{< homepage/stat type="collector" label="コレクターコンポーネント" url="/docs/collector/" >}}
-{{< homepage/stat type="registry" label="統合" url="/ecosystem/registry/" >}}
-{{< homepage/stat type="vendors" label="ベンダー" url="/ecosystem/vendors/" >}}
+{{< homepage/stat type="integrations" label="統合" url="/ecosystem/registry/" >}}
 {{< /homepage/ecosystem-stats >}}
 
 {{< homepage/adopters-showcase

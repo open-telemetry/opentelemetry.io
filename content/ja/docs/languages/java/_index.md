@@ -15,6 +15,7 @@ cascade:
     semconv: 1.45.0
 weight: 150
 default_lang_commit: edb0fd516545baeae64e4203c8164e62d2f2067a
+drifted_from_default: true
 ---
 
 {{% docs/languages/index-intro java /%}}
