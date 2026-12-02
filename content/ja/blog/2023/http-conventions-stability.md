@@ -1,5 +1,5 @@
 ---
-title: HTTP セマンティック規約の安定化に向けた最終プッシュ
+title: HTTP セマンティック規約の安定化に向けた最後の取り組み
 linkTitle: HTTP セマンティック規約
 date: 2023-01-30
 author: '[Trask Stalnaker](https://github.com/trask) (Microsoft)'
@@ -7,7 +7,7 @@ default_lang_commit: 37e9540147093692a498cdd5240289b287ab77c9
 cSpell:ignore: stalnaker trask
 ---
 
-OpenTelemetry コミュニティは、HTTP の[トレーシング](/docs/specs/semconv/http/http-spans/)および[メトリクス](/docs/specs/semconv/http/http-metrics/)セマンティック規約を安定版として宣言するための最終プッシュを開始します！
+OpenTelemetry コミュニティは、HTTP の[トレーシング](/docs/specs/semconv/http/http-spans/)および[メトリクス](/docs/specs/semconv/http/http-metrics/)セマンティック規約を安定版として宣言するための最後の取り組みを開始します！
 
 最近提案された[セマンティック規約プロセス](https://docs.google.com/document/d/1ghvajKaipiNZso3fDtyNxU7x1zx0_Eyd02OGpMGEpLE)に従い、HTTP セマンティック規約安定化ワーキンググループは、今後6週間（1月30日開始）にわたり週3回のミーティングを行い、残りの[イシューリスト](https://github.com/orgs/open-telemetry/projects/41/views/1)に取り組みます。
 このグループは、HTTP セマンティック規約を安定版として宣言する前に必要な変更について、仕様の PR を提出します。
