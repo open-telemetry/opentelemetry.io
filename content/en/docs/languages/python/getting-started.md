@@ -153,12 +153,11 @@ opentelemetry-instrument `
 
 > [!TIP]
 >
-> Declarative Configuration: The Python OTel SDK has experimental support
-> for declarative configuration since the `v1.43.0` release which allows
-> you to define the exporter configuration via a configuration file instead
-> of command line options. More information can be found in the section on
+> Declarative Configuration: The Python OTel SDK has experimental support for
+> declarative configuration since the `v1.43.0` release which allows you to
+> define the exporter configuration via a configuration file instead of command
+> line options. More information can be found in the section on
 > [declarative configuration](/docs/languages/python/configuration.md).
-
 
 Open <http://localhost:8080/rolldice> in your web browser and reload the page a
 few times. After a while you should see the spans printed in the console, such
