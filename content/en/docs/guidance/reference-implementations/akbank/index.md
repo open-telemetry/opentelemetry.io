@@ -2,12 +2,12 @@
 title: 'Akbank: OpenTelemetry across an on-premises banking platform'
 linkTitle: Akbank
 # prettier-ignore
-cSpell:ignore: Akbank atilsensalduz Atıl Sensalduz Cirit emrullahcirit Emrullah otelbin coremetry loadbalancing Cenk sattributes spanmetrics Çil cilcenk Coremetry CoSRE cosretr OperatorHub VictoriaMetrics Türkiye WildFly
+cSpell:ignore: Akbank atilsensalduz Atıl Sensalduz Cirit emrullahcirit Emrullah otelbin coremetry loadbalancing Cenk sattributes spanmetrics Çil cilcenk Coremetry cosretr OperatorHub VictoriaMetrics Türkiye WildFly
 ---
 
 By [Cenk Çil](https://github.com/cilcenk) (Akbank),
 [Emrullah Cirit](https://github.com/emrullahcirit) (Akbank),
-[Atıl Sensalduz](https://github.com/atilsensalduz) (Akbank) | October 23, 2026
+[Atıl Sensalduz](https://github.com/atilsensalduz) (Akbank) | December 2, 2026
 
 Akbank is one of Türkiye's largest private banks. Its digital channels (mobile
 and internet banking, branch systems, lending and payments) run on more than
@@ -152,20 +152,10 @@ OpenTelemetry Collector Helm chart.
 
 ### Other components
 
-**Coremetry** is the OpenTelemetry-native APM the bank built on top of this
-pipeline and released under the Apache-2.0 license
-([github.com/cosretr/coremetry](https://github.com/cosretr/coremetry)). It
-receives traces over OTLP and reads the metrics it shows from VictoriaMetrics
-with PromQL. It relies on the semantic conventions directly, for example
-`http.request.method`, `http.route` and `http.response.status_code` on spans and
-the `http.server.request.duration` histogram in VictoriaMetrics.
-
-Coremetry stores traces in ClickHouse and opens trace and metric data to
-developers as a self-service tool: a team looks at its own services, operations
-and traces without asking the SRE team for access or a dashboard. Its AI
-assistant, CoSRE, lets users ask about the same telemetry in plain language and
-explains what it shows, for example why a service is slow or which dependency is
-failing. CoSRE runs on a local open-weight LLM inside the bank's network.
+**Coremetry** is an APM tool the bank built in-house and released as open source
+([github.com/cosretr/coremetry](https://github.com/cosretr/coremetry)). It is
+one of the observability backends behind the gateway tier: it receives traces
+over OTLP and reads metrics from VictoriaMetrics.
 
 ## Architecture
 
