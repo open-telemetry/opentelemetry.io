@@ -9960,6 +9960,11 @@
     "when": "2026-11-29T15:36:01Z",
     "via": "lychee",
   },
+  "https://github.com/open-telemetry/community/issues/3855": {
+    "result": 200,
+    "when": "2026-12-02T13:08:54Z",
+    "via": "lychee",
+  },
   "https://github.com/open-telemetry/community/issues/828": {
     "result": 200,
     "when": "2026-11-27T17:20:11Z",
