@@ -2100,11 +2100,6 @@ approvers:
       - semconv-rpc-approvers
     html_url: https://github.com/matt-hensley
     avatar_url: https://avatars.githubusercontent.com/u/130569?v=4
-  - name: michel-laterman
-    teams:
-      - opamp-go-approvers
-    html_url: https://github.com/michel-laterman
-    avatar_url: https://avatars.githubusercontent.com/u/82832767?v=4
   - name: mjwolf
     teams:
       - semconv-security-approvers
@@ -2601,11 +2596,6 @@ triagers:
       - profiling-triagers
     html_url: https://github.com/petethepig
     avatar_url: https://avatars.githubusercontent.com/u/662636?v=4
-  - name: pratik-mahalle
-    teams:
-      - docs-triagers
-    html_url: https://github.com/pratik-mahalle
-    avatar_url: https://avatars.githubusercontent.com/u/124587957?v=4
   - name: punya
     teams:
       - javascript-contrib-triagers
