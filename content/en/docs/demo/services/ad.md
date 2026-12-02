@@ -25,9 +25,8 @@ ENV JAVA_TOOL_OPTIONS="-javaagent:/usr/src/app/opentelemetry-javaagent.jar -Xmx2
 
 Instead of `OTEL_*` environment variables, the Java agent is configured with a
 [declarative configuration file](/docs/zero-code/java/agent/declarative-configuration/):
-the `otel-config.yml` file at the root of the demo repository, which is shared
-with the [Product Catalog service](../product-catalog/). Docker Compose mounts
-the file into the container and points the agent at it through
+the `otel-config.yml` file at the root of the demo repository. Docker Compose
+mounts the file into the container and points the agent at it through
 `OTEL_CONFIG_FILE`:
 
 ```yaml
