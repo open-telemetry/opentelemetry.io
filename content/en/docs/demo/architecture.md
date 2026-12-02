@@ -71,6 +71,7 @@ frontend -->|gRPC| checkout
 frontend -->|HTTP| shipping
 frontend -->|gRPC| product-catalog
 frontend --->|gRPC| recommendation
+frontend -.->|HTTP| agent
 
 frontend-proxy -->|gRPC| flagd
 frontend-proxy -->|HTTP| flagd-ui

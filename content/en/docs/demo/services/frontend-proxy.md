@@ -64,3 +64,9 @@ static_resources:
 
 Where `OTEL_COLLECTOR_HOST` and `OTEL_COLLECTOR_PORT` are passed via environment
 variables.
+
+## Storefront Assistant Route
+
+Requests to `/api/assistant` are routed to the `frontend` cluster with a 120s
+route timeout so buffered responses from the agent service do not hit Envoy's
+default 15s route timeout.
