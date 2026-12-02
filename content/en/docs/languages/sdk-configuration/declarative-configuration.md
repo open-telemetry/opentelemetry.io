@@ -135,7 +135,7 @@ A configuration example is available in [otel-sdk-config.yaml][]. For a complete
 list of configuration options, see the [Configuration Types Reference][].
 
 [otel-sdk-config.yaml]:
-  https://github.com/open-telemetry/opentelemetry-configuration/blob/main/examples/otel-sdk-config.yaml
+  https://github.com/open-telemetry/opentelemetry-configuration/blob/v1.2.0/examples/otel-sdk-config.yaml
 [Configuration Types Reference]: /docs/specs/otel-config/types/
 
 ## Endpoint per signal
