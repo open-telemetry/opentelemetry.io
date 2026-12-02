@@ -42,7 +42,7 @@ workloads are onboarded with a pod annotation.
 | Instrumented pods        | More than 20,000 production pods instrumented with OpenTelemetry                                                                 |
 | Scale                    | Billions of spans per day, even after tail sampling                                                                              |
 | Collector fleet          | A DaemonSet agent on every node of every cluster; ~20 load-balancing and ~30 gateway pods in a central cluster                   |
-| Observability backend(s) | A trace backend, a metrics backend, a log backend and Coremetry (in-house APM)                                                   |
+| Observability backend(s) | A trace backend, a metrics backend, a log backend and Coremetry (in-house OpenTelemetry-native APM)                              |
 
 ## Why OpenTelemetry
 
@@ -151,7 +151,8 @@ OpenTelemetry Collector Helm chart.
 
 ### Other components
 
-**Coremetry** is an APM tool the bank built in-house and released as open source
+**Coremetry** is an OpenTelemetry-native APM solution the bank developed
+in-house and released as open source
 ([github.com/cosretr/coremetry](https://github.com/cosretr/coremetry)). It is
 one of the observability backends behind the gateway tier: it receives traces
 over OTLP and reads metrics from the metrics backend.
