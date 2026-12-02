@@ -11,11 +11,10 @@ cascade:
   vers:
     instrumentation: 2.34.0
     otel: 1.68.0
-    contrib: 1.62.1
+    contrib: 1.63.0
     semconv: 1.45.0
 weight: 150
-default_lang_commit: edb0fd516545baeae64e4203c8164e62d2f2067a
-drifted_from_default: true
+default_lang_commit: 502a015a5c012b6abc6e042d6f3850f47776234d
 ---
 
 {{% docs/languages/index-intro java /%}}
