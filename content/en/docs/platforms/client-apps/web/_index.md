@@ -67,6 +67,20 @@ CORS. An HTTPS application also needs an HTTPS telemetry endpoint. See
 Any headers configured in browser code are visible to users, so do not include
 private credentials in the application bundle.
 
+### Collect Web Vitals
+
+To collect Core Web Vitals, import `WebVitalsInstrumentation` and add
+`new WebVitalsInstrumentation()` to the `instrumentations` array in the SDK
+initialization example.
+
+```javascript
+import { WebVitalsInstrumentation } from '@opentelemetry/browser-instrumentation/experimental/web-vitals';
+```
+
+The instrumentation emits `browser.web_vital` log records. Use
+`browser.web_vital.name` to group the records by metric and
+`browser.web_vital.value` for the measurement.
+
 ## Configuration
 
 `quickStartBrowserSdk` configures both logs and traces. Its options include:
