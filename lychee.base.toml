@@ -1,9 +1,9 @@
 # Lychee link-checker configuration (BASE FILE).
 #
-# `lychee.toml` is GENERATED from this file plus an `exclude_path` block
-# computed from page front matter, and drifted-page fragment excludes spliced
-# into `exclude`. Edit THIS base; do not edit the generated `lychee.toml`
-# (gitignored). Regenerate with: npm run generate:config:links
+# `lychee.toml` is GENERATED from this file: entries computed from page front
+# matter and drift status are spliced into `exclude_path`, and drifted-page
+# fragment excludes into `exclude`. Edit THIS base; do not edit the generated
+# `lychee.toml` (gitignored). Regenerate with: npm run generate:config:links
 #
 # cSpell:disable
 
@@ -19,7 +19,7 @@ index_files = ["index.html"]  # resolve Hugo pretty-URL dir links to index.html 
 
 # npmjs 429s at lychee's default pacing. Registry data links both host forms,
 # and lychee matches hostnames exactly. Dotted keys: a [hosts] table header
-# would capture the generated exclude_path appended to this file.
+# would capture the top-level keys below.
 hosts."npmjs.com" = { concurrency = 1, request_interval = "1s" }
 hosts."www.npmjs.com" = { concurrency = 1, request_interval = "1s" }
 
@@ -44,8 +44,6 @@ exclude = [
 
   # Temporary: javadoc.io /doc/ wrappers omit method anchors (#11037).
   '^https://javadoc\.io/doc/com\.azure/azure-cosmos/.+#executeBulkOperations',
-  # Temporary: gitpod.io redirects to an Ona login page (#11144).
-  '^https://gitpod\.io',
 
   # --- external host rules ---
   '^https://deploy-preview-\d+--opentelemetry\.netlify\.app/',
@@ -124,4 +122,17 @@ exclude = [
   # Fragment links into drifted or drift-pending localized pages: GENERATED,
   # one entry per page, in place of the marker line.
   # --- GENERATED: drifted-page fragment excludes ---
+]
+
+exclude_path = [
+  # Rule-writing notes: rules match an input file's absolute path, so anchor
+  # them on the `/public/` build directory; `(../)?` covers the locale segment.
+
+  # Frozen ecosystem lists:
+  # https://github.com/open-telemetry/opentelemetry.io/issues/11377
+  '/public/(../)?ecosystem/(adopters|distributions|integrations|registry|vendors)/',
+
+  # Pages excluded through their front matter (`link_check_exclude_path`) or
+  # their drift status: GENERATED, in place of the marker line.
+  # --- GENERATED: page excludes ---
 ]
