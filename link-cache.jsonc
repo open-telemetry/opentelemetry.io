@@ -14300,6 +14300,11 @@
     "when": "2026-11-29T21:41:03Z",
     "via": "double-check",
   },
+  "https://github.com/open-telemetry/opentelemetry-configuration/blob/v1.2.0/examples/otel-sdk-config.yaml": {
+    "result": 200,
+    "when": "2026-12-03T16:20:52Z",
+    "via": "lychee",
+  },
   "https://github.com/open-telemetry/opentelemetry-configuration/issues/100": {
     "result": 200,
     "when": "2026-11-29T21:37:33Z",
