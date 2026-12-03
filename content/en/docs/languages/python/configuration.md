@@ -6,8 +6,11 @@ cSpell:ignore: diceroller randint rolldice
 
 Since the `v1.43.0` release of `opentelemetry-sdk`, the SDK supports
 [declarative configuration](https://opentelemetry-python.readthedocs.io/en/latest/sdk/configuration.html#)
-as an experimental feature. This page provides an overview of harnessing it. For
-more context on the specification and motivation for using this, please refer
+as an experimental feature. Please note that though the
+[declarative configuration file specification is stable](/blog/2026/stable-declarative-config/),
+there could be breaking changes across minor releases. This page provides an
+overview of harnessing it. For more context on the specification and motivation
+for using this, please refer
 [to this page](/docs/languages/sdk-configuration/declarative-configuration.md).
 
 > [!NOTE]
@@ -80,6 +83,12 @@ configuration by adding the `opentelemetry-configuration` package with:
 ```shell
 pip install opentelemetry-configuration
 ```
+
+Instead of passing exporter configuration via a mix of command line options and
+environment variables, the declarative configuration allows us to set a single
+source of truth. The declarative configuration is language neutral (i.e. you can
+use this for an application written in any language) while being full featured
+and more expressive than using environment variables and command line options.
 
 Let us define a minimal configuration for the SDK as shown below in a file
 `otel-config.yaml`:
