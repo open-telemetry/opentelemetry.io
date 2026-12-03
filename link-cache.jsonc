@@ -20165,6 +20165,11 @@
     "when": "2026-11-27T17:20:26Z",
     "via": "lychee",
   },
+  "https://github.com/open-telemetry/opentelemetry.io/branches/all?query=semconv-genai-integration": {
+    "result": 200,
+    "when": "2026-11-21T01:29:05Z",
+    "via": "lychee",
+  },
   "https://github.com/open-telemetry/opentelemetry.io/branches/all?query=semconv-integration": {
     "result": 200,
     "when": "2026-11-27T17:20:15Z",
