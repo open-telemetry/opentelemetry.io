@@ -1998,6 +1998,12 @@ approvers:
       - semconv-db-approvers
     html_url: https://github.com/jcocchi
     avatar_url: https://avatars.githubusercontent.com/u/3280573?v=4
+  - name: jdvr
+    teams:
+      - kotlin-approvers
+      - kotlin-triagers
+    html_url: https://github.com/jdvr
+    avatar_url: https://avatars.githubusercontent.com/u/6184100?v=4
   - name: jeanbisutti
     teams:
       - docs-fr-approvers
@@ -2100,11 +2106,6 @@ approvers:
       - semconv-rpc-approvers
     html_url: https://github.com/matt-hensley
     avatar_url: https://avatars.githubusercontent.com/u/130569?v=4
-  - name: michel-laterman
-    teams:
-      - opamp-go-approvers
-    html_url: https://github.com/michel-laterman
-    avatar_url: https://avatars.githubusercontent.com/u/82832767?v=4
   - name: mjwolf
     teams:
       - semconv-security-approvers
@@ -2454,6 +2455,11 @@ triagers:
       - javascript-contrib-triagers
     html_url: https://github.com/aryamohanan
     avatar_url: https://avatars.githubusercontent.com/u/90748009?v=4
+  - name: bendu
+    teams:
+      - arrow-triagers
+    html_url: https://github.com/bendu
+    avatar_url: https://avatars.githubusercontent.com/u/5668844?v=4
   - name: blumamir
     teams:
       - javascript-contrib-triagers
@@ -2480,6 +2486,11 @@ triagers:
       - sig-contributor-experience-triagers
     html_url: https://github.com/dhruv-ahuja
     avatar_url: https://avatars.githubusercontent.com/u/83733638?v=4
+  - name: Dipanshusinghh
+    teams:
+      - arrow-triagers
+    html_url: https://github.com/Dipanshusinghh
+    avatar_url: https://avatars.githubusercontent.com/u/161134993?v=4
   - name: dyl10s
     teams:
       - collector-contrib-triagers
@@ -2520,11 +2531,6 @@ triagers:
       - collector-contrib-triagers
     html_url: https://github.com/jamesmoessis
     avatar_url: https://avatars.githubusercontent.com/u/33504860?v=4
-  - name: jdvr
-    teams:
-      - kotlin-triagers
-    html_url: https://github.com/jdvr
-    avatar_url: https://avatars.githubusercontent.com/u/6184100?v=4
   - name: jj22ee
     teams:
       - javascript-contrib-triagers
@@ -2550,6 +2556,11 @@ triagers:
       - collector-contrib-triagers
     html_url: https://github.com/krajorama
     avatar_url: https://avatars.githubusercontent.com/u/13435893?v=4
+  - name: maksmara
+    teams:
+      - arrow-triagers
+    html_url: https://github.com/maksmara
+    avatar_url: https://avatars.githubusercontent.com/u/2587936?v=4
   - name: marcschaeferger
     teams:
       - go-triagers
@@ -2601,11 +2612,11 @@ triagers:
       - profiling-triagers
     html_url: https://github.com/petethepig
     avatar_url: https://avatars.githubusercontent.com/u/662636?v=4
-  - name: pratik-mahalle
+  - name: pmariani
     teams:
-      - docs-triagers
-    html_url: https://github.com/pratik-mahalle
-    avatar_url: https://avatars.githubusercontent.com/u/124587957?v=4
+      - arrow-triagers
+    html_url: https://github.com/pmariani
+    avatar_url: https://avatars.githubusercontent.com/u/222020?v=4
   - name: punya
     teams:
       - javascript-contrib-triagers
@@ -2823,9 +2834,6 @@ members:
   - name: dineshg13
     html_url: https://github.com/dineshg13
     avatar_url: https://avatars.githubusercontent.com/u/2471669?v=4
-  - name: Dipanshusinghh
-    html_url: https://github.com/Dipanshusinghh
-    avatar_url: https://avatars.githubusercontent.com/u/161134993?v=4
   - name: discostu105
     html_url: https://github.com/discostu105
     avatar_url: https://avatars.githubusercontent.com/u/10918780?v=4
@@ -3063,9 +3071,6 @@ members:
   - name: mahendrabishnoi2
     html_url: https://github.com/mahendrabishnoi2
     avatar_url: https://avatars.githubusercontent.com/u/25322000?v=4
-  - name: maksmara
-    html_url: https://github.com/maksmara
-    avatar_url: https://avatars.githubusercontent.com/u/2587936?v=4
   - name: markwolff
     html_url: https://github.com/markwolff
     avatar_url: https://avatars.githubusercontent.com/u/5515583?v=4
