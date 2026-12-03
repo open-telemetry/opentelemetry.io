@@ -8,9 +8,10 @@ Since the `v1.43.0` release of `opentelemetry-sdk`, the SDK supports
 [declarative configuration](https://opentelemetry-python.readthedocs.io/en/latest/sdk/configuration.html#)
 as an experimental feature. Please note that though the
 [declarative configuration file specification is stable](/blog/2026/stable-declarative-config/),
-there could be breaking changes across minor releases. This page provides an
-overview of harnessing it. For more context on the specification and motivation
-for using this, please refer
+there could be breaking changes across minor releases within the
+`opentelemetry-configuration` package. This page provides an overview of
+harnessing it. For more context on the specification and motivation for using
+this, please refer
 [to this page](/docs/languages/sdk-configuration/declarative-configuration.md).
 
 > [!NOTE]
