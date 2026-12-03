@@ -5880,6 +5880,11 @@
     "when": "2026-11-28T05:38:27Z",
     "via": "lychee",
   },
+  "https://github.com/bendu": {
+    "result": 200,
+    "when": "2026-12-03T03:51:12Z",
+    "via": "lychee",
+  },
   "https://github.com/benjoseph-grafana": {
     "result": 200,
     "when": "2026-11-30T05:39:49Z",
@@ -21738,6 +21743,11 @@
   "https://github.com/plengauer/Thoth/blob/f1837aa22450dd691359f1dd05bcc6aec41162dd/README.md#automatic-instrumentation-of-shell-scrips": {
     "result": 200,
     "when": "2026-11-29T21:37:33Z",
+    "via": "lychee",
+  },
+  "https://github.com/pmariani": {
+    "result": 200,
+    "when": "2026-12-03T03:51:12Z",
     "via": "lychee",
   },
   "https://github.com/pmcollins": {
