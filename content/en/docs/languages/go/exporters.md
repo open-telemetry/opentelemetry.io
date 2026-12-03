@@ -25,10 +25,18 @@ runtime:
 | [`NewMetricReader`](https://pkg.go.dev/go.opentelemetry.io/contrib/exporters/autoexport#NewMetricReader) | `OTEL_METRICS_EXPORTER` | Creates a metric reader  |
 | [`NewLogExporter`](https://pkg.go.dev/go.opentelemetry.io/contrib/exporters/autoexport#NewLogExporter)   | `OTEL_LOGS_EXPORTER`    | Creates a log exporter   |
 
-Supported values for the selector variables are `otlp` (default) and `none`. For
-`OTEL_METRICS_EXPORTER`, `prometheus` is also supported. Once an exporter is
-selected, its configuration (endpoint, headers, timeout, protocol, etc.) is read
-from the standard
+Supported values for the selector variables are `otlp` (default), `console`, and
+`none`. For `OTEL_METRICS_EXPORTER`, `prometheus` is also supported. Other
+values listed in the
+[SDK configuration](/docs/languages/sdk-configuration/general/#otel_traces_exporter),
+such as `zipkin`, aren't handled by `autoexport` by default, but you can add
+them using the `RegisterSpanExporter`, `RegisterMetricReader`, and
+`RegisterLogExporter` functions. For the authoritative list of supported values,
+see the
+[`autoexport` package documentation](https://pkg.go.dev/go.opentelemetry.io/contrib/exporters/autoexport).
+
+Once an exporter is selected, its configuration (endpoint, headers, timeout,
+protocol, etc.) is read from the standard
 [OTLP exporter environment variables](/docs/languages/sdk-configuration/otlp-exporter/)
 by the underlying OTLP exporter package.
 
