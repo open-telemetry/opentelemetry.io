@@ -35772,6 +35772,11 @@
     "when": "2026-10-20T05:44:58Z",
     "via": "lychee",
   },
+  "https://www.youtube.com/embed/yyJmBj8k7mk?autoplay=0&controls=1&end=0&loop=0&mute=0&start=0": {
+    "result": 200,
+    "when": "2026-12-03T05:15:40Z",
+    "via": "lychee",
+  },
   "https://www.youtube.com/live/vB9_SiTV5CI?si=F3jRi2w83Gp1lp_F": {
     "result": 200,
     "when": "2026-10-27T05:47:21Z",

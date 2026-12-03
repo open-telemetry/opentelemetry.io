@@ -2,7 +2,7 @@
 title:
   OpenTelemetry-powered distributed tracing and Kubernetes events in OpenChoreo
 linkTitle: OpenChoreo tracing and K8s events
-date: 2026-11-11
+date: 2026-12-03
 author: >-
   [Nilushan Costa](https://github.com/nilushancosta) (WSO2), [Akila
   Induranga](https://github.com/akila-i) (WSO2)
@@ -10,7 +10,7 @@ canonical_url: https://www.cncf.io/blog/2026/10/27/opentelemetry-powered-distrib
 issue: https://github.com/open-telemetry/opentelemetry.io/issues/12137
 sig: End-User SIG
 # prettier-ignore
-cSpell:ignore: Akila awsxray azuremonitor googlecloud Induranga k8sattributes k8seventenrich Nilushan openchoreo sattributes seventenrich
+cSpell:ignore: Akila awsxray azuremonitor googlecloud Induranga k8sattributes k8seventenrich Nilushan openchoreo sattributes seventenrich youtube
 ---
 
 Getting code from a developer's editor into production means building it,
@@ -49,11 +49,23 @@ plane gives both people and AI agents a way in, through a
 [Backstage](https://backstage.io)-based portal, a CLI, IDE integrations, and MCP
 servers.
 
-![Figure 1: OpenChoreo's planes. Workloads in each data plane send runtime telemetry to the observability plane, where the OpenTelemetry Collector sits alongside the logging and metrics modules.](openchoreo-planes.png)
+```mermaid
+flowchart LR
+    exp["Experience plane<br/>Portal, CLI,<br/>AI agents"] <--> cp["Control plane"]
+    cp --> dp["Data planes<br/>Workloads"]
+    cp --> wp["Workflow planes<br/>Build and test<br/>workflows"]
+    dp -->|"runtime<br/>telemetry"| modules
+    wp -->|"workflow<br/>telemetry"| modules
+    observer -->|"query<br/>telemetry"| exp
 
-_Figure 1: OpenChoreo's planes. Workloads in each data plane send runtime
-telemetry to the observability plane, where the OpenTelemetry Collector sits
-alongside the logging and metrics modules._
+    subgraph op["Observability plane"]
+        modules["Logs, metrics, traces<br/>modules"] --> observer["Observer"]
+    end
+```
+
+_Figure 1: OpenChoreo's planes. Data and workflow planes send telemetry to the
+observability plane's modules, and the Observer serves it to the experience
+plane._
 
 ## Observability as a core pillar
 
@@ -73,7 +85,27 @@ implements the relevant adapter, so moving traces from
 [Jaeger](https://www.jaegertracing.io/) or [OpenSearch](https://opensearch.org/)
 to AWS X-Ray means installing a different Helm chart, not changing the platform.
 
-![Figure 2: The Observer's hexagonal architecture. Consumers query the ports on the left; pluggable adapters on the right talk to the chosen backends.](observer-hexagonal-architecture.png)
+```mermaid
+flowchart TB
+    portal["Portal"] --> inbound
+    cli["CLI"] --> inbound
+    agents["AI agents"] --> inbound
+
+    subgraph observer["Observer"]
+        inbound["Logs, metrics, and tracing APIs<br/>(inbound ports)"]
+        core{{"Observer core"}}
+        outbound["Adapter APIs<br/>(outbound ports)"]
+        inbound --> core --> outbound
+    end
+
+    outbound --> logs["Logs module<br/>OpenSearch,<br/>OpenObserve, ..."]
+    outbound --> metrics["Metrics module<br/>Prometheus,<br/>CloudWatch, ..."]
+    outbound --> traces["Tracing module<br/>OpenSearch,<br/>AWS X-Ray, ..."]
+```
+
+_Figure 2: The Observer's hexagonal architecture. Consumers query the inbound
+ports at the top; pluggable adapter modules at the bottom talk to the chosen
+backends._
 
 This design also means OpenChoreo doesn't prescribe how telemetry is collected.
 Each module can make that choice independently, while the Observer's adapters
@@ -185,7 +217,24 @@ to close that gap:
   Logs, and debug exporters, which covers backends such as OpenSearch and
   OpenObserve.
 
-![Figure 4: The events pipeline. The k8seventenrich processor enriches each event from an in-memory informer cache before it is batched and exported.](events-pipeline.png)
+```mermaid
+flowchart TB
+    k8s["Kubernetes API server"] -->|"events"| collector
+
+    subgraph collector["Events Collector (a single-replica OpenTelemetry Collector)"]
+        direction LR
+        receiver["k8s_events<br/>receiver"]
+        enrich["k8seventenrich<br/>processor"]
+        cache[("Informer<br/>cache")]
+        batch["batch<br/>processor"]
+        exporter["Exporter"]
+        receiver -->|"log<br/>records"| enrich
+        cache -.->|"labels,<br/>owners"| enrich
+        enrich --> batch --> exporter
+    end
+
+    collector --> backend["Log backend: OpenSearch, OpenObserve, CloudWatch Logs, ..."]
+```
 
 _Figure 4: The events pipeline. The `k8seventenrich` processor enriches each
 event from an in-memory informer cache before it is batched and exported._
@@ -254,5 +303,9 @@ To learn more or get involved, visit [openchoreo.dev](https://openchoreo.dev/),
 join the community on [Slack](https://openchoreo.dev/slack), or explore the
 project on [GitHub](https://github.com/openchoreo/openchoreo).
 
-Watch the [OTel in Practice](https://www.youtube.com/live/yyJmBj8k7mk) session
-to see OpenTelemetry with OpenChoreo in action.
+Watch the OTel in Practice session to see OpenTelemetry with OpenChoreo in
+action:
+
+<div class="td-max-width-on-larger-screens">
+{{< youtube yyJmBj8k7mk >}}
+</div>
