@@ -3660,6 +3660,11 @@
     "when": "2026-11-30T05:39:23Z",
     "via": "lychee",
   },
+  "https://en.wikipedia.org/wiki/Hexagonal_architecture": {
+    "result": 200,
+    "when": "2026-12-03T05:24:56Z",
+    "via": "lychee",
+  },
   "https://en.wikipedia.org/wiki/Hypertext_Transfer_Protocol": {
     "result": 200,
     "when": "2026-11-29T21:37:28Z",
@@ -4278,6 +4283,11 @@
   "https://flipt.io/": {
     "result": 200,
     "when": "2026-11-28T05:38:13Z",
+    "via": "lychee",
+  },
+  "https://fluentbit.io/": {
+    "result": 200,
+    "when": "2026-12-03T05:24:57Z",
     "via": "lychee",
   },
   "https://flutter.dev/": {
@@ -5474,6 +5484,11 @@
     "result": 206,
     "when": "2026-11-30T05:42:50Z",
     "via": "double-check",
+  },
+  "https://github.com/akila-i": {
+    "result": 200,
+    "when": "2026-12-03T05:24:57Z",
+    "via": "lychee",
   },
   "https://github.com/alanwest": {
     "result": 200,
@@ -8885,6 +8900,11 @@
     "when": "2026-11-29T15:00:50Z",
     "via": "lychee",
   },
+  "https://github.com/nilushancosta": {
+    "result": 200,
+    "when": "2026-12-03T05:24:56Z",
+    "via": "lychee",
+  },
   "https://github.com/nityanandagohain": {
     "result": 200,
     "when": "2026-11-29T21:37:14Z",
@@ -10313,6 +10333,21 @@
   "https://github.com/open-telemetry/opentelemetry-collector-contrib/tree/b21bf1a21be57988b655aa03ff664dbb250d6a99/pkg/ottl": {
     "result": 200,
     "when": "2026-11-27T17:21:10Z",
+    "via": "lychee",
+  },
+  "https://github.com/open-telemetry/opentelemetry-collector-contrib/tree/c64840337cf400792cb684037ed998428b268197/processor/k8sattributesprocessor": {
+    "result": 200,
+    "when": "2026-12-03T05:24:57Z",
+    "via": "lychee",
+  },
+  "https://github.com/open-telemetry/opentelemetry-collector-contrib/tree/c64840337cf400792cb684037ed998428b268197/processor/tailsamplingprocessor": {
+    "result": 200,
+    "when": "2026-12-03T05:24:57Z",
+    "via": "lychee",
+  },
+  "https://github.com/open-telemetry/opentelemetry-collector-contrib/tree/c64840337cf400792cb684037ed998428b268197/receiver/k8seventsreceiver": {
+    "result": 200,
+    "when": "2026-12-03T05:24:57Z",
     "via": "lychee",
   },
   "https://github.com/open-telemetry/opentelemetry-collector-contrib/tree/cb1f1bb54ee849b4c569eb8f6a950c0f9c7c6d43/receiver/pprofreceiver?from_branch=main": {
@@ -21350,6 +21385,26 @@
     "when": "2026-12-01T05:45:05Z",
     "via": "lychee",
   },
+  "https://github.com/openchoreo/community-modules": {
+    "result": 200,
+    "when": "2026-12-03T05:24:57Z",
+    "via": "lychee",
+  },
+  "https://github.com/openchoreo/community-modules/tree/35fac05461e3287ed0ddecc8911d292135a4dd35/observability-events-otel-collector": {
+    "result": 200,
+    "when": "2026-12-03T05:24:57Z",
+    "via": "lychee",
+  },
+  "https://github.com/openchoreo/openchoreo": {
+    "result": 200,
+    "when": "2026-12-03T05:24:57Z",
+    "via": "lychee",
+  },
+  "https://github.com/openchoreo/openchoreo/tree/4bd2b139ff9cf23d3b7e33a3d37ad7718b7c437e/samples/gcp-microservices-demo": {
+    "result": 200,
+    "when": "2026-12-03T05:24:57Z",
+    "via": "lychee",
+  },
   "https://github.com/openclarity/apiclarity/tree/master/plugins/otel-collector": {
     "result": 200,
     "when": "2026-11-28T05:38:17Z",
@@ -26013,6 +26068,31 @@
     "when": "2026-11-29T15:00:34Z",
     "via": "lychee",
   },
+  "https://openchoreo.dev/": {
+    "result": 200,
+    "when": "2026-12-03T05:24:57Z",
+    "via": "lychee",
+  },
+  "https://openchoreo.dev/docs/platform-engineer-guide/modules/overview/": {
+    "result": 200,
+    "when": "2026-12-03T05:24:57Z",
+    "via": "lychee",
+  },
+  "https://openchoreo.dev/docs/reference/mcp-servers/#observability-plane-mcp-server": {
+    "result": 200,
+    "when": "2026-12-03T05:24:57Z",
+    "via": "lychee",
+  },
+  "https://openchoreo.dev/ecosystem/": {
+    "result": 200,
+    "when": "2026-12-03T05:24:57Z",
+    "via": "lychee",
+  },
+  "https://openchoreo.dev/slack": {
+    "result": 200,
+    "when": "2026-12-03T05:24:57Z",
+    "via": "lychee",
+  },
   "https://openfeature.dev/": {
     "result": 200,
     "when": "2026-11-29T15:35:49Z",
@@ -30415,6 +30495,11 @@
     "when": "2026-12-02T05:44:33Z",
     "via": "lychee",
   },
+  "https://www.cncf.io/blog/2026/10/27/opentelemetry-powered-distributed-tracing-and-kubernetes-events-in-openchoreo/": {
+    "result": 200,
+    "when": "2026-12-03T05:24:56Z",
+    "via": "lychee",
+  },
   "https://www.cncf.io/case-studies/defacto/": {
     "result": 200,
     "when": "2026-11-28T05:38:12Z",
@@ -30443,6 +30528,11 @@
   "https://www.cncf.io/projects/opentelemetry": {
     "result": 200,
     "when": "2026-12-02T05:44:33Z",
+    "via": "lychee",
+  },
+  "https://www.cncf.io/sandbox-projects/": {
+    "result": 200,
+    "when": "2026-12-03T05:24:56Z",
     "via": "lychee",
   },
   "https://www.cncf.io/training/certification/": {
@@ -32592,6 +32682,11 @@
   "https://www.youtube.com/embed/iEEIabOha8U?autoplay=0&controls=1&end=0&loop=0&mute=0&start=0": {
     "result": 200,
     "when": "2026-11-29T15:00:38Z",
+    "via": "lychee",
+  },
+  "https://www.youtube.com/embed/yyJmBj8k7mk?autoplay=0&controls=1&end=0&loop=0&mute=0&start=0": {
+    "result": 200,
+    "when": "2026-12-03T05:24:56Z",
     "via": "lychee",
   },
   "https://www.youtube.com/live/vB9_SiTV5CI?si=F3jRi2w83Gp1lp_F": {
