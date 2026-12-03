@@ -28,8 +28,9 @@ aliases: [log_service_features, logging-features, ../logging-features]
 | Recommendation  | Python     | ✅        |
 | Shipping        | Rust       | ✅        |
 
-Frontend log coverage applies to the server (`frontend`). The browser
-instrumentation (`frontend-web`) does not export OTLP logs.
+Frontend log coverage applies to both the server (`frontend`) and the browser
+(`frontend-web`). The browser instrumentation exports its events, such as
+clicks, web vitals, and errors, as OTLP logs.
 
 Emoji Legend:
 
