@@ -18,11 +18,14 @@ in other languages such as .NET Core and Python, and applications bought from
 third-party vendors whose code the bank cannot change or rebuild.
 
 Today **more than 20,000 production pods** running these services are
-instrumented with OpenTelemetry.
+instrumented with OpenTelemetry. Akbank is also listed among the
+[OpenTelemetry adopters](/ecosystem/adopters/).
 
 Banking regulation shapes every observability decision: telemetry contains
-customer and transaction context, so every component, from collection to storage
-and analysis, runs inside the bank's own network.
+customer and transaction context, so the platform runs on-premises in a
+**disconnected environment**. The clusters have no internet access, and every
+component, from collection to storage and analysis, runs inside the bank's own
+network.
 
 ## Organizational structure
 
@@ -36,7 +39,7 @@ workloads are onboarded with a pod annotation.
 
 | Dimension                | Details                                                                                                                          |
 | ------------------------ | -------------------------------------------------------------------------------------------------------------------------------- |
-| Infrastructure           | On-premises Red Hat OpenShift and Kubernetes, tens of clusters across multiple regions                                           |
+| Infrastructure           | On-premises and disconnected (no internet access): Red Hat OpenShift and Kubernetes, tens of clusters across multiple regions    |
 | Languages instrumented   | Java BFF services (JBoss EAP / WildFly, Spring), other languages (.NET Core, Python and others), third-party vendor applications |
 | Number of services       | More than 1,000 distinct services: Java BFF services, other languages (.NET Core, Python and others) and vendor products         |
 | Instrumented pods        | More than 20,000 production pods instrumented with OpenTelemetry                                                                 |
@@ -62,7 +65,7 @@ The SRE team wanted three things:
 - Trace context everywhere, including in places a bank cannot change quickly:
   legacy application servers, vendor applications and Oracle application error
   tables.
-- Components that can all run on-premises.
+- Components that can all run on-premises, without internet access.
 
 OpenTelemetry gave the first two through zero-code instrumentation and OTLP, and
 the third because every component runs inside the bank's own clusters. Because
