@@ -1539,6 +1539,13 @@ maintainers:
       - operator-triagers
     html_url: https://github.com/swiatekm
     avatar_url: https://avatars.githubusercontent.com/u/93588780?v=4
+  - name: thompson-tomo
+    teams:
+      - lambda-extension-approvers
+      - lambda-extension-maintainers
+      - ruby-contrib-approvers
+    html_url: https://github.com/thompson-tomo
+    avatar_url: https://avatars.githubusercontent.com/u/19771933?v=4
   - name: ThomsonTan
     teams:
       - cpp-approvers
@@ -2362,12 +2369,6 @@ approvers:
       - specs-triagers
     html_url: https://github.com/tedsuo
     avatar_url: https://avatars.githubusercontent.com/u/24074?v=4
-  - name: thompson-tomo
-    teams:
-      - lambda-extension-approvers
-      - ruby-contrib-approvers
-    html_url: https://github.com/thompson-tomo
-    avatar_url: https://avatars.githubusercontent.com/u/19771933?v=4
   - name: trisch-me
     teams:
       - semconv-security-approvers
@@ -3239,6 +3240,9 @@ members:
   - name: samimusallam
     html_url: https://github.com/samimusallam
     avatar_url: https://avatars.githubusercontent.com/u/1358230?v=4
+  - name: SAMurai-16
+    html_url: https://github.com/SAMurai-16
+    avatar_url: https://avatars.githubusercontent.com/u/162186916?v=4
   - name: sandy2008
     html_url: https://github.com/sandy2008
     avatar_url: https://avatars.githubusercontent.com/u/18073670?v=4
