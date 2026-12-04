@@ -17875,6 +17875,51 @@
     "when": "2026-11-29T15:36:27Z",
     "via": "lychee",
   },
+  "https://github.com/open-telemetry/opentelemetry-proto/tree/v1.12.0/README.md#maturity-level": {
+    "result": 200,
+    "when": "2026-12-04T23:22:07Z",
+    "via": "lychee",
+  },
+  "https://github.com/open-telemetry/opentelemetry-proto/tree/v1.12.0/examples/README.md": {
+    "result": 200,
+    "when": "2026-12-04T23:22:07Z",
+    "via": "lychee",
+  },
+  "https://github.com/open-telemetry/opentelemetry-proto/tree/v1.12.0/opentelemetry/proto": {
+    "result": 200,
+    "when": "2026-12-04T23:22:06Z",
+    "via": "lychee",
+  },
+  "https://github.com/open-telemetry/opentelemetry-proto/tree/v1.12.0/opentelemetry/proto/collector": {
+    "result": 200,
+    "when": "2026-12-04T23:22:06Z",
+    "via": "lychee",
+  },
+  "https://github.com/open-telemetry/opentelemetry-proto/tree/v1.12.0/opentelemetry/proto/collector/logs/v1/logs_service.proto": {
+    "result": 200,
+    "when": "2026-12-04T23:22:07Z",
+    "via": "lychee",
+  },
+  "https://github.com/open-telemetry/opentelemetry-proto/tree/v1.12.0/opentelemetry/proto/collector/metrics/v1/metrics_service.proto": {
+    "result": 200,
+    "when": "2026-12-04T23:22:07Z",
+    "via": "lychee",
+  },
+  "https://github.com/open-telemetry/opentelemetry-proto/tree/v1.12.0/opentelemetry/proto/collector/profiles/v1development/profiles_service.proto": {
+    "result": 200,
+    "when": "2026-12-04T23:22:07Z",
+    "via": "lychee",
+  },
+  "https://github.com/open-telemetry/opentelemetry-proto/tree/v1.12.0/opentelemetry/proto/collector/trace/v1/trace_service.proto": {
+    "result": 200,
+    "when": "2026-12-04T23:22:07Z",
+    "via": "lychee",
+  },
+  "https://github.com/open-telemetry/opentelemetry-proto/tree/v1.12.0/opentelemetry/proto/profiles/v1development/profiles.proto": {
+    "result": 200,
+    "when": "2026-12-04T23:22:07Z",
+    "via": "lychee",
+  },
   "https://github.com/open-telemetry/opentelemetry-python": {
     "result": 200,
     "when": "2026-12-03T05:45:46Z",
@@ -21313,6 +21358,11 @@
   "https://github.com/open-telemetry/sig-profiling": {
     "result": 200,
     "when": "2026-11-29T21:37:34Z",
+    "via": "lychee",
+  },
+  "https://github.com/open-telemetry/sig-profiling/blob/2b1781f8d2d67427b6accbe108946a2786097ad4/docs/versioning-otlp-profiles.md": {
+    "result": 200,
+    "when": "2026-12-04T23:22:07Z",
     "via": "lychee",
   },
   "https://github.com/open-telemetry/sig-profiling/blob/ec8a031b86205e905a1211e162f6f7691a6ff5d2/otlp-bench/reports/2025-11-27-gh733-resource-attr-dict/README.md?from_branch=main": {
