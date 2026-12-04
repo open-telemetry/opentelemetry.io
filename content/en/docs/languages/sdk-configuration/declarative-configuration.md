@@ -23,18 +23,9 @@ This approach is useful when:
 
 ## Supported languages
 
-The following OpenTelemetry SDKs support declarative configuration:
-
-- C++
-- Go
-- [Java](/docs/zero-code/java/agent/declarative-configuration/)
-- JavaScript
-- Kotlin
-- [PHP](/docs/languages/php/sdk/#declarative-configuration)
-
-The
-[compliance matrix](https://github.com/open-telemetry/opentelemetry-specification/blob/main/spec-compliance-matrix.md#declarative-configuration)
-tracks current SDK support.
+Support for declarative configuration varies by language. For the current status
+of each OpenTelemetry language implementation, see the
+[compliance matrix](https://github.com/open-telemetry/opentelemetry-specification/blob/main/spec-compliance-matrix.md#declarative-configuration).
 
 ## Getting started
 
