@@ -44,14 +44,44 @@ Calling this a capacity incident doesn't tell you the cause, and calling it an
 attack doesn't tell you the intent. Start by recording what changed and where,
 then check each explanation against more data.
 
-| Shared observation                                         | Reliability investigation                     | Security investigation                          |
-| ---------------------------------------------------------- | --------------------------------------------- | ----------------------------------------------- |
-| More requests reach an expensive operation                 | Demand growth or retry behavior               | Abuse of a costly operation                     |
-| Authorization denials increase                             | Broken client configuration or policy rollout | Attempts to use unavailable privileges          |
-| Workers contact a new dependency                           | Release or routing change                     | Unexpected destination or unauthorized behavior |
-| Fewer jobs complete than are accepted in the same interval | Backlog, failure, or lost work                | Disruption or interference with processing      |
+Each shared observation can lead to both reliability and security
+investigations. The branches below are possible explanations to check, not
+conclusions:
 
-Each row is a lead to follow. None of them proves an attack on its own.
+```mermaid
+flowchart LR
+    subgraph observations[Shared observations]
+        requests[More requests reach an expensive operation]
+        denials[Authorization denials increase]
+        dependency[Workers contact a new dependency]
+        jobs[Fewer jobs complete than are accepted in the same interval]
+    end
+
+    subgraph reliability[Reliability investigation]
+        demand[Demand growth or retry behavior]
+        configuration[Broken client configuration or policy rollout]
+        release[Release or routing change]
+        backlog[Backlog, failure, or lost work]
+    end
+
+    subgraph security[Security investigation]
+        abuse[Abuse of a costly operation]
+        privileges[Attempts to use unavailable privileges]
+        destination[Unexpected destination or unauthorized behavior]
+        disruption[Disruption or interference with processing]
+    end
+
+    requests --> demand
+    requests --> abuse
+    denials --> configuration
+    denials --> privileges
+    dependency --> release
+    dependency --> destination
+    jobs --> backlog
+    jobs --> disruption
+```
+
+None of these observations proves an attack on its own.
 
 ## Use metrics to establish the shape of the change
 
@@ -121,7 +151,10 @@ integration that supports it, the record can include the trace ID and span ID.
 When the corresponding trace is retained and accessible, an investigator can
 follow those IDs from the decision to the related processing path. Correlation
 depends on your SDK, logging bridge, and backend, so confirm that it actually
-works in yours.
+works in yours. Start with the
+[OpenTelemetry logs overview](/docs/concepts/signals/logs/#opentelemetry-logs-for-applications)
+and follow the instrumentation or getting started guide for your language under
+[Language APIs & SDKs](/docs/languages/) to set up your logging integration.
 
 Record the decision as the responsible service made it. An incoming header that
 says a request is trusted doesn't make it trusted. A trace ID helps you
