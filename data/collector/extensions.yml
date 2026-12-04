@@ -34,6 +34,14 @@
   stability:
     extension: alpha
   subtype: encoding
+- name: awsiamdbauthextension
+  display_name: awsiamdbauthextension
+  repo: contrib
+  distributions:
+    - contrib
+  stability:
+    extension: alpha
+  subtype: dbauth
 - name: awslogsencodingextension
   display_name: AWS Logs Encoding Extension
   repo: contrib
@@ -285,6 +293,14 @@
   stability:
     extension: beta
   subtype: encoding
+- name: pebbletailstorageextension
+  display_name: Pebble Tail Storage Extension
+  repo: contrib
+  distributions:
+    - contrib
+  stability:
+    extension: alpha
+  subtype: tailstorage
 - name: pprofextension
   display_name: Performance Profiler Extension
   repo: contrib
