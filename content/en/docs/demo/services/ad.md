@@ -74,8 +74,8 @@ Adding attributes to a span is accomplished using `setAttribute` on the span
 object. In the `getAds` function multiple attributes are added to the span.
 
 ```java
-span.setAttribute("app.ads.contextKeys", req.getContextKeysList().toString());
-span.setAttribute("app.ads.contextKeys.count", req.getContextKeysCount());
+span.setAttribute("demo.ad.context_keys", req.getContextKeysList().toString());
+span.setAttribute("demo.ad.context_keys.count", req.getContextKeysCount());
 ```
 
 ### Add span events
@@ -117,7 +117,7 @@ try (Scope ignored = span.makeCurrent()) {
   for (int i = 0; i < MAX_ADS_TO_SERVE; i++) {
     ads.add(Iterables.get(allAds, random.nextInt(allAds.size())));
   }
-  span.setAttribute("app.ads.count", ads.size());
+  span.setAttribute("demo.ad.count", ads.size());
 
 } finally {
   span.end();
@@ -135,7 +135,7 @@ metric instrument, e.g.:
 
 ```java
 meter
-  .counterBuilder("app.ads.ad_requests")
+  .counterBuilder("demo.ad.requests")
   .setDescription("Counts ad requests by request and response type")
   .build();
 ```
@@ -211,7 +211,7 @@ characters transformed to `_`.
 
 The following custom metrics are currently available:
 
-- `app.ads.ad_requests` (OpenTelemetry SDK): A counter of ad requests with
+- `demo.ad.requests` (OpenTelemetry SDK): A counter of ad requests with
   dimensions describing whether the request was targeted with context keys or
   not, and whether the response was targeted or random ads.
 - `demo_ad_served_total` (Prometheus client library, scraped by the Collector):
