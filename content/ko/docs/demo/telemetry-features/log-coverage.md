@@ -3,6 +3,7 @@ title: 서비스별 로그 지원 현황
 linkTitle: 로그 지원 현황
 aliases: [log_service_features, logging-features, ../logging-features]
 default_lang_commit: 700ebb103b47ed58fc6497dc6dcc5c7c64614469
+drifted_from_default: true
 ---
 
 | 서비스             | 언어       | OTLP 로그 |

@@ -1,6 +1,7 @@
 ---
 title: フロントエンド
 default_lang_commit: 908ed9e2733fb2f91c43e9822f4eb4d68cebf65c
+drifted_from_default: true
 cSpell:ignore: typeof
 ---
 

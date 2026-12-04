@@ -3,6 +3,7 @@ title: 상품 카탈로그 서비스
 linkTitle: 상품 카탈로그
 aliases: [productcatalogservice]
 default_lang_commit: 6588437286e916c2eb44a721161ce46c21f1706b
+drifted_from_default: true
 # prettier-ignore
 cSpell:ignore: fatalf otelcodes otelgrpc otlpmetricgrpc otlptracegrpc sdkmetric sdktrace sprintf
 ---
