@@ -16,7 +16,7 @@ default_lang_commit: 9cbfc975ad96803e66c7e29553441819c255cd38
 - ASP.NET Core
 - ASP.NET Framework
 - HTTP クライアント（`System.Net.Http.HttpClient` および `System.Net.HttpWebRequest`）
-- [`System.Diagnostics.Metrics`](https://docs.microsoft.com/dotnet/core/diagnostics/metrics-instrumentation) を使って作成されたメジャメント
+- [`System.Diagnostics.Metrics`](https://docs.microsoft.com/dotnet/core/diagnostics/metrics-instrumentation) を使って作成された測定値
 
 今後数か月のうちに、以下のサポートを予定しています。
 
