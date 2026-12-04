@@ -25,7 +25,7 @@ aliases: [log_service_features, logging-features, ../logging-features]
 | Payment         | JavaScript | ✅        |
 | Product Catalog | Go         | ✅        |
 | Quote           | PHP        | ✅        |
-| Recommendation  | Python     | ✅        |
+| Recommendation  | Java       | ✅        |
 | Shipping        | Rust       | ✅        |
 
 Frontend log coverage applies to both the server (`frontend`) and the browser

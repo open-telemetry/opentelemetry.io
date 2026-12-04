@@ -32,7 +32,7 @@ mcp(MCP):::python
 payment(Payment):::javascript
 product-catalog(Product Catalog):::golang
 quote(Quote):::php
-recommendation(Recommendation):::python
+recommendation(Recommendation):::java
 shipping(Shipping):::rust
 queue[(queue<br/>Kafka)]:::java
 react-native-app(React Native App):::typescript
