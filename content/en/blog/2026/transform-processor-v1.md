@@ -3,8 +3,7 @@ title: Transform processor reaches v1
 linkTitle: Transform Processor v1
 date: 2026-12-01 # TODO: update to the publish date
 author: '[Tyler Helmuth](https://github.com/TylerHelmuth) (Grafana Labs)'
-draft: true # TODO: remove once the post is ready to publish
-issue: TODO # TODO: open a blog post issue on opentelemetry.io and add its number
+issue: https://github.com/open-telemetry/opentelemetry.io/issues/12935
 sig: Collector SIG
 cSpell:ignore: Braydon Helmuth Kains LEEF nrdot spanlink xtransformprocessor
 ---
