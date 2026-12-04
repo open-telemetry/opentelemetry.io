@@ -5180,6 +5180,11 @@
     "when": "2026-11-29T15:00:48Z",
     "via": "lychee",
   },
+  "https://github.com/SAMurai-16": {
+    "result": 200,
+    "when": "2026-12-04T03:43:17Z",
+    "via": "lychee",
+  },
   "https://github.com/SAP/opentelemetry-exporter-for-sap-cloud-logging-for-nodejs": {
     "result": 200,
     "when": "2026-11-30T05:39:35Z",
