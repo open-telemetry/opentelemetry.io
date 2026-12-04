@@ -37,10 +37,11 @@ ad:
     - ./otel-config.yml:/otel-config.yml
 ```
 
-The file references environment variables such as `OTEL_EXPORTER_OTLP_ENDPOINT`,
-`OTEL_SERVICE_NAME`, and `OTEL_RESOURCE_ATTRIBUTES`, so those still need to be
-set. Its `instrumentation/development.java` section holds settings specific to
-the Java agent:
+The file references environment variables such as `OTEL_EXPORTER_OTLP_ENDPOINT`
+and `OTEL_RESOURCE_ATTRIBUTES`, and its `service` resource detector reads
+`OTEL_SERVICE_NAME`, so those still need to be set. Its
+`instrumentation/development.java` section holds settings specific to the Java
+agent:
 
 ```yaml
 instrumentation/development:
@@ -243,7 +244,13 @@ the Log4j context before logging:
 try (CloseableThreadContext.Instance ignored =
     CloseableThreadContext.put("demo.ad.request_type", adRequestType.name())
         .put("demo.ad.response_type", adResponseType.name())) {
-  logger.info("Served {} ads for context keys {} in {} ms", allAds.size(), req.getContextKeysList(), durationMs);
+  if (adResponseType == AdResponseType.TARGETED) {
+    logger.info("Served {} ads for context keys {} in {} ms", allAds.size(), req.getContextKeysList(), durationMs);
+  } else if (adRequestType == AdRequestType.TARGETED) {
+    logger.info("Served {} random ads for unmatched context keys {} in {} ms", allAds.size(), req.getContextKeysList(), durationMs);
+  } else {
+    logger.info("Served {} random ads in {} ms", allAds.size(), durationMs);
+  }
 }
 ```
 
