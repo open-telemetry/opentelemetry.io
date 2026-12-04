@@ -277,16 +277,15 @@ meaningful, singular point in time.
 
 #### When to use span events versus span attributes
 
-Since span events also contain attributes, the question of when to use events
-instead of attributes might not always have an obvious answer. To inform your
-decision, consider whether a specific timestamp is meaningful.
+Span events can have their own attributes. To choose between a span event and a
+span attribute, consider what you want to record:
 
-For example, when you're tracking an operation with a span and the operation
-completes, you might want to add data from the operation to your telemetry.
+- Use a span event when the time of an occurrence matters. For example, add an
+  event when a page becomes interactive.
+- Use a span attribute to describe the operation. For example, set an attribute
+  to the number of rows a query returned.
 
-- If the timestamp in which the operation completes is meaningful or relevant,
-  attach the data to a span event.
-- If the timestamp isn't meaningful, attach the data as span attributes.
+Set span attributes and add span events before ending the span.
 
 ### Span Links
 
