@@ -10341,8 +10341,8 @@
     "via": "lychee",
   },
   "https://github.com/open-telemetry/opentelemetry-collector-contrib/blob/67129c049a4dd07ad76349a669b5a85783ad3b2e/CHANGELOG.md": {
-    "result": "error",
-    "when": "2026-12-01T18:44:31Z",
+    "result": 200,
+    "when": "2026-12-04T18:12:11Z",
     "via": "lychee",
   },
   "https://github.com/open-telemetry/opentelemetry-collector-contrib/blob/67129c049a4dd07ad76349a669b5a85783ad3b2e/processor/transformprocessor/README.md#advanced-config": {
@@ -10470,9 +10470,24 @@
     "when": "2026-11-29T15:00:32Z",
     "via": "lychee",
   },
+  "https://github.com/open-telemetry/opentelemetry-collector-contrib/blob/main/pkg/ottl/LANGUAGE.md": {
+    "result": 200,
+    "when": "2026-12-04T18:12:00Z",
+    "via": "lychee",
+  },
   "https://github.com/open-telemetry/opentelemetry-collector-contrib/blob/main/pkg/ottl/README.md": {
     "result": 200,
     "when": "2026-11-29T15:35:45Z",
+    "via": "lychee",
+  },
+  "https://github.com/open-telemetry/opentelemetry-collector-contrib/blob/main/pkg/ottl/ottlfuncs/README.md": {
+    "result": 200,
+    "when": "2026-12-04T18:12:00Z",
+    "via": "lychee",
+  },
+  "https://github.com/open-telemetry/opentelemetry-collector-contrib/blob/main/pkg/ottl/ottlfuncs/README.md#extractpatterns": {
+    "result": 200,
+    "when": "2026-12-04T18:12:00Z",
     "via": "lychee",
   },
   "https://github.com/open-telemetry/opentelemetry-collector-contrib/blob/main/pkg/sampling/README.md": {
@@ -11505,6 +11520,11 @@
     "when": "2026-11-27T05:38:51Z",
     "via": "lychee",
   },
+  "https://github.com/open-telemetry/opentelemetry-collector-contrib/tree/main/pkg/ottl#getting-started": {
+    "result": 200,
+    "when": "2026-12-04T18:12:00Z",
+    "via": "lychee",
+  },
   "https://github.com/open-telemetry/opentelemetry-collector-contrib/tree/main/processor": {
     "result": 200,
     "when": "2026-11-29T15:00:32Z",
@@ -11718,6 +11738,16 @@
   "https://github.com/open-telemetry/opentelemetry-collector-contrib/tree/main/processor/transformprocessor": {
     "result": 200,
     "when": "2026-11-27T05:38:50Z",
+    "via": "lychee",
+  },
+  "https://github.com/open-telemetry/opentelemetry-collector-contrib/tree/main/processor/transformprocessor#examples": {
+    "result": 200,
+    "when": "2026-12-04T18:12:00Z",
+    "via": "lychee",
+  },
+  "https://github.com/open-telemetry/opentelemetry-collector-contrib/tree/main/processor/transformprocessor#set_semconv_span_name": {
+    "result": 200,
+    "when": "2026-12-04T18:12:00Z",
     "via": "lychee",
   },
   "https://github.com/open-telemetry/opentelemetry-collector-contrib/tree/main/processor/transformprocessor/README.md": {
