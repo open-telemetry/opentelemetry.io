@@ -2,7 +2,7 @@
 title:
   OpenTelemetry-powered distributed tracing and Kubernetes events in OpenChoreo
 linkTitle: OpenChoreo tracing and K8s events
-date: 2026-12-03
+date: 2026-12-04
 author: >-
   [Nilushan Costa](https://github.com/nilushancosta) (WSO2), [Akila
   Induranga](https://github.com/akila-i) (WSO2)
