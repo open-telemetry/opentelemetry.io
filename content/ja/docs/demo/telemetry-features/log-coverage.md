@@ -3,6 +3,7 @@ title: サービス別ログカバレッジ
 linkTitle: ログカバレッジ
 aliases: [log_service_features, logging-features, ../logging-features]
 default_lang_commit: ec0a1a501eb7321af7150f534d8339cd22f23a8a
+drifted_from_default: true
 ---
 
 | サービス               | 言語       | OTLP ログ |
