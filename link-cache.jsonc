@@ -205,9 +205,10 @@
     "via": "lychee",
   },
   "https://azure.microsoft.com/": {
-    "result": "timeout",
-    "when": "2026-12-04T19:49:36Z",
-    "via": "lychee",
+    "result": 200,
+    "when": "2026-12-05T01:07:27Z",
+    "via": "manual",
+    "expires": "2027-03-01",
   },
   "https://azure.microsoft.com/en-us/products/kubernetes-service": {
     "result": 200,
@@ -215,14 +216,16 @@
     "via": "lychee",
   },
   "https://azure.microsoft.com/global-infrastructure/geographies/": {
-    "result": "timeout",
-    "when": "2026-12-04T19:49:36Z",
-    "via": "lychee",
+    "result": 200,
+    "when": "2026-12-05T01:07:27Z",
+    "via": "manual",
+    "expires": "2027-03-01",
   },
   "https://azure.microsoft.com/products/cosmos-db/": {
-    "result": "timeout",
-    "when": "2026-12-04T19:49:36Z",
-    "via": "lychee",
+    "result": 200,
+    "when": "2026-12-05T01:07:27Z",
+    "via": "manual",
+    "expires": "2027-03-01",
   },
   "https://backstage.io/": {
     "result": 200,
@@ -290,9 +293,9 @@
     "via": "lychee",
   },
   "https://blogs.oracle.com/linux/post/understanding-linux-kernel-memory-statistics": {
-    "result": "error",
-    "when": "2026-12-04T19:49:36Z",
-    "via": "lychee",
+    "result": 206,
+    "when": "2026-12-05T00:55:56Z",
+    "via": "double-check",
   },
   "https://bosh.io/docs/jobs/#properties-spec": {
     "result": 200,
@@ -311,7 +314,7 @@
   },
   "https://bugs.openjdk.java.net/browse/JDK-8161253": {
     "result": "error",
-    "when": "2026-12-04T19:49:36Z",
+    "when": "2026-12-05T00:57:23Z",
     "via": "lychee",
   },
   "https://bugs.python.org/issue6721": {
@@ -805,9 +808,9 @@
     "via": "lychee",
   },
   "https://clickhouse.com/docs/operations/server-configuration-parameters/settings#skip_binary_checksum_checks": {
-    "result": "error",
-    "when": "2026-12-04T19:49:36Z",
-    "via": "lychee",
+    "result": 206,
+    "when": "2026-12-05T00:55:56Z",
+    "via": "double-check",
   },
   "https://clotributor.dev/": {
     "result": 200,
@@ -815,9 +818,9 @@
     "via": "lychee",
   },
   "https://cloud-native.slack.com/": {
-    "result": "error",
-    "when": "2026-12-04T19:49:36Z",
-    "via": "lychee",
+    "result": 206,
+    "when": "2026-12-05T00:55:56Z",
+    "via": "double-check",
   },
   "https://cloud-native.slack.com/archives/C014L2KCTE3": {
     "result": 206,
@@ -875,14 +878,14 @@
     "via": "double-check",
   },
   "https://cloud-native.slack.com/archives/C02UN96HZH6": {
-    "result": "error",
-    "when": "2026-12-04T19:49:36Z",
-    "via": "lychee",
+    "result": 206,
+    "when": "2026-12-05T00:55:56Z",
+    "via": "double-check",
   },
   "https://cloud-native.slack.com/archives/C031SAMGV2A": {
-    "result": "error",
-    "when": "2026-12-04T19:49:36Z",
-    "via": "lychee",
+    "result": 206,
+    "when": "2026-12-05T00:55:56Z",
+    "via": "double-check",
   },
   "https://cloud-native.slack.com/archives/C03B4CWV4DA": {
     "result": 206,
@@ -905,9 +908,9 @@
     "via": "double-check",
   },
   "https://cloud-native.slack.com/archives/C05J0T9K27Q": {
-    "result": "error",
-    "when": "2026-12-04T19:49:36Z",
-    "via": "lychee",
+    "result": 206,
+    "when": "2026-12-05T00:55:56Z",
+    "via": "double-check",
   },
   "https://cloud-native.slack.com/archives/C05PXDFTCPJ": {
     "result": 206,
@@ -990,19 +993,19 @@
     "via": "double-check",
   },
   "https://cloud-native.slack.com/team/U02EUCBFK8A": {
-    "result": "error",
-    "when": "2026-12-04T19:49:36Z",
-    "via": "lychee",
+    "result": 206,
+    "when": "2026-12-05T00:55:56Z",
+    "via": "double-check",
   },
   "https://cloud-native.slack.com/team/U03UARAJ405": {
-    "result": "error",
-    "when": "2026-12-04T19:49:36Z",
-    "via": "lychee",
+    "result": 206,
+    "when": "2026-12-05T00:55:56Z",
+    "via": "double-check",
   },
   "https://cloud-native.slack.com/team/U07DR07KAEQ": {
-    "result": "error",
-    "when": "2026-12-04T19:49:36Z",
-    "via": "lychee",
+    "result": 206,
+    "when": "2026-12-05T00:55:56Z",
+    "via": "double-check",
   },
   "https://cloud.google.com/": {
     "result": 200,
@@ -1630,9 +1633,9 @@
     "via": "lychee",
   },
   "https://dev.mysql.com/doc/mysql-errors/9.0/en/error-reference-introduction.html": {
-    "result": "error",
-    "when": "2026-12-04T19:49:36Z",
-    "via": "lychee",
+    "result": 206,
+    "when": "2026-12-05T00:55:56Z",
+    "via": "double-check",
   },
   "https://devcenter.heroku.com/articles/dyno-metadata": {
     "result": 200,
@@ -2245,19 +2248,19 @@
     "via": "lychee",
   },
   "https://docs.docker.com/reference/api/engine/version/v1.52/#tag/Container/operation/ContainerInspect": {
-    "result": "error",
-    "when": "2026-12-04T19:49:36Z",
-    "via": "lychee",
+    "result": 206,
+    "when": "2026-12-05T00:55:56Z",
+    "via": "double-check",
   },
   "https://docs.docker.com/reference/api/engine/version/v1.52/#tag/Container/operation/ContainerStats": {
-    "result": "error",
-    "when": "2026-12-04T19:49:36Z",
-    "via": "lychee",
+    "result": 206,
+    "when": "2026-12-05T00:55:56Z",
+    "via": "double-check",
   },
   "https://docs.docker.com/reference/api/engine/version/v1.52/#tag/Image/operation/ImageInspect": {
-    "result": "error",
-    "when": "2026-12-04T19:49:36Z",
-    "via": "lychee",
+    "result": 206,
+    "when": "2026-12-05T00:55:56Z",
+    "via": "double-check",
   },
   "https://docs.dynatrace.com/docs/shortlink/opentelemetry-collector": {
     "result": 200,
@@ -3090,9 +3093,9 @@
     "via": "lychee",
   },
   "https://docs.redhat.com/en/documentation/openshift_container_platform/4.19/html/schedule_and_quota_apis/clusterresourcequota-quota-openshift-io-v1": {
-    "result": "error",
-    "when": "2026-12-04T19:49:36Z",
-    "via": "lychee",
+    "result": 206,
+    "when": "2026-12-05T00:55:56Z",
+    "via": "double-check",
   },
   "https://docs.redhat.com/en/documentation/openshift_container_platform/4.19/html/schedule_and_quota_apis/clusterresourcequota-quota-openshift-io-v1#clusterresourcequota-quota-openshift-io-v1": {
     "result": 206,
@@ -3145,9 +3148,9 @@
     "via": "lychee",
   },
   "https://docs.splunk.com/Documentation/Splunk/latest/Updating/Aboutdeploymentserver": {
-    "result": "error",
-    "when": "2026-12-04T19:49:36Z",
-    "via": "lychee",
+    "result": 206,
+    "when": "2026-12-05T00:55:56Z",
+    "via": "double-check",
   },
   "https://docs.splunk.com/observability/en/gdi/opentelemetry/opentelemetry.html": {
     "result": 206,
@@ -3160,9 +3163,9 @@
     "via": "lychee",
   },
   "https://docs.spring.io/spring-boot/docs/current/reference/html/features.html#features.external-config.typesafe-configuration-properties.relaxed-binding.environment-variables": {
-    "result": "error",
-    "when": "2026-12-04T19:49:36Z",
-    "via": "lychee",
+    "result": 206,
+    "when": "2026-12-05T00:55:56Z",
+    "via": "double-check",
   },
   "https://docs.spring.io/spring-boot/reference/features/external-config.html#features.external-config.typesafe-configuration-properties": {
     "result": 200,
@@ -7841,9 +7844,9 @@
     "via": "lychee",
   },
   "https://github.com/kubernetes/kubelet/blob/v0.35.2/pkg/apis/stats/v1alpha1/types.go#L157C6-L157C20": {
-    "result": "error",
-    "when": "2026-12-04T19:49:36Z",
-    "via": "lychee",
+    "result": 206,
+    "when": "2026-12-05T00:55:56Z",
+    "via": "double-check",
   },
   "https://github.com/kubernetes/kubelet/blob/v0.35.2/pkg/apis/stats/v1alpha1/types.go#L161": {
     "result": 200,
@@ -12386,8 +12389,8 @@
     "via": "lychee",
   },
   "https://github.com/open-telemetry/opentelemetry-collector-releases/pkgs/container/opentelemetry-collector-releases%2Fopentelemetry-collector": {
-    "result": "error",
-    "when": "2026-12-04T19:49:36Z",
+    "result": 200,
+    "when": "2026-12-05T00:46:34Z",
     "via": "lychee",
   },
   "https://github.com/open-telemetry/opentelemetry-collector-releases/pkgs/container/opentelemetry-collector-releases%2Fopentelemetry-collector-contrib": {
@@ -24276,9 +24279,9 @@
     "via": "lychee",
   },
   "https://maven.apache.org/guides/introduction/introduction-to-dependency-mechanism.html#bill-of-materials-bom-poms": {
-    "result": "error",
-    "when": "2026-12-04T19:49:36Z",
-    "via": "lychee",
+    "result": 206,
+    "when": "2026-12-05T00:55:56Z",
+    "via": "double-check",
   },
   "https://maxdb.sap.com/": {
     "result": 200,
@@ -29375,14 +29378,14 @@
     "via": "double-check",
   },
   "https://www.npmjs.com/package/@opentelemetry/sdk-trace": {
-    "result": "error",
-    "when": "2026-12-04T19:49:36Z",
-    "via": "lychee",
+    "result": 206,
+    "when": "2026-12-05T00:55:56Z",
+    "via": "double-check",
   },
   "https://www.npmjs.com/package/@opentelemetry/shim-opentracing": {
-    "result": "error",
-    "when": "2026-12-04T19:49:36Z",
-    "via": "lychee",
+    "result": 206,
+    "when": "2026-12-05T00:55:56Z",
+    "via": "double-check",
   },
   "https://www.npmjs.com/search?q=%40cspell%2Fdict": {
     "result": 200,
