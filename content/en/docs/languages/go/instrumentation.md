@@ -1103,11 +1103,6 @@ func newLoggerProvider(ctx context.Context, res *resource.Resource) (*log.Logger
 Now that a `LoggerProvider` is configured, you can use it to set up a
 [Log Bridge](#log-bridge).
 
-If you previously used `go.opentelemetry.io/otel/log/global`, migrate to
-`otel.Logger`, `otel.GetLoggerProvider`, and `otel.SetLoggerProvider` from
-[`go.opentelemetry.io/otel`][]. The previous import path is available in a
-deprecated compatibility module at v1.48.0.
-
 #### Log Bridge
 
 A log bridge is a component that bridges logs from an existing log package into
