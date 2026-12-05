@@ -12,7 +12,7 @@ instrumentation and see the telemetry it produces.
 
 ## Prerequisites
 
-- [Go](https://go.dev/) 1.25 or newer
+- [Go](https://go.dev/) 1.26 or newer
 
 ## Install otelc
 
@@ -54,11 +54,36 @@ otelc go build -o myapp .
 Everything after `go` is forwarded to the toolchain, so the rest of your build
 stays the same. The tool intercepts the build, applies the instrumentation rules
 that match your application and its dependencies, and produces an instrumented
-binary. Everything else about the build — flags, package arguments, output paths
-— works exactly as it does with plain `go build`.
+binary. Everything else about the build (flags, package arguments, and output
+paths) works exactly as it does with plain `go build`.
 
-By default, `otelc` discovers the supported libraries in your module and
-instruments them automatically, with no configuration and no code changes.
+`otelc go install`, `otelc go run`, and `otelc go test` work the same way. With
+`otelc go run`, arguments after the package are forwarded to your program just
+like `go run`, and `go.mod` is restored after the program exits:
+
+```sh
+otelc go run . -addr :8080
+```
+
+By default, `otelc` discovers applicable instrumentations from the
+[`opentelemetry-go-compile-contrib`](https://github.com/open-telemetry/opentelemetry-go-compile-contrib)
+manifest and generates an ephemeral configuration for the duration of the build,
+with no configuration and no code changes.
+
+### Pin instrumentations as Go module dependencies
+
+For reproducible, auditable builds, run `otelc pin` in your module directory:
+
+```sh
+otelc pin
+```
+
+`otelc pin` discovers applicable instrumentations for your dependencies and
+writes blank imports into an `otel.instrumentation.go` file (using the standard
+`//go:build tools` constraint), then runs `go mod tidy`. Committing
+`otel.instrumentation.go`, `go.mod`, and `go.sum` lets you track, pin, audit,
+and update compile-time instrumentations just like regular Go module
+dependencies. See [Configuration](../configuration) for details.
 
 ### Keep using go build
 
@@ -82,7 +107,7 @@ and replace the `go build` line in your `Dockerfile` with `otelc go build`:
 
 ```dockerfile
 # Build stage
-FROM golang:1.25 AS build
+FROM golang:1.26 AS build
 WORKDIR /src
 COPY . .
 RUN go install go.opentelemetry.io/otelc/tool/cmd/otelc@latest
@@ -95,7 +120,7 @@ ENTRYPOINT ["/myapp"]
 ```
 
 The instrumentation is compiled into the binary, so the runtime stage needs
-nothing extra — no agent to attach and no additional startup steps.
+nothing extra: no agent to attach and no additional startup steps.
 
 ## Run the application and export telemetry
 
