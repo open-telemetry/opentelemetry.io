@@ -122,7 +122,7 @@ if (typeof window !== 'undefined') FrontendTracer();
 ブラウザーは以下を出力します。
 
 - fetch、XHR、ドキュメントロードの**スパン**。
-- クリック、Web Vitals、エラー、コンソールメッセージ、ナビゲーション、リソース、ナビゲーション、要素、ロングアニメーションフレームのタイミングなどのユーザーアクションの**イベント**（OTLP ログとしてエクスポートされます）。
+- クリック、Web Vitals、エラー、コンソールメッセージ、ナビゲーション、およびタイミング（リソース、ナビゲーション、要素、ロングアニメーションフレーム）などのユーザーアクションの**イベント**（OTLP ログとしてエクスポートされます）。
 
 スパンは `NEXT_PUBLIC_OTEL_EXPORTER_OTLP_TRACES_ENDPOINT` にエクスポートされ、イベントは `NEXT_PUBLIC_OTEL_EXPORTER_OTLP_LOGS_ENDPOINT` にエクスポートされます。
 どちらも `PUBLIC_OTEL_EXPORTER_OTLP_TRACES_ENDPOINT` と `PUBLIC_OTEL_EXPORTER_OTLP_LOGS_ENDPOINT` 環境変数から設定され、OpenTelemetry コレクターに転送する frontend-proxy の `/otlp-http` ルートを指します。
