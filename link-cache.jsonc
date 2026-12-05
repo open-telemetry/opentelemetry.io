@@ -28283,9 +28283,10 @@
     "via": "lychee",
   },
   "https://www.linkedin.com/in/reese-lee/": {
-    "result": "error",
-    "when": "2026-12-05T05:38:22Z",
-    "via": "lychee",
+    "result": 200,
+    "when": "2026-12-05T14:43:27Z",
+    "via": "manual",
+    "expires": "2028-07-01",
   },
   "https://www.linkedin.com/in/richardchukwu1/": {
     "result": 200,
