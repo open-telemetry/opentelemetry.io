@@ -136,8 +136,8 @@ package contains an implementation of the console metrics exporter.
 
 The
 [`go.opentelemetry.io/otel/exporters/stdout/stdoutlog`](https://pkg.go.dev/go.opentelemetry.io/otel/exporters/stdout/stdoutlog)
-package contains the console log exporter for testing and debugging. The module
-is stable as of v1.48.0. Its output format may change between releases.
+package contains the console log exporter for testing and debugging. Its output
+format may change between releases.
 
 ## OTLP
 
