@@ -42,16 +42,15 @@ Your development environment will be initialized via the
     ```
 
 3.  Install the Node.js release pinned in the `.nvmrc` file (an [active
-    LTS][nodejs-rel] version). We recommend [nvm][] to manage your Node
-    installation; under Linux, run:
+    LTS][nodejs-rel] version). Under Linux, including WSL, the official binaries
+    of Node.js 25 and later [need the `libatomic` runtime][nodejs-libatomic]: on
+    Debian and Ubuntu, install the `libatomic1` package first.
+
+    We recommend [nvm][] to manage your Node installation; under Linux, run:
 
     ```sh
     nvm install
     ```
-
-    Under Linux, including WSL, the official binaries of Node.js 25 and later
-    [need the `libatomic` runtime][nodejs-libatomic]. On Debian and Ubuntu,
-    install the `libatomic1` package.
 
     To [install under Windows][nodejs-win], use [nvm-windows][], which doesn't
     read `.nvmrc` itself; the following command feeds it the pinned version. We
