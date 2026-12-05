@@ -58,7 +58,7 @@ them up.
 
 > [!NOTE]
 >
-> If you have a OTLP collector or backend already set up, you can skip this
+> If you have an OTLP collector or backend already set up, you can skip this
 > section and [setup the OTLP exporter dependencies](#otlp-dependencies) for
 > your application.
 
