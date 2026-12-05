@@ -704,8 +704,9 @@ go run .
 
 Open <http://localhost:8080/rolldice?player=Alice&rolls=3> in your browser. The
 console shows an HTTP server span, a child span named `rollDice`, and one
-`rollOnce` span per die. The application also emits a log record with the
-request method, path, and status code.
+`rollOnce` span per die. The application emits a `DEBUG` log record with the
+player name and roll results, and an `INFO` log record with the request method,
+path, and status code.
 
 After the next metrics export, you'll see the `dice.rolls` counter with the
 number of dice rolled, the `dice.outcome` histogram with the distribution of
@@ -724,7 +725,17 @@ One `rollOnce` span with the value of the die:
 }
 ```
 
-The log record for the request:
+The `DEBUG` log record with the player name and roll results:
+
+```json
+{
+  "SeverityText": "DEBUG",
+  "Body": "player rolled dice",
+  "Attributes": [{ "player": "Alice" }, { "results": [1, 1, 2] }]
+}
+```
+
+The `INFO` log record for the request:
 
 ```json
 {

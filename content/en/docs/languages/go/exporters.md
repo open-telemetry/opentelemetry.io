@@ -117,8 +117,8 @@ SDK and contrib packages, see the
 
 ## Console
 
-The console exporter is useful for development and debugging tasks, and is the
-simplest to set up.
+The console exporters are simple to set up for testing and debugging. Their
+output formats may change between releases.
 
 ### Console traces
 
@@ -136,8 +136,7 @@ package contains an implementation of the console metrics exporter.
 
 The
 [`go.opentelemetry.io/otel/exporters/stdout/stdoutlog`](https://pkg.go.dev/go.opentelemetry.io/otel/exporters/stdout/stdoutlog)
-package contains the console log exporter for testing and debugging. Its output
-format may change between releases.
+package contains the console log exporter.
 
 ## OTLP
 

@@ -6,7 +6,7 @@ aliases:
 weight: 30
 description: Manual instrumentation for OpenTelemetry Go
 # prettier-ignore
-cSpell:ignore: fatalf logr logrus otlplog otlploghttp sdktrace sighup stdouttrace
+cSpell:ignore: fatalf logr logrus otellogr otellogrus otelslog otelzap otlplog otlploghttp sdktrace sighup stdouttrace
 ---
 
 {{% include instrumentation-intro.md %}}
@@ -1108,6 +1108,9 @@ Now that a `LoggerProvider` is configured, you can use it to set up a
 A log bridge is a component that bridges logs from an existing log package into
 the OpenTelemetry [Log SDK](#logs-sdk) using the [Logs Bridge
 API][logs bridge API].
+
+The Go contrib log bridges (`otelslog`, `otellogrus`, `otelzap`, and `otellogr`)
+are experimental.
 
 A full list of log bridges available can be found in the
 [OpenTelemetry registry](/ecosystem/registry/?language=go&component=log-bridge).
