@@ -3,6 +3,7 @@ title: 広告サービス
 linkTitle: 広告
 aliases: [adservice]
 default_lang_commit: 055e4933b5a29eb283300a071158d7caa0542b1c
+drifted_from_default: true
 ---
 
 このサービスは、コンテキストキーに基づいてユーザーに表示する適切な広告を決定します。
