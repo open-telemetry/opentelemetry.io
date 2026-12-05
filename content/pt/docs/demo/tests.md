@@ -1,7 +1,7 @@
 ---
 title: Testes
-cSpell:ignore: pytest
 default_lang_commit: df7ca870f2ec59453948ced42ca0d76bfd5e53d5
+cSpell:ignore: pytest
 ---
 
 O repositório demo contém 2 pacotes de testes ponta a ponta, ambos rodando pelo
