@@ -2,8 +2,7 @@
 title: サービス別ログカバレッジ
 linkTitle: ログカバレッジ
 aliases: [log_service_features, logging-features, ../logging-features]
-default_lang_commit: ec0a1a501eb7321af7150f534d8339cd22f23a8a
-drifted_from_default: true
+default_lang_commit: d9537d639f2ca842d214072ff746a1052b7886e8
 ---
 
 | サービス               | 言語       | OTLP ログ |
@@ -27,11 +26,11 @@ drifted_from_default: true
 | 支払い                 | JavaScript | ✅        |
 | 商品カタログ           | Go         | ✅        |
 | 見積サービス           | PHP        | ✅        |
-| レコメンデーション     | Python     | ✅        |
+| レコメンデーション     | Java       | ✅        |
 | 配送                   | Rust       | ✅        |
 
-フロントエンドのログカバレッジはサーバー（`frontend`）に適用されます。
-ブラウザの計装（`frontend-web`）は OTLP ログをエクスポートしません。
+フロントエンドのログカバレッジはサーバー（`frontend`）とブラウザ（`frontend-web`）の両方に適用されます。
+ブラウザの計装はクリック、Web Vitals、エラーなどのイベントを OTLP ログとしてエクスポートします。
 
 絵文字の凡例：
 
