@@ -317,6 +317,12 @@
     "when": "2026-12-05T00:57:23Z",
     "via": "lychee",
   },
+  "https://bugs.openjdk.org/browse/JDK-8161253": {
+    "result": 200,
+    "when": "2026-12-05T01:24:12Z",
+    "via": "manual",
+    "expires": "2027-03-01",
+  },
   "https://bugs.python.org/issue6721": {
     "result": 206,
     "when": "2026-12-03T05:46:48Z",
