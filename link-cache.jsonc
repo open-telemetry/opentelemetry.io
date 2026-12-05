@@ -9699,6 +9699,21 @@
     "when": "2026-12-04T19:50:43Z",
     "via": "lychee",
   },
+  "https://github.com/open-telemetry/opentelemetry-collector-contrib/blob/v0.165.1/processor/adaptivetailsamplingprocessor/README.md": {
+    "result": 200,
+    "when": "2026-11-11T17:38:29Z",
+    "via": "lychee",
+  },
+  "https://github.com/open-telemetry/opentelemetry-collector-contrib/blob/v0.165.1/processor/probabilisticsamplerprocessor/README.md": {
+    "result": 200,
+    "when": "2026-11-11T17:38:29Z",
+    "via": "lychee",
+  },
+  "https://github.com/open-telemetry/opentelemetry-collector-contrib/blob/v0.165.1/processor/tailsamplingprocessor/README.md": {
+    "result": 200,
+    "when": "2026-11-11T17:38:29Z",
+    "via": "lychee",
+  },
   "https://github.com/open-telemetry/opentelemetry-collector-contrib/issues": {
     "result": 200,
     "when": "2026-11-29T15:36:35Z",
