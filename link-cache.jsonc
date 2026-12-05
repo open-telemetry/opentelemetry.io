@@ -4849,6 +4849,11 @@
     "when": "2026-12-01T05:46:22Z",
     "via": "lychee",
   },
+  "https://github.com/MariusCiocanel": {
+    "result": 200,
+    "when": "2026-12-05T03:43:54Z",
+    "via": "lychee",
+  },
   "https://github.com/MassTransit": {
     "result": 200,
     "when": "2026-11-30T05:39:37Z",
