@@ -163,7 +163,6 @@ capabilities:
   reports_own_logs: true
   reports_own_traces: false
   reports_health: true
-  reports_remote_config: true
 
 agent:
   executable: $OTEL_COLLECTOR_BINARY
