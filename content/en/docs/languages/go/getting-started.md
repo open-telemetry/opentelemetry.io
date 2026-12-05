@@ -3,11 +3,10 @@ title: Getting Started by Example
 description: Get telemetry for your app in less than 5 minutes!
 weight: 10
 # prettier-ignore
-cSpell:ignore: autoexport chan fatalln funcs intn itoa otelhttp rolldice stdouttrace strconv
+cSpell:ignore: autoexport chan fatalln funcs otelhttp rolldice stdouttrace strconv
 ---
 
 <!-- markdownlint-disable blanks-around-fences -->
-<?code-excerpt path-base="content-modules/opentelemetry-go-contrib/examples/dice/instrumented"?>
 
 This page will show you how to get started with OpenTelemetry in Go.
 
@@ -40,19 +39,23 @@ go mod init dice
 
 ### Create and launch an HTTP server
 
-In that same folder, create a file called `main.go` and add the following code
-to the file:
+In that same folder, create a file called `app.go` and add the following code to
+the file:
 
+<!-- prettier-ignore-start -->
+<?code-excerpt "content-modules/opentelemetry-go-contrib/examples/dice/uninstrumented/app.go" from="package main"?>
 ```go
 package main
 
 import (
 	"context"
+	"encoding/json"
 	"log"
 	"net"
 	"net/http"
 	"os"
 	"os/signal"
+	"strconv"
 	"time"
 )
 
@@ -68,8 +71,13 @@ func run() (err error) {
 	defer stop()
 
 	// Start HTTP server.
+	port := os.Getenv("APPLICATION_PORT")
+	if port == "" {
+		port = "8080"
+	}
+
 	srv := &http.Server{
-		Addr:         ":8080",
+		Addr:         ":" + port,
 		BaseContext:  func(net.Listener) context.Context { return ctx },
 		ReadTimeout:  time.Second,
 		WriteTimeout: 10 * time.Second,
@@ -101,43 +109,112 @@ func newHTTPHandler() http.Handler {
 	mux := http.NewServeMux()
 
 	// Register handlers.
-	mux.HandleFunc("/rolldice/", rolldice)
-	mux.HandleFunc("/rolldice/{player}", rolldice)
-
+	mux.HandleFunc("/rolldice", handleRolldice)
 	return mux
 }
+
+func handleRolldice(w http.ResponseWriter, r *http.Request) {
+	// Parse query parameters.
+	rollsParam := r.URL.Query().Get("rolls")
+	player := r.URL.Query().Get("player")
+
+	// Default rolls = 1 if not defined.
+	if rollsParam == "" {
+		rollsParam = "1"
+	}
+
+	// Check if rolls is a number.
+	rolls, err := strconv.Atoi(rollsParam)
+	if err != nil {
+		w.Header().Set("Content-Type", "application/json")
+		w.WriteHeader(http.StatusBadRequest)
+		msg := "Parameter rolls must be a positive integer"
+		_ = json.NewEncoder(w).Encode(map[string]string{
+			"status":  "error",
+			"message": msg,
+		})
+		log.Printf("WARN: %s", msg)
+		return
+	}
+
+	results, err := rolldice(rolls)
+	if err != nil {
+		w.Header().Set("Content-Type", "application/json")
+		w.WriteHeader(http.StatusInternalServerError)
+		log.Printf("ERROR: %v", err)
+		return
+	}
+
+	if player == "" {
+		log.Printf("DEBUG: anonymous player rolled %v", results)
+	} else {
+		log.Printf("DEBUG: player=%s rolled %v", strconv.Quote(player), results)
+	}
+	log.Printf("INFO: %s %s -> 200 OK", strconv.Quote(r.Method), strconv.Quote(r.URL.String()))
+
+	if len(results) == 1 {
+		writeJSON(w, results[0])
+	} else {
+		writeJSON(w, results)
+	}
+}
+
+func writeJSON(w http.ResponseWriter, v any) {
+	data, err := json.Marshal(v)
+	if err != nil {
+		w.Header().Set("Content-Type", "application/json")
+		w.WriteHeader(http.StatusInternalServerError)
+		log.Printf("ERROR: %v", err)
+		return
+	}
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(http.StatusOK)
+	_, _ = w.Write(data)
+}
 ```
+<!-- prettier-ignore-end -->
 
-Create another file called `rolldice.go` and add the following code to the file:
+Create another file called `library.go` and add the following code to the file:
 
+<!-- prettier-ignore-start -->
+<?code-excerpt "content-modules/opentelemetry-go-contrib/examples/dice/uninstrumented/library.go" from="package main"?>
 ```go
 package main
 
 import (
-	"io"
-	"log"
-	"math/rand"
-	"net/http"
-	"strconv"
+	"errors"
+	"math/rand/v2"
 )
 
-func rolldice(w http.ResponseWriter, r *http.Request) {
-	roll := 1 + rand.Intn(6)
+func rolldice(rolls int) ([]int, error) {
+	const maxRolls = 1000 // Arbitrary limit to prevent Slice memory allocation with excessive size value.
 
-	var msg string
-	if player := r.PathValue("player"); player != "" {
-		msg = player + " is rolling the dice"
-	} else {
-		msg = "Anonymous player is rolling the dice"
+	if rolls > maxRolls {
+		return nil, errors.New("rolls parameter exceeds maximum allowed value")
 	}
-	log.Printf("%s, result: %d", msg, roll)
 
-	resp := strconv.Itoa(roll) + "\n"
-	if _, err := io.WriteString(w, resp); err != nil {
-		log.Printf("Write failed: %v", err)
+	if rolls <= 0 {
+		return nil, errors.New("rolls must be positive")
 	}
+
+	if rolls == 1 {
+		return []int{rollOnce()}, nil
+	}
+
+	results := make([]int, rolls)
+	for i := range rolls {
+		results[i] = rollOnce()
+	}
+	return results, nil
+}
+
+// rollOnce returns a random number between 1 and 6.
+func rollOnce() int {
+	roll := 1 + rand.IntN(6) //nolint:gosec // G404: Use of weak random number generator (math/rand instead of crypto/rand) is ignored as this is not security-sensitive.
+	return roll
 }
 ```
+<!-- prettier-ignore-end -->
 
 Build and run the application with the following command:
 
@@ -145,8 +222,10 @@ Build and run the application with the following command:
 go run .
 ```
 
-Open <http://localhost:8080/rolldice> in your web browser to ensure it is
-working.
+Open <http://localhost:8080/rolldice> in your browser to roll one die. To roll
+three dice for a named player, open
+<http://localhost:8080/rolldice?player=Alice&rolls=3>. Stop the server with
+Ctrl+C before adding instrumentation.
 
 ## Add OpenTelemetry Instrumentation
 
@@ -161,8 +240,10 @@ application that exports telemetry.
 
 Create `otel.go` with OpenTelemetry SDK bootstrapping code:
 
+<?code-excerpt path-base="content-modules/opentelemetry-go-contrib/examples/dice/instrumented"?>
+
 <!-- prettier-ignore-start -->
-<!-- code-excerpt "otel.go" from="package main"?-->
+<?code-excerpt "otel.go" from="package main"?>
 ```go
 package main
 
@@ -178,8 +259,13 @@ import (
 	"go.opentelemetry.io/otel/propagation"
 	"go.opentelemetry.io/otel/sdk/log"
 	"go.opentelemetry.io/otel/sdk/metric"
+	"go.opentelemetry.io/otel/sdk/resource"
 	"go.opentelemetry.io/otel/sdk/trace"
+
+	"go.opentelemetry.io/contrib/bridges/otelslog"
 )
+
+var logger = otelslog.NewLogger(name)
 
 // setupOTelSDK bootstraps the OpenTelemetry pipeline.
 // If it does not return an error, make sure to call shutdown for proper cleanup.
@@ -204,12 +290,26 @@ func setupOTelSDK(ctx context.Context) (func(context.Context) error, error) {
 		err = errors.Join(inErr, shutdown(ctx))
 	}
 
+	res, resErr := resource.New(
+		ctx,
+		resource.WithFromEnv(), // Parses OTEL_SERVICE_NAME and OTEL_RESOURCE_ATTRIBUTES.
+		resource.WithProcess(),
+		resource.WithHost(),
+		resource.WithTelemetrySDK(),
+		resource.WithOS(),
+		resource.WithContainer(),
+	)
+	if resErr != nil {
+		handleErr(resErr)
+		return shutdown, resErr
+	}
+
 	// Set up propagator.
 	prop := newPropagator()
 	otel.SetTextMapPropagator(prop)
 
 	// Set up trace provider.
-	tracerProvider, err := newTracerProvider()
+	tracerProvider, err := newTracerProvider(res)
 	if err != nil {
 		handleErr(err)
 		return shutdown, err
@@ -218,7 +318,7 @@ func setupOTelSDK(ctx context.Context) (func(context.Context) error, error) {
 	otel.SetTracerProvider(tracerProvider)
 
 	// Set up meter provider.
-	meterProvider, err := newMeterProvider()
+	meterProvider, err := newMeterProvider(res)
 	if err != nil {
 		handleErr(err)
 		return shutdown, err
@@ -227,7 +327,7 @@ func setupOTelSDK(ctx context.Context) (func(context.Context) error, error) {
 	otel.SetMeterProvider(meterProvider)
 
 	// Set up logger provider.
-	loggerProvider, err := newLoggerProvider()
+	loggerProvider, err := newLoggerProvider(res)
 	if err != nil {
 		handleErr(err)
 		return shutdown, err
@@ -245,8 +345,10 @@ func newPropagator() propagation.TextMapPropagator {
 	)
 }
 
-func newTracerProvider() (*trace.TracerProvider, error) {
-	traceExporter, err := stdouttrace.New(stdouttrace.WithPrettyPrint())
+func newTracerProvider(res *resource.Resource) (*trace.TracerProvider, error) {
+	traceExporter, err := stdouttrace.New(
+		stdouttrace.WithPrettyPrint(),
+	)
 	if err != nil {
 		return nil, err
 	}
@@ -255,11 +357,12 @@ func newTracerProvider() (*trace.TracerProvider, error) {
 		trace.WithBatcher(traceExporter,
 			// Default is 5s. Set to 1s for demonstrative purposes.
 			trace.WithBatchTimeout(time.Second)),
+		trace.WithResource(res),
 	)
 	return tracerProvider, nil
 }
 
-func newMeterProvider() (*metric.MeterProvider, error) {
+func newMeterProvider(res *resource.Resource) (*metric.MeterProvider, error) {
 	metricExporter, err := stdoutmetric.New(stdoutmetric.WithPrettyPrint())
 	if err != nil {
 		return nil, err
@@ -269,11 +372,12 @@ func newMeterProvider() (*metric.MeterProvider, error) {
 		metric.WithReader(metric.NewPeriodicReader(metricExporter,
 			// Default is 1m. Set to 3s for demonstrative purposes.
 			metric.WithInterval(3*time.Second))),
+		metric.WithResource(res),
 	)
 	return meterProvider, nil
 }
 
-func newLoggerProvider() (*log.LoggerProvider, error) {
+func newLoggerProvider(res *resource.Resource) (*log.LoggerProvider, error) {
 	logExporter, err := stdoutlog.New(stdoutlog.WithPrettyPrint())
 	if err != nil {
 		return nil, err
@@ -281,6 +385,7 @@ func newLoggerProvider() (*log.LoggerProvider, error) {
 
 	loggerProvider := log.NewLoggerProvider(
 		log.WithProcessor(log.NewBatchProcessor(logExporter)),
+		log.WithResource(res),
 	)
 	return loggerProvider, nil
 }
@@ -305,22 +410,25 @@ TracerProvider or MeterProvider initialization code.
 Now that we have the OpenTelemetry SDK initialized, we can instrument the HTTP
 server.
 
-Modify `main.go` to include code that sets up OpenTelemetry SDK and instruments
-the HTTP server using the `otelhttp` instrumentation library:
+Replace `app.go` to initialize the OpenTelemetry SDK and instrument the HTTP
+server with the `otelhttp` instrumentation library. The handler also uses the
+OpenTelemetry log bridge to send application logs to the console:
 
 <!-- prettier-ignore-start -->
-<!--?code-excerpt "main.go" from="package main"?-->
+<?code-excerpt "app.go" from="package main"?>
 ```go
 package main
 
 import (
 	"context"
+	"encoding/json"
 	"errors"
 	"log"
 	"net"
 	"net/http"
 	"os"
 	"os/signal"
+	"strconv"
 	"time"
 
 	"go.opentelemetry.io/contrib/instrumentation/net/http/otelhttp"
@@ -348,8 +456,12 @@ func run() error {
 	}()
 
 	// Start HTTP server.
+	port := os.Getenv("APPLICATION_PORT")
+	if port == "" {
+		port = "8080"
+	}
 	srv := &http.Server{
-		Addr:         ":8080",
+		Addr:         ":" + port,
 		BaseContext:  func(net.Listener) context.Context { return ctx },
 		ReadTimeout:  time.Second,
 		WriteTimeout: 10 * time.Second,
@@ -380,12 +492,71 @@ func newHTTPHandler() http.Handler {
 	mux := http.NewServeMux()
 
 	// Register handlers.
-	mux.Handle("/rolldice", http.HandlerFunc(rolldice))
-	mux.Handle("/rolldice/{player}", http.HandlerFunc(rolldice))
+	mux.Handle("/rolldice", http.HandlerFunc(handleRolldice))
 
 	// Add HTTP instrumentation for the whole server.
 	handler := otelhttp.NewHandler(mux, "/")
 	return handler
+}
+
+func handleRolldice(w http.ResponseWriter, r *http.Request) {
+	// Parse query parameters.
+	rollsParam := r.URL.Query().Get("rolls")
+	player := r.URL.Query().Get("player")
+
+	// Default rolls = 1 if not defined.
+	if rollsParam == "" {
+		rollsParam = "1"
+	}
+
+	// Check if rolls is a number.
+	rolls, err := strconv.Atoi(rollsParam)
+	if err != nil {
+		w.Header().Set("Content-Type", "application/json")
+		w.WriteHeader(http.StatusBadRequest)
+		msg := "Parameter rolls must be a positive integer"
+		_ = json.NewEncoder(w).Encode(map[string]string{
+			"status":  "error",
+			"message": msg,
+		})
+		logger.WarnContext(r.Context(), msg)
+		return
+	}
+
+	results, err := rollDice(r.Context(), rolls)
+	if err != nil {
+		w.Header().Set("Content-Type", "application/json")
+		w.WriteHeader(http.StatusInternalServerError)
+		logger.ErrorContext(r.Context(), err.Error())
+		return
+	}
+
+	if player == "" {
+		logger.DebugContext(r.Context(), "anonymous player rolled", "results", results)
+	} else {
+		logger.DebugContext(r.Context(), "player rolled dice", "player", player, "results", results)
+	}
+	logger.InfoContext(r.Context(), "Some player rolled a dice.", "method", r.Method, "path", r.URL.Path, "status", http.StatusOK)
+
+	w.Header().Set("Content-Type", "application/json")
+	if len(results) == 1 {
+		writeJSON(r.Context(), w, results[0])
+	} else {
+		writeJSON(r.Context(), w, results)
+	}
+}
+
+func writeJSON(ctx context.Context, w http.ResponseWriter, v any) {
+	data, err := json.Marshal(v)
+	if err != nil {
+		w.Header().Set("Content-Type", "application/json")
+		w.WriteHeader(http.StatusInternalServerError)
+		logger.ErrorContext(ctx, "json encode failed", "error", err)
+		return
+	}
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(http.StatusOK)
+	_, _ = w.Write(data)
 }
 ```
 <!-- prettier-ignore-end -->
@@ -397,67 +568,123 @@ as inbound and outbound HTTP requests, but they don't capture what's going on in
 your application. For that you'll need to write some custom
 [manual instrumentation](../instrumentation/).
 
-Modify `rolldice.go` to include custom instrumentation using OpenTelemetry API:
+Replace `library.go` with the dice logic instrumented using the OpenTelemetry
+API. The code adds spans for the roll operation and for each die, and records
+metrics for the number of dice rolled and their outcomes:
 
 <!-- prettier-ignore-start -->
-<!--?code-excerpt "rolldice.go" from="package main"?-->
+<?code-excerpt "library.go" from="package main"?>
 ```go
 package main
 
 import (
-	"io"
-	"math/rand"
-	"net/http"
-	"strconv"
+	"context"
+	"errors"
+	"math/rand/v2"
+	"sync/atomic"
 
 	"go.opentelemetry.io/otel"
 	"go.opentelemetry.io/otel/attribute"
+	"go.opentelemetry.io/otel/codes"
 	"go.opentelemetry.io/otel/metric"
-
-	"go.opentelemetry.io/contrib/bridges/otelslog"
 )
 
 const name = "go.opentelemetry.io/contrib/examples/dice"
 
 var (
-	tracer  = otel.Tracer(name)
-	meter   = otel.Meter(name)
-	logger  = otelslog.NewLogger(name)
-	rollCnt metric.Int64Counter
+	tracer = otel.Tracer(name)
+	meter  = otel.Meter(name)
+
+	rollCnt        metric.Int64Counter
+	outcomeHist    metric.Int64Histogram
+	lastRollsGauge metric.Int64ObservableGauge
+	lastRolls      atomic.Int64
 )
 
 func init() {
 	var err error
 	rollCnt, err = meter.Int64Counter("dice.rolls",
-		metric.WithDescription("The number of rolls by roll value"),
+		metric.WithDescription("Number of dice rolled"),
 		metric.WithUnit("{roll}"))
+	if err != nil {
+		panic(err)
+	}
+
+	outcomeHist, err = meter.Int64Histogram(
+		"dice.outcome",
+		metric.WithDescription("Distribution of dice outcomes (1-6)"),
+		metric.WithUnit("{count}"),
+	)
+	if err != nil {
+		panic(err)
+	}
+
+	lastRollsGauge, err = meter.Int64ObservableGauge(
+		"dice.last.rolls",
+		metric.WithDescription("The most recent rolled value"),
+	)
+	if err != nil {
+		panic(err)
+	}
+
+	// Register the gauge callback.
+	_, err = meter.RegisterCallback(
+		func(_ context.Context, o metric.Observer) error {
+			o.ObserveInt64(lastRollsGauge, lastRolls.Load())
+			return nil
+		},
+		lastRollsGauge,
+	)
 	if err != nil {
 		panic(err)
 	}
 }
 
-func rolldice(w http.ResponseWriter, r *http.Request) {
-	ctx, span := tracer.Start(r.Context(), "roll")
+func rollDice(ctx context.Context, rolls int) ([]int, error) {
+	const maxRolls = 1000 // Arbitrary limit to prevent Slice memory allocation with excessive size value.
+
+	ctx, span := tracer.Start(ctx, "rollDice")
 	defer span.End()
 
-	roll := 1 + rand.Intn(6)
+	rollsAttr := attribute.Int("rolls", rolls)
+	span.SetAttributes(rollsAttr)
 
-	var msg string
-	if player := r.PathValue("player"); player != "" {
-		msg = player + " is rolling the dice"
-	} else {
-		msg = "Anonymous player is rolling the dice"
+	if rolls > maxRolls {
+		err := errors.New("rolls parameter exceeds maximum allowed value")
+		span.RecordError(err) //nolint:forbidigo // RecordError is used here to demonstrate error recording in spans as required by the specification.
+		span.SetStatus(codes.Error, err.Error())
+		return nil, err
 	}
-	logger.InfoContext(ctx, msg, "result", roll)
+
+	if rolls <= 0 {
+		err := errors.New("rolls must be positive")
+		span.RecordError(err) //nolint:forbidigo // RecordError is used here to demonstrate error recording in spans as required by the specification.
+		span.SetStatus(codes.Error, err.Error())
+		return nil, err
+	}
+
+	results := make([]int, rolls)
+	for i := range results {
+		results[i] = rollOnce(ctx)
+		outcomeHist.Record(ctx, int64(results[i]))
+	}
+
+	rollCnt.Add(ctx, int64(rolls), metric.WithAttributes(rollsAttr))
+	lastRolls.Store(int64(rolls))
+	return results, nil
+}
+
+// rollOnce returns a random number between 1 and 6.
+func rollOnce(ctx context.Context) int {
+	_, span := tracer.Start(ctx, "rollOnce")
+	defer span.End()
+
+	roll := 1 + rand.IntN(6) //nolint:gosec // G404: Use of weak random number generator (math/rand instead of crypto/rand) is ignored as this is not security-sensitive.
 
 	rollValueAttr := attribute.Int("roll.value", roll)
 	span.SetAttributes(rollValueAttr)
-	rollCnt.Add(ctx, 1, metric.WithAttributes(rollValueAttr))
 
-	resp := strconv.Itoa(roll) + "\n"
-	if _, err := io.WriteString(w, resp); err != nil {
-		logger.ErrorContext(ctx, "Write failed", "error", err)
-	}
+	return roll
 }
 ```
 <!-- prettier-ignore-end -->
@@ -475,775 +702,53 @@ export OTEL_RESOURCE_ATTRIBUTES="service.name=dice,service.version=0.1.0"
 go run .
 ```
 
-Open <http://localhost:8080/rolldice/Alice> in your web browser. When you send a
-request to the server, you'll see two spans in the trace emitted to the console.
-The span generated by the instrumentation library tracks the lifetime of a
-request to the `/rolldice/{player}` route. The span called `roll` is created
-manually and it is a child of the previously mentioned span.
+Open <http://localhost:8080/rolldice?player=Alice&rolls=3> in your browser. The
+console shows an HTTP server span, a child span named `rollDice`, and one
+`rollOnce` span per die. The application also emits a log record with the
+request method, path, and status code.
+
+After the next metrics export, you'll see the `dice.rolls` counter with the
+number of dice rolled, the `dice.outcome` histogram with the distribution of
+individual results, and the `dice.last.rolls` gauge with the number of dice in
+the most recent roll. The HTTP instrumentation also records request metrics.
 
 <details>
-<summary>View example output</summary>
+<summary>View selected fields from the console output</summary>
+
+One `rollOnce` span with the value of the die:
 
 ```json
 {
-	"Name": "roll",
-	"SpanContext": {
-		"TraceID": "f00f8045a6c78b3aa5ecaca9f3b971b4",
-		"SpanID": "f641bd25400a1b70",
-		"TraceFlags": "01",
-		"TraceState": "",
-		"Remote": false
-	},
-	"Parent": {
-		"TraceID": "f00f8045a6c78b3aa5ecaca9f3b971b4",
-		"SpanID": "a10f1d2ca2f685c9",
-		"TraceFlags": "01",
-		"TraceState": "",
-		"Remote": false
-	},
-	"SpanKind": 1,
-	"StartTime": "2026-01-28T09:58:44.298985982+01:00",
-	"EndTime": "2026-01-28T09:58:44.299067482+01:00",
-	"Attributes": [
-		{
-			"Key": "roll.value",
-			"Value": {
-				"Type": "INT64",
-				"Value": 1
-			}
-		}
-	],
-	"Events": null,
-	"Links": null,
-	"Status": {
-		"Code": "Unset",
-		"Description": ""
-	},
-	"DroppedAttributes": 0,
-	"DroppedEvents": 0,
-	"DroppedLinks": 0,
-	"ChildSpanCount": 0,
-	"Resource": [
-		{
-			"Key": "service.name",
-			"Value": {
-				"Type": "STRING",
-				"Value": "dice"
-			}
-		},
-		{
-			"Key": "service.version",
-			"Value": {
-				"Type": "STRING",
-				"Value": "0.1.0"
-			}
-		},
-		{
-			"Key": "telemetry.sdk.language",
-			"Value": {
-				"Type": "STRING",
-				"Value": "go"
-			}
-		},
-		{
-			"Key": "telemetry.sdk.name",
-			"Value": {
-				"Type": "STRING",
-				"Value": "opentelemetry"
-			}
-		},
-		{
-			"Key": "telemetry.sdk.version",
-			"Value": {
-				"Type": "STRING",
-				"Value": "1.39.0"
-			}
-		}
-	],
-	"InstrumentationScope": {
-		"Name": "go.opentelemetry.io/contrib/examples/dice",
-		"Version": "",
-		"SchemaURL": "",
-		"Attributes": null
-	},
-	"InstrumentationLibrary": {
-		"Name": "go.opentelemetry.io/contrib/examples/dice",
-		"Version": "",
-		"SchemaURL": "",
-		"Attributes": null
-	}
-}
-{
-	"Name": "/",
-	"SpanContext": {
-		"TraceID": "f00f8045a6c78b3aa5ecaca9f3b971b4",
-		"SpanID": "a10f1d2ca2f685c9",
-		"TraceFlags": "01",
-		"TraceState": "",
-		"Remote": false
-	},
-	"Parent": {
-		"TraceID": "00000000000000000000000000000000",
-		"SpanID": "0000000000000000",
-		"TraceFlags": "00",
-		"TraceState": "",
-		"Remote": false
-	},
-	"SpanKind": 2,
-	"StartTime": "2026-01-28T09:58:44.298951202+01:00",
-	"EndTime": "2026-01-28T09:58:44.299109293+01:00",
-	"Attributes": [
-		{
-			"Key": "server.address",
-			"Value": {
-				"Type": "STRING",
-				"Value": "localhost"
-			}
-		},
-		{
-			"Key": "http.request.method",
-			"Value": {
-				"Type": "STRING",
-				"Value": "GET"
-			}
-		},
-		{
-			"Key": "url.scheme",
-			"Value": {
-				"Type": "STRING",
-				"Value": "http"
-			}
-		},
-		{
-			"Key": "server.port",
-			"Value": {
-				"Type": "INT64",
-				"Value": 8080
-			}
-		},
-		{
-			"Key": "network.peer.address",
-			"Value": {
-				"Type": "STRING",
-				"Value": "127.0.0.1"
-			}
-		},
-		{
-			"Key": "network.peer.port",
-			"Value": {
-				"Type": "INT64",
-				"Value": 43804
-			}
-		},
-		{
-			"Key": "user_agent.original",
-			"Value": {
-				"Type": "STRING",
-				"Value": "Mozilla/5.0 (X11; Ubuntu; Linux x86_64; rv:147.0) Gecko/20100101 Firefox/147.0"
-			}
-		},
-		{
-			"Key": "client.address",
-			"Value": {
-				"Type": "STRING",
-				"Value": "127.0.0.1"
-			}
-		},
-		{
-			"Key": "url.path",
-			"Value": {
-				"Type": "STRING",
-				"Value": "/rolldice/Alice"
-			}
-		},
-		{
-			"Key": "network.protocol.version",
-			"Value": {
-				"Type": "STRING",
-				"Value": "1.1"
-			}
-		},
-		{
-			"Key": "http.response.body.size",
-			"Value": {
-				"Type": "INT64",
-				"Value": 2
-			}
-		},
-		{
-			"Key": "http.response.status_code",
-			"Value": {
-				"Type": "INT64",
-				"Value": 200
-			}
-		}
-	],
-	"Events": null,
-	"Links": null,
-	"Status": {
-		"Code": "Unset",
-		"Description": ""
-	},
-	"DroppedAttributes": 0,
-	"DroppedEvents": 0,
-	"DroppedLinks": 0,
-	"ChildSpanCount": 1,
-	"Resource": [
-		{
-			"Key": "service.name",
-			"Value": {
-				"Type": "STRING",
-				"Value": "dice"
-			}
-		},
-		{
-			"Key": "service.version",
-			"Value": {
-				"Type": "STRING",
-				"Value": "0.1.0"
-			}
-		},
-		{
-			"Key": "telemetry.sdk.language",
-			"Value": {
-				"Type": "STRING",
-				"Value": "go"
-			}
-		},
-		{
-			"Key": "telemetry.sdk.name",
-			"Value": {
-				"Type": "STRING",
-				"Value": "opentelemetry"
-			}
-		},
-		{
-			"Key": "telemetry.sdk.version",
-			"Value": {
-				"Type": "STRING",
-				"Value": "1.39.0"
-			}
-		}
-	],
-	"InstrumentationScope": {
-		"Name": "go.opentelemetry.io/contrib/instrumentation/net/http/otelhttp",
-		"Version": "0.64.0",
-		"SchemaURL": "",
-		"Attributes": null
-	},
-	"InstrumentationLibrary": {
-		"Name": "go.opentelemetry.io/contrib/instrumentation/net/http/otelhttp",
-		"Version": "0.64.0",
-		"SchemaURL": "",
-		"Attributes": null
-	}
+  "Name": "rollOnce",
+  "Attributes": [{ "roll.value": 2 }]
 }
 ```
 
-</details>
-
-Along with the trace, log messages are emitted to the console.
-
-<details>
-<summary>View example output</summary>
+The log record for the request:
 
 ```json
 {
-  "Timestamp": "2026-01-28T09:58:44.29900397+01:00",
-  "ObservedTimestamp": "2026-01-28T09:58:44.299031783+01:00",
-  "Severity": 9,
   "SeverityText": "INFO",
-  "Body": {
-    "Type": "String",
-    "Value": "Alice is rolling the dice"
-  },
+  "Body": "Some player rolled a dice.",
   "Attributes": [
-    {
-      "Key": "result",
-      "Value": {
-        "Type": "Int64",
-        "Value": 1
-      }
-    }
-  ],
-  "TraceID": "f00f8045a6c78b3aa5ecaca9f3b971b4",
-  "SpanID": "f641bd25400a1b70",
-  "TraceFlags": "01",
-  "Resource": [
-    {
-      "Key": "service.name",
-      "Value": {
-        "Type": "STRING",
-        "Value": "dice"
-      }
-    },
-    {
-      "Key": "service.version",
-      "Value": {
-        "Type": "STRING",
-        "Value": "0.1.0"
-      }
-    },
-    {
-      "Key": "telemetry.sdk.language",
-      "Value": {
-        "Type": "STRING",
-        "Value": "go"
-      }
-    },
-    {
-      "Key": "telemetry.sdk.name",
-      "Value": {
-        "Type": "STRING",
-        "Value": "opentelemetry"
-      }
-    },
-    {
-      "Key": "telemetry.sdk.version",
-      "Value": {
-        "Type": "STRING",
-        "Value": "1.39.0"
-      }
-    }
-  ],
-  "Scope": {
-    "Name": "go.opentelemetry.io/contrib/examples/dice",
-    "Version": "",
-    "SchemaURL": "",
-    "Attributes": {}
-  },
-  "DroppedAttributes": 0
+    { "method": "GET" },
+    { "path": "/rolldice" },
+    { "status": 200 }
+  ]
 }
 ```
 
-</details>
-
-Refresh the <http://localhost:8080/rolldice/Alice> page a few times, and then
-either wait a little or terminate the app and you'll see metrics as in the
-console output. You'll see the `dice.rolls` metric emitted to the console, with
-separate counts for each roll value, as well as the HTTP metrics generated by
-the instrumentation library.
-
-<details>
-<summary>View example output</summary>
+The `dice.rolls` counter after one request for three dice:
 
 ```json
 {
-  "Resource": [
-    {
-      "Key": "service.name",
-      "Value": {
-        "Type": "STRING",
-        "Value": "dice"
-      }
-    },
-    {
-      "Key": "service.version",
-      "Value": {
-        "Type": "STRING",
-        "Value": "0.1.0"
-      }
-    },
-    {
-      "Key": "telemetry.sdk.language",
-      "Value": {
-        "Type": "STRING",
-        "Value": "go"
-      }
-    },
-    {
-      "Key": "telemetry.sdk.name",
-      "Value": {
-        "Type": "STRING",
-        "Value": "opentelemetry"
-      }
-    },
-    {
-      "Key": "telemetry.sdk.version",
-      "Value": {
-        "Type": "STRING",
-        "Value": "1.39.0"
-      }
-    }
-  ],
-  "ScopeMetrics": [
-    {
-      "Scope": {
-        "Name": "go.opentelemetry.io/contrib/examples/dice",
-        "Version": "",
-        "SchemaURL": "",
-        "Attributes": null
-      },
-      "Metrics": [
-        {
-          "Name": "dice.rolls",
-          "Description": "The number of rolls by roll value",
-          "Unit": "{roll}",
-          "Data": {
-            "DataPoints": [
-              {
-                "Attributes": [
-                  {
-                    "Key": "roll.value",
-                    "Value": {
-                      "Type": "INT64",
-                      "Value": 2
-                    }
-                  }
-                ],
-                "StartTime": "2026-01-28T09:58:36.297218201+01:00",
-                "Time": "2026-01-28T09:59:04.826103626+01:00",
-                "Value": 2,
-                "Exemplars": [
-                  {
-                    "FilteredAttributes": null,
-                    "Time": "2026-01-28T09:58:58.310873844+01:00",
-                    "Value": 1,
-                    "SpanID": "MFfLVpcp2E8=",
-                    "TraceID": "KGizZKX5cz9DqgG95WoBvQ=="
-                  }
-                ]
-              },
-              {
-                "Attributes": [
-                  {
-                    "Key": "roll.value",
-                    "Value": {
-                      "Type": "INT64",
-                      "Value": 3
-                    }
-                  }
-                ],
-                "StartTime": "2026-01-28T09:58:36.297218201+01:00",
-                "Time": "2026-01-28T09:59:04.826103626+01:00",
-                "Value": 1,
-                "Exemplars": [
-                  {
-                    "FilteredAttributes": null,
-                    "Time": "2026-01-28T09:58:48.446722639+01:00",
-                    "Value": 1,
-                    "SpanID": "Xa6wKaCre6k=",
-                    "TraceID": "VncSsITnUTtWpMAFGRoLng=="
-                  }
-                ]
-              },
-              {
-                "Attributes": [
-                  {
-                    "Key": "roll.value",
-                    "Value": {
-                      "Type": "INT64",
-                      "Value": 1
-                    }
-                  }
-                ],
-                "StartTime": "2026-01-28T09:58:36.297218201+01:00",
-                "Time": "2026-01-28T09:59:04.826103626+01:00",
-                "Value": 4,
-                "Exemplars": [
-                  {
-                    "FilteredAttributes": null,
-                    "Time": "2026-01-28T09:58:56.340332341+01:00",
-                    "Value": 1,
-                    "SpanID": "RAsXIMJQIcg=",
-                    "TraceID": "NbZh738k1TlZ/I32RuLS/A=="
-                  }
-                ]
-              },
-              {
-                "Attributes": [
-                  {
-                    "Key": "roll.value",
-                    "Value": {
-                      "Type": "INT64",
-                      "Value": 5
-                    }
-                  }
-                ],
-                "StartTime": "2026-01-28T09:58:36.297218201+01:00",
-                "Time": "2026-01-28T09:59:04.826103626+01:00",
-                "Value": 1,
-                "Exemplars": [
-                  {
-                    "FilteredAttributes": null,
-                    "Time": "2026-01-28T09:58:55.131367409+01:00",
-                    "Value": 1,
-                    "SpanID": "eVC0Kj4/vzw=",
-                    "TraceID": "NVuservV50eLN7sNu9Sm4A=="
-                  }
-                ]
-              }
-            ],
-            "Temporality": "CumulativeTemporality",
-            "IsMonotonic": true
-          }
-        }
-      ]
-    },
-    {
-      "Scope": {
-        "Name": "go.opentelemetry.io/contrib/instrumentation/net/http/otelhttp",
-        "Version": "0.64.0",
-        "SchemaURL": "",
-        "Attributes": null
-      },
-      "Metrics": [
-        {
-          "Name": "http.server.request.body.size",
-          "Description": "Size of HTTP server request bodies.",
-          "Unit": "By",
-          "Data": {
-            "DataPoints": [
-              {
-                "Attributes": [
-                  {
-                    "Key": "http.request.method",
-                    "Value": {
-                      "Type": "STRING",
-                      "Value": "GET"
-                    }
-                  },
-                  {
-                    "Key": "http.response.status_code",
-                    "Value": {
-                      "Type": "INT64",
-                      "Value": 200
-                    }
-                  },
-                  {
-                    "Key": "network.protocol.name",
-                    "Value": {
-                      "Type": "STRING",
-                      "Value": "http"
-                    }
-                  },
-                  {
-                    "Key": "network.protocol.version",
-                    "Value": {
-                      "Type": "STRING",
-                      "Value": "1.1"
-                    }
-                  },
-                  {
-                    "Key": "server.address",
-                    "Value": {
-                      "Type": "STRING",
-                      "Value": "localhost"
-                    }
-                  },
-                  {
-                    "Key": "server.port",
-                    "Value": {
-                      "Type": "INT64",
-                      "Value": 8080
-                    }
-                  },
-                  {
-                    "Key": "url.scheme",
-                    "Value": {
-                      "Type": "STRING",
-                      "Value": "http"
-                    }
-                  }
-                ],
-                "StartTime": "2026-01-28T09:58:36.297829232+01:00",
-                "Time": "2026-01-28T09:59:04.82612558+01:00",
-                "Count": 8,
-                "Bounds": [
-                  0, 5, 10, 25, 50, 75, 100, 250, 500, 750, 1000, 2500, 5000,
-                  7500, 10000
-                ],
-                "BucketCounts": [
-                  8, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0
-                ],
-                "Min": 0,
-                "Max": 0,
-                "Sum": 0,
-                "Exemplars": [
-                  {
-                    "FilteredAttributes": null,
-                    "Time": "2026-01-28T09:58:58.310903274+01:00",
-                    "Value": 0,
-                    "SpanID": "YQY4fyjDhiQ=",
-                    "TraceID": "KGizZKX5cz9DqgG95WoBvQ=="
-                  }
-                ]
-              }
-            ],
-            "Temporality": "CumulativeTemporality"
-          }
-        },
-        {
-          "Name": "http.server.response.body.size",
-          "Description": "Size of HTTP server response bodies.",
-          "Unit": "By",
-          "Data": {
-            "DataPoints": [
-              {
-                "Attributes": [
-                  {
-                    "Key": "http.request.method",
-                    "Value": {
-                      "Type": "STRING",
-                      "Value": "GET"
-                    }
-                  },
-                  {
-                    "Key": "http.response.status_code",
-                    "Value": {
-                      "Type": "INT64",
-                      "Value": 200
-                    }
-                  },
-                  {
-                    "Key": "network.protocol.name",
-                    "Value": {
-                      "Type": "STRING",
-                      "Value": "http"
-                    }
-                  },
-                  {
-                    "Key": "network.protocol.version",
-                    "Value": {
-                      "Type": "STRING",
-                      "Value": "1.1"
-                    }
-                  },
-                  {
-                    "Key": "server.address",
-                    "Value": {
-                      "Type": "STRING",
-                      "Value": "localhost"
-                    }
-                  },
-                  {
-                    "Key": "server.port",
-                    "Value": {
-                      "Type": "INT64",
-                      "Value": 8080
-                    }
-                  },
-                  {
-                    "Key": "url.scheme",
-                    "Value": {
-                      "Type": "STRING",
-                      "Value": "http"
-                    }
-                  }
-                ],
-                "StartTime": "2026-01-28T09:58:36.297836516+01:00",
-                "Time": "2026-01-28T09:59:04.826130841+01:00",
-                "Count": 8,
-                "Bounds": [
-                  0, 5, 10, 25, 50, 75, 100, 250, 500, 750, 1000, 2500, 5000,
-                  7500, 10000
-                ],
-                "BucketCounts": [
-                  0, 8, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0
-                ],
-                "Min": 2,
-                "Max": 2,
-                "Sum": 16,
-                "Exemplars": [
-                  {
-                    "FilteredAttributes": null,
-                    "Time": "2026-01-28T09:58:58.310905174+01:00",
-                    "Value": 2,
-                    "SpanID": "YQY4fyjDhiQ=",
-                    "TraceID": "KGizZKX5cz9DqgG95WoBvQ=="
-                  }
-                ]
-              }
-            ],
-            "Temporality": "CumulativeTemporality"
-          }
-        },
-        {
-          "Name": "http.server.request.duration",
-          "Description": "Duration of HTTP server requests.",
-          "Unit": "s",
-          "Data": {
-            "DataPoints": [
-              {
-                "Attributes": [
-                  {
-                    "Key": "http.request.method",
-                    "Value": {
-                      "Type": "STRING",
-                      "Value": "GET"
-                    }
-                  },
-                  {
-                    "Key": "http.response.status_code",
-                    "Value": {
-                      "Type": "INT64",
-                      "Value": 200
-                    }
-                  },
-                  {
-                    "Key": "network.protocol.name",
-                    "Value": {
-                      "Type": "STRING",
-                      "Value": "http"
-                    }
-                  },
-                  {
-                    "Key": "network.protocol.version",
-                    "Value": {
-                      "Type": "STRING",
-                      "Value": "1.1"
-                    }
-                  },
-                  {
-                    "Key": "server.address",
-                    "Value": {
-                      "Type": "STRING",
-                      "Value": "localhost"
-                    }
-                  },
-                  {
-                    "Key": "server.port",
-                    "Value": {
-                      "Type": "INT64",
-                      "Value": 8080
-                    }
-                  },
-                  {
-                    "Key": "url.scheme",
-                    "Value": {
-                      "Type": "STRING",
-                      "Value": "http"
-                    }
-                  }
-                ],
-                "StartTime": "2026-01-28T09:58:36.297850485+01:00",
-                "Time": "2026-01-28T09:59:04.826135353+01:00",
-                "Count": 8,
-                "Bounds": [
-                  0.005, 0.01, 0.025, 0.05, 0.075, 0.1, 0.25, 0.5, 0.75, 1, 2.5,
-                  5, 7.5, 10
-                ],
-                "BucketCounts": [8, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
-                "Min": 0.000067593,
-                "Max": 0.000635093,
-                "Sum": 0.001617854,
-                "Exemplars": [
-                  {
-                    "FilteredAttributes": null,
-                    "Time": "2026-01-28T09:58:58.310908469+01:00",
-                    "Value": 0.000197799,
-                    "SpanID": "YQY4fyjDhiQ=",
-                    "TraceID": "KGizZKX5cz9DqgG95WoBvQ=="
-                  }
-                ]
-              }
-            ],
-            "Temporality": "CumulativeTemporality"
-          }
-        }
-      ]
-    }
-  ]
+  "Name": "dice.rolls",
+  "Unit": "{roll}",
+  "Data": {
+    "Temporality": "CumulativeTemporality",
+    "IsMonotonic": true,
+    "DataPoints": [{ "Attributes": { "rolls": 3 }, "Value": 3 }]
+  }
 }
 ```
 
