@@ -111,7 +111,7 @@ corresponding instrumentation name: {{% /config_option %}}
 | Google Web Toolkit                               | `gwt`                                       |
 | Grails                                           | `grails`                                    |
 | GraphQL Java                                     | `graphql-java`                              |
-| GRPC                                             | `grpc`                                      |
+| gRPC                                             | `grpc`                                      |
 | Helidon                                          | `helidon`                                   |
 | Hibernate                                        | `hibernate`                                 |
 | Hibernate Reactive                               | `hibernate-reactive`                        |
