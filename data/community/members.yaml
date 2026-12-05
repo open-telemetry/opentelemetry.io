@@ -731,6 +731,14 @@ maintainers:
       - injector-maintainers
     html_url: https://github.com/grcevski
     avatar_url: https://avatars.githubusercontent.com/u/6207777?v=4
+  - name: GregMefford
+    teams:
+      - erlang-approvers
+      - erlang-contrib-approvers
+      - erlang-contrib-maintainers
+      - erlang-maintainers
+    html_url: https://github.com/GregMefford
+    avatar_url: https://avatars.githubusercontent.com/u/69467?v=4
   - name: gshriver
     teams:
       - semconv-mainframe-approvers
@@ -1183,7 +1191,6 @@ maintainers:
       - docs-maintainers
       - docs-pt-approvers
       - docs-pt-maintainers
-      - docs-ro-approvers
       - docs-triagers
       - ecosystem-explorer-approvers
       - ecosystem-explorer-triagers
@@ -1516,7 +1523,6 @@ maintainers:
     teams:
       - docs-approvers
       - docs-maintainers
-      - docs-ro-approvers
       - docs-triagers
       - proto-approvers
       - proto-triagers
@@ -1533,6 +1539,13 @@ maintainers:
       - operator-triagers
     html_url: https://github.com/swiatekm
     avatar_url: https://avatars.githubusercontent.com/u/93588780?v=4
+  - name: thompson-tomo
+    teams:
+      - lambda-extension-approvers
+      - lambda-extension-maintainers
+      - ruby-contrib-approvers
+    html_url: https://github.com/thompson-tomo
+    avatar_url: https://avatars.githubusercontent.com/u/19771933?v=4
   - name: ThomsonTan
     teams:
       - cpp-approvers
@@ -1746,6 +1759,7 @@ maintainers:
       - erlang-approvers
       - erlang-contrib-approvers
       - erlang-contrib-maintainers
+      - erlang-maintainers
     html_url: https://github.com/yordis
     avatar_url: https://avatars.githubusercontent.com/u/4237280?v=4
   - name: zacharycmontoya
@@ -1926,12 +1940,6 @@ approvers:
       - arrow-triagers
     html_url: https://github.com/gouslu
     avatar_url: https://avatars.githubusercontent.com/u/7251174?v=4
-  - name: GregMefford
-    teams:
-      - erlang-approvers
-      - erlang-contrib-approvers
-    html_url: https://github.com/GregMefford
-    avatar_url: https://avatars.githubusercontent.com/u/69467?v=4
   - name: hannahramadan
     teams:
       - ruby-contrib-approvers
@@ -1997,6 +2005,12 @@ approvers:
       - semconv-db-approvers
     html_url: https://github.com/jcocchi
     avatar_url: https://avatars.githubusercontent.com/u/3280573?v=4
+  - name: jdvr
+    teams:
+      - kotlin-approvers
+      - kotlin-triagers
+    html_url: https://github.com/jdvr
+    avatar_url: https://avatars.githubusercontent.com/u/6184100?v=4
   - name: jeanbisutti
     teams:
       - docs-fr-approvers
@@ -2033,6 +2047,11 @@ approvers:
       - semconv-feature-flag-approvers
     html_url: https://github.com/kinyoklion
     avatar_url: https://avatars.githubusercontent.com/u/4955475?v=4
+  - name: klobucar
+    teams:
+      - sig-security-approvers
+    html_url: https://github.com/klobucar
+    avatar_url: https://avatars.githubusercontent.com/u/223349?v=4
   - name: kota-sakuma
     teams:
       - docs-ja-approvers
@@ -2094,11 +2113,6 @@ approvers:
       - semconv-rpc-approvers
     html_url: https://github.com/matt-hensley
     avatar_url: https://avatars.githubusercontent.com/u/130569?v=4
-  - name: michel-laterman
-    teams:
-      - opamp-go-approvers
-    html_url: https://github.com/michel-laterman
-    avatar_url: https://avatars.githubusercontent.com/u/82832767?v=4
   - name: mjwolf
     teams:
       - semconv-security-approvers
@@ -2115,6 +2129,11 @@ approvers:
       - semconv-client-approvers
     html_url: https://github.com/MSNev
     avatar_url: https://avatars.githubusercontent.com/u/54870357?v=4
+  - name: mwimpelberg28
+    teams:
+      - demo-approvers
+    html_url: https://github.com/mwimpelberg28
+    avatar_url: https://avatars.githubusercontent.com/u/120263653?v=4
   - name: my-git9
     teams:
       - docs-zh-approvers
@@ -2350,12 +2369,6 @@ approvers:
       - specs-triagers
     html_url: https://github.com/tedsuo
     avatar_url: https://avatars.githubusercontent.com/u/24074?v=4
-  - name: thompson-tomo
-    teams:
-      - lambda-extension-approvers
-      - ruby-contrib-approvers
-    html_url: https://github.com/thompson-tomo
-    avatar_url: https://avatars.githubusercontent.com/u/19771933?v=4
   - name: trisch-me
     teams:
       - semconv-security-approvers
@@ -2443,6 +2456,11 @@ triagers:
       - javascript-contrib-triagers
     html_url: https://github.com/aryamohanan
     avatar_url: https://avatars.githubusercontent.com/u/90748009?v=4
+  - name: bendu
+    teams:
+      - arrow-triagers
+    html_url: https://github.com/bendu
+    avatar_url: https://avatars.githubusercontent.com/u/5668844?v=4
   - name: blumamir
     teams:
       - javascript-contrib-triagers
@@ -2469,6 +2487,11 @@ triagers:
       - sig-contributor-experience-triagers
     html_url: https://github.com/dhruv-ahuja
     avatar_url: https://avatars.githubusercontent.com/u/83733638?v=4
+  - name: Dipanshusinghh
+    teams:
+      - arrow-triagers
+    html_url: https://github.com/Dipanshusinghh
+    avatar_url: https://avatars.githubusercontent.com/u/161134993?v=4
   - name: dyl10s
     teams:
       - collector-contrib-triagers
@@ -2509,11 +2532,6 @@ triagers:
       - collector-contrib-triagers
     html_url: https://github.com/jamesmoessis
     avatar_url: https://avatars.githubusercontent.com/u/33504860?v=4
-  - name: jdvr
-    teams:
-      - kotlin-triagers
-    html_url: https://github.com/jdvr
-    avatar_url: https://avatars.githubusercontent.com/u/6184100?v=4
   - name: jj22ee
     teams:
       - javascript-contrib-triagers
@@ -2539,6 +2557,11 @@ triagers:
       - collector-contrib-triagers
     html_url: https://github.com/krajorama
     avatar_url: https://avatars.githubusercontent.com/u/13435893?v=4
+  - name: maksmara
+    teams:
+      - arrow-triagers
+    html_url: https://github.com/maksmara
+    avatar_url: https://avatars.githubusercontent.com/u/2587936?v=4
   - name: marcschaeferger
     teams:
       - go-triagers
@@ -2590,11 +2613,11 @@ triagers:
       - profiling-triagers
     html_url: https://github.com/petethepig
     avatar_url: https://avatars.githubusercontent.com/u/662636?v=4
-  - name: pratik-mahalle
+  - name: pmariani
     teams:
-      - docs-triagers
-    html_url: https://github.com/pratik-mahalle
-    avatar_url: https://avatars.githubusercontent.com/u/124587957?v=4
+      - arrow-triagers
+    html_url: https://github.com/pmariani
+    avatar_url: https://avatars.githubusercontent.com/u/222020?v=4
   - name: punya
     teams:
       - javascript-contrib-triagers
@@ -2812,9 +2835,6 @@ members:
   - name: dineshg13
     html_url: https://github.com/dineshg13
     avatar_url: https://avatars.githubusercontent.com/u/2471669?v=4
-  - name: Dipanshusinghh
-    html_url: https://github.com/Dipanshusinghh
-    avatar_url: https://avatars.githubusercontent.com/u/161134993?v=4
   - name: discostu105
     html_url: https://github.com/discostu105
     avatar_url: https://avatars.githubusercontent.com/u/10918780?v=4
@@ -3052,9 +3072,6 @@ members:
   - name: mahendrabishnoi2
     html_url: https://github.com/mahendrabishnoi2
     avatar_url: https://avatars.githubusercontent.com/u/25322000?v=4
-  - name: maksmara
-    html_url: https://github.com/maksmara
-    avatar_url: https://avatars.githubusercontent.com/u/2587936?v=4
   - name: markwolff
     html_url: https://github.com/markwolff
     avatar_url: https://avatars.githubusercontent.com/u/5515583?v=4
@@ -3223,6 +3240,9 @@ members:
   - name: samimusallam
     html_url: https://github.com/samimusallam
     avatar_url: https://avatars.githubusercontent.com/u/1358230?v=4
+  - name: SAMurai-16
+    html_url: https://github.com/SAMurai-16
+    avatar_url: https://avatars.githubusercontent.com/u/162186916?v=4
   - name: sandy2008
     html_url: https://github.com/sandy2008
     avatar_url: https://avatars.githubusercontent.com/u/18073670?v=4
