@@ -1216,18 +1216,6 @@ maintainers:
       - dart-triagers
     html_url: https://github.com/michaelbushe
     avatar_url: https://avatars.githubusercontent.com/u/168178?v=4
-  - name: MikeGoldsmith
-    teams:
-      - collector-contrib-approvers
-      - collector-contrib-triagers
-      - javascript-contrib-triagers
-      - opentelemetry-python-contrib-approvers
-      - proto-go-approvers
-      - proto-go-maintainers
-      - python-approvers
-      - python-genai-approvers
-    html_url: https://github.com/MikeGoldsmith
-    avatar_url: https://avatars.githubusercontent.com/u/3481731?v=4
   - name: mmanciop
     teams:
       - injector-approvers
@@ -2113,6 +2101,16 @@ approvers:
       - semconv-rpc-approvers
     html_url: https://github.com/matt-hensley
     avatar_url: https://avatars.githubusercontent.com/u/130569?v=4
+  - name: MikeGoldsmith
+    teams:
+      - collector-contrib-approvers
+      - collector-contrib-triagers
+      - javascript-contrib-triagers
+      - opentelemetry-python-contrib-approvers
+      - python-approvers
+      - python-genai-approvers
+    html_url: https://github.com/MikeGoldsmith
+    avatar_url: https://avatars.githubusercontent.com/u/3481731?v=4
   - name: mjwolf
     teams:
       - semconv-security-approvers
@@ -3072,6 +3070,9 @@ members:
   - name: mahendrabishnoi2
     html_url: https://github.com/mahendrabishnoi2
     avatar_url: https://avatars.githubusercontent.com/u/25322000?v=4
+  - name: MariusCiocanel
+    html_url: https://github.com/MariusCiocanel
+    avatar_url: https://avatars.githubusercontent.com/u/62638?v=4
   - name: markwolff
     html_url: https://github.com/markwolff
     avatar_url: https://avatars.githubusercontent.com/u/5515583?v=4
