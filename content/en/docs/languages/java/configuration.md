@@ -106,8 +106,8 @@ public class AutoConfiguredSdk {
 >   JDK itself, and not something under the control of OpenTelemetry Java. If
 >   you require logging during shutdown hooks, consider using `System.out`
 >   rather than a logging framework which might shut itself down in a shutdown
->   hook, thus suppressing your log messages. For details, see the
->   [OpenTelemetry Java discussion of JDK-8161253](https://github.com/open-telemetry/opentelemetry-java/issues/1147).
+>   hook, thus suppressing your log messages. For more details, see this
+>   [JDK bug](https://bugs.openjdk.java.net/browse/JDK-8161253).
 
 ### Environment variables and system properties
 
