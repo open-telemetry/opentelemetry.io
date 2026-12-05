@@ -2,6 +2,6 @@
 # See content/en/site/build/content-module-patches.md.
 
 spec: 1.63.0
-otlp: 1.11.1
+otlp: 1.12.0
 semconv: 1.45.0
 opamp: 0.17.0

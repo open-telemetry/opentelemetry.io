@@ -107,7 +107,7 @@ public class AutoConfiguredSdk {
 >   you require logging during shutdown hooks, consider using `System.out`
 >   rather than a logging framework which might shut itself down in a shutdown
 >   hook, thus suppressing your log messages. For more details, see this
->   [JDK bug](https://bugs.openjdk.java.net/browse/JDK-8161253).
+>   [JDK bug](https://bugs.openjdk.org/browse/JDK-8161253).
 
 ### Environment variables and system properties
 
