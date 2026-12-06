@@ -8049,6 +8049,11 @@
     "when": "2026-12-05T05:38:43Z",
     "via": "lychee",
   },
+  "https://github.com/nodejs/node/blob/main/BUILDING.md#official-binary-platforms-and-toolchains": {
+    "result": 200,
+    "when": "2026-12-05T01:43:23Z",
+    "via": "lychee",
+  },
   "https://github.com/nodejs/release#release-schedule": {
     "result": 200,
     "when": "2026-12-02T05:44:37Z",
