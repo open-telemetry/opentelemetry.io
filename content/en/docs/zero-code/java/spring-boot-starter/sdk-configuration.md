@@ -318,5 +318,5 @@ springBoot {
 > multi-document `application.properties` files, explicitly configure
 > the service name using the `OTEL_SERVICE_NAME` environment variable
 > or the `-Dotel.service.name` system property.
-> See the [Java agent configuration](../agent/configuration/)
+> See the [Java agent configuration](/docs/zero-code/java/agent/configuration/)
 > documentation for more details.
