@@ -287,3 +287,30 @@ springBoot {
 ```
 
 {{% /tab %}} {{< /tabpane>}}
+
+- [ ] I have read and followed the [Contributing](https://opentelemetry.io/docs/contributing/) docs, especially the "**First-time contributing?**" section.
+- [ ] I wrote this PR on my own. I did not use AI to write the PR contents or description.
+- [ ] This PR has content that I did not fully write myself.
+  - [ ] I used AI and I have read and followed the [Generative AI Contribution Policy](https://opentelemetry.io/docs/contributing/pull-requests/#using-ai).
+- [ ] I have the experience and knowledge necessary to understand, review, and validate all content in this PR.[^I-know-my-stuff]
+
+[^I-know-my-stuff]:
+    Yes, I can answer maintainer questions about the content of this PR, without using AI.
+
+---
+
+Related to open-telemetry/opentelemetry-java-instrumentation#13206
+
+### What changed
+Added a short note under the **Service name** section of `content/en/docs/zero-code/java/spring-boot-starter/sdk-configuration.md` (English source page only) to clarify how the OpenTelemetry Java agent auto-detects `spring.application.name` from multi-document `application.properties` files:
+
+- Unlike the Spring Boot starter (which reads the resolved Spring environment), the Java agent reads `application.properties` directly via `Properties.load` before Spring initializes.
+- Because `#---` is treated as a comment by `Properties.load`, multi-document profile rules are not evaluated and the last `spring.application.name` entry wins regardless of the active profile.
+- Included a minimal two-profile `.properties` example and noted that users should set `OTEL_SERVICE_NAME` (or `-Dotel.service.name=...`) explicitly when using the Java agent with multi-document properties, linking to the Java agent configuration page.
+
+### Why
+As suggested by `@laurit` in open-telemetry/opentelemetry-java-instrumentation#13206, documenting this limitation avoids confusion when deploying Spring Boot apps with multi-document `application.properties` under the Java agent, without expanding the agent's property parser.
+
+### Verification
+- Checked `SpringBootServiceNameDetector` in `opentelemetry-java-instrumentation` (`getAppNamePropertyFromStream` uses `Properties.load`).
+- Verified locally on JDK 21 with `Properties.load` against the two-profile `.properties` example that the last `spring.application.name` value is always returned.
