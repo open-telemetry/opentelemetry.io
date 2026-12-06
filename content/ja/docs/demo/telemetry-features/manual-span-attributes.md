@@ -2,6 +2,7 @@
 title: 手動スパン属性
 aliases: [manual_span_attributes, ../manual-span-attributes]
 default_lang_commit: bf53e16042a4ec7ae37779f944c49d1cde3719d3
+drifted_from_default: true
 cSpell:ignore: enduser
 ---
 

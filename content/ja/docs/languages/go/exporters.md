@@ -3,6 +3,7 @@ title: エクスポーター
 aliases: [exporting_data]
 weight: 50
 default_lang_commit: d9537d639f2ca842d214072ff746a1052b7886e8
+drifted_from_default: true
 # prettier-ignore
 cSpell:ignore: autoexport otlplog otlploggrpc otlploghttp otlpmetric otlpmetricgrpc otlpmetrichttp otlptrace otlptracegrpc otlptracehttp sdkmetric sdktrace stdoutlog stdouttrace
 ---

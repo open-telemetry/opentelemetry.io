@@ -3,6 +3,7 @@ title: サービス別トレースカバレッジ
 linkTitle: トレースカバレッジ
 aliases: [trace_service_features, trace-features, ../trace-features]
 default_lang_commit: 6fa8e87cacb431b31061635fcddb55990e80538a
+drifted_from_default: true
 ---
 
 | サービス           | 言語       | 計装ライブラリ | 手動スパン作成 | スパンデータエンリッチメント | RPC コンテキスト伝搬 | スパンリンク | バゲージ | リソース検出 |

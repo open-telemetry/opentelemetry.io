@@ -3,6 +3,7 @@ title: 서비스별 메트릭 지원 현황
 linkTitle: 메트릭 지원 현황
 aliases: [metric_service_features, metric-features, ../metric-features]
 default_lang_commit: 10fe33751d6b62406aa77cf2c21fbb6b08a4cc12
+drifted_from_default: true
 ---
 
 | 서비스        | 언어       | 계측 라이브러리 | 수동 계측 | 여러 인스트루먼트(instrument) | 뷰(view) | 사용자 정의 속성 | 리소스 감지 | 대표 샘플(exemplar) |

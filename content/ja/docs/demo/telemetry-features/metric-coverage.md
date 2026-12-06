@@ -3,6 +3,7 @@ title: サービス別メトリクスカバレッジ
 linkTitle: メトリクスカバレッジ
 aliases: [metric_service_features, metric-features, ../metric-features]
 default_lang_commit: 2b0cbe123f65c6d3d6271fa5c0692fc45c574597
+drifted_from_default: true
 ---
 
 | サービス           | 言語       | 計装ライブラリ | 手動計装 | 複数の計装 | ビュー | カスタム属性 | リソース検出 | Exemplar |
