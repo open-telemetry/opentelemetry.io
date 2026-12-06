@@ -14,7 +14,7 @@ cSpell:ignore: Akila awsxray azuremonitor googlecloud Induranga k8sattributes k8
 ---
 
 開発者のエディターから本番環境にコードを届けるには、ビルド、テスト、デプロイ、そして実行後の振る舞いの理解が必要です。
-Internal Developer Platform（IDP）は、これらすべてを通る「ゴールデンパス」を提供し、開発者がツールの配線ではなくビジネスロジックに集中できるようにすることを約束します。
+Internal Developer Platform（IDP）は、これらすべてを通る「ゴールデンパス」を提供し、開発者がツールをつなぎ合わせる作業ではなくビジネスロジックに集中できるようにすることを約束します。
 オブザーバビリティはそのパスにおける重要なステップの一つであり、ワークロードが何をしているかを理解するのに役立ちます。
 しかし、選択肢となるオブザーバビリティツールは多すぎ、接続すべきコンポーネントも多すぎ、管理すべきダッシュボードも多すぎます。
 そのため、オブザーバビリティはプラットフォームの課題となっています。
@@ -107,7 +107,7 @@ OpenChoreo は2つの機能のために OpenTelemetry コレクターに依存�
 
 ### 分散トレーシング {#distributed-tracing}
 
-分散トレーシングがなければ、数十のマイクロサービスに展開するリクエストをデバッグするのは非常に困難です。
+分散トレーシングがなければ、処理が枝分かれして数十のマイクロサービスにまたがるリクエストをデバッグするのは非常に困難です。
 OpenChoreo はこれを効率化します。
 開発者は言語に合った [OpenTelemetry SDK](/docs/languages/) または[ゼロコード計装](/docs/zero-code/)を追加し、標準の `OTEL_*` 環境変数をワークロードに設定して、スパンが OTLP 経由で OpenChoreo が実行するコレクターにエクスポートされるようにするだけです。
 それ以降はプラットフォームが引き継ぎます。
@@ -132,7 +132,7 @@ OpenChoreo のエコシステムモジュールとして Helm でインストー
 ![図3: OpenChoreo ポータルでのトレース。失敗している10秒の RecommendationService スパンがリクエストの他の部分から目立っています。](portal-trace.png)
 
 _図3: OpenChoreo ポータルでのトレース。
-失敗している10秒の RecommendationService スパンがリクエストの他の部分から目立っています。_
+失敗している10秒の RecommendationService スパンがリクエストの他の部分と比べて目立っています。_
 
 ### 永続的な Kubernetes イベント {#persistent-kubernetes-events}
 
