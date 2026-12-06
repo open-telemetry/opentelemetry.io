@@ -53,7 +53,7 @@ SDK exists.
   - an INFO-level message for each HTTP request with a status code `<400`
   - a WARN-level message for each HTTP request with a status code between `400`
     and `499`, including the message which will be sent in the JSON result
-  - a ERROR-level message for each HTTP request with a status code above `499`
+  - an ERROR-level message for each HTTP request with a status code above `499`
   - if the optional `player` attribute is set, a DEBUG-level message that
     outputs the value of `player` and the rolled number
   - if the optional `player` attribute is not set, a DEBUG-level message that

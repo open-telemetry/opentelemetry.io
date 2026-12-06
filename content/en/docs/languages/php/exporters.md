@@ -14,7 +14,7 @@ cSpell:ignore: fastcgi pecl
 
 ## OTLP
 
-To send trace data to a OTLP endpoint (like the [collector](/docs/collector) or
+To send trace data to an OTLP endpoint (like the [collector](/docs/collector) or
 Jaeger) you'll need to use the `open-telemetry/exporter-otlp` package and an
 HTTP client that satisfied `psr/http-client-implementation`:
 
