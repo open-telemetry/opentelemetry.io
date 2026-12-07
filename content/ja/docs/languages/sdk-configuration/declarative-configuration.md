@@ -2,11 +2,11 @@
 title: 宣言的設定
 linkTitle: 宣言的設定
 weight: 30
-default_lang_commit: b2cbf3f2c569f1d68f0d2624a23359dc348283f5
+default_lang_commit: d9537d639f2ca842d214072ff746a1052b7886e8
 ---
 
 <!-- markdownlint-disable blanks-around-fences -->
-<?code-excerpt path-base="examples/otel-config"?>
+<?code-excerpt path-base="content-modules/opentelemetry-configuration"?>
 
 宣言的設定は、環境変数のかわりに YAML ファイルを使用します。
 
@@ -127,9 +127,11 @@ resource:
 
 ## 利用可能な設定オプション {#available-config-options}
 
-設定オプションの完全なリストは[設定の例][otel-sdk-config.yaml]に記載されています。
+設定の例は [otel-sdk-config.yaml][] で確認できます。
+設定オプションの完全なリストは[設定タイプリファレンス][Configuration Types Reference]を参照してください。
 
-[otel-sdk-config.yaml]: https://github.com/open-telemetry/opentelemetry-configuration/blob/v1.0.0-rc.1/examples/kitchen-sink.yaml
+[otel-sdk-config.yaml]: https://github.com/open-telemetry/opentelemetry-configuration/blob/v1.2.0/examples/otel-sdk-config.yaml
+[Configuration Types Reference]: /docs/specs/otel-config/types/
 
 ## シグナルごとのエンドポイント {#endpoint-per-signal}
 

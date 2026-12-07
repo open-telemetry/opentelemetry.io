@@ -8,7 +8,7 @@ cSpell:ignore: autoconfigured blrp Customizer Dotel ignore LOWMEMORY ottrace PKC
 ---
 
 <!-- markdownlint-disable blanks-around-fences -->
-<?code-excerpt path-base="examples/java/configuration"?>
+<?code-excerpt path-base="content-modules/opentelemetry-java-examples/doc-snippets/configuration"?>
 
 The [SDK](../sdk/) is the built-in reference implementation of the
 [API](../api/), processing and exporting telemetry produced by instrumentation
@@ -107,7 +107,7 @@ public class AutoConfiguredSdk {
 >   you require logging during shutdown hooks, consider using `System.out`
 >   rather than a logging framework which might shut itself down in a shutdown
 >   hook, thus suppressing your log messages. For more details, see this
->   [JDK bug](https://bugs.openjdk.java.net/browse/JDK-8161253).
+>   [JDK bug](https://bugs.openjdk.org/browse/JDK-8161253).
 
 ### Environment variables and system properties
 

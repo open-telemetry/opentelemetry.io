@@ -62,6 +62,7 @@ Here is a list of community roles with current and previous members:
 
 These are the members of [@open-telemetry/docs-maintainers][] (members-only):
 
+- [Austin Parker](https://github.com/austinlparker)
 - [Jay DeLuca](https://github.com/jaydeluca), Grafana Labs
 - [Marylia Gutierrez](https://github.com/maryliag), Grafana Labs
 - [Patrice Chalin](https://github.com/chalin), CNCF
@@ -70,7 +71,7 @@ These are the members of [@open-telemetry/docs-maintainers][] (members-only):
 - [Vitor Vasconcellos](https://github.com/vitorvasc)
 
 For more information about the maintainer role, see the
-[community repository](https://github.com/open-telemetry/community/blob/main/community-membership.md#maintainer).
+[community repository](https://github.com/open-telemetry/community/blob/main/guides/contributor/membership.md#maintainer).
 
 ### Approvers
 
@@ -79,25 +80,23 @@ These are the members of [@open-telemetry/docs-approvers][] (members-only):
 - [Diana Todea](https://github.com/didiViking), VictoriaMetrics
 
 For more information about the approver role, see the
-[community repository](https://github.com/open-telemetry/community/blob/main/community-membership.md#approver).
+[community repository](https://github.com/open-telemetry/community/blob/main/guides/contributor/membership.md#approver).
 
 ### Triagers
 
 These are the members of [@open-telemetry/docs-triagers][] (members-only):
 
+- [Bohyun Choi](https://github.com/Brilly-Bohyun), Outschool
 - [Emídio Neto](https://github.com/emdneto)
-- [Ezzio Moreira](https://github.com/EzzioMoreira)
-- [Pratik Mahalle](https://github.com/pratik-mahalle), DrDroid
 - [Yoshi Yamaguchi](https://github.com/ymotongpoo), Grafana Labs
 
 For more information about the triager role, see the
-[community repository](https://github.com/open-telemetry/community/blob/main/community-membership.md#triager).
+[community repository](https://github.com/open-telemetry/community/blob/main/guides/contributor/membership.md#triager).
 
 ### Emeritus
 
-- [Austin Parker](https://github.com/austinlparker), Maintainer
+- [Ezzio Moreira](https://github.com/EzzioMoreira), Triager
 - [Fabrizio Ferri-Benedetti](https://github.com/theletterf), Maintainer
-- [Phillip Carter](https://github.com/cartermp), Maintainer
 - [jparsana](https://github.com/jparsana), Maintainer
 - [Kazunori Otani](https://github.com/katzchang), Triager
 - [Masaki Sugimoto](https://github.com/Msksgm), Triager
@@ -105,6 +104,8 @@ For more information about the triager role, see the
 - [Michael Yao](https://github.com/windsonsea), Triager
 - [Morgan McLean](https://github.com/mtwo), Maintainer
 - [Paul Bruce](https://github.com/paulsbruce), Approver
+- [Phillip Carter](https://github.com/cartermp), Maintainer
+- [Pratik Mahalle](https://github.com/pratik-mahalle), Triager
 - [Sergey Kanzhelev](https://github.com/SergeyKanzhelev), Approver
 - [Steve Flanders](https://github.com/flands), Maintainer
 - [Ted Young](https://github.com/tedsuo), Approver
@@ -129,7 +130,7 @@ already contributed][contributors]!
 [@open-telemetry/docs-maintainers]:
   https://github.com/orgs/open-telemetry/teams/docs-maintainers
 [community repository]:
-  https://github.com/open-telemetry/community/blob/main/community-membership.md
+  https://github.com/open-telemetry/community/blob/main/guides/contributor/membership.md
 [contributing.md]: CONTRIBUTING.md
 [contributors]:
   https://github.com/open-telemetry/opentelemetry.io/graphs/contributors

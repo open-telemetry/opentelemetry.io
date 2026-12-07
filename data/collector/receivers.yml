@@ -230,6 +230,7 @@
   repo: contrib
   distributions:
     - contrib
+    - core
     - k8s
   stability:
     logs: beta
@@ -270,6 +271,13 @@
     - contrib
   stability:
     traces: alpha
+- name: gnmireceiver
+  display_name: gNMI Receiver
+  repo: contrib
+  distributions:
+    - contrib
+  stability:
+    metrics: development
 - name: googlecloudmonitoringreceiver
   display_name: Google Cloud Monitoring Receiver
   repo: contrib
@@ -480,7 +488,17 @@
   distributions:
     - contrib
   stability:
-    logs: alpha
+    logs: unmaintained
+  unmaintained: true
+- name: natsreceiver
+  display_name: NATS Receiver
+  repo: contrib
+  distributions:
+    - contrib
+  stability:
+    logs: development
+    metrics: development
+    traces: development
 - name: netflowreceiver
   display_name: Netflow Receiver
   repo: contrib
@@ -667,7 +685,8 @@
   distributions:
     - contrib
   stability:
-    metrics: beta
+    metrics: unmaintained
+  unmaintained: true
 - name: saphanareceiver
   display_name: SAP HANA Receiver
   repo: contrib
@@ -675,22 +694,13 @@
     - contrib
   stability:
     metrics: alpha
-- name: signalfxreceiver
-  display_name: SignalFx Receiver
-  repo: contrib
-  distributions:
-    - contrib
-  stability:
-    logs: deprecated
-    metrics: deprecated
 - name: simpleprometheusreceiver
   display_name: Simple Prometheus Receiver
   repo: contrib
   distributions:
     - contrib
   stability:
-    metrics: unmaintained
-  unmaintained: true
+    metrics: beta
 - name: skywalkingreceiver
   display_name: SkyWalking Receiver
   repo: contrib
@@ -706,6 +716,7 @@
     - contrib
   stability:
     metrics: alpha
+    logs: development
 - name: snowflakereceiver
   display_name: Snowflake Receiver
   repo: contrib
@@ -719,7 +730,8 @@
   distributions:
     - contrib
   stability:
-    traces: beta
+    traces: unmaintained
+  unmaintained: true
 - name: splunkenterprisereceiver
   display_name: Splunk Enterprise Receiver
   repo: contrib
@@ -844,7 +856,7 @@
   distributions:
     - contrib
   stability:
-    logs: alpha
+    logs: beta
 - name: windowsperfcountersreceiver
   display_name: Windows Performance Counters Receiver
   repo: contrib

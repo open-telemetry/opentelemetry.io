@@ -75,6 +75,7 @@ sig:enduser:
   - changed-files:
       - any-glob-to-any-file:
           - content/en/community/end-user/**
+          - content/en/docs/guidance/**
 sig:erlang:
   - changed-files:
       - any-glob-to-any-file:
@@ -153,13 +154,12 @@ CI/infra: # including config
           # Entries are maintainer-owned unless indicated otherwise. Word lists
           # (.cspell/) and prose rules (prh/) are content, not infra, so they
           # are deliberately omitted.
-          # cSpell:ignore gulpfile
+          - .agents/**
           - .claude/**
           - .cspell.yml # owned by docs-approvers
           - .devcontainer/**
           - .editorconfig
           - .github/**
-          - .gitpod.yml
           - .markdown*.*
           - content/**/.markdownlint.yaml
           - .nvmrc
@@ -170,8 +170,6 @@ CI/infra: # including config
           - AGENTS.md
           - config/**
           - content/en/site/**
-          - gulp-src/**
-          - gulpfile.js
           - lychee.base.toml
           - Makefile
           - netlify/**

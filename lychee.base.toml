@@ -1,7 +1,8 @@
 # Lychee link-checker configuration (BASE FILE).
 #
-# `lychee.toml` is GENERATED from this file plus an `exclude_path` block
-# computed from page front matter. Edit THIS base; do not edit the generated
+# `lychee.toml` is GENERATED from this file: entries computed from page front
+# matter and drift status are spliced into `exclude_path`, and drifted-page
+# fragment excludes into `exclude`. Edit THIS base; do not edit the generated
 # `lychee.toml` (gitignored). Regenerate with: npm run generate:config:links
 #
 # cSpell:disable
@@ -10,15 +11,15 @@ cache = true
 max_cache_age = "554d"      # ~18 months
 cache_exclude_status = "400..599"  # don't persist transient/bot-wall failures
 no_progress = true
-extensions = ["html"]       # skip the llms *.md outputs
+extensions = ["html"]       # skip the llms *.md outputs (directory walks only; explicit inputs are always checked)
 timeout = 15
 max_retries = 0
-include_fragments = "full"  # check anchors too; this setting is an enum, not a boolean
+include_fragments = "full"  # an enum, not a boolean
 index_files = ["index.html"]  # resolve Hugo pretty-URL dir links to index.html for fragment checks
 
 # npmjs 429s at lychee's default pacing. Registry data links both host forms,
 # and lychee matches hostnames exactly. Dotted keys: a [hosts] table header
-# would capture the generated exclude_path appended to this file.
+# would capture the top-level keys below.
 hosts."npmjs.com" = { concurrency = 1, request_interval = "1s" }
 hosts."www.npmjs.com" = { concurrency = 1, request_interval = "1s" }
 
@@ -35,14 +36,14 @@ exclude = [
   '/docs/languages/dotnet/(metrics-api|traces-api)/?',
   '/opencensus/?$',                                 # compatibility/migration redirect
   '/../docs/specs/?$',                             # non-default locale spec redirect
+  # Root AGENTS.md links into the Docsy submodule, absent from the CI link-check checkout.
+  '/themes/docsy/AGENTS\.md$',
   # JS accordion: #type-* anchors are client-side only (spec PR #5192).
   # Optional slash: lychee resolves dir URLs to …/types#fragment (no slash).
   '/docs/specs/otel-config/types/?#type-',
 
   # Temporary: javadoc.io /doc/ wrappers omit method anchors (#11037).
   '^https://javadoc\.io/doc/com\.azure/azure-cosmos/.+#executeBulkOperations',
-  # Temporary: gitpod.io redirects to an Ona login page (#11144).
-  '^https://gitpod\.io',
 
   # --- external host rules ---
   '^https://deploy-preview-\d+--opentelemetry\.netlify\.app/',
@@ -117,4 +118,21 @@ exclude = [
   '^https://docs\.alauda\.io/.*#',
   # Google Docs heading anchors (`#heading=h.…`) are client-rendered.
   '^https://docs\.google\.com/document/d/.+#',
+
+  # Fragment links into drifted or drift-pending localized pages: GENERATED,
+  # one entry per page, in place of the marker line.
+  # --- GENERATED: drifted-page fragment excludes ---
+]
+
+exclude_path = [
+  # Rule-writing notes: rules match an input file's absolute path, so anchor
+  # them on the `/public/` build directory; `(../)?` covers the locale segment.
+
+  # Frozen ecosystem lists:
+  # https://github.com/open-telemetry/opentelemetry.io/issues/11377
+  '/public/(../)?ecosystem/(adopters|distributions|integrations|registry|vendors)/',
+
+  # Pages excluded through their front matter (`link_check_exclude_path`) or
+  # their drift status: GENERATED, in place of the marker line.
+  # --- GENERATED: page excludes ---
 ]

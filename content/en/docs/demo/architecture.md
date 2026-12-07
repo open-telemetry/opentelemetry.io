@@ -32,7 +32,7 @@ mcp(MCP):::python
 payment(Payment):::javascript
 product-catalog(Product Catalog):::golang
 quote(Quote):::php
-recommendation(Recommendation):::python
+recommendation(Recommendation):::java
 shipping(Shipping):::rust
 queue[(queue<br/>Kafka)]:::java
 react-native-app(React Native App):::typescript
@@ -43,6 +43,12 @@ agent -.->|HTTP| frontend
 agent -.->|HTTP| mcp
 
 ad --->|gRPC| flagd
+checkout --->|gRPC| flagd
+product-catalog --->|gRPC| flagd
+email --->|gRPC| flagd
+shipping --->|gRPC| flagd
+agent --->|gRPC| flagd
+load-generator -->|HTTP| flagd
 
 checkout -->|gRPC| currency
 checkout -->|gRPC| cart

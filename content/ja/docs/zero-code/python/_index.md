@@ -3,8 +3,8 @@ title: Pythonゼロコード・計装
 linkTitle: Python
 weight: 40
 cascade:
-  collector_vers: 0.162.0
-default_lang_commit: 16224c0a6749f639a6f37af66e37501987940bfd
+  collector_vers: 0.166.0
+default_lang_commit: f73c0ca547d4c6160a6afa492e36992b1876299b
 cSpell:ignore: distro
 ---
 

@@ -7,8 +7,8 @@ cascade:
   OTEL_RESOURCE_ATTRIBUTES_APPLICATION: obi
   OTEL_RESOURCE_ATTRIBUTES_NAMESPACE: obi
   OTEL_RESOURCE_ATTRIBUTES_POD: obi
-default_lang_commit: df7ca870f2ec59453948ced42ca0d76bfd5e53d5
-cSpell:ignore: Aerospike HotSpot Ollama Qwen SunRPC uprobe
+default_lang_commit: 9c32e973d7dd7fa0ec965d45a20954b7a4a613b2
+cSpell:ignore: Aerospike Ollama Qwen SunRPC
 ---
 
 OpenTelemetry ライブラリは、一般的なプログラミング言語やフレームワーク向けのテレメトリー収集機能を提供します。
@@ -33,9 +33,9 @@ OBI は以下の機能を提供します。
 - **プロトコルサポート（クライアントのみ）**: AMQP 1.0 および DNS クエリ
 - **データベース計装（クライアントおよびサーバー）**: PostgreSQL（pgx ドライバーを含む）、MySQL、MSSQL、および Redis
 - **データベース計装（クライアントのみ）**: MongoDB、Couchbase（N1QL/SQL++ および KV プロトコル）、Aerospike、Elasticsearch、および OpenSearch
-- **HTTP ペイロード計装**: サーバーサイドの GraphQL とクライアントサイドの Elasticsearch、OpenSearch、AWS S3、および AWS SQS、さらにクライアントとサーバーの両方での MCP over JSON-RPC
+- **HTTP ペイロード計装**: サーバーサイドの GraphQL とクライアントサイドの Elasticsearch、OpenSearch、および AWS S3、SQS、SNS、さらにクライアントとサーバーの両方での MCP over JSON-RPC
 - **生成 AI 計装**: OpenAI、OpenAI 互換ゲートウェイ、Ollama、Anthropic Claude、Google AI Studio（Gemini）、AWS Bedrock、Qwen（DashScope）、MCP over JSON-RPC、埋め込みおよび再ランク API、およびベクトル検索システムのトレースとメトリクス
-- **ランタイムメトリクス**: SDK を変更せずに Go、HotSpot JVM、および Node.js イベントループのメトリクスを収集
+- **ランタイムメトリクス**: SDK を変更せずに Go、JVM、.NET、Node.js、および Python のランタイムメトリクスを収集
 - **GPU 計装**: Linux でサポートされた CUDA ランタイムオペレーションをキャプチャ
 - **スパンおよびサービスグラフメトリクス**: アプリケーションのスパンメトリクスとサービス間の関係をエクスポート
 - **低カーディナリティメトリクス**: コスト削減のための低カーディナリティの Prometheus 互換メトリクス
@@ -43,28 +43,44 @@ OBI は以下の機能を提供します。
 - **強化されたサービスディスカバリー**: DNS 解決によるサービス名の検索の改善
 - **Collector との統合**: OBI を OpenTelemetry Collector レシーバーコンポーネントとして実行
 
-## 最近のハイライト（v0.12.1） {#recent-highlights-v0121}
+## 安定性 {#stability}
 
-OBI v0.12.1 は、v0.12.0 に向けて準備された変更の公開リリースです。
-v0.12.0 はタグ付けされましたが、リリースバリデーションが失敗したため公開されませんでした。
-v0.12.0 で意図された変更とリリース修正を含む v0.12.1 をインストールしてください。
+OBI v1.0.0 は最初の安定リリースです。
+以下の互換性を保証します。
 
-主な変更点は以下の通りです。
+- [`go.opentelemetry.io/obi`](https://github.com/open-telemetry/opentelemetry-ebpf-instrumentation/blob/v1.0.0/VERSIONING.md#go-module-api) のパブリック Go API。
+- Config v2、その生成スキーマ、および OpenTelemetry 宣言的設定のサポートされたサブセット。
+- ドキュメント化された CLI フラグ、環境変数、リリースバイナリ、およびコンテナイメージの動作。
+- OTLP と組み込み Prometheus 出力の両方で `stable` に分類されたテレメトリー。
+- サポートされた環境、およびドキュメント化されたアップグレードと非推奨のルール。
 
-- **Node.js 手動スパン**: アプリケーションが OpenTelemetry SDK を登録していない場合に、`@opentelemetry/api` で作成されたスパンをキャプチャ
-- **Node.js ランタイムメトリクス**: イベントループの時間、使用率、遅延のメトリクスを追加
-- **より精密な Config v2 フィルター**: プロトコルおよびシグナルごとにアプリケーションフィルターを独立して適用
-- **プロセスコンテキストエンリッチメント**: 計装対象プロセスが実験的な `OTEL_CTX` マッピングを通じて公開するリソース属性とメタデータを読み取り
-- **データベースサーバーメトリクス**: サーバーサイドの Redis、Memcached、および SQL オペレーション向けに `db.server.operation.duration` を追加
-- **改善された Java サービス名**: `java` にフォールバックする前に、Spring Boot アプリケーション名、JAR マニフェストタイトル、または JAR ベース名を使用
-- **信頼性の修正**: プライベートスタックカーネルを uprobe プリエンプションから保護し、必要なプローブがアタッチできない場合の安全でないコンテキスト伝搬を回避し、トレースの親子関係、ラップされた Go TLS 接続、短命プロセスのログエンリッチメント、および OTLP 属性処理を修正
+これらの保証を破る変更には新しいメジャーバージョンが必要です。
+マイナーリリースは互換性のある機能を追加でき、パッチリリースは互換性を維持します。
+[リリースノート](https://github.com/open-telemetry/opentelemetry-ebpf-instrumentation/releases/tag/v1.0.0)と[バージョニングポリシー](https://github.com/open-telemetry/opentelemetry-ebpf-instrumentation/blob/v1.0.0/VERSIONING.md#compatibility-and-release-rules-after-v1)を参照してください。
 
-完全な変更リストとアップグレードノートについては、
-[リリースノート](https://github.com/open-telemetry/opentelemetry-ebpf-instrumentation/releases/tag/v0.12.1)を参照してください。
+[コレクターレシーバー](configure/collector-receiver/)は v0 リリースラインで個別にバージョン管理されています。
+`stable` とマークされていないテレメトリーと属性は引き続き変更される可能性があり、セマンティック規約の整合が進められている間はネットワークフロー属性名も同様です。
+[テレメトリーの安定性](metrics/#stability)を参照してください。
+
+## v1.0.0 へのアップグレード {#upgrade-to-v100}
+
+- [Config v2](configure/config-v2/) を使用してください。
+  Config v1 は引き続きサポートされますが、バグ修正や新機能は提供されません。
+  [移行ガイド](configure/migrate-to-config-v2/)に従い、移行された設定をロールアウト前に1つのインスタンスでテストしてください。
+- コレクターレシーバーは `v0.15.2` のままです。
+  コアの `v1.0.0` は個別に選択してください。
+  [コレクターレシーバーのセットアップ](configure/collector-receiver/)を参照してください。
+- テレメトリースキーマ URL は `0.15.2` から `1.0.0` に変更されます。
+  スキーマは以前の変換を保持し、新しいリネームは追加されません。
+  スキーマの制限については[テレメトリーの安定性](metrics/#stability)を参照してください。
+
+v1.0.0-rc.1 または v0.15.2 より前のリリースからアップグレードする場合は、[v0.15.2 リリースノート](https://github.com/open-telemetry/opentelemetry-ebpf-instrumentation/releases/tag/v0.15.2)でスパン名、デフォルトのメトリクス属性、Prometheus ラベル、および Go 設定 API の変更を確認してください。
+v0.14.0 より前のリリースからアップグレードする場合は、[v0.14.0 リリースノート](https://github.com/open-telemetry/opentelemetry-ebpf-instrumentation/releases/tag/v0.14.0)も確認してください。
+ロールアウト中は[既知の運用上の制限事項](#limitations)を確認してください。
 
 上流のサンプルを確認するには、
-[NGINX ウォークスルー](https://github.com/open-telemetry/opentelemetry-ebpf-instrumentation/tree/v0.12.1/examples/nginx)と
-[Apache ウォークスルー](https://github.com/open-telemetry/opentelemetry-ebpf-instrumentation/tree/v0.12.1/examples/apache)を参照してください。
+[NGINX ウォークスルー](https://github.com/open-telemetry/opentelemetry-ebpf-instrumentation/tree/v1.0.0/examples/nginx)と
+[Apache ウォークスルー](https://github.com/open-telemetry/opentelemetry-ebpf-instrumentation/tree/v1.0.0/examples/apache)を参照してください。
 
 ## OBI の仕組み {#how-obi-works}
 
@@ -93,6 +109,8 @@ OBI は以下のサポートされたリリース成果物を公開していま�
 
 OBI は、要件を満たす環境であれば、スタンドアロン Linux ホスト、コンテナ、および Kubernetes にデプロイできます。
 
+[サポートマトリクス](https://github.com/open-telemetry/opentelemetry-ebpf-instrumentation/blob/v1.0.0/SUPPORT_MATRIX.md)で、サポートされた環境と機能固有の要件を定義しています。
+
 OBI は、Linux 以外のオペレーティングシステム、`amd64` および `arm64` 以外の Linux アーキテクチャ、BTF のない Linux 環境、またはドキュメントに示されている `4.18+` の RHEL ファミリーという例外を除き、Linux `5.8` より古いカーネルバージョンをサポートしていません。
 
 機能固有のサポートの詳細については、以下のガイドに記載されています。
@@ -110,6 +128,16 @@ OBI はネットワークとプロトコルのアクティビティを自動的�
 
 一部の機能には、コアプラットフォーム要件よりも追加の注意事項やサポート範囲の制限があります。
 詳細については、[分散トレース](distributed-traces/)と[エクスポートされた計装](configure/export-data/)の機能固有のドキュメントを参照してください。
+
+既知の制限事項と未解決の報告には以下が含まれます。
+
+- Kubernetes Pod の起動または再起動後にアプリケーションメトリクスが欠落したままになることがあります。
+  OBI を再起動すると復元できます。
+  [アプリケーションメトリクスの欠落](troubleshooting/#missing-application-metrics-after-a-pod-restart)を参照してください。
+- あるユーザーが OBI v0.9.0/v0.10.0 を OpenShift 4.16 で使用した際に[子スパンのタイムスタンプが親スパンのタイムスタンプより早くなる](https://github.com/open-telemetry/opentelemetry-ebpf-instrumentation/issues/2568)ことを報告しました。
+  [報告された条件](troubleshooting/#reported-span-timestamp-anomalies)を参照してください。
+- OBI がメタデータを解決できない場合、サービスグラフに `outgoing` の宛先が表示されたり、同じサービスに対して Kubernetes 名と OpenTelemetry 名が別々に表示されたりすることがあります。
+  [サービスグラフの制限事項](metrics/#service-graph-limitations)を参照してください。
 
 OBI が必要とするケーパビリティの包括的なリストについては、[セキュリティ、権限、およびケーパビリティ](security/)を参照してください。
 

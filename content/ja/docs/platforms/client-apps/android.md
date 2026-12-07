@@ -4,8 +4,8 @@ description: >-
   Android プラットフォーム上で動作するアプリで OpenTelemetry を使う
 weight: 10
 vers:
-  ot-android: 1.7.0
-default_lang_commit: 635c7435bab2fbc655d08e5bb84b127e10242a7d
+  ot-android: 1.9.0
+default_lang_commit: 8bea7946213ba876732959178e69573e0283d303
 cSpell:ignore: inactivity
 ---
 

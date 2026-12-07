@@ -1,6 +1,6 @@
 ---
 title: Frontend
-cSpell:ignore: typeof
+cSpell:ignore: enduser typeof xhr
 ---
 
 The frontend is responsible to provide a UI for users, as well as an API
@@ -22,57 +22,45 @@ initialize the SDK and auto-instrumentation based on standard
 for OTLP export, resource attributes, and service name.
 
 ```javascript
-const FrontendTracer = async () => {
-  const { ZoneContextManager } = await import('@opentelemetry/context-zone');
+const { NodeSDK } = require('@opentelemetry/sdk-node');
+const {
+  BaggageSpanProcessor,
+} = require('@opentelemetry/baggage-span-processor');
+// ... other require() calls elided for brevity.
 
-  let resource = resourceFromAttributes({
-    [ATTR_SERVICE_NAME]: NEXT_PUBLIC_OTEL_SERVICE_NAME,
-  });
-  const detectedResources = detectResources({ detectors: [browserDetector] });
-  resource = resource.merge(detectedResources);
+const BAGGAGE_SPAN_ATTRIBUTES = ['session.id', 'enduser.id'];
 
-  const provider = new TracerProvider({
-    resource,
-    spanProcessors: [
-      new SessionIdProcessor(),
-      new BatchSpanProcessor({
-        exporter: new OTLPTraceExporter({
-          url:
-            NEXT_PUBLIC_OTEL_EXPORTER_OTLP_TRACES_ENDPOINT ||
-            'http://localhost:4318/v1/traces',
-        }),
-        scheduledDelayMillis: 500,
-      }),
-    ],
-  });
+const sdk = new NodeSDK({
+  instrumentations: getNodeAutoInstrumentations(),
+  spanProcessors: [
+    new BaggageSpanProcessor((key) => BAGGAGE_SPAN_ATTRIBUTES.includes(key)),
+    new BatchSpanProcessor({ exporter: new OTLPTraceExporter() }),
+  ],
+  logRecordProcessors: [
+    new BatchLogRecordProcessor({ exporter: new OTLPLogExporter() }),
+  ],
+  metricReaders: [
+    new PeriodicExportingMetricReader({ exporter: new OTLPMetricExporter() }),
+  ],
+  resourceDetectors: [
+    containerDetector,
+    envDetector,
+    hostDetector,
+    osDetector,
+    processDetector,
+    alibabaCloudEcsDetector,
+    awsEksDetector,
+    awsEc2Detector,
+    gcpDetector,
+  ],
+});
 
-  context.setGlobalContextManager(new ZoneContextManager().enable());
-  propagation.setGlobalPropagator(
-    new CompositePropagator({
-      propagators: [
-        new W3CBaggagePropagator(),
-        new W3CTraceContextPropagator(),
-      ],
-    }),
-  );
-  trace.setGlobalTracerProvider(provider);
-
-  registerInstrumentations({
-    tracerProvider: trace.getTracerProvider(),
-    instrumentations: [
-      getWebAutoInstrumentations({
-        '@opentelemetry/instrumentation-fetch': {
-          propagateTraceHeaderCorsUrls: /.*/,
-          clearTimingResources: true,
-          applyCustomAttributesOnSpan(span) {
-            span.setAttribute('demo.synthetic_request', IS_SYNTHETIC_REQUEST);
-          },
-        },
-      }),
-    ],
-  });
-};
+sdk.start();
 ```
+
+The `BaggageSpanProcessor` copies the `session.id` and `enduser.id` baggage
+entries sent by the browser onto every server span. This way, the server spans
+of a request carry the same session as the browser span that started it.
 
 Node required modules are loaded using the `--require` command line argument.
 This can be done in the `scripts.start` section of `package.json` and starting
@@ -117,7 +105,7 @@ span = tracer.startSpan(`${method}`, {
   kind: SpanKind.SERVER,
   links: [{ context: syntheticSpan.spanContext() }],
   attributes: {
-    'app.synthetic_request': true,
+    'demo.synthetic_request': true,
     [ATTR_HTTP_RESPONSE_STATUS_CODE]: response.statusCode,
     [ATTR_HTTP_REQUEST_METHOD]: method,
     [ATTR_USER_AGENT_ORIGINAL]: headers['user-agent'] || '',
@@ -140,72 +128,153 @@ import FrontendTracer from '../utils/telemetry/FrontendTracer';
 if (typeof window !== 'undefined') FrontendTracer();
 ```
 
-The `utils/telemetry/FrontendTracer.ts` file contains code to initialize a
-`TracerProvider`, establish an OTLP export, register the context manager and
-trace context propagators globally through the `context`, `propagation`, and
-`trace` APIs, and register web specific auto-instrumentation libraries. Since
-the browser will send data to an OpenTelemetry Collector that will likely be on
-a separate domain, CORS headers are also setup accordingly.
+The `utils/telemetry/FrontendTracer.ts` file initializes the
+[OpenTelemetry browser SDK](https://github.com/open-telemetry/opentelemetry-browser)
+using `startBrowserSdk` from `@opentelemetry/browser-sdk`. The browser SDK owns
+the tracer and logger providers, the propagators, the context manager, and the
+OTLP/HTTP batch processors, so none of these need to be assembled by hand.
+Instrumentations come from the `@opentelemetry/browser-instrumentation` package.
 
-As part of the changes to carry over the `synthetic_request` attribute flag for
-the backend services, the `applyCustomAttributesOnSpan` configuration function
-has been added to the `instrumentation-fetch` library custom span attributes
-logic that way every browser-side span will include it.
+The browser emits:
+
+- **Spans** for fetch, XHR, and document load.
+- **Events** (exported as OTLP logs) for user actions such as clicks, web
+  vitals, errors, console messages, navigation, and resource, navigation,
+  element, and long animation frame timings.
+
+Spans are exported to `NEXT_PUBLIC_OTEL_EXPORTER_OTLP_TRACES_ENDPOINT` and
+events to `NEXT_PUBLIC_OTEL_EXPORTER_OTLP_LOGS_ENDPOINT`. Both are populated
+from the `PUBLIC_OTEL_EXPORTER_OTLP_TRACES_ENDPOINT` and
+`PUBLIC_OTEL_EXPORTER_OTLP_LOGS_ENDPOINT` environment variables, which point to
+the `/otlp-http` route of the frontend-proxy that forwards to the OpenTelemetry
+Collector. Both export URLs are ignored by the fetch, XHR, and resource timing
+instrumentations, so the SDK doesn't trace its own exports.
+
+Each span and log record is enriched by processors that add:
+
+- `session.id`, from the browser SDK session manager.
+- Document attributes, such as the current page URL.
+- `enduser.id`, the demo session user ID, through the `EnduserIdProcessor` and
+  `EnduserIdLogRecordProcessor`.
+
+To carry over the `synthetic_request` attribute flag for the backend services,
+the `applyCustomAttributesOnSpan` configuration function is set on the fetch and
+XHR instrumentations, so that every browser-side request span includes it.
 
 ```typescript
-import { context, propagation, trace } from '@opentelemetry/api';
+import { ConsoleInstrumentation } from '@opentelemetry/browser-instrumentation/experimental/console';
+import { DocumentLoadInstrumentation } from '@opentelemetry/browser-instrumentation/experimental/document-load';
+import { FetchInstrumentation } from '@opentelemetry/browser-instrumentation/experimental/fetch';
+import { XhrInstrumentation } from '@opentelemetry/browser-instrumentation/experimental/xhr';
+// ... other instrumentation imports elided for brevity.
+import { startBrowserSdk } from '@opentelemetry/browser-sdk';
+import { browserDetector } from '@opentelemetry/browser-sdk/browser-detector';
 import {
-  CompositePropagator,
-  W3CBaggagePropagator,
-  W3CTraceContextPropagator,
-} from '@opentelemetry/core';
-import { SimpleSpanProcessor, TracerProvider } from '@opentelemetry/sdk-trace';
-import { registerInstrumentations } from '@opentelemetry/instrumentation';
-import { getWebAutoInstrumentations } from '@opentelemetry/auto-instrumentations-web';
-import { resourceFromAttributes } from '@opentelemetry/resources';
-import { ATTR_SERVICE_NAME } from '@opentelemetry/semantic-conventions';
-import { OTLPTraceExporter } from '@opentelemetry/exporter-trace-otlp-http';
+  createDocumentLogRecordProcessor,
+  createDocumentSpanProcessor,
+  createLocationDocumentProvider,
+} from '@opentelemetry/browser-sdk/document';
+import {
+  createSessionLogRecordProcessor,
+  createSessionSpanProcessor,
+} from '@opentelemetry/browser-sdk/session';
+import { sessionManager } from './BrowserSession';
+import { EnduserIdLogRecordProcessor } from './EnduserIdLogRecordProcessor';
+import { EnduserIdProcessor } from './EnduserIdProcessor';
+
+const {
+  NEXT_PUBLIC_OTEL_SERVICE_NAME = '',
+  NEXT_PUBLIC_OTEL_EXPORTER_OTLP_TRACES_ENDPOINT = '',
+  NEXT_PUBLIC_OTEL_EXPORTER_OTLP_LOGS_ENDPOINT = '',
+  IS_SYNTHETIC_REQUEST = '',
+} = typeof window !== 'undefined' ? window.ENV : {};
+
+const tracesUrl =
+  NEXT_PUBLIC_OTEL_EXPORTER_OTLP_TRACES_ENDPOINT ||
+  'http://localhost:4318/v1/traces';
+const logsUrl =
+  NEXT_PUBLIC_OTEL_EXPORTER_OTLP_LOGS_ENDPOINT ||
+  'http://localhost:4318/v1/logs';
+const exportUrls = [tracesUrl, logsUrl];
+
+const batchProcessorConfig = { scheduledDelayMillis: 500 };
 
 const FrontendTracer = async () => {
-  const { ZoneContextManager } = await import('@opentelemetry/context-zone');
+  await sessionManager.start();
 
-  const provider = new TracerProvider({
-    resource: resourceFromAttributes({
-      [ATTR_SERVICE_NAME]: process.env.NEXT_PUBLIC_OTEL_SERVICE_NAME,
-    }),
-    spanProcessors: [
-      new SimpleSpanProcessor({ exporter: new OTLPTraceExporter() }),
-    ],
-  });
+  const documentProvider = createLocationDocumentProvider();
 
-  context.setGlobalContextManager(new ZoneContextManager().enable());
-  propagation.setGlobalPropagator(
-    new CompositePropagator({
-      propagators: [
-        new W3CBaggagePropagator(),
-        new W3CTraceContextPropagator(),
+  const sdk = startBrowserSdk({
+    serviceName: NEXT_PUBLIC_OTEL_SERVICE_NAME,
+    resourceAttributes: browserDetector.detect().attributes,
+    traces: {
+      processors: [
+        createSessionSpanProcessor(sessionManager),
+        createDocumentSpanProcessor(documentProvider),
+        new EnduserIdProcessor(),
       ],
-    }),
-  );
-  trace.setGlobalTracerProvider(provider);
-
-  registerInstrumentations({
-    tracerProvider: trace.getTracerProvider(),
+      exportConfig: { url: tracesUrl },
+      batchProcessorConfig,
+    },
+    logs: {
+      processors: [
+        createSessionLogRecordProcessor(sessionManager),
+        createDocumentLogRecordProcessor(documentProvider),
+        new EnduserIdLogRecordProcessor(),
+      ],
+      exportConfig: { url: logsUrl },
+      batchProcessorConfig,
+    },
     instrumentations: [
-      getWebAutoInstrumentations({
-        '@opentelemetry/instrumentation-fetch': {
-          propagateTraceHeaderCorsUrls: /.*/,
-          clearTimingResources: true,
-          applyCustomAttributesOnSpan(span) {
-            span.setAttribute('demo.synthetic_request', 'false');
-          },
+      new ConsoleInstrumentation(),
+      new DocumentLoadInstrumentation(),
+      // ... other event instrumentations elided for brevity.
+      new FetchInstrumentation({
+        propagateTraceHeaderCorsUrls: [/.*/],
+        ignoreUrls: exportUrls,
+        applyCustomAttributesOnSpan(span) {
+          span.setAttribute('demo.synthetic_request', IS_SYNTHETIC_REQUEST);
+        },
+      }),
+      new XhrInstrumentation({
+        propagateTraceHeaderCorsUrls: [/.*/],
+        ignoreUrls: exportUrls,
+        applyCustomAttributesOnSpan(span) {
+          span.setAttribute('demo.synthetic_request', IS_SYNTHETIC_REQUEST);
         },
       }),
     ],
   });
+
+  if (sdk.invalidConfig) {
+    throw new Error(
+      'Browser SDK failed to start due to an invalid configuration',
+    );
+  }
 };
 
 export default FrontendTracer;
+```
+
+### Browser sessions
+
+The `utils/telemetry/BrowserSession.ts` file creates the session manager used by
+the browser SDK. The session ID is persisted in local storage and is rotated
+after 30 minutes of inactivity, or after a maximum duration of 4 hours.
+
+```typescript
+import {
+  createDefaultSessionIdGenerator,
+  createLocalStorageSessionStore,
+  createSessionManager,
+} from '@opentelemetry/browser-sdk/session';
+
+export const sessionManager = createSessionManager({
+  sessionIdGenerator: createDefaultSessionIdGenerator(),
+  sessionStore: createLocalStorageSessionStore(),
+  maxDuration: 4 * 60 * 60,
+  inactivityTimeout: 30 * 60,
+});
 ```
 
 ## Metrics
@@ -214,7 +283,11 @@ TBD
 
 ## Logs
 
-TBD
+The browser events emitted by the browser SDK carry an event name and attributes
+only, without a body or severity text. To keep them readable in the logs UI, the
+OpenTelemetry Collector uses a `transform/browser_events` processor in the logs
+pipeline to set the log body from the event name and to derive the severity text
+from the severity number.
 
 ## Baggage
 
@@ -229,4 +302,22 @@ parse the Baggage header, and leverage the `baggage` API to get or set entries.
 ```typescript
 const baggage = propagation.getBaggage(context.active());
 if (baggage?.getEntry("synthetic_request")?.value == "true") {...}
+```
+
+Baggage is also used to propagate the browser session to the backend. Before
+each API call, `gateways/Api.gateway.ts` sets the `session.id` entry from the
+browser SDK session manager and the `enduser.id` entry from the demo session
+user ID. On the server, the `BaggageSpanProcessor` copies both entries onto the
+server spans, as described in [Server Instrumentation](#server-instrumentation).
+
+```typescript
+const baggage = propagation.getActiveBaggage() || propagation.createBaggage();
+const sessionId = sessionManager.getSessionId();
+let newBaggage = baggage.setEntry(AttributeNames.ENDUSER_ID, { value: userId });
+if (sessionId) {
+  newBaggage = newBaggage.setEntry(AttributeNames.SESSION_ID, {
+    value: sessionId,
+  });
+}
+const newContext = propagation.setBaggage(context.active(), newBaggage);
 ```
