@@ -3,7 +3,7 @@ title: Product Catalog Service
 linkTitle: Product Catalog
 aliases: [productcatalogservice]
 # prettier-ignore
-cSpell:ignore: otelc otelcodes otelgrpc otelslog otlploghttp otlpmetrichttp otlptracehttp sdklog sdkmetric sdktrace sprintf
+cSpell:ignore: otelcodes otelgrpc otelslog otlploghttp otlpmetrichttp otlptracehttp sdklog sdkmetric sdktrace sprintf
 ---
 
 This service is responsible to return information about products. The service
