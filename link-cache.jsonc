@@ -13049,6 +13049,11 @@
     "when": "2026-12-05T05:38:28Z",
     "via": "lychee",
   },
+  "https://github.com/open-telemetry/opentelemetry-go-compile-instrumentation/issues/1414": {
+    "result": 200,
+    "when": "2026-12-07T20:48:16Z",
+    "via": "lychee",
+  },
   "https://github.com/open-telemetry/opentelemetry-go-compile-instrumentation/tree/main/demo": {
     "result": 200,
     "when": "2026-12-05T05:38:29Z",
