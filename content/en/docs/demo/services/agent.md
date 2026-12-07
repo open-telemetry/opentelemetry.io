@@ -158,8 +158,8 @@ includes a `usage` block, so token usage metrics and `gen_ai.usage.*` span
 attributes are still emitted. These values are estimates computed when the
 responses were recorded, not values reported by an LLM provider.
 
-The service also sets `OTEL_PYTHON_SDK_INTERNAL_METRICS_ENABLED=true`,
-which enables the Python SDK's own
+The service also sets `OTEL_PYTHON_SDK_INTERNAL_METRICS_ENABLED=true`, which
+enables the Python SDK's own
 [self-observability metrics](/docs/specs/semconv/otel/sdk-metrics/).
 
 ### Custom metrics
