@@ -1,7 +1,7 @@
 ---
 title: Agent Service
 linkTitle: Agent
-cSpell:ignore: fastapi httpx langchain langgraph openai
+cSpell:ignore: fastapi httpx langchain langgraph ofrep openai
 ---
 
 This service provides the AI assistant for the demo. It exposes a FastAPI
@@ -35,14 +35,21 @@ CMD ["python", "run.py"]
 
 In `run.py`, the [Traceloop SDK](https://www.traceloop.com/) initializes the
 OpenTelemetry SDK and enables its bundle of generative-AI instrumentation
-libraries. The HTTPX instrumentation is then enabled explicitly:
+libraries. The feature flag client is then set up, and the HTTPX instrumentation
+is enabled explicitly. The OpenAI instrumentation is also enabled explicitly if
+Traceloop has not already done so:
 
 ```python
 Traceloop.init(
     app_name=os.getenv("OTEL_SERVICE_NAME", "agent"),
 )
 
+init_feature_flags()
+
 HTTPXClientInstrumentor().instrument()
+
+if not OpenAIInstrumentor().is_instrumented_by_opentelemetry:
+    OpenAIInstrumentor().instrument()
 ```
 
 The FastAPI instrumentation is applied once the application object exists, in
@@ -62,6 +69,8 @@ Together these produce spans without any manual span creation:
   `opentelemetry-instrumentation-openai` and `opentelemetry-instrumentation-mcp`
   — spans for the LangChain and LangGraph steps, the LLM invocations, and MCP
   tool calls when `MCP_ENABLED=True`.
+- `openfeature-hooks-opentelemetry` — span events for feature flag evaluations,
+  see [Feature flag evaluations](#feature-flag-evaluations).
 
 ## Traces
 
@@ -96,6 +105,36 @@ Beyond this decorator, the service does not use the OpenTelemetry tracing API
 directly: it does not create spans with `start_as_current_span`, and it does not
 enrich spans using `set_attribute`.
 
+### Feature flag evaluations
+
+The service reads the `aiSlowResponse` and `aiRunawayAgent`
+[feature flags](../../feature-flags/) through the OpenFeature SDK. In
+`init_feature_flags`, the `FLAGD_PROTOCOL` environment variable selects how the
+service connects to flagd: the flagd gRPC provider (`grpc`, the default) or the
+OFREP provider (`ofrep`). The OpenTelemetry `TracingHook` is then registered, so
+each flag evaluation is recorded as an event on the active span:
+
+```python
+def init_feature_flags() -> None:
+    protocol = (os.environ.get("FLAGD_PROTOCOL") or "grpc").strip().lower()
+    host = os.environ.get("FLAGD_HOST") or "flagd"
+    if protocol == "grpc":
+        provider = FlagdProvider(
+            host=host,
+            port=int(os.environ.get("FLAGD_PORT") or 8013),
+        )
+    elif protocol == "ofrep":
+        port = os.environ.get("FLAGD_OFREP_PORT") or "8016"
+        provider = OFREPProvider(base_url=f"http://{host}:{port}")
+    else:
+        raise ValueError(
+            f"Unsupported FLAGD_PROTOCOL: {protocol}. "
+            "Supported values: grpc, ofrep"
+        )
+    api.set_provider(provider)
+    api.add_hooks([TracingHook()])
+```
+
 ### Prompt and completion content
 
 The bundled generative-AI instrumentations follow the OpenTelemetry
@@ -111,7 +150,17 @@ completion content out of the exported spans.
 `Traceloop.init()` also configures metrics, unless
 `TRACELOOP_METRICS_ENABLED=false` is set. It creates a meter provider with a
 periodic exporting metric reader and registers it globally, so the metrics
-emitted by the FastAPI and HTTPX instrumentation libraries are exported.
+emitted by the FastAPI, HTTPX and OpenAI instrumentation libraries are exported.
+These include the `gen_ai.client.token.usage` metric for LLM calls.
+
+When replaying recorded LLM responses (`USE_VCR=True`), each recorded response
+includes a `usage` block, so token usage metrics and `gen_ai.usage.*` span
+attributes are still emitted. These values are estimates computed when the
+responses were recorded, not values reported by an LLM provider.
+
+In Docker Compose, the service also sets
+`OTEL_PYTHON_SDK_INTERNAL_METRICS_ENABLED=true`, which enables the Python SDK's
+own [self-observability metrics](/docs/specs/semconv/otel/sdk-metrics/).
 
 ### Custom metrics
 
