@@ -168,18 +168,27 @@ logger.Error(fmt.Sprintf("Failed to write message: %v", errMsg.Err))
 
 The advantage of using `slog` is the ability to attach additional attributes to
 the output. The following example attaches a few attributes such as the order
-ID, shipping cost and total price. This makes it possible to view and parse
-these as part of the log output and makes it easier to view them as separate
-columns in Grafana:
+ID, shipping cost, total price and user ID. This makes it possible to view and
+parse these as part of the log output and makes it easier to view them as
+separate columns in Grafana:
 
 ```go
 logger.LogAttrs(
     ctx,
-    slog.LevelInfo, "order placed",
+    slog.LevelInfo,
+    fmt.Sprintf(
+        "Order placed: %s, %d distinct items, total %.2f %s in %d ms",
+        orderID.String(),
+        len(prep.orderItems),
+        totalPriceFloat,
+        req.UserCurrency,
+        time.Since(start).Milliseconds(),
+    ),
     slog.String("demo.order.id", orderID.String()),
     slog.Float64("demo.shipping.amount", shippingCostFloat),
     slog.Float64("demo.order.amount", totalPriceFloat),
     slog.Int("demo.order.items.count", len(prep.orderItems)),
     slog.String("demo.shipping.tracking.id", shippingTrackingID),
+    slog.String("user.id", req.UserId),
 )
 ```
