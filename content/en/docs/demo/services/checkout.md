@@ -163,7 +163,7 @@ logger:
 
 ```go
 logger.Info(fmt.Sprintf("starting to listen on tcp: %q", lis.Addr().String()))
-logger.Error(fmt.Sprintf("Failed to write message: %v", errMsg.Err))
+logger.Error(fmt.Sprintf("Failed to write message: %+v", err))
 ```
 
 The advantage of using `slog` is the ability to attach additional attributes to
