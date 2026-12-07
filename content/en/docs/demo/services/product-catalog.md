@@ -11,7 +11,7 @@ can be used to get all products, search for specific products, or return details
 about any single product.
 
 This service sets up the OpenTelemetry SDK manually, as described below. The
-[Checkout service](checkout.md) is the other Go service in the demo. It is
+[Checkout service](../checkout/) is the other Go service in the demo. It is
 instrumented at compile time with
 [`otelc`](https://github.com/open-telemetry/opentelemetry-go-compile-instrumentation)
 instead, so together the two services demo both instrumentation modes for Go:

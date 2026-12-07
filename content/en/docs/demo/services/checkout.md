@@ -17,7 +17,7 @@ instrumentation tool.
 This service shows how to instrument a Go application at compile time with
 [`otelc`](https://github.com/open-telemetry/opentelemetry-go-compile-instrumentation),
 the OpenTelemetry Go compile-time instrumentation tool. The
-[Product Catalog service](product-catalog.md) is the other Go service in the
+[Product Catalog service](../product-catalog/) is the other Go service in the
 demo. It sets up the OpenTelemetry SDK manually, so together the two services
 demo both instrumentation modes for Go: `otelc` and manual SDK instantiation.
 
