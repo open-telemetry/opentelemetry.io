@@ -11,7 +11,7 @@ drifted_from_default: true
 cSpell:ignore: Conteinerizar darwin debugexporter gomod otlpexporter otlpreceiver wyrtw
 ---
 
-O OpenTelemetry Collector possui cinco
+O OpenTelemetry Collector possui
 [distribuições](/docs/collector/distributions/) oficiais que vêm
 pré-configuradas com certos componentes. Se você precisar de mais flexibilidade,
 pode usar o [OpenTelemetry Collector Builder][ocb] (ou `ocb`) para gerar um
