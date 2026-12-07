@@ -1,7 +1,7 @@
 ---
 title: Agent Service
 linkTitle: Agent
-cSpell:ignore: fastapi httpx langchain langgraph ofrep openai
+cSpell:ignore: fastapi httpx langchain langgraph ofrep openai openfeature
 ---
 
 This service provides the AI assistant for the demo. It exposes a FastAPI
