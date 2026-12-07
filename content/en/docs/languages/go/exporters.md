@@ -25,20 +25,32 @@ runtime:
 | [`NewMetricReader`](https://pkg.go.dev/go.opentelemetry.io/contrib/exporters/autoexport#NewMetricReader) | `OTEL_METRICS_EXPORTER` | Creates a metric reader  |
 | [`NewLogExporter`](https://pkg.go.dev/go.opentelemetry.io/contrib/exporters/autoexport#NewLogExporter)   | `OTEL_LOGS_EXPORTER`    | Creates a log exporter   |
 
-Supported values for the selector variables are `otlp` (default) and `none`. For
-`OTEL_METRICS_EXPORTER`, `prometheus` is also supported. Once an exporter is
-selected, its configuration (endpoint, headers, timeout, protocol, etc.) is read
-from the standard
+Supported values for the selector variables are `otlp` (default), `console`, and
+`none`. For `OTEL_METRICS_EXPORTER`, `prometheus` is also supported. Other
+values listed in the
+[SDK configuration](/docs/languages/sdk-configuration/general/#otel_traces_exporter),
+such as `zipkin`, aren't handled by `autoexport` by default, but you can add
+them using the `RegisterSpanExporter`, `RegisterMetricReader`, and
+`RegisterLogExporter` functions. For the authoritative list of supported values,
+see the
+[`autoexport` package documentation](https://pkg.go.dev/go.opentelemetry.io/contrib/exporters/autoexport).
+
+Once an exporter is selected, its configuration (endpoint, headers, timeout,
+protocol, etc.) is read from the standard
 [OTLP exporter environment variables](/docs/languages/sdk-configuration/otlp-exporter/)
 by the underlying OTLP exporter package.
 
 Example usage:
 
 ```go
+package main
+
 import (
 	"context"
+	"log"
 
 	"go.opentelemetry.io/contrib/exporters/autoexport"
+	"go.opentelemetry.io/otel"
 	sdkmetric "go.opentelemetry.io/otel/sdk/metric"
 	sdktrace "go.opentelemetry.io/otel/sdk/trace"
 )
@@ -49,24 +61,40 @@ func main() {
 	// Create trace exporter using environment variables
 	spanExporter, err := autoexport.NewSpanExporter(ctx)
 	if err != nil {
-		// handle error
+		log.Print(err)
+		return
 	}
 
 	// Create trace provider with the exporter
 	tracerProvider := sdktrace.NewTracerProvider(
 		sdktrace.WithBatcher(spanExporter),
 	)
+	defer func() {
+		if err := tracerProvider.Shutdown(ctx); err != nil {
+			log.Print(err)
+		}
+	}()
+	otel.SetTracerProvider(tracerProvider)
 
 	// Create metric reader using environment variables
 	metricReader, err := autoexport.NewMetricReader(ctx)
 	if err != nil {
-		// handle error
+		log.Print(err)
+		return
 	}
 
 	// Create meter provider with the reader
 	meterProvider := sdkmetric.NewMeterProvider(
 		sdkmetric.WithReader(metricReader),
 	)
+	defer func() {
+		if err := meterProvider.Shutdown(ctx); err != nil {
+			log.Print(err)
+		}
+	}()
+	otel.SetMeterProvider(meterProvider)
+
+	// Run your application with these providers.
 }
 ```
 
@@ -79,9 +107,7 @@ func main() {
 >
 > The `autoexport` package adds support for the **exporter selector variables**
 > (`OTEL_TRACES_EXPORTER`, `OTEL_METRICS_EXPORTER`, `OTEL_LOGS_EXPORTER`) that
-> choose _which_ exporter implementation to use. This separation keeps binary
-> sizes smaller by not bundling exporter dependencies (like gRPC) unless
-> explicitly imported.
+> choose _which_ exporter implementation to use.
 >
 > Also note that `OTEL_SDK_DISABLED` is not currently supported by the Go SDK.
 
@@ -91,8 +117,8 @@ SDK and contrib packages, see the
 
 ## Console
 
-The console exporter is useful for development and debugging tasks, and is the
-simplest to set up.
+The console exporters are simple to set up for testing and debugging. Their
+output formats may change between releases.
 
 ### Console traces
 
@@ -106,11 +132,11 @@ The
 [`go.opentelemetry.io/otel/exporters/stdout/stdoutmetric`](https://pkg.go.dev/go.opentelemetry.io/otel/exporters/stdout/stdoutmetric)
 package contains an implementation of the console metrics exporter.
 
-### Console logs (Experimental) {#console-logs}
+### Console logs {#console-logs}
 
 The
 [`go.opentelemetry.io/otel/exporters/stdout/stdoutlog`](https://pkg.go.dev/go.opentelemetry.io/otel/exporters/stdout/stdoutlog)
-package contains an implementation of the console log exporter.
+package contains the console log exporter.
 
 ## OTLP
 

@@ -48,3 +48,48 @@
     open-telemetry/opamp-spec#393, merged after v0.20.0 and awaiting a release,
     so the patch stays live through 0.20.x (opamp-spec releases by minor
     version).
+
+- id: 2026-11-23-semconv-policies-repo-path
+  module: semconv
+  minVers: 1.45.0
+  maxVers: 1.46.0
+  file: ^tmp/semconv/docs/general/naming\.md$
+  search: '\]\(\.\./\.\./policies/README\.md\)'
+  replace: '](https://github.com/open-telemetry/semantic-conventions/blob/main/policies/README.md)'
+  flags: g
+  notes: >-
+    The relative link added by open-telemetry/semantic-conventions#4332 leaves
+    the published docs/ tree, so it resolves nowhere on the site. Body patches
+    run after the repo-root path rule of index.mjs, hence the full URL here. The
+    cutoff assumes that open-telemetry/semantic-conventions#4374 (merged) ships
+    in that release; the rule handles its repo-absolute path.
+
+# cSpell:ignore observabilitly
+- id: 2026-11-27-oracle-observability-url
+  module: semconv
+  minVers: 1.45.0
+  maxVers: 1.46.0
+  file: ^tmp/semconv/docs/db/oracledb\.md$
+  search: '(?<pre>/tgsql/)observabilitly(?<post>-open-telemetry\.html)'
+  replace: '$<pre>observability$<post>'
+  flags: g
+  notes: >-
+    Oracle renamed the page, fixing the misspelled "observabilitly" slug, so the
+    old URL now 404s. Upstreamed fix: open-telemetry/semantic-conventions#4318,
+    merged after v1.45.0 and awaiting a release, so the patch stays live through
+    1.45.x.
+
+- id: 2026-12-01-semconv-contributing-anchor-at-main
+  module: semconv
+  minVers: 1.45.0
+  maxVers: 1.46.0
+  search: '(?<pre>github\.com/open-telemetry/semantic-conventions/)tree/v[\d.]+(?<post>/CONTRIBUTING\.md#)'
+  replace: '$<pre>blob/main$<post>'
+  flags: g
+  notes: >-
+    open-telemetry/semantic-conventions#4213 links to repo-root CONTRIBUTING.md
+    anchors; the repo-root path rule of index.mjs sends them to the pinned
+    release tag, but the "Discuss the change" section postdates v1.45.0. Body
+    patches run after that rule, so this rewrites its tag URLs to main, across
+    all semconv docs, until v1.46.0 ships the section. It uses blob/ because the
+    link checker skips semconv tree/main URLs.

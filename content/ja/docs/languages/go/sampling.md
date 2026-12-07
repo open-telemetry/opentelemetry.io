@@ -1,7 +1,7 @@
 ---
 title: サンプリング
 weight: 80
-default_lang_commit: 39d3d2ef243d968e6a434fd9d2690c8070c3d7ea
+default_lang_commit: 4b6a212bd7c34042ded30cbefdd190506943d28a
 ---
 
 [サンプリング](/docs/concepts/sampling/)は、システムが生成するスパンの量を制限するプロセスです。
@@ -56,12 +56,9 @@ provider := trace.NewTracerProvider(
 また、親スパンの tracestate を正しく保持しています。
 
 ```go
-package main
+package sampler
 
 import (
-    "context"
-
-    "go.opentelemetry.io/otel/attribute"
     sdktrace "go.opentelemetry.io/otel/sdk/trace"
     "go.opentelemetry.io/otel/trace"
 )
