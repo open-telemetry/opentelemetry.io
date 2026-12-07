@@ -2,8 +2,7 @@
 title: Checkout Service
 linkTitle: Checkout
 aliases: [checkoutservice]
-# prettier-ignore
-cSpell:ignore: ldflags OFREP otelc otelhooks otelslog PLAINTEXT sarama SASL SCRAM semconv
+cSpell:ignore: ldflags ofrep otelhooks otelslog PLAINTEXT sarama SASL SCRAM
 ---
 
 This service is responsible to process a checkout order from the user. The
