@@ -2,7 +2,8 @@
 title: エクスポーター
 aliases: [exporting_data]
 weight: 50
-default_lang_commit: 11fecfb1d12e8682c9619b3a477eccb21c736b99
+default_lang_commit: d9537d639f2ca842d214072ff746a1052b7886e8
+drifted_from_default: true
 # prettier-ignore
 cSpell:ignore: autoexport otlplog otlploggrpc otlploghttp otlpmetric otlpmetricgrpc otlpmetrichttp otlptrace otlptracegrpc otlptracehttp sdkmetric sdktrace stdoutlog stdouttrace
 ---
@@ -21,8 +22,11 @@ cSpell:ignore: autoexport otlplog otlploggrpc otlploghttp otlpmetric otlpmetricg
 | [`NewMetricReader`](https://pkg.go.dev/go.opentelemetry.io/contrib/exporters/autoexport#NewMetricReader) | `OTEL_METRICS_EXPORTER` | メトリクスリーダーを作成     |
 | [`NewLogExporter`](https://pkg.go.dev/go.opentelemetry.io/contrib/exporters/autoexport#NewLogExporter)   | `OTEL_LOGS_EXPORTER`    | ログエクスポーターを作成     |
 
-セレクター変数でサポートされる値は、`otlp`（デフォルト）と `none` です。
+セレクター変数でサポートされる値は、`otlp`（デフォルト）、`console`、および `none` です。
 `OTEL_METRICS_EXPORTER` では、`prometheus` もサポートされています。
+[SDK の設定](/docs/languages/sdk-configuration/general/#otel_traces_exporter)に記載されている `zipkin` などの他の値は、デフォルトでは `autoexport` で処理されませんが、`RegisterSpanExporter`、`RegisterMetricReader`、`RegisterLogExporter` 関数を使用して追加できます。
+サポートされる値の正式な一覧は、[`autoexport` パッケージのドキュメント](https://pkg.go.dev/go.opentelemetry.io/contrib/exporters/autoexport)を参照してください。
+
 エクスポーターが選択されると、そのエクスポーターの設定（エンドポイント、ヘッダー、タイムアウト、プロトコルなど）は、基となる OTLP エクスポーターパッケージにより、標準の [OTLP エクスポーター環境変数](/docs/languages/sdk-configuration/otlp-exporter/)から読み取られます。
 
 使用例:

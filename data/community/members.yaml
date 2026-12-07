@@ -1216,18 +1216,6 @@ maintainers:
       - dart-triagers
     html_url: https://github.com/michaelbushe
     avatar_url: https://avatars.githubusercontent.com/u/168178?v=4
-  - name: MikeGoldsmith
-    teams:
-      - collector-contrib-approvers
-      - collector-contrib-triagers
-      - javascript-contrib-triagers
-      - opentelemetry-python-contrib-approvers
-      - proto-go-approvers
-      - proto-go-maintainers
-      - python-approvers
-      - python-genai-approvers
-    html_url: https://github.com/MikeGoldsmith
-    avatar_url: https://avatars.githubusercontent.com/u/3481731?v=4
   - name: mmanciop
     teams:
       - injector-approvers
@@ -1539,6 +1527,13 @@ maintainers:
       - operator-triagers
     html_url: https://github.com/swiatekm
     avatar_url: https://avatars.githubusercontent.com/u/93588780?v=4
+  - name: thompson-tomo
+    teams:
+      - lambda-extension-approvers
+      - lambda-extension-maintainers
+      - ruby-contrib-approvers
+    html_url: https://github.com/thompson-tomo
+    avatar_url: https://avatars.githubusercontent.com/u/19771933?v=4
   - name: ThomsonTan
     teams:
       - cpp-approvers
@@ -2106,6 +2101,16 @@ approvers:
       - semconv-rpc-approvers
     html_url: https://github.com/matt-hensley
     avatar_url: https://avatars.githubusercontent.com/u/130569?v=4
+  - name: MikeGoldsmith
+    teams:
+      - collector-contrib-approvers
+      - collector-contrib-triagers
+      - javascript-contrib-triagers
+      - opentelemetry-python-contrib-approvers
+      - python-approvers
+      - python-genai-approvers
+    html_url: https://github.com/MikeGoldsmith
+    avatar_url: https://avatars.githubusercontent.com/u/3481731?v=4
   - name: mjwolf
     teams:
       - semconv-security-approvers
@@ -2362,12 +2367,6 @@ approvers:
       - specs-triagers
     html_url: https://github.com/tedsuo
     avatar_url: https://avatars.githubusercontent.com/u/24074?v=4
-  - name: thompson-tomo
-    teams:
-      - lambda-extension-approvers
-      - ruby-contrib-approvers
-    html_url: https://github.com/thompson-tomo
-    avatar_url: https://avatars.githubusercontent.com/u/19771933?v=4
   - name: trisch-me
     teams:
       - semconv-security-approvers
@@ -3071,6 +3070,9 @@ members:
   - name: mahendrabishnoi2
     html_url: https://github.com/mahendrabishnoi2
     avatar_url: https://avatars.githubusercontent.com/u/25322000?v=4
+  - name: MariusCiocanel
+    html_url: https://github.com/MariusCiocanel
+    avatar_url: https://avatars.githubusercontent.com/u/62638?v=4
   - name: markwolff
     html_url: https://github.com/markwolff
     avatar_url: https://avatars.githubusercontent.com/u/5515583?v=4
@@ -3239,6 +3241,9 @@ members:
   - name: samimusallam
     html_url: https://github.com/samimusallam
     avatar_url: https://avatars.githubusercontent.com/u/1358230?v=4
+  - name: SAMurai-16
+    html_url: https://github.com/SAMurai-16
+    avatar_url: https://avatars.githubusercontent.com/u/162186916?v=4
   - name: sandy2008
     html_url: https://github.com/sandy2008
     avatar_url: https://avatars.githubusercontent.com/u/18073670?v=4
