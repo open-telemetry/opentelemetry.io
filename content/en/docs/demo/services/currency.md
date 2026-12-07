@@ -48,9 +48,7 @@ std::shared_ptr<opentelemetry::sdk::trace::TracerProvider> initTracer()
 
 The exporter is created with default options, so the export endpoint is read
 from the `OTEL_EXPORTER_OTLP_ENDPOINT` environment variable and the exporter
-appends the signal path (for example, `/v1/traces`). Docker Compose sets this
-variable to the OpenTelemetry Collector's OTLP/HTTP port (`4318`) for this
-service. Metrics and logs are exported the same way.
+appends the signal path (for example, `/v1/traces`).
 
 ### Create new spans
 
