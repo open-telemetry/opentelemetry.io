@@ -4,6 +4,7 @@ linkTitle: スキル
 description: サイトのメンテナンス時にエージェントとメンテナーが使用するスキル。
 weight: 22
 default_lang_commit: cde423b3ca7efa8a2fed4ce97369a8fedff8932b
+drifted_from_default: true
 cSpell:ignore: agentskills openai
 ---
 
