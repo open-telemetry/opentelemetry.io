@@ -2,7 +2,7 @@
 title: 장바구니 서비스
 linkTitle: 장바구니
 aliases: [cartservice]
-default_lang_commit: ae417344d183999236c22834435e0dfeb109da29
+default_lang_commit: d102107fd162b16107ad9e720a7ceb25e217f05f
 ---
 
 이 서비스는 사용자가 장바구니에 담은 상품을 관리한다. 장바구니 데이터에 빠르게
@@ -19,23 +19,26 @@ default_lang_commit: ae417344d183999236c22834435e0dfeb109da29
 
 ### 트레이싱 초기화하기 {#initializing-tracing}
 
-오픈텔레메트리는 .NET 의존성 주입 컨테이너에서 설정한다. `AddOpenTelemetry()`
-빌더 메서드를 사용하여 원하는 계측 라이브러리를 설정하고, 익스포터를 추가하며,
-기타 옵션을 설정한다. 익스포터와 리소스 속성은 환경 변수를 통해 설정한다.
+장바구니 서비스는 `AddOpenTelemetry()`를 사용하여 .NET 의존성 주입 컨테이너에서
+계측과 익스포터를 설정한다. 환경 변수로 익스포터를 설정하고 추가 리소스 속성을
+지정한다.
 
 ```cs
+var serviceInstanceId = Guid.NewGuid().ToString();
+
 Action<ResourceBuilder> appResourceBuilder =
     resource => resource
+        .AddService(builder.Environment.ApplicationName, serviceInstanceId: serviceInstanceId)
         .AddContainerDetector()
         .AddHostDetector();
 
 builder.Services.AddOpenTelemetry()
     .ConfigureResource(appResourceBuilder)
     .WithTracing(tracerBuilder => tracerBuilder
+        .AddSource("Microsoft.AspNetCore")
         .AddSource("OpenTelemetry.Demo.Cart")
         .AddRedisInstrumentation(
             options => options.SetVerboseDatabaseStatements = true)
-        .AddAspNetCoreInstrumentation()
         .AddGrpcClientInstrumentation()
         .AddHttpClientInstrumentation()
         .AddOtlpExporter());
@@ -74,22 +77,25 @@ activity?.AddEvent(new("Fetch cart"));
 ### 메트릭 초기화하기 {#initializing-metrics}
 
 오픈텔레메트리 트레이스 설정과 마찬가지로, .NET 의존성 주입 컨테이너에서
-`AddOpenTelemetry()`를 호출해야 한다. 이 빌더는 원하는 계측 라이브러리, 익스포터
-등을 설정한다.
+`AddOpenTelemetry()`를 호출해야 한다.
 
 ```cs
+var serviceInstanceId = Guid.NewGuid().ToString();
+
 Action<ResourceBuilder> appResourceBuilder =
     resource => resource
+        .AddService(builder.Environment.ApplicationName, serviceInstanceId: serviceInstanceId)
         .AddContainerDetector()
         .AddHostDetector();
 
 builder.Services.AddOpenTelemetry()
     .ConfigureResource(appResourceBuilder)
     .WithMetrics(meterBuilder => meterBuilder
+        .AddMeter("Microsoft.AspNetCore.*")
         .AddMeter("OpenTelemetry.Demo.Cart")
+        .AddMeter("OpenFeature")
         .AddProcessInstrumentation()
         .AddRuntimeInstrumentation()
-        .AddAspNetCoreInstrumentation()
         .SetExemplarFilter(ExemplarFilterType.TraceBased)
         .AddOtlpExporter());
 ```
