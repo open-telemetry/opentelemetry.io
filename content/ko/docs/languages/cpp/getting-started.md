@@ -2,8 +2,8 @@
 title: 예제로 시작하기
 description: 5분 안에 앱의 텔레메트리(Telemetry)를 수집해 보자!
 weight: 10
-cSpell:ignore: oatpp rolldice
 default_lang_commit: 76da9fb03296c7f2de8c9ba8bf61d5becb0731f1
+cSpell:ignore: oatpp rolldice
 ---
 
 이 페이지에서는 C++에서 오픈텔레메트리(OpenTelemetry)를 시작하는 방법을
