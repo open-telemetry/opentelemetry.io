@@ -7,7 +7,7 @@ author: >-
   Sedchenko](https://github.com/x1unix) (Grafana Labs)
 issue: TODO # TODO: replace with the number of the blog post tracking issue
 sig: Packaging SIG
-cSpell:ignore: AlmaLinux COPR debian gpgcheck Mancioppi metapackage Sedchenko
+cSpell:ignore: AlmaLinux debian gpgcheck Mancioppi metapackage Sedchenko
 ---
 
 In July, we
@@ -107,9 +107,7 @@ it into your applications. Install `opentelemetry-injector` alongside it.
 
 The GitHub Pages repositories from the first announcement have been retired
 ([opentelemetry-packaging#230](https://github.com/open-telemetry/opentelemetry-packaging/pull/230)),
-and they no longer receive updates. The Fedora COPR project that built the RPMs
-before the move to OBS is gone as well
-([opentelemetry-packaging#220](https://github.com/open-telemetry/opentelemetry-packaging/pull/220)).
+and they no longer receive updates.
 
 If you followed the July instructions, the migration is one extra step at most.
 On Debian and Ubuntu, remove the old source file and then add the new repository
