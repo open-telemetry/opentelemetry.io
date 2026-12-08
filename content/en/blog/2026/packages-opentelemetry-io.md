@@ -8,6 +8,8 @@ author: >-
 issue: TODO # TODO: replace with the number of the blog post tracking issue
 sig: Packaging SIG
 cSpell:ignore: AlmaLinux debian gpgcheck Mancioppi metapackage Sedchenko
+announcement:
+  OpenTelemetry system packages for Linux now ship from signed APT and DNF repositories at packages.opentelemetry.io. One command auto-instruments all the Java, .NET, Node.js, and Python services on a Linux host: https://opentelemetry.io/docs/platforms/linux/installation/
 ---
 
 In July, we
