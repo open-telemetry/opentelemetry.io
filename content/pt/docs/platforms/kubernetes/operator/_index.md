@@ -13,7 +13,7 @@ redirects:
   - { from: /docs/operator/*, to: ':splat' }
   - { from: /docs/k8s-operator/*, to: ':splat' }
   - { from: /docs/platforms/kubernetes-operator/*, to: ':splat' }
-default_lang_commit: 48d3ff356dc39a3b1323637f3163d435dc751228
+default_lang_commit: 62fe1b5ea6225608f1b9a4ab767928ec11f07f77
 ---
 
 ## Introdução {#introduction}
@@ -38,11 +38,11 @@ execute:
 kubectl apply -f https://github.com/open-telemetry/opentelemetry-operator/releases/latest/download/opentelemetry-operator.yaml
 ```
 
-Quando o Deployment do `opentelemetry-operator` estiver pronto, crie uma
+Quando o _deployment_ do `opentelemetry-operator` estiver pronto, crie uma
 instância do OpenTelemetry Collector (`otelcol`), por exemplo:
 
-```console
-$ kubectl apply -f - <<EOF
+```sh
+kubectl apply -f - <<EOF
 apiVersion: opentelemetry.io/v1beta1
 kind: OpenTelemetryCollector
 metadata:
@@ -83,7 +83,7 @@ EOF
 > [Helm charts](/docs/platforms/kubernetes/helm/), é usada a imagem
 > [`opentelemetry-collector-k8s`](https://github.com/open-telemetry/opentelemetry-collector-releases/pkgs/container/opentelemetry-collector-releases%2Fopentelemetry-collector-k8s).
 > Se precisar de um componente que não esteja disponível nessas versões, talvez
-> seja necessário [compilar seu próprio Collector](/docs/collector/extend/ocb/).
+> seja necessário [criar seu próprio Collector](/docs/collector/extend/ocb/).
 
 Para ver mais opções de configuração e saber como configurar a injeção da
 auto-instrumentação de cargas de trabalho usando as bibliotecas de
