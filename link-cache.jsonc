@@ -25633,6 +25633,11 @@
     "when": "2026-12-06T05:38:49Z",
     "via": "lychee",
   },
+  "https://wikipedia.org/wiki/EtherType": {
+    "result": 200,
+    "when": "2026-12-08T10:29:32Z",
+    "via": "lychee",
+  },
   "https://wikipedia.org/wiki/Function_as_a_service": {
     "result": 200,
     "when": "2026-12-04T19:50:37Z",
@@ -26157,6 +26162,16 @@
   "https://www.iana.org/assignments/as-numbers/as-numbers.xhtml": {
     "result": 200,
     "when": "2026-12-03T05:46:16Z",
+    "via": "lychee",
+  },
+  "https://www.iana.org/assignments/ieee-802-numbers#ieee-802-numbers-1": {
+    "result": 200,
+    "when": "2026-12-08T10:29:31Z",
+    "via": "lychee",
+  },
+  "https://www.iana.org/assignments/protocol-numbers": {
+    "result": 200,
+    "when": "2026-12-08T10:29:31Z",
     "via": "lychee",
   },
   "https://www.iana.org/assignments/tls-extensiontype-values/tls-extensiontype-values.xhtml#alpn-protocol-ids": {
