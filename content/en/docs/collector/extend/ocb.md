@@ -9,7 +9,7 @@ params:
 cSpell:ignore: chipset debugexporter gomod otlpexporter otlpreceiver wyrtw
 ---
 
-The OpenTelemetry Collector has five official
+The OpenTelemetry Collector has official
 [distributions](/docs/collector/distributions/) that come pre-configured with
 certain components. If you require more flexibility, you can use the
 [OpenTelemetry Collector Builder][ocb] (or `ocb`) to generate a custom binary of
