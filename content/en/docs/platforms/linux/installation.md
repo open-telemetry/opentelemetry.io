@@ -4,7 +4,8 @@ weight: 10
 description:
   Add the OpenTelemetry package repository and install the system packages on
   Debian, Ubuntu, Fedora, or RHEL and derivatives.
-cSpell:ignore: AppStream keyrings metapackage
+# prettier-ignore
+cSpell:ignore: AppStream keyrings metapackage showduplicates unhold versionlock
 ---
 
 The OpenTelemetry system packages are built and signed on the
@@ -291,6 +292,213 @@ the [Debian](#debian), [Ubuntu](#ubuntu), and [Fedora and RHEL](#yum) sections:
 > The language packages only suggest the injector. If you install a language
 > package without `opentelemetry-injector`, the agent is on disk, but nothing
 > loads it into your applications automatically.
+
+## Install a specific version
+
+The commands above install the latest packages. To match a version you tested,
+or to roll back a regression, install a specific version and keep it from being
+upgraded. The examples use the Java agent; the commands are the same for every
+package.
+
+### Read a version
+
+A package version has the form `<component version>-<package release>`, for
+example `2.34.0-6.1`. The component version, `2.34.0`, is the version of the
+upstream agent or injector that the package ships. The package release, `6.1`,
+counts the packaging changes made at that component version, so a higher release
+ships the same agent with newer packaging. When several releases of the same
+component version are available, pick the highest one.
+
+A release of a package normally has the same version string in the Debian,
+Ubuntu, and RPM repositories. The repositories keep earlier versions, but the
+project does not guarantee how long a version stays available.
+
+### List available versions
+
+<details>
+<summary>Debian and Ubuntu</summary>
+
+List every version in the repository:
+
+```sh
+apt list --all-versions opentelemetry-java-autoinstrumentation
+```
+
+To also see which version is installed and which one APT would install, use:
+
+```sh
+apt-cache policy opentelemetry-java-autoinstrumentation
+```
+
+</details>
+
+<details>
+<summary>Fedora, RHEL, and derivatives</summary>
+
+List every version in the repository:
+
+```sh
+dnf list --showduplicates opentelemetry-java-autoinstrumentation
+```
+
+</details>
+
+### Install a version
+
+<details>
+<summary>Debian and Ubuntu</summary>
+
+Append `=` and the version to the package name:
+
+```sh
+sudo apt install opentelemetry-java-autoinstrumentation=2.34.0-6.1
+```
+
+To get the highest package release of a component version, use a pattern instead
+of the full version:
+
+```sh
+sudo apt install 'opentelemetry-java-autoinstrumentation=2.34.0-*'
+```
+
+To go back to a version older than the installed one, add `--allow-downgrades`:
+
+```sh
+sudo apt install --allow-downgrades opentelemetry-java-autoinstrumentation=2.33.1-6.1
+```
+
+</details>
+
+<details>
+<summary>Fedora, RHEL, and derivatives</summary>
+
+Append `-` and the version to the package name:
+
+```sh
+sudo dnf install opentelemetry-java-autoinstrumentation-2.34.0-6.1
+```
+
+With only the component version, such as
+`opentelemetry-java-autoinstrumentation-2.34.0`, dnf installs its highest
+package release. `dnf install` also downgrades when the requested version is
+older than the installed one, and `dnf downgrade` does the same explicitly:
+
+```sh
+sudo dnf downgrade opentelemetry-java-autoinstrumentation-2.34.0-2.1
+```
+
+</details>
+
+### Keep a version
+
+An installed version is replaced by the latest one at the next `apt upgrade` or
+`dnf upgrade`, unless you hold it.
+
+<details>
+<summary>Debian and Ubuntu</summary>
+
+Hold the package:
+
+```sh
+sudo apt-mark hold opentelemetry-java-autoinstrumentation
+```
+
+APT then skips the package when upgrading. To change its version later, release
+the hold first:
+
+```sh
+sudo apt-mark unhold opentelemetry-java-autoinstrumentation
+```
+
+Alternatively, an APT preferences pin keeps a component version while still
+taking its newer package releases. Create
+`/etc/apt/preferences.d/opentelemetry-java-autoinstrumentation`:
+
+```sh
+sudo tee /etc/apt/preferences.d/opentelemetry-java-autoinstrumentation > /dev/null <<EOF
+Package: opentelemetry-java-autoinstrumentation
+Pin: version 2.34.0-*
+Pin-Priority: 1001
+EOF
+```
+
+A priority above 1000 also lets APT move a newer installed version back to the
+pinned one; pass `--allow-downgrades` to `apt upgrade` for that.
+
+</details>
+
+<details>
+<summary>Fedora, RHEL, and derivatives</summary>
+
+The `versionlock` command locks the installed version. It is built into dnf5 on
+Fedora 41 and newer. On EL 9, install the plugin that provides it:
+
+```sh
+sudo dnf install 'dnf-command(versionlock)'
+```
+
+Lock the installed version:
+
+```sh
+sudo dnf versionlock add opentelemetry-java-autoinstrumentation
+```
+
+Release the lock:
+
+```sh
+sudo dnf versionlock delete opentelemetry-java-autoinstrumentation
+```
+
+</details>
+
+### Specific versions and the metapackage
+
+The `opentelemetry` metapackage depends on the other packages without versions.
+Installing it adds the latest version of every package that is not installed
+yet, and it does not hold anything. To use specific versions with the
+metapackage, install and hold the individual packages: the metapackage accepts
+the versions that are installed, and upgrades leave the held packages alone.
+
+<details>
+<summary>Debian and Ubuntu</summary>
+
+Install the metapackage together with the specific versions:
+
+```sh
+sudo apt install opentelemetry opentelemetry-injector=0.11.0-5.1 opentelemetry-java-autoinstrumentation=2.33.1-6.1
+```
+
+Hold those versions:
+
+```sh
+sudo apt-mark hold opentelemetry-injector opentelemetry-java-autoinstrumentation
+```
+
+</details>
+
+<details>
+<summary>Fedora, RHEL, and derivatives</summary>
+
+Install the specific versions:
+
+```sh
+sudo dnf install opentelemetry-injector-0.12.1-4.1 opentelemetry-java-autoinstrumentation-2.34.0-2.1
+```
+
+Lock them:
+
+```sh
+sudo dnf versionlock add opentelemetry-injector opentelemetry-java-autoinstrumentation
+```
+
+Install the metapackage, which adds the latest version of the remaining
+packages:
+
+```sh
+sudo dnf install opentelemetry
+```
+
+</details>
 
 ## Next steps
 
