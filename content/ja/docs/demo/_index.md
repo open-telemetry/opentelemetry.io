@@ -55,7 +55,7 @@ default_lang_commit: 667a06dadd82743bb549b1998f2771f47a223198
 - [見積サービス](services/quote/)
 - [レコメンデーションサービス](services/recommendation/)
 - [配送サービス](services/shipping/)
-- [画像プロバイダーサービス](services/image-provider/?i18n-patch)
+- [画像プロバイダーサービス](services/image-provider/)
 - [React Native アプリケーション](services/react-native-app/)
 
 ## フィーチャーフラグシナリオ {#feature-flag-scenarios}
