@@ -3,8 +3,7 @@ title: エージェントとメンテナー向けのスキル
 linkTitle: スキル
 description: サイトのメンテナンス時にエージェントとメンテナーが使用するスキル。
 weight: 22
-default_lang_commit: cde423b3ca7efa8a2fed4ce97369a8fedff8932b
-drifted_from_default: true
+default_lang_commit: 667a06dadd82743bb549b1998f2771f47a223198
 cSpell:ignore: agentskills openai
 ---
 
@@ -71,31 +70,24 @@ Windows のチェックアウトでは、Claude Code 用に Git のシンボリ�
 
 ## フック {#hooks}
 
-上記のエージェントスキルに加えて、[フック][hooks]は特定のツールイベント時に自動的に実行されます。
-設定は [`.claude/hooks/hooks.json`][hooks-json] にあり、フックのソースは [`scripts/validate/`][validate] 以下にあります。
-
-- **ブログのフロントマターチェック**: `Write` と `Edit` に対する `PreToolUse` フックで、フロントマターに必須フィールドが欠けているか、日付形式が不正であるか、H1 見出しが導入されている場合に `content/en/blog/**/*.md` への変更をブロックします。
-  レビューを待たずに、[`/review-blog-post`](#agent-skills) と同じ規約を書き込み時に適用します。
-  ソース: [`scripts/validate/front-matter-check/`][frontmatter-check]。
-  純粋なロジックは `index.mjs` にあり、同じフォルダの `index.test.mjs` でカバーされています（実行は `npm run test:local-tools`）。
+このリポジトリでは現在 [フック][hooks] を使用していません。
 
 ## メンテナースキル {#maintainer-skills}
 
 以下のセクションインデックスを参照してください。
 
+<!-- prettier-ignore-start -->
 [`.agents/skills/`]: https://github.com/open-telemetry/opentelemetry.io/tree/main/.agents/skills
 [agentskills.io]: https://agentskills.io
 [approve-registry-update]: https://github.com/open-telemetry/opentelemetry.io/blob/main/.agents/skills/approve-registry-update/SKILL.md
 [draft-issue]: https://github.com/open-telemetry/opentelemetry.io/blob/main/.agents/skills/draft-issue/SKILL.md
+[hooks]: https://docs.claude.com/en/docs/claude-code/hooks
 [refresh-link-cache-pr-fix]: https://github.com/open-telemetry/opentelemetry.io/blob/main/.agents/skills/refresh-link-cache-pr-fix/SKILL.md
 [resolve-link-cache-conflicts]: https://github.com/open-telemetry/opentelemetry.io/blob/main/.agents/skills/resolve-link-cache-conflicts/SKILL.md
 [review-blog-post]: https://github.com/open-telemetry/opentelemetry.io/blob/main/.agents/skills/review-blog-post/SKILL.md
 [review-pull-request]: https://github.com/open-telemetry/opentelemetry.io/blob/main/.agents/skills/review-pull-request/SKILL.md
 [setup-new-localization]: https://github.com/open-telemetry/opentelemetry.io/blob/main/.agents/skills/setup-new-localization/SKILL.md
+[update-git-submodule]: https://github.com/open-telemetry/opentelemetry.io/blob/main/.agents/skills/update-git-submodule/SKILL.md
 [update-i18n-drift-status]: https://github.com/open-telemetry/opentelemetry.io/blob/main/.agents/skills/update-i18n-drift-status/SKILL.md
 [update-old-blog-ignores]: https://github.com/open-telemetry/opentelemetry.io/blob/main/.agents/skills/update-old-blog-ignores/SKILL.md
-[update-git-submodule]: https://github.com/open-telemetry/opentelemetry.io/blob/main/.agents/skills/update-git-submodule/SKILL.md
-[hooks]: https://docs.claude.com/en/docs/claude-code/hooks
-[hooks-json]: https://github.com/open-telemetry/opentelemetry.io/blob/main/.claude/hooks/hooks.json
-[validate]: https://github.com/open-telemetry/opentelemetry.io/tree/main/scripts/validate
-[frontmatter-check]: https://github.com/open-telemetry/opentelemetry.io/tree/main/scripts/validate/front-matter-check
+<!-- prettier-ignore-end -->

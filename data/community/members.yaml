@@ -1772,6 +1772,7 @@ approvers:
   - name: adityareddy-dev
     teams:
       - browser-approvers
+      - ecosystem-explorer-triagers
     html_url: https://github.com/adityareddy-dev
     avatar_url: https://avatars.githubusercontent.com/u/82123567?v=4
   - name: ajimenez1503
@@ -3367,6 +3368,9 @@ members:
   - name: wph95
     html_url: https://github.com/wph95
     avatar_url: https://avatars.githubusercontent.com/u/2732352?v=4
+  - name: yashdotrv
+    html_url: https://github.com/yashdotrv
+    avatar_url: https://avatars.githubusercontent.com/u/289871087?v=4
   - name: yuluo-yx
     html_url: https://github.com/yuluo-yx
     avatar_url: https://avatars.githubusercontent.com/u/77964041?v=4
