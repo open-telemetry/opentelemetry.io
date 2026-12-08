@@ -11,7 +11,7 @@
   },
   "http://www.powerjob.tech/?http_ok": {
     "result": 200,
-    "when": "2026-11-30T05:39:22Z",
+    "when": "2026-12-08T05:38:07Z",
     "via": "lychee",
   },
   "https://activej.io/": {
@@ -86,7 +86,7 @@
   },
   "https://avaje.io/jex/": {
     "result": 200,
-    "when": "2026-11-30T05:39:22Z",
+    "when": "2026-12-08T05:38:07Z",
     "via": "lychee",
   },
   "https://aws-otel.github.io/docs/components/confmap-providers#confmap-providers-supported-by-the-adot-collector": {
@@ -151,7 +151,7 @@
   },
   "https://aws.amazon.com/sdk-for-java/": {
     "result": 200,
-    "when": "2026-11-30T05:39:22Z",
+    "when": "2026-12-08T05:38:07Z",
     "via": "lychee",
   },
   "https://aws.amazon.com/what-is/ai-agents/": {
@@ -383,11 +383,6 @@
     "when": "2026-12-05T05:38:32Z",
     "via": "lychee",
   },
-  "https://central.sonatype.com/artifact/com.github.oshi/oshi-core": {
-    "result": 200,
-    "when": "2026-11-30T05:39:40Z",
-    "via": "lychee",
-  },
   "https://central.sonatype.com/artifact/io.opentelemetry.android/opentelemetry-android-bom": {
     "result": 200,
     "when": "2026-12-04T19:49:50Z",
@@ -430,17 +425,17 @@
   },
   "https://central.sonatype.com/artifact/io.opentelemetry.instrumentation/opentelemetry-armeria-1.3": {
     "result": 200,
-    "when": "2026-11-30T05:39:22Z",
+    "when": "2026-12-08T05:38:07Z",
     "via": "lychee",
   },
   "https://central.sonatype.com/artifact/io.opentelemetry.instrumentation/opentelemetry-aws-lambda-core-1.0": {
     "result": 200,
-    "when": "2026-11-30T05:39:22Z",
+    "when": "2026-12-08T05:38:08Z",
     "via": "lychee",
   },
   "https://central.sonatype.com/artifact/io.opentelemetry.instrumentation/opentelemetry-aws-lambda-events-3.11": {
     "result": 200,
-    "when": "2026-11-30T05:39:22Z",
+    "when": "2026-12-08T05:38:07Z",
     "via": "lychee",
   },
   "https://central.sonatype.com/artifact/io.opentelemetry.instrumentation/opentelemetry-aws-sdk-1.11": {
@@ -450,27 +445,27 @@
   },
   "https://central.sonatype.com/artifact/io.opentelemetry.instrumentation/opentelemetry-aws-sdk-1.11-autoconfigure": {
     "result": 200,
-    "when": "2026-11-30T05:39:22Z",
+    "when": "2026-12-08T05:38:07Z",
     "via": "lychee",
   },
   "https://central.sonatype.com/artifact/io.opentelemetry.instrumentation/opentelemetry-aws-sdk-2.2": {
     "result": 200,
-    "when": "2026-11-30T05:39:22Z",
+    "when": "2026-12-08T05:38:07Z",
     "via": "lychee",
   },
   "https://central.sonatype.com/artifact/io.opentelemetry.instrumentation/opentelemetry-aws-sdk-2.2-autoconfigure": {
     "result": 200,
-    "when": "2026-11-30T05:39:22Z",
+    "when": "2026-12-08T05:38:08Z",
     "via": "lychee",
   },
   "https://central.sonatype.com/artifact/io.opentelemetry.instrumentation/opentelemetry-c3p0-0.9": {
     "result": 200,
-    "when": "2026-11-30T05:39:22Z",
+    "when": "2026-12-08T05:38:08Z",
     "via": "lychee",
   },
   "https://central.sonatype.com/artifact/io.opentelemetry.instrumentation/opentelemetry-cassandra-4.4": {
     "result": 200,
-    "when": "2026-11-30T05:39:22Z",
+    "when": "2026-12-08T05:38:07Z",
     "via": "lychee",
   },
   "https://central.sonatype.com/artifact/io.opentelemetry.instrumentation/opentelemetry-failsafe-3.0": {
@@ -515,7 +510,7 @@
   },
   "https://central.sonatype.com/artifact/io.opentelemetry.instrumentation/opentelemetry-java-http-client": {
     "result": 200,
-    "when": "2026-11-30T05:39:22Z",
+    "when": "2026-12-08T05:38:08Z",
     "via": "lychee",
   },
   "https://central.sonatype.com/artifact/io.opentelemetry.instrumentation/opentelemetry-java-http-server": {
@@ -530,12 +525,12 @@
   },
   "https://central.sonatype.com/artifact/io.opentelemetry.instrumentation/opentelemetry-jetty-httpclient-12.0": {
     "result": 200,
-    "when": "2026-11-30T05:39:22Z",
+    "when": "2026-12-08T05:38:08Z",
     "via": "lychee",
   },
   "https://central.sonatype.com/artifact/io.opentelemetry.instrumentation/opentelemetry-jetty-httpclient-9.2": {
     "result": 200,
-    "when": "2026-11-30T05:39:22Z",
+    "when": "2026-12-08T05:38:08Z",
     "via": "lychee",
   },
   "https://central.sonatype.com/artifact/io.opentelemetry.instrumentation/opentelemetry-kafka-clients-2.6": {
@@ -555,7 +550,7 @@
   },
   "https://central.sonatype.com/artifact/io.opentelemetry.instrumentation/opentelemetry-ktor-3.0": {
     "result": 200,
-    "when": "2026-11-30T05:39:22Z",
+    "when": "2026-12-08T05:38:07Z",
     "via": "lychee",
   },
   "https://central.sonatype.com/artifact/io.opentelemetry.instrumentation/opentelemetry-lettuce-5.1": {
@@ -575,7 +570,7 @@
   },
   "https://central.sonatype.com/artifact/io.opentelemetry.instrumentation/opentelemetry-logback-appender-1.0": {
     "result": 200,
-    "when": "2026-11-30T05:39:22Z",
+    "when": "2026-12-08T05:38:08Z",
     "via": "lychee",
   },
   "https://central.sonatype.com/artifact/io.opentelemetry.instrumentation/opentelemetry-logback-mdc-1.0": {
@@ -655,12 +650,12 @@
   },
   "https://central.sonatype.com/artifact/io.opentelemetry.instrumentation/opentelemetry-rocketmq-client-4.8": {
     "result": 200,
-    "when": "2026-11-30T05:39:22Z",
+    "when": "2026-12-08T05:38:07Z",
     "via": "lychee",
   },
   "https://central.sonatype.com/artifact/io.opentelemetry.instrumentation/opentelemetry-runtime-telemetry-java17": {
     "result": 200,
-    "when": "2026-11-30T05:39:22Z",
+    "when": "2026-12-08T05:38:08Z",
     "via": "lychee",
   },
   "https://central.sonatype.com/artifact/io.opentelemetry.instrumentation/opentelemetry-runtime-telemetry-java8": {
@@ -725,7 +720,7 @@
   },
   "https://central.sonatype.com/artifact/io.opentelemetry.instrumentation/opentelemetry-thrift-0.13": {
     "result": 200,
-    "when": "2026-11-30T05:39:22Z",
+    "when": "2026-12-08T05:38:07Z",
     "via": "lychee",
   },
   "https://central.sonatype.com/artifact/io.opentelemetry.instrumentation/opentelemetry-vibur-dbcp-11.0": {
@@ -790,7 +785,7 @@
   },
   "https://cloud-native.slack.com/archives/C01N7PP1THC": {
     "result": 206,
-    "when": "2026-11-29T21:41:03Z",
+    "when": "2026-12-08T05:39:10Z",
     "via": "double-check",
   },
   "https://cloud-native.slack.com/archives/C01NCHR19SB": {
@@ -1233,11 +1228,6 @@
     "when": "2026-12-03T05:45:46Z",
     "via": "lychee",
   },
-  "https://crates.io/crates/opentelemetry-application-insights": {
-    "result": 200,
-    "when": "2026-11-30T05:39:31Z",
-    "via": "lychee",
-  },
   "https://crates.io/crates/opentelemetry-aws": {
     "result": 200,
     "when": "2026-12-02T05:44:28Z",
@@ -1306,16 +1296,6 @@
   "https://crates.io/crates/opentelemetry-tide": {
     "result": 200,
     "when": "2026-12-01T05:46:22Z",
-    "via": "lychee",
-  },
-  "https://crates.io/crates/opentelemetry-user-events-logs": {
-    "result": 200,
-    "when": "2026-11-30T05:39:31Z",
-    "via": "lychee",
-  },
-  "https://crates.io/crates/opentelemetry-user-events-metrics": {
-    "result": 200,
-    "when": "2026-11-30T05:39:32Z",
     "via": "lychee",
   },
   "https://crates.io/crates/opentelemetry-zipkin": {
@@ -1758,11 +1738,6 @@
     "when": "2026-12-02T05:44:28Z",
     "via": "lychee",
   },
-  "https://doc.rust-lang.org/std/io/trait.Write.html": {
-    "result": 200,
-    "when": "2026-11-30T05:39:31Z",
-    "via": "lychee",
-  },
   "https://docs.astral.sh/uv/": {
     "result": 200,
     "when": "2026-12-05T05:38:24Z",
@@ -1960,7 +1935,7 @@
   },
   "https://docs.aws.amazon.com/lambda/latest/dg/java-handler.html": {
     "result": 200,
-    "when": "2026-11-30T05:39:22Z",
+    "when": "2026-12-08T05:38:07Z",
     "via": "lychee",
   },
   "https://docs.aws.amazon.com/lambda/latest/dg/lambda-runtimes.html": {
@@ -2001,11 +1976,6 @@
   "https://docs.aws.amazon.com/xray/latest/devguide/aws-xray.html": {
     "result": 200,
     "when": "2026-12-03T05:46:17Z",
-    "via": "lychee",
-  },
-  "https://docs.aws.amazon.com/xray/latest/devguide/xray-api-sendingdata.html#xray-api-traceids": {
-    "result": 200,
-    "when": "2026-11-30T05:39:32Z",
     "via": "lychee",
   },
   "https://docs.aws.amazon.com/xray/latest/devguide/xray-concepts.html#xray-concepts-tracingheader": {
@@ -2100,7 +2070,7 @@
   },
   "https://docs.docker.com/get-started/get-docker/": {
     "result": 200,
-    "when": "2026-11-30T05:39:23Z",
+    "when": "2026-12-08T05:38:08Z",
     "via": "lychee",
   },
   "https://docs.docker.com/reference/api/engine/version/v1.52/#tag/Container/operation/ContainerInspect": {
@@ -2170,7 +2140,7 @@
   },
   "https://docs.github.com/en/get-started/quickstart/fork-a-repo": {
     "result": 200,
-    "when": "2026-11-30T05:39:41Z",
+    "when": "2026-12-08T05:38:11Z",
     "via": "lychee",
   },
   "https://docs.github.com/en/get-started/using-git/about-git": {
@@ -2185,7 +2155,7 @@
   },
   "https://docs.github.com/en/organizations/organizing-members-into-teams/assigning-the-team-maintainer-role-to-a-team-member": {
     "result": 200,
-    "when": "2026-11-30T05:39:52Z",
+    "when": "2026-12-08T05:38:17Z",
     "via": "lychee",
   },
   "https://docs.github.com/en/pull-requests": {
@@ -2271,11 +2241,6 @@
   "https://docs.locust.io/en/stable/writing-a-locustfile.html": {
     "result": 200,
     "when": "2026-12-05T05:38:27Z",
-    "via": "lychee",
-  },
-  "https://docs.micrometer.io/tracing/reference/api.html#_micrometer_tracing_opentelemetry_setup": {
-    "result": 200,
-    "when": "2026-11-30T05:39:40Z",
     "via": "lychee",
   },
   "https://docs.microsoft.com/aspnet/core/host-and-deploy/iis/web-config#set-environment-variables": {
@@ -2460,7 +2425,7 @@
   },
   "https://docs.oracle.com/database/121/JJUCP/": {
     "result": 200,
-    "when": "2026-11-30T05:39:22Z",
+    "when": "2026-12-08T05:38:07Z",
     "via": "lychee",
   },
   "https://docs.oracle.com/en/database/oracle/oracle-database/23/refrn/V-SESSION.html": {
@@ -2535,12 +2500,12 @@
   },
   "https://docs.oracle.com/en/java/javase/11/docs/api/java.net.http/java/net/http/package-summary.html": {
     "result": 200,
-    "when": "2026-11-30T05:39:22Z",
+    "when": "2026-12-08T05:38:07Z",
     "via": "lychee",
   },
   "https://docs.oracle.com/en/java/javase/11/docs/api/java.rmi/java/rmi/package-summary.html": {
     "result": 200,
-    "when": "2026-11-30T05:39:22Z",
+    "when": "2026-12-08T05:38:07Z",
     "via": "lychee",
   },
   "https://docs.oracle.com/en/java/javase/11/docs/api/jdk.management/com/sun/management/GarbageCollectionNotificationInfo.html#getGcAction%28%29": {
@@ -2595,7 +2560,7 @@
   },
   "https://docs.oracle.com/en/java/javase/21/docs/api/jdk.httpserver/module-summary.html": {
     "result": 200,
-    "when": "2026-11-30T05:39:22Z",
+    "when": "2026-12-08T05:38:07Z",
     "via": "lychee",
   },
   "https://docs.oracle.com/iaas/Content/General/Concepts/regions.htm": {
@@ -2665,7 +2630,7 @@
   },
   "https://docs.oracle.com/javase/8/docs/api/java/lang/management/ManagementFactory.html": {
     "result": 200,
-    "when": "2026-11-30T05:39:22Z",
+    "when": "2026-12-08T05:38:07Z",
     "via": "lychee",
   },
   "https://docs.oracle.com/javase/8/docs/api/java/lang/management/MemoryPoolMXBean.html#getCollectionUsage--": {
@@ -2710,7 +2675,7 @@
   },
   "https://docs.oracle.com/javase/8/docs/api/java/sql/package-summary.html": {
     "result": 200,
-    "when": "2026-11-30T05:39:22Z",
+    "when": "2026-12-08T05:38:07Z",
     "via": "lychee",
   },
   "https://docs.oracle.com/javase/8/docs/api/java/util/concurrent/CompletableFuture.html": {
@@ -2735,7 +2700,7 @@
   },
   "https://docs.oracle.com/javase/8/docs/api/java/util/logging/package-summary.html": {
     "result": 200,
-    "when": "2026-11-30T05:39:22Z",
+    "when": "2026-12-08T05:38:07Z",
     "via": "lychee",
   },
   "https://docs.oracle.com/javase/8/docs/jre/api/management/extension/com/sun/management/GarbageCollectionNotificationInfo.html": {
@@ -2905,17 +2870,17 @@
   },
   "https://docs.spring.io/spring-framework/docs/4.0.x/javadoc-api/org/springframework/remoting/rmi/package-summary.html": {
     "result": 200,
-    "when": "2026-11-30T05:39:22Z",
+    "when": "2026-12-08T05:38:07Z",
     "via": "lychee",
   },
   "https://docs.spring.io/spring-framework/docs/current/javadoc-api/org/springframework/core/package-summary.html": {
     "result": 200,
-    "when": "2026-11-30T05:39:22Z",
+    "when": "2026-12-08T05:38:07Z",
     "via": "lychee",
   },
   "https://docs.spring.io/spring-framework/docs/current/javadoc-api/org/springframework/web/client/package-summary.html": {
     "result": 200,
-    "when": "2026-11-30T05:39:22Z",
+    "when": "2026-12-08T05:38:07Z",
     "via": "lychee",
   },
   "https://docs.spring.io/spring-framework/docs/current/javadoc-api/org/springframework/web/server/ResponseStatusException.html": {
@@ -2940,17 +2905,17 @@
   },
   "https://docs.spring.io/spring/docs/current/javadoc-api/org/springframework/scheduling/package-summary.html": {
     "result": 200,
-    "when": "2026-11-30T05:39:22Z",
+    "when": "2026-12-08T05:38:07Z",
     "via": "lychee",
   },
   "https://docs.spring.io/spring/docs/current/javadoc-api/org/springframework/web/reactive/package-summary.html": {
     "result": 200,
-    "when": "2026-11-30T05:39:22Z",
+    "when": "2026-12-08T05:38:07Z",
     "via": "lychee",
   },
   "https://docs.spring.io/spring/docs/current/javadoc-api/org/springframework/web/servlet/mvc/package-summary.html": {
     "result": 200,
-    "when": "2026-11-30T05:39:22Z",
+    "when": "2026-12-08T05:38:07Z",
     "via": "lychee",
   },
   "https://docs.vmware.com/en/vRealize-Log-Insight/8.10/com.vmware.log-insight.agent.admin.doc/GUID-40C13E10-1554-4F1B-B832-69CEBF85E7A0.html": {
@@ -3010,7 +2975,7 @@
   },
   "https://dubbo.apache.org/": {
     "result": 200,
-    "when": "2026-11-30T05:39:38Z",
+    "when": "2026-12-08T05:38:43Z",
     "via": "lychee",
   },
   "https://dubbo.apache.org/en/overview/reference/protocols/tcp/#protocol-specification": {
@@ -3040,12 +3005,12 @@
   },
   "https://ebpf.io/what-is-ebpf": {
     "result": 200,
-    "when": "2026-11-30T05:39:23Z",
+    "when": "2026-12-08T05:38:08Z",
     "via": "lychee",
   },
   "https://eclipse-ee4j.github.io/jersey/": {
     "result": 200,
-    "when": "2026-11-30T05:39:22Z",
+    "when": "2026-12-08T05:38:07Z",
     "via": "lychee",
   },
   "https://eiffel-community.github.io/": {
@@ -3156,7 +3121,7 @@
   },
   "https://en.wikipedia.org/wiki/Glob_%28programming%29": {
     "result": 200,
-    "when": "2026-11-30T05:39:23Z",
+    "when": "2026-12-08T05:38:08Z",
     "via": "lychee",
   },
   "https://en.wikipedia.org/wiki/Hexagonal_architecture": {
@@ -3301,7 +3266,7 @@
   },
   "https://en.wikipedia.org/wiki/Tc_%28Linux%29": {
     "result": 200,
-    "when": "2026-11-30T05:39:43Z",
+    "when": "2026-12-08T05:38:12Z",
     "via": "lychee",
   },
   "https://en.wikipedia.org/wiki/Time_series_database": {
@@ -3696,12 +3661,12 @@
   },
   "https://explorer.opentelemetry.io/collector": {
     "result": 200,
-    "when": "2026-11-30T05:39:47Z",
+    "when": "2026-12-08T05:38:15Z",
     "via": "lychee",
   },
   "https://explorer.opentelemetry.io/java-agent": {
     "result": 200,
-    "when": "2026-11-30T05:39:47Z",
+    "when": "2026-12-08T05:38:15Z",
     "via": "lychee",
   },
   "https://explorer.opentelemetry.io/java-agent/configuration/builder": {
@@ -3921,12 +3886,12 @@
   },
   "https://github.com/AaronRM": {
     "result": 200,
-    "when": "2026-11-30T05:39:50Z",
+    "when": "2026-12-08T05:38:18Z",
     "via": "lychee",
   },
   "https://github.com/AbhiPrasad": {
     "result": 200,
-    "when": "2026-11-30T05:40:53Z",
+    "when": "2026-12-08T05:38:22Z",
     "via": "lychee",
   },
   "https://github.com/Abhimanyu9988": {
@@ -3936,7 +3901,7 @@
   },
   "https://github.com/Adii-45": {
     "result": 200,
-    "when": "2026-11-30T05:39:48Z",
+    "when": "2026-12-08T05:38:16Z",
     "via": "lychee",
   },
   "https://github.com/AgentGymLeader": {
@@ -3946,7 +3911,7 @@
   },
   "https://github.com/AlchemyDing": {
     "result": 200,
-    "when": "2026-11-30T05:40:53Z",
+    "when": "2026-12-08T05:38:22Z",
     "via": "lychee",
   },
   "https://github.com/AlexanderWert": {
@@ -3961,7 +3926,7 @@
   },
   "https://github.com/AnaMMedina21": {
     "result": 200,
-    "when": "2026-11-30T05:40:53Z",
+    "when": "2026-12-08T05:38:22Z",
     "via": "lychee",
   },
   "https://github.com/AndrejKiri": {
@@ -3976,7 +3941,7 @@
   },
   "https://github.com/Arhell": {
     "result": 200,
-    "when": "2026-11-30T05:40:53Z",
+    "when": "2026-12-08T05:38:22Z",
     "via": "lychee",
   },
   "https://github.com/ArielDemarco": {
@@ -4041,17 +4006,7 @@
   },
   "https://github.com/Austin-Tan": {
     "result": 200,
-    "when": "2026-11-30T05:40:54Z",
-    "via": "lychee",
-  },
-  "https://github.com/Azure": {
-    "result": 200,
-    "when": "2026-11-30T05:39:36Z",
-    "via": "lychee",
-  },
-  "https://github.com/Azure/azure-sdk-for-java/tree/main/sdk/core/azure-core-tracing-opentelemetry": {
-    "result": 200,
-    "when": "2026-11-30T05:39:42Z",
+    "when": "2026-12-08T05:38:22Z",
     "via": "lychee",
   },
   "https://github.com/Azure/azure-sdk-for-js/tree/main/sdk/instrumentation/opentelemetry-instrumentation-azure-sdk": {
@@ -4059,29 +4014,14 @@
     "when": "2026-12-01T05:45:13Z",
     "via": "lychee",
   },
-  "https://github.com/Azure/azure-sdk-for-js/tree/main/sdk/monitor/monitor-opentelemetry-exporter": {
-    "result": 200,
-    "when": "2026-11-30T05:39:32Z",
-    "via": "lychee",
-  },
   "https://github.com/Azure/azure-sdk-for-net/blob/main/sdk/core/Azure.Core/samples/Diagnostics.md#opentelemetry-configuration": {
     "result": 200,
     "when": "2026-12-03T05:45:46Z",
     "via": "lychee",
   },
-  "https://github.com/Azure/azure-sdk-for-net/tree/main/sdk/monitor/Azure.Monitor.OpenTelemetry.Exporter": {
-    "result": 200,
-    "when": "2026-11-30T05:39:30Z",
-    "via": "lychee",
-  },
   "https://github.com/Azure/azure-sdk-for-python/tree/main/sdk/core/azure-core-tracing-opentelemetry": {
     "result": 200,
     "when": "2026-12-01T05:45:18Z",
-    "via": "lychee",
-  },
-  "https://github.com/Azure/azure-sdk-for-python/tree/main/sdk/monitor/azure-monitor-opentelemetry-exporter": {
-    "result": 200,
-    "when": "2026-11-30T05:39:33Z",
     "via": "lychee",
   },
   "https://github.com/Brilly-Bohyun": {
@@ -4101,7 +4041,7 @@
   },
   "https://github.com/Cirilla-zmh": {
     "result": 200,
-    "when": "2026-11-30T05:39:50Z",
+    "when": "2026-12-08T05:38:17Z",
     "via": "lychee",
   },
   "https://github.com/ClickHouse/ClickHouse": {
@@ -4116,42 +4056,17 @@
   },
   "https://github.com/ClickHouse/clickhouse-java": {
     "result": 200,
-    "when": "2026-11-30T05:39:24Z",
+    "when": "2026-12-08T05:38:09Z",
     "via": "lychee",
   },
   "https://github.com/CodeBlanch": {
     "result": 200,
-    "when": "2026-11-30T05:40:54Z",
-    "via": "lychee",
-  },
-  "https://github.com/Cyprinus12138": {
-    "result": 200,
-    "when": "2026-11-30T05:39:35Z",
-    "via": "lychee",
-  },
-  "https://github.com/Cyprinus12138/otelgin": {
-    "result": 200,
-    "when": "2026-11-30T05:39:36Z",
-    "via": "lychee",
-  },
-  "https://github.com/DataDog/": {
-    "result": 200,
-    "when": "2026-11-30T05:39:34Z",
+    "when": "2026-12-08T05:38:23Z",
     "via": "lychee",
   },
   "https://github.com/DataDog/datadog-agent/tree/main/comp/otelcol": {
     "result": 200,
     "when": "2026-12-05T05:38:28Z",
-    "via": "lychee",
-  },
-  "https://github.com/DataDog/dd-opentelemetry-exporter-ruby": {
-    "result": 200,
-    "when": "2026-11-30T05:39:34Z",
-    "via": "lychee",
-  },
-  "https://github.com/Datadog/dd-opentelemetry-exporter-ruby": {
-    "result": 200,
-    "when": "2026-11-30T05:39:34Z",
     "via": "lychee",
   },
   "https://github.com/DavidAnson/markdownlint": {
@@ -4171,7 +4086,7 @@
   },
   "https://github.com/DavidGrath": {
     "result": 200,
-    "when": "2026-11-30T05:39:49Z",
+    "when": "2026-12-08T05:38:17Z",
     "via": "lychee",
   },
   "https://github.com/DebajitDas": {
@@ -4206,7 +4121,7 @@
   },
   "https://github.com/DylanRussell": {
     "result": 200,
-    "when": "2026-11-30T05:39:49Z",
+    "when": "2026-12-08T05:38:17Z",
     "via": "lychee",
   },
   "https://github.com/Dynatrace/dynatrace-otel-collector": {
@@ -4237,11 +4152,6 @@
   "https://github.com/Fahmy-Mohammed": {
     "result": 200,
     "when": "2026-11-30T05:40:55Z",
-    "via": "lychee",
-  },
-  "https://github.com/Farfetch": {
-    "result": 200,
-    "when": "2026-11-30T05:39:37Z",
     "via": "lychee",
   },
   "https://github.com/Flarna": {
@@ -4279,41 +4189,6 @@
     "when": "2026-12-03T05:46:16Z",
     "via": "lychee",
   },
-  "https://github.com/GoogleCloudPlatform/opentelemetry-operations-go/tree/main/exporter/metric": {
-    "result": 200,
-    "when": "2026-11-30T05:39:31Z",
-    "via": "lychee",
-  },
-  "https://github.com/GoogleCloudPlatform/opentelemetry-operations-go/tree/main/exporter/trace": {
-    "result": 200,
-    "when": "2026-11-30T05:39:31Z",
-    "via": "lychee",
-  },
-  "https://github.com/GoogleCloudPlatform/opentelemetry-operations-java/tree/main/exporters/trace": {
-    "result": 200,
-    "when": "2026-11-30T05:39:32Z",
-    "via": "lychee",
-  },
-  "https://github.com/GoogleCloudPlatform/opentelemetry-operations-js/tree/main/packages/opentelemetry-cloud-monitoring-exporter": {
-    "result": 200,
-    "when": "2026-11-30T05:39:32Z",
-    "via": "lychee",
-  },
-  "https://github.com/GoogleCloudPlatform/opentelemetry-operations-js/tree/main/packages/opentelemetry-cloud-trace-exporter": {
-    "result": 200,
-    "when": "2026-11-30T05:39:33Z",
-    "via": "lychee",
-  },
-  "https://github.com/GoogleCloudPlatform/opentelemetry-operations-python/tree/main/opentelemetry-exporter-gcp-monitoring": {
-    "result": 200,
-    "when": "2026-11-30T05:39:33Z",
-    "via": "lychee",
-  },
-  "https://github.com/GoogleCloudPlatform/opentelemetry-operations-python/tree/main/opentelemetry-exporter-gcp-trace": {
-    "result": 200,
-    "when": "2026-11-30T05:39:33Z",
-    "via": "lychee",
-  },
   "https://github.com/GregMefford": {
     "result": 200,
     "when": "2026-12-06T05:38:12Z",
@@ -4327,11 +4202,6 @@
   "https://github.com/HudsonHumphries": {
     "result": 200,
     "when": "2026-11-30T05:40:56Z",
-    "via": "lychee",
-  },
-  "https://github.com/IBM/sarama": {
-    "result": 200,
-    "when": "2026-11-30T05:39:40Z",
     "via": "lychee",
   },
   "https://github.com/IliaBrahinets": {
@@ -4351,7 +4221,7 @@
   },
   "https://github.com/JacksonWeber": {
     "result": 200,
-    "when": "2026-11-30T05:39:48Z",
+    "when": "2026-12-08T05:38:17Z",
     "via": "lychee",
   },
   "https://github.com/JakeDern": {
@@ -4366,7 +4236,7 @@
   },
   "https://github.com/JaredTan95": {
     "result": 200,
-    "when": "2026-11-30T05:39:48Z",
+    "when": "2026-12-08T05:38:19Z",
     "via": "lychee",
   },
   "https://github.com/JasonXZLiu": {
@@ -4381,7 +4251,7 @@
   },
   "https://github.com/JonasKunz": {
     "result": 200,
-    "when": "2026-11-30T05:39:48Z",
+    "when": "2026-12-08T05:38:18Z",
     "via": "lychee",
   },
   "https://github.com/KKelvinLo": {
@@ -4401,7 +4271,7 @@
   },
   "https://github.com/Krishnachaitanyakc": {
     "result": 200,
-    "when": "2026-11-30T05:39:44Z",
+    "when": "2026-12-08T05:38:16Z",
     "via": "lychee",
   },
   "https://github.com/LZiHaN": {
@@ -4421,7 +4291,7 @@
   },
   "https://github.com/MSNev": {
     "result": 200,
-    "when": "2026-11-30T05:39:50Z",
+    "when": "2026-12-08T05:38:20Z",
     "via": "lychee",
   },
   "https://github.com/MagicStack/uvloop": {
@@ -4444,16 +4314,6 @@
     "when": "2026-12-05T03:43:54Z",
     "via": "lychee",
   },
-  "https://github.com/MassTransit": {
-    "result": 200,
-    "when": "2026-11-30T05:39:37Z",
-    "via": "lychee",
-  },
-  "https://github.com/MassTransit/MassTransit": {
-    "result": 200,
-    "when": "2026-11-30T05:39:37Z",
-    "via": "lychee",
-  },
   "https://github.com/MatthieuNoirbusson": {
     "result": 200,
     "when": "2026-12-06T05:38:14Z",
@@ -4471,7 +4331,7 @@
   },
   "https://github.com/MindfulSoftwareLLC/dartastic_opentelemetry": {
     "result": 200,
-    "when": "2026-11-30T05:39:44Z",
+    "when": "2026-12-08T05:38:16Z",
     "via": "lychee",
   },
   "https://github.com/MindfulSoftwareLLC/dartastic_opentelemetry_api": {
@@ -4487,11 +4347,6 @@
   "https://github.com/MrAlias": {
     "result": 200,
     "when": "2026-12-06T05:38:08Z",
-    "via": "lychee",
-  },
-  "https://github.com/MrAlias/otlpr": {
-    "result": 200,
-    "when": "2026-11-30T05:39:32Z",
     "via": "lychee",
   },
   "https://github.com/MrAlias/semconv-go": {
@@ -4544,16 +4399,6 @@
     "when": "2026-12-01T05:46:25Z",
     "via": "lychee",
   },
-  "https://github.com/Particular": {
-    "result": 200,
-    "when": "2026-11-30T05:39:37Z",
-    "via": "lychee",
-  },
-  "https://github.com/Particular/NServiceBus": {
-    "result": 200,
-    "when": "2026-11-30T05:39:37Z",
-    "via": "lychee",
-  },
   "https://github.com/PaurushGarg": {
     "result": 200,
     "when": "2026-12-05T05:38:44Z",
@@ -4586,7 +4431,7 @@
   },
   "https://github.com/RassK": {
     "result": 200,
-    "when": "2026-11-30T05:39:50Z",
+    "when": "2026-12-08T05:38:19Z",
     "via": "lychee",
   },
   "https://github.com/ReactiveX/RxJava": {
@@ -4607,16 +4452,6 @@
   "https://github.com/SAMurai-16": {
     "result": 200,
     "when": "2026-12-04T03:43:17Z",
-    "via": "lychee",
-  },
-  "https://github.com/SAP/opentelemetry-exporter-for-sap-cloud-logging-for-nodejs": {
-    "result": 200,
-    "when": "2026-11-30T05:39:35Z",
-    "via": "lychee",
-  },
-  "https://github.com/SAP/opentelemetry-exporter-for-sap-cloud-logging-for-nodejs#readme": {
-    "result": 200,
-    "when": "2026-11-30T05:39:35Z",
     "via": "lychee",
   },
   "https://github.com/Saber-W": {
@@ -4666,17 +4501,12 @@
   },
   "https://github.com/SylvainJuge": {
     "result": 200,
-    "when": "2026-11-30T05:39:50Z",
+    "when": "2026-12-08T05:38:20Z",
     "via": "lychee",
   },
   "https://github.com/ThomsonTan": {
     "result": 200,
     "when": "2026-12-07T05:39:17Z",
-    "via": "lychee",
-  },
-  "https://github.com/ThrottlingTroll/ThrottlingTroll": {
-    "result": 200,
-    "when": "2026-11-30T05:39:38Z",
     "via": "lychee",
   },
   "https://github.com/ThrottlingTroll/ThrottlingTroll/wiki#telemetry": {
@@ -4701,7 +4531,7 @@
   },
   "https://github.com/Ugzuzg": {
     "result": 200,
-    "when": "2026-11-30T05:40:52Z",
+    "when": "2026-12-08T05:38:21Z",
     "via": "lychee",
   },
   "https://github.com/VenuEmmadi": {
@@ -4724,11 +4554,6 @@
     "when": "2026-12-07T05:39:18Z",
     "via": "lychee",
   },
-  "https://github.com/XSAM/otelsql": {
-    "result": 200,
-    "when": "2026-11-30T05:39:41Z",
-    "via": "lychee",
-  },
   "https://github.com/ZiggyCreatures/FusionCache/blob/main/docs/OpenTelemetry.md": {
     "result": 200,
     "when": "2026-12-06T05:38:04Z",
@@ -4736,7 +4561,7 @@
   },
   "https://github.com/a-feld": {
     "result": 200,
-    "when": "2026-11-30T05:40:54Z",
+    "when": "2026-12-08T05:38:21Z",
     "via": "lychee",
   },
   "https://github.com/aabmass": {
@@ -4751,7 +4576,7 @@
   },
   "https://github.com/aaron-ai": {
     "result": 200,
-    "when": "2026-11-30T05:40:53Z",
+    "when": "2026-12-08T05:38:22Z",
     "via": "lychee",
   },
   "https://github.com/abel9851": {
@@ -4766,17 +4591,17 @@
   },
   "https://github.com/abhee11": {
     "result": 200,
-    "when": "2026-11-30T05:39:51Z",
+    "when": "2026-12-08T05:38:20Z",
     "via": "lychee",
   },
   "https://github.com/abhide": {
     "result": 200,
-    "when": "2026-11-30T05:40:53Z",
+    "when": "2026-12-08T05:38:21Z",
     "via": "lychee",
   },
   "https://github.com/aboguszewski-sumo": {
     "result": 200,
-    "when": "2026-11-30T05:40:53Z",
+    "when": "2026-12-08T05:38:22Z",
     "via": "lychee",
   },
   "https://github.com/actions/partner-runner-images/blob/main/images/arm-ubuntu-22-image.md": {
@@ -4811,7 +4636,7 @@
   },
   "https://github.com/addname": {
     "result": 200,
-    "when": "2026-11-30T05:40:53Z",
+    "when": "2026-12-08T05:38:22Z",
     "via": "lychee",
   },
   "https://github.com/adityareddy-dev": {
@@ -4831,27 +4656,17 @@
   },
   "https://github.com/agagniere": {
     "result": 200,
-    "when": "2026-11-30T05:39:48Z",
+    "when": "2026-12-08T05:38:16Z",
     "via": "lychee",
   },
   "https://github.com/ahus1": {
     "result": 200,
-    "when": "2026-11-30T05:39:47Z",
+    "when": "2026-12-08T05:38:15Z",
     "via": "lychee",
   },
   "https://github.com/ajimenez1503": {
     "result": 200,
-    "when": "2026-11-30T05:39:49Z",
-    "via": "lychee",
-  },
-  "https://github.com/akahenry": {
-    "result": 200,
-    "when": "2026-11-30T05:39:31Z",
-    "via": "lychee",
-  },
-  "https://github.com/akahenry/dynatrace-otel-exporter": {
-    "result": 200,
-    "when": "2026-11-30T05:39:31Z",
+    "when": "2026-12-08T05:38:18Z",
     "via": "lychee",
   },
   "https://github.com/akahenry/dynatrace-otel-exporter/blob/main/README.md": {
@@ -4886,7 +4701,7 @@
   },
   "https://github.com/alexvanboxel": {
     "result": 200,
-    "when": "2026-11-30T05:39:49Z",
+    "when": "2026-12-08T05:38:18Z",
     "via": "lychee",
   },
   "https://github.com/alibaba/druid": {
@@ -4906,7 +4721,7 @@
   },
   "https://github.com/alizenhom": {
     "result": 200,
-    "when": "2026-11-30T05:40:53Z",
+    "when": "2026-12-08T05:38:22Z",
     "via": "lychee",
   },
   "https://github.com/alolita": {
@@ -4916,7 +4731,7 @@
   },
   "https://github.com/alxbl": {
     "result": 200,
-    "when": "2026-11-30T05:40:53Z",
+    "when": "2026-12-08T05:38:22Z",
     "via": "lychee",
   },
   "https://github.com/amazingakai": {
@@ -4931,7 +4746,7 @@
   },
   "https://github.com/anarwal": {
     "result": 200,
-    "when": "2026-11-30T05:39:47Z",
+    "when": "2026-12-08T05:38:15Z",
     "via": "lychee",
   },
   "https://github.com/andrejkiri": {
@@ -4946,7 +4761,7 @@
   },
   "https://github.com/andrewhsu": {
     "result": 200,
-    "when": "2026-11-30T05:40:53Z",
+    "when": "2026-12-08T05:38:22Z",
     "via": "lychee",
   },
   "https://github.com/andrzej-stencel": {
@@ -4966,7 +4781,7 @@
   },
   "https://github.com/anunarapureddy": {
     "result": 200,
-    "when": "2026-11-30T05:40:53Z",
+    "when": "2026-12-08T05:38:22Z",
     "via": "lychee",
   },
   "https://github.com/anuraaga": {
@@ -4996,7 +4811,7 @@
   },
   "https://github.com/aranhave": {
     "result": 200,
-    "when": "2026-11-30T05:39:49Z",
+    "when": "2026-12-08T05:38:18Z",
     "via": "lychee",
   },
   "https://github.com/argoproj/argo-workflows": {
@@ -5031,17 +4846,17 @@
   },
   "https://github.com/ash2k": {
     "result": 200,
-    "when": "2026-11-30T05:40:53Z",
+    "when": "2026-12-08T05:38:23Z",
     "via": "lychee",
   },
   "https://github.com/ashu658": {
     "result": 200,
-    "when": "2026-11-30T05:40:53Z",
+    "when": "2026-12-08T05:38:22Z",
     "via": "lychee",
   },
   "https://github.com/askpt": {
     "result": 200,
-    "when": "2026-11-30T05:39:49Z",
+    "when": "2026-12-08T05:38:18Z",
     "via": "lychee",
   },
   "https://github.com/aspecto-io/opentelemetry-ext-js/tree/master/packages/instrumentation-elasticsearch": {
@@ -5076,13 +4891,13 @@
   },
   "https://github.com/asuresh4": {
     "result": 200,
-    "when": "2026-11-30T05:40:53Z",
+    "when": "2026-12-08T05:38:22Z",
     "via": "lychee",
   },
   "https://github.com/async-profiler/async-profiler/blob/b3f58429f5c0252e9ced3f0fcb444fed17671321/docs/OutputFormats.md?from_branch=master": {
-    "result": 206,
-    "when": "2026-11-29T21:41:03Z",
-    "via": "double-check",
+    "result": 200,
+    "when": "2026-12-08T05:38:15Z",
+    "via": "lychee",
   },
   "https://github.com/atharvamhaske": {
     "result": 200,
@@ -5126,17 +4941,17 @@
   },
   "https://github.com/badhon495": {
     "result": 200,
-    "when": "2026-11-30T05:39:51Z",
+    "when": "2026-12-08T05:38:18Z",
     "via": "lychee",
   },
   "https://github.com/bai": {
     "result": 200,
-    "when": "2026-11-30T05:40:53Z",
+    "when": "2026-12-08T05:38:22Z",
     "via": "lychee",
   },
   "https://github.com/bantonsson": {
     "result": 200,
-    "when": "2026-11-30T05:39:49Z",
+    "when": "2026-12-08T05:38:17Z",
     "via": "lychee",
   },
   "https://github.com/baronfel/otel-startup-hook/blob/main/README.md": {
@@ -5164,14 +4979,9 @@
     "when": "2026-12-05T05:38:38Z",
     "via": "lychee",
   },
-  "https://github.com/beam-telemetry/telemetry/": {
-    "result": 200,
-    "when": "2026-11-30T05:39:39Z",
-    "via": "lychee",
-  },
   "https://github.com/beeme1mr": {
     "result": 200,
-    "when": "2026-11-30T05:39:49Z",
+    "when": "2026-12-08T05:38:18Z",
     "via": "lychee",
   },
   "https://github.com/belimawr": {
@@ -5201,7 +5011,7 @@
   },
   "https://github.com/benjoseph-grafana": {
     "result": 200,
-    "when": "2026-11-30T05:39:49Z",
+    "when": "2026-12-08T05:38:17Z",
     "via": "lychee",
   },
   "https://github.com/beorn7": {
@@ -5216,7 +5026,7 @@
   },
   "https://github.com/bg451": {
     "result": 200,
-    "when": "2026-11-30T05:40:53Z",
+    "when": "2026-12-08T05:38:22Z",
     "via": "lychee",
   },
   "https://github.com/bidetofevil": {
@@ -5226,7 +5036,7 @@
   },
   "https://github.com/billmeyer": {
     "result": 200,
-    "when": "2026-11-30T05:40:54Z",
+    "when": "2026-12-08T05:38:22Z",
     "via": "lychee",
   },
   "https://github.com/bjandras": {
@@ -5261,12 +5071,12 @@
   },
   "https://github.com/boostchicken": {
     "result": 200,
-    "when": "2026-11-30T05:40:53Z",
+    "when": "2026-12-08T05:38:22Z",
     "via": "lychee",
   },
   "https://github.com/bourbonkk": {
     "result": 200,
-    "when": "2026-11-30T05:40:54Z",
+    "when": "2026-12-08T05:38:23Z",
     "via": "lychee",
   },
   "https://github.com/bpftrace/bpftrace": {
@@ -5471,17 +5281,12 @@
   },
   "https://github.com/chluknight1224": {
     "result": 200,
-    "when": "2026-11-30T05:39:49Z",
+    "when": "2026-12-08T05:38:17Z",
     "via": "lychee",
   },
   "https://github.com/chmikata": {
     "result": 200,
     "when": "2026-12-07T05:39:54Z",
-    "via": "lychee",
-  },
-  "https://github.com/christiand93": {
-    "result": 200,
-    "when": "2026-11-30T05:39:32Z",
     "via": "lychee",
   },
   "https://github.com/christos68k": {
@@ -5549,11 +5354,6 @@
     "when": "2026-12-02T05:45:04Z",
     "via": "lychee",
   },
-  "https://github.com/cloudwego": {
-    "result": 200,
-    "when": "2026-11-30T05:39:39Z",
-    "via": "lychee",
-  },
   "https://github.com/cmelius": {
     "result": 200,
     "when": "2026-12-01T05:45:17Z",
@@ -5619,11 +5419,6 @@
     "when": "2026-12-06T05:38:52Z",
     "via": "lychee",
   },
-  "https://github.com/confluentinc/confluent-kafka-go": {
-    "result": 200,
-    "when": "2026-11-30T05:39:40Z",
-    "via": "lychee",
-  },
   "https://github.com/confluentinc/confluent-kafka-javascript": {
     "result": 200,
     "when": "2026-12-01T05:45:13Z",
@@ -5634,19 +5429,9 @@
     "when": "2026-11-30T05:40:54Z",
     "via": "lychee",
   },
-  "https://github.com/connectrpc/": {
-    "result": 200,
-    "when": "2026-11-30T05:39:39Z",
-    "via": "lychee",
-  },
-  "https://github.com/connectrpc/otelconnect-go": {
-    "result": 200,
-    "when": "2026-11-30T05:39:39Z",
-    "via": "lychee",
-  },
   "https://github.com/constanca-m": {
     "result": 200,
-    "when": "2026-11-30T05:39:49Z",
+    "when": "2026-12-08T05:38:17Z",
     "via": "lychee",
   },
   "https://github.com/container-storage-interface/spec": {
@@ -5661,7 +5446,7 @@
   },
   "https://github.com/couchbase/couchbase-java-client": {
     "result": 200,
-    "when": "2026-11-30T05:39:24Z",
+    "when": "2026-12-08T05:38:09Z",
     "via": "lychee",
   },
   "https://github.com/couchbase/memcached/blob/master/docs/BinaryProtocol.md": {
@@ -5676,7 +5461,7 @@
   },
   "https://github.com/crobert-1": {
     "result": 200,
-    "when": "2026-11-30T05:39:49Z",
+    "when": "2026-12-08T05:38:17Z",
     "via": "lychee",
   },
   "https://github.com/crossoverJie": {
@@ -5696,7 +5481,7 @@
   },
   "https://github.com/d4nyll": {
     "result": 200,
-    "when": "2026-11-30T05:39:52Z",
+    "when": "2026-12-08T05:38:21Z",
     "via": "lychee",
   },
   "https://github.com/dalehamel": {
@@ -5801,7 +5586,7 @@
   },
   "https://github.com/dehaansa": {
     "result": 200,
-    "when": "2026-11-30T05:39:49Z",
+    "when": "2026-12-08T05:38:17Z",
     "via": "lychee",
   },
   "https://github.com/dengliming": {
@@ -5859,16 +5644,6 @@
     "when": "2026-12-07T05:39:10Z",
     "via": "lychee",
   },
-  "https://github.com/dnwe": {
-    "result": 200,
-    "when": "2026-11-30T05:39:40Z",
-    "via": "lychee",
-  },
-  "https://github.com/dnwe/otelsarama": {
-    "result": 200,
-    "when": "2026-11-30T05:39:40Z",
-    "via": "lychee",
-  },
   "https://github.com/docsy/docsy/blob/main/docsy.dev/content/en/docs/deployment/chrome.md": {
     "result": 200,
     "when": "2026-12-06T05:38:20Z",
@@ -5882,11 +5657,6 @@
   "https://github.com/dol": {
     "result": 200,
     "when": "2026-12-02T05:44:36Z",
-    "via": "lychee",
-  },
-  "https://github.com/dotnet": {
-    "result": 200,
-    "when": "2026-11-30T05:39:37Z",
     "via": "lychee",
   },
   "https://github.com/dotnet/SqlClient/blob/v1.0.19239.1/src/Microsoft.Data.SqlClient/netfx/src/Microsoft/Data/SqlClient/SqlCommand.cs#L6369": {
@@ -5936,7 +5706,7 @@
   },
   "https://github.com/dpauls": {
     "result": 200,
-    "when": "2026-11-30T05:39:49Z",
+    "when": "2026-12-08T05:38:17Z",
     "via": "lychee",
   },
   "https://github.com/drewby": {
@@ -5949,19 +5719,9 @@
     "when": "2026-12-06T05:38:16Z",
     "via": "lychee",
   },
-  "https://github.com/dubonzi": {
-    "result": 200,
-    "when": "2026-11-30T05:39:39Z",
-    "via": "lychee",
-  },
-  "https://github.com/dubonzi/otelresty": {
-    "result": 200,
-    "when": "2026-11-30T05:39:39Z",
-    "via": "lychee",
-  },
   "https://github.com/dyl10s": {
     "result": 200,
-    "when": "2026-11-30T05:39:51Z",
+    "when": "2026-12-08T05:38:21Z",
     "via": "lychee",
   },
   "https://github.com/dyladan": {
@@ -5998,11 +5758,6 @@
     "result": 206,
     "when": "2026-12-01T05:47:33Z",
     "via": "double-check",
-  },
-  "https://github.com/elastic": {
-    "result": 200,
-    "when": "2026-11-30T05:39:43Z",
-    "via": "lychee",
   },
   "https://github.com/elastic/devfiler": {
     "result": 200,
@@ -6071,17 +5826,12 @@
   },
   "https://github.com/eternalcuriouslearner": {
     "result": 200,
-    "when": "2026-11-30T05:39:49Z",
+    "when": "2026-12-08T05:38:17Z",
     "via": "lychee",
   },
   "https://github.com/evan-bradley": {
     "result": 200,
     "when": "2026-12-05T05:38:38Z",
-    "via": "lychee",
-  },
-  "https://github.com/exaring/otelpgx": {
-    "result": 200,
-    "when": "2026-11-30T05:39:41Z",
     "via": "lychee",
   },
   "https://github.com/fabled": {
@@ -6126,7 +5876,7 @@
   },
   "https://github.com/ferd": {
     "result": 200,
-    "when": "2026-11-30T05:39:49Z",
+    "when": "2026-12-08T05:38:17Z",
     "via": "lychee",
   },
   "https://github.com/ffjlabo": {
@@ -6151,7 +5901,7 @@
   },
   "https://github.com/florianl/firepit": {
     "result": 200,
-    "when": "2026-11-30T05:39:44Z",
+    "when": "2026-12-08T05:38:13Z",
     "via": "lychee",
   },
   "https://github.com/fractalwrench": {
@@ -6164,19 +5914,9 @@
     "when": "2026-11-30T05:40:55Z",
     "via": "lychee",
   },
-  "https://github.com/frigus02/": {
-    "result": 200,
-    "when": "2026-11-30T05:39:34Z",
-    "via": "lychee",
-  },
-  "https://github.com/frigus02/opentelemetry-application-insights": {
-    "result": 200,
-    "when": "2026-11-30T05:39:34Z",
-    "via": "lychee",
-  },
   "https://github.com/frossano-grafana": {
     "result": 200,
-    "when": "2026-11-30T05:39:47Z",
+    "when": "2026-12-08T05:38:15Z",
     "via": "lychee",
   },
   "https://github.com/frzifus": {
@@ -6186,7 +5926,7 @@
   },
   "https://github.com/fstab": {
     "result": 200,
-    "when": "2026-11-30T05:39:43Z",
+    "when": "2026-12-08T05:38:23Z",
     "via": "lychee",
   },
   "https://github.com/garysassano": {
@@ -6196,7 +5936,7 @@
   },
   "https://github.com/geekdave": {
     "result": 200,
-    "when": "2026-11-30T05:39:49Z",
+    "when": "2026-12-08T05:38:17Z",
     "via": "lychee",
   },
   "https://github.com/gizas": {
@@ -6209,29 +5949,9 @@
     "when": "2026-12-06T05:38:12Z",
     "via": "lychee",
   },
-  "https://github.com/go-pg/": {
-    "result": 200,
-    "when": "2026-11-30T05:39:39Z",
-    "via": "lychee",
-  },
-  "https://github.com/go-pg/pg/tree/v10/extra/pgotel": {
-    "result": 200,
-    "when": "2026-11-30T05:39:39Z",
-    "via": "lychee",
-  },
   "https://github.com/gobwas/glob": {
     "result": 200,
     "when": "2026-12-06T05:38:00Z",
-    "via": "lychee",
-  },
-  "https://github.com/gofiber/": {
-    "result": 200,
-    "when": "2026-11-30T05:39:39Z",
-    "via": "lychee",
-  },
-  "https://github.com/gofiber/contrib/tree/main/v3/otel": {
-    "result": 200,
-    "when": "2026-11-30T05:39:39Z",
     "via": "lychee",
   },
   "https://github.com/gohugoio/hugo/issues/6109": {
@@ -6266,7 +5986,7 @@
   },
   "https://github.com/googleapis/google-http-java-client": {
     "result": 200,
-    "when": "2026-11-30T05:39:23Z",
+    "when": "2026-12-08T05:38:09Z",
     "via": "lychee",
   },
   "https://github.com/googleapis/googleapis/blob/6a8c7914d1b79bd832b5157a09a9332e8cbd16d4/google/rpc/error_details.proto#L119": {
@@ -6284,11 +6004,6 @@
     "when": "2026-12-03T05:46:16Z",
     "via": "lychee",
   },
-  "https://github.com/gosnmp/gosnmp": {
-    "result": 200,
-    "when": "2026-11-30T05:39:29Z",
-    "via": "lychee",
-  },
   "https://github.com/gouslu": {
     "result": 200,
     "when": "2026-12-03T05:45:55Z",
@@ -6297,11 +6012,6 @@
   "https://github.com/gouthamve": {
     "result": 200,
     "when": "2026-11-30T05:40:56Z",
-    "via": "lychee",
-  },
-  "https://github.com/goyek/x/tree/main/otelgoyek": {
-    "result": 200,
-    "when": "2026-11-30T05:39:39Z",
     "via": "lychee",
   },
   "https://github.com/grafana/alloy": {
@@ -6322,21 +6032,6 @@
   "https://github.com/grcevski": {
     "result": 200,
     "when": "2026-12-06T05:38:09Z",
-    "via": "lychee",
-  },
-  "https://github.com/grpc": {
-    "result": 200,
-    "when": "2026-11-30T05:39:36Z",
-    "via": "lychee",
-  },
-  "https://github.com/grpc/grpc": {
-    "result": 200,
-    "when": "2026-11-30T05:39:36Z",
-    "via": "lychee",
-  },
-  "https://github.com/grpc/grpc-go": {
-    "result": 200,
-    "when": "2026-11-30T05:39:40Z",
     "via": "lychee",
   },
   "https://github.com/grpc/grpc-java": {
@@ -6406,7 +6101,7 @@
   },
   "https://github.com/hannahramadan": {
     "result": 200,
-    "when": "2026-11-30T05:39:49Z",
+    "when": "2026-12-08T05:38:17Z",
     "via": "lychee",
   },
   "https://github.com/hanyuancheung": {
@@ -6436,7 +6131,7 @@
   },
   "https://github.com/hectorhdzg": {
     "result": 200,
-    "when": "2026-11-30T05:39:48Z",
+    "when": "2026-12-08T05:38:17Z",
     "via": "lychee",
   },
   "https://github.com/hekike": {
@@ -6451,7 +6146,7 @@
   },
   "https://github.com/henrinormak": {
     "result": 200,
-    "when": "2026-11-30T05:39:52Z",
+    "when": "2026-12-08T05:38:21Z",
     "via": "lychee",
   },
   "https://github.com/henry3260": {
@@ -6461,12 +6156,7 @@
   },
   "https://github.com/herin049": {
     "result": 200,
-    "when": "2026-11-30T05:39:48Z",
-    "via": "lychee",
-  },
-  "https://github.com/hertz-contrib/obs-opentelemetry": {
-    "result": 200,
-    "when": "2026-11-30T05:39:39Z",
+    "when": "2026-12-08T05:38:16Z",
     "via": "lychee",
   },
   "https://github.com/hgaol": {
@@ -6536,7 +6226,7 @@
   },
   "https://github.com/iNikem": {
     "result": 200,
-    "when": "2026-11-30T05:39:49Z",
+    "when": "2026-12-08T05:38:17Z",
     "via": "lychee",
   },
   "https://github.com/iam-veeramalla/ultimate-devops-project-demo": {
@@ -6547,16 +6237,6 @@
   "https://github.com/iblancasa": {
     "result": 200,
     "when": "2026-12-05T05:38:38Z",
-    "via": "lychee",
-  },
-  "https://github.com/ibm-messaging/mq-metric-samples/tree/master/cmd/mq_otel": {
-    "result": 200,
-    "when": "2026-11-30T05:39:40Z",
-    "via": "lychee",
-  },
-  "https://github.com/ibmmqmet": {
-    "result": 200,
-    "when": "2026-11-30T05:39:40Z",
     "via": "lychee",
   },
   "https://github.com/idvoretskyi": {
@@ -6594,24 +6274,9 @@
     "when": "2026-12-07T05:39:17Z",
     "via": "lychee",
   },
-  "https://github.com/instana/": {
-    "result": 200,
-    "when": "2026-11-30T05:39:32Z",
-    "via": "lychee",
-  },
-  "https://github.com/instana/go-otel-exporter": {
-    "result": 200,
-    "when": "2026-11-30T05:39:32Z",
-    "via": "lychee",
-  },
   "https://github.com/instana/instana-otel-collector": {
     "result": 200,
     "when": "2026-12-03T05:45:44Z",
-    "via": "lychee",
-  },
-  "https://github.com/instana/nodejs/tree/main/packages/opentelemetry-exporter": {
-    "result": 200,
-    "when": "2026-11-30T05:39:32Z",
     "via": "lychee",
   },
   "https://github.com/intuibase": {
@@ -6706,7 +6371,7 @@
   },
   "https://github.com/jboss-logging/jboss-logmanager": {
     "result": 200,
-    "when": "2026-11-30T05:39:24Z",
+    "when": "2026-12-08T05:38:09Z",
     "via": "lychee",
   },
   "https://github.com/jbr": {
@@ -6716,7 +6381,7 @@
   },
   "https://github.com/jcocchi": {
     "result": 200,
-    "when": "2026-11-30T05:39:48Z",
+    "when": "2026-12-08T05:38:18Z",
     "via": "lychee",
   },
   "https://github.com/jdbi": {
@@ -6766,7 +6431,7 @@
   },
   "https://github.com/jfinal/jfinal": {
     "result": 200,
-    "when": "2026-11-30T05:39:24Z",
+    "when": "2026-12-08T05:38:09Z",
     "via": "lychee",
   },
   "https://github.com/jhalliday": {
@@ -6781,22 +6446,17 @@
   },
   "https://github.com/jinja2": {
     "result": 200,
-    "when": "2026-11-30T05:39:48Z",
+    "when": "2026-12-08T05:38:18Z",
     "via": "lychee",
   },
   "https://github.com/jj22ee": {
     "result": 200,
-    "when": "2026-11-30T05:39:52Z",
-    "via": "lychee",
-  },
-  "https://github.com/jjatria": {
-    "result": 200,
-    "when": "2026-11-30T05:39:33Z",
+    "when": "2026-12-08T05:38:21Z",
     "via": "lychee",
   },
   "https://github.com/jkoronaAtCisco": {
     "result": 200,
-    "when": "2026-11-30T05:39:48Z",
+    "when": "2026-12-08T05:38:16Z",
     "via": "lychee",
   },
   "https://github.com/jkwatson": {
@@ -6824,11 +6484,6 @@
     "when": "2026-12-05T05:38:39Z",
     "via": "lychee",
   },
-  "https://github.com/jodydonetti": {
-    "result": 200,
-    "when": "2026-11-30T05:39:37Z",
-    "via": "lychee",
-  },
   "https://github.com/johannaojeling": {
     "result": 200,
     "when": "2026-12-05T05:38:22Z",
@@ -6841,7 +6496,7 @@
   },
   "https://github.com/jonatan-ivanov": {
     "result": 200,
-    "when": "2026-11-30T05:39:48Z",
+    "when": "2026-12-08T05:38:19Z",
     "via": "lychee",
   },
   "https://github.com/jongwooo": {
@@ -6881,7 +6536,7 @@
   },
   "https://github.com/jtescher": {
     "result": 200,
-    "when": "2026-11-30T05:39:43Z",
+    "when": "2026-12-08T05:38:23Z",
     "via": "lychee",
   },
   "https://github.com/jufab/opentelemetry-angular-interceptor": {
@@ -6904,11 +6559,6 @@
     "when": "2026-12-03T05:45:47Z",
     "via": "lychee",
   },
-  "https://github.com/jurabek/otelkafka": {
-    "result": 200,
-    "when": "2026-11-30T05:39:40Z",
-    "via": "lychee",
-  },
   "https://github.com/justindsmith/opentelemetry-instrumentations-js/tree/main/packages/instrumentation-remix": {
     "result": 200,
     "when": "2026-12-01T05:45:16Z",
@@ -6917,16 +6567,6 @@
   "https://github.com/justinfoote": {
     "result": 200,
     "when": "2026-11-30T05:40:56Z",
-    "via": "lychee",
-  },
-  "https://github.com/k4ji": {
-    "result": 200,
-    "when": "2026-11-30T05:39:29Z",
-    "via": "lychee",
-  },
-  "https://github.com/k4ji/tracesimulationreceiver": {
-    "result": 200,
-    "when": "2026-11-30T05:39:30Z",
     "via": "lychee",
   },
   "https://github.com/kaisecheng": {
@@ -7001,7 +6641,7 @@
   },
   "https://github.com/khushijain21": {
     "result": 200,
-    "when": "2026-11-30T05:40:52Z",
+    "when": "2026-12-08T05:38:21Z",
     "via": "lychee",
   },
   "https://github.com/kingbj940429": {
@@ -7011,7 +6651,7 @@
   },
   "https://github.com/kinyoklion": {
     "result": 200,
-    "when": "2026-11-30T05:39:50Z",
+    "when": "2026-12-08T05:38:18Z",
     "via": "lychee",
   },
   "https://github.com/kirbyquerby": {
@@ -7021,7 +6661,7 @@
   },
   "https://github.com/kirrg001": {
     "result": 200,
-    "when": "2026-11-30T05:40:52Z",
+    "when": "2026-12-08T05:38:21Z",
     "via": "lychee",
   },
   "https://github.com/kishannsangani": {
@@ -7031,7 +6671,7 @@
   },
   "https://github.com/klobucar": {
     "result": 200,
-    "when": "2026-11-30T05:39:50Z",
+    "when": "2026-12-08T05:38:18Z",
     "via": "lychee",
   },
   "https://github.com/kmos": {
@@ -7046,7 +6686,7 @@
   },
   "https://github.com/kota-sakuma": {
     "result": 200,
-    "when": "2026-11-30T05:39:50Z",
+    "when": "2026-12-08T05:38:18Z",
     "via": "lychee",
   },
   "https://github.com/kovrus": {
@@ -7091,7 +6731,7 @@
   },
   "https://github.com/ktorio/ktor": {
     "result": 200,
-    "when": "2026-11-30T05:39:23Z",
+    "when": "2026-12-08T05:38:09Z",
     "via": "lychee",
   },
   "https://github.com/kubernetes-client/java": {
@@ -7181,22 +6821,12 @@
   },
   "https://github.com/kumoroku": {
     "result": 200,
-    "when": "2026-11-30T05:39:50Z",
-    "via": "lychee",
-  },
-  "https://github.com/labstack": {
-    "result": 200,
-    "when": "2026-11-30T05:39:39Z",
-    "via": "lychee",
-  },
-  "https://github.com/labstack/echo-opentelemetry": {
-    "result": 200,
-    "when": "2026-11-30T05:39:39Z",
+    "when": "2026-12-08T05:38:18Z",
     "via": "lychee",
   },
   "https://github.com/lachmatt": {
     "result": 200,
-    "when": "2026-11-30T05:39:50Z",
+    "when": "2026-12-08T05:38:18Z",
     "via": "lychee",
   },
   "https://github.com/lahsivjar": {
@@ -7226,7 +6856,7 @@
   },
   "https://github.com/lettuce-io/lettuce-core": {
     "result": 200,
-    "when": "2026-11-30T05:39:24Z",
+    "when": "2026-12-08T05:38:09Z",
     "via": "lychee",
   },
   "https://github.com/lewis262626": {
@@ -7241,32 +6871,12 @@
   },
   "https://github.com/libbpf/bpftool": {
     "result": 200,
-    "when": "2026-11-30T05:39:24Z",
+    "when": "2026-12-08T05:38:09Z",
     "via": "lychee",
   },
   "https://github.com/libbpf/libbpf": {
     "result": 200,
     "when": "2026-12-04T19:49:53Z",
-    "via": "lychee",
-  },
-  "https://github.com/lightstep": {
-    "result": 200,
-    "when": "2026-11-30T05:39:32Z",
-    "via": "lychee",
-  },
-  "https://github.com/lightstep/": {
-    "result": 200,
-    "when": "2026-11-30T05:39:33Z",
-    "via": "lychee",
-  },
-  "https://github.com/lightstep/opentelemetry-exporter-go": {
-    "result": 200,
-    "when": "2026-11-30T05:39:32Z",
-    "via": "lychee",
-  },
-  "https://github.com/lightstep/opentelemetry-exporter-python": {
-    "result": 200,
-    "when": "2026-11-30T05:39:33Z",
     "via": "lychee",
   },
   "https://github.com/lizthegrey": {
@@ -7296,7 +6906,7 @@
   },
   "https://github.com/lukas-reining": {
     "result": 200,
-    "when": "2026-11-30T05:39:50Z",
+    "when": "2026-12-08T05:38:19Z",
     "via": "lychee",
   },
   "https://github.com/luke6Lh43": {
@@ -7316,7 +6926,7 @@
   },
   "https://github.com/mabartos": {
     "result": 200,
-    "when": "2026-11-30T05:39:47Z",
+    "when": "2026-12-08T05:38:15Z",
     "via": "lychee",
   },
   "https://github.com/mackjmr": {
@@ -7327,16 +6937,6 @@
   "https://github.com/madaraszg-tulip": {
     "result": 200,
     "when": "2026-12-03T05:45:55Z",
-    "via": "lychee",
-  },
-  "https://github.com/mahboubii/": {
-    "result": 200,
-    "when": "2026-11-30T05:39:40Z",
-    "via": "lychee",
-  },
-  "https://github.com/mahboubii/grpcmetrics": {
-    "result": 200,
-    "when": "2026-11-30T05:39:40Z",
     "via": "lychee",
   },
   "https://github.com/mahendrabishnoi2": {
@@ -7356,7 +6956,7 @@
   },
   "https://github.com/marandaneto": {
     "result": 200,
-    "when": "2026-11-30T05:39:50Z",
+    "when": "2026-12-08T05:38:19Z",
     "via": "lychee",
   },
   "https://github.com/marcalff": {
@@ -7411,7 +7011,7 @@
   },
   "https://github.com/mateenali66": {
     "result": 200,
-    "when": "2026-11-30T05:39:50Z",
+    "when": "2026-12-08T05:38:19Z",
     "via": "lychee",
   },
   "https://github.com/mateuszrzeszutek": {
@@ -7421,7 +7021,7 @@
   },
   "https://github.com/matt-hensley": {
     "result": 200,
-    "when": "2026-11-30T05:39:44Z",
+    "when": "2026-12-08T05:38:19Z",
     "via": "lychee",
   },
   "https://github.com/mauri870": {
@@ -7476,7 +7076,7 @@
   },
   "https://github.com/michaelbushe": {
     "result": 200,
-    "when": "2026-11-30T05:39:44Z",
+    "when": "2026-12-08T05:38:16Z",
     "via": "lychee",
   },
   "https://github.com/micrometer-metrics": {
@@ -7501,7 +7101,7 @@
   },
   "https://github.com/mjwolf": {
     "result": 200,
-    "when": "2026-11-30T05:39:50Z",
+    "when": "2026-12-08T05:38:19Z",
     "via": "lychee",
   },
   "https://github.com/mlocati/docker-php-extension-installer": {
@@ -7551,7 +7151,7 @@
   },
   "https://github.com/mquentin": {
     "result": 200,
-    "when": "2026-11-30T05:39:50Z",
+    "when": "2026-12-08T05:38:19Z",
     "via": "lychee",
   },
   "https://github.com/mterhar": {
@@ -7601,7 +7201,7 @@
   },
   "https://github.com/my-git9": {
     "result": 200,
-    "when": "2026-11-30T05:39:52Z",
+    "when": "2026-12-08T05:38:20Z",
     "via": "lychee",
   },
   "https://github.com/nachoBonafonte": {
@@ -7611,7 +7211,7 @@
   },
   "https://github.com/naseemkullah": {
     "result": 200,
-    "when": "2026-11-30T05:40:52Z",
+    "when": "2026-12-08T05:38:21Z",
     "via": "lychee",
   },
   "https://github.com/nats-io/nats.java": {
@@ -7659,24 +7259,9 @@
     "when": "2026-12-03T05:45:44Z",
     "via": "lychee",
   },
-  "https://github.com/nginxinc": {
-    "result": 200,
-    "when": "2026-11-30T05:39:36Z",
-    "via": "lychee",
-  },
   "https://github.com/nginxinc/nginx-otel/tree/main": {
     "result": 200,
     "when": "2026-12-06T05:38:01Z",
-    "via": "lychee",
-  },
-  "https://github.com/nhatthm": {
-    "result": 200,
-    "when": "2026-11-30T05:39:41Z",
-    "via": "lychee",
-  },
-  "https://github.com/nhatthm/otelsql": {
-    "result": 200,
-    "when": "2026-11-30T05:39:41Z",
     "via": "lychee",
   },
   "https://github.com/nilebox": {
@@ -7786,7 +7371,7 @@
   },
   "https://github.com/odubajDT": {
     "result": 200,
-    "when": "2026-11-30T05:40:52Z",
+    "when": "2026-12-08T05:38:21Z",
     "via": "lychee",
   },
   "https://github.com/oertl": {
@@ -7797,16 +7382,6 @@
   "https://github.com/okamototk": {
     "result": 200,
     "when": "2026-12-07T05:39:54Z",
-    "via": "lychee",
-  },
-  "https://github.com/olgasafonova": {
-    "result": 200,
-    "when": "2026-11-30T05:39:40Z",
-    "via": "lychee",
-  },
-  "https://github.com/olgasafonova/mcp-otel-go": {
-    "result": 200,
-    "when": "2026-11-30T05:39:41Z",
     "via": "lychee",
   },
   "https://github.com/onurtemizkan": {
@@ -7956,7 +7531,7 @@
   },
   "https://github.com/open-telemetry/community/blob/2c7afdc7fef121bcded259c1234489b834a770e8/guides/contributor/membership.md": {
     "result": 200,
-    "when": "2026-11-30T05:39:47Z",
+    "when": "2026-12-08T05:38:15Z",
     "via": "lychee",
   },
   "https://github.com/open-telemetry/community/blob/2c7afdc7fef121bcded259c1234489b834a770e8/sigs.md#javascript-sdk": {
@@ -7965,9 +7540,9 @@
     "via": "lychee",
   },
   "https://github.com/open-telemetry/community/blob/5125996b5d159ff9aaa906f9a25226a821dc7bed/projects/gen-ai.md": {
-    "result": 206,
-    "when": "2026-11-29T21:41:03Z",
-    "via": "double-check",
+    "result": 200,
+    "when": "2026-12-08T05:38:16Z",
+    "via": "lychee",
   },
   "https://github.com/open-telemetry/community/blob/5125996b5d159ff9aaa906f9a25226a821dc7bed/projects/gen-ai.md?from_branch=main": {
     "result": 200,
@@ -8015,19 +7590,19 @@
     "via": "lychee",
   },
   "https://github.com/open-telemetry/community/blob/65ca9aa67c4790e2c39984f9356b349c87861ab8/elections/2026/governance-committee-candidates.md?from_branch=main": {
-    "result": 206,
-    "when": "2026-11-29T21:41:03Z",
-    "via": "double-check",
+    "result": 200,
+    "when": "2026-12-08T05:38:15Z",
+    "via": "lychee",
   },
   "https://github.com/open-telemetry/community/blob/65ca9aa67c4790e2c39984f9356b349c87861ab8/elections/2026/governance-committee-election.md?from_branch=main": {
-    "result": 206,
-    "when": "2026-11-29T21:41:03Z",
-    "via": "double-check",
+    "result": 200,
+    "when": "2026-12-08T05:38:15Z",
+    "via": "lychee",
   },
   "https://github.com/open-telemetry/community/blob/65ca9aa67c4790e2c39984f9356b349c87861ab8/elections/2026/governance-committee-election.md?from_branch=main#nominations": {
-    "result": 206,
-    "when": "2026-11-29T21:41:03Z",
-    "via": "double-check",
+    "result": 200,
+    "when": "2026-12-08T05:38:15Z",
+    "via": "lychee",
   },
   "https://github.com/open-telemetry/community/blob/706839937eb5886bb07da6bd9d63245839e3cc2f/guides/maintainer/popular-issues.md?from_branch=main": {
     "result": 200,
@@ -8091,7 +7666,7 @@
   },
   "https://github.com/open-telemetry/community/blob/main/CONTRIBUTING.md#updating-sig-information": {
     "result": 200,
-    "when": "2026-11-30T05:39:52Z",
+    "when": "2026-12-08T05:38:17Z",
     "via": "lychee",
   },
   "https://github.com/open-telemetry/community/blob/main/code-of-conduct.md": {
@@ -8120,9 +7695,9 @@
     "via": "lychee",
   },
   "https://github.com/open-telemetry/community/blob/main/guides/contributor/donations.md": {
-    "result": 206,
-    "when": "2026-11-29T21:41:03Z",
-    "via": "double-check",
+    "result": 200,
+    "when": "2026-12-08T05:38:11Z",
+    "via": "lychee",
   },
   "https://github.com/open-telemetry/community/blob/main/guides/contributor/membership.md": {
     "result": 200,
@@ -8171,7 +7746,7 @@
   },
   "https://github.com/open-telemetry/community/blob/main/sigs.md#localization-teams-part-of-sig-communications": {
     "result": 200,
-    "when": "2026-11-30T05:39:52Z",
+    "when": "2026-12-08T05:38:17Z",
     "via": "lychee",
   },
   "https://github.com/open-telemetry/community/blob/main/social-media-guide.md": {
@@ -8311,12 +7886,12 @@
   },
   "https://github.com/open-telemetry/community/pull/3435": {
     "result": 200,
-    "when": "2026-11-30T05:39:48Z",
+    "when": "2026-12-08T05:38:17Z",
     "via": "lychee",
   },
   "https://github.com/open-telemetry/community/pull/3452": {
     "result": 200,
-    "when": "2026-11-30T05:39:49Z",
+    "when": "2026-12-08T05:38:17Z",
     "via": "lychee",
   },
   "https://github.com/open-telemetry/community/pull/3517": {
@@ -8576,7 +8151,7 @@
   },
   "https://github.com/open-telemetry/opentelemetry-browser": {
     "result": 200,
-    "when": "2026-11-30T05:39:21Z",
+    "when": "2026-12-08T05:38:07Z",
     "via": "lychee",
   },
   "https://github.com/open-telemetry/opentelemetry-browser/blob/main/docs/roadmap.md": {
@@ -8650,9 +8225,9 @@
     "via": "lychee",
   },
   "https://github.com/open-telemetry/opentelemetry-collector-contrib/blob/549e115b28292c164eb671618c0ec8b728b69d2a/processor/probabilisticsamplerprocessor/README.md?from_branch=main": {
-    "result": 206,
-    "when": "2026-11-29T21:41:03Z",
-    "via": "double-check",
+    "result": 200,
+    "when": "2026-12-08T05:38:14Z",
+    "via": "lychee",
   },
   "https://github.com/open-telemetry/opentelemetry-collector-contrib/blob/635d4254a3018eb3ca8f1736e71fcb54f8ed6e5a/processor/transformprocessor?from_branch=main": {
     "result": 200,
@@ -9344,234 +8919,9 @@
     "when": "2026-12-03T05:45:49Z",
     "via": "lychee",
   },
-  "https://github.com/open-telemetry/opentelemetry-collector-contrib/tree/main/receiver/netflowreceiver": {
-    "result": 200,
-    "when": "2026-11-30T05:39:28Z",
-    "via": "lychee",
-  },
-  "https://github.com/open-telemetry/opentelemetry-collector-contrib/tree/main/receiver/oracledbreceiver": {
-    "result": 200,
-    "when": "2026-11-30T05:39:28Z",
-    "via": "lychee",
-  },
-  "https://github.com/open-telemetry/opentelemetry-collector-contrib/tree/main/receiver/osqueryreceiver": {
-    "result": 200,
-    "when": "2026-11-30T05:39:28Z",
-    "via": "lychee",
-  },
-  "https://github.com/open-telemetry/opentelemetry-collector-contrib/tree/main/receiver/otelarrowreceiver": {
-    "result": 200,
-    "when": "2026-11-30T05:39:28Z",
-    "via": "lychee",
-  },
-  "https://github.com/open-telemetry/opentelemetry-collector-contrib/tree/main/receiver/otlpjsonfilereceiver": {
-    "result": 200,
-    "when": "2026-11-30T05:39:28Z",
-    "via": "lychee",
-  },
-  "https://github.com/open-telemetry/opentelemetry-collector-contrib/tree/main/receiver/podmanreceiver": {
-    "result": 200,
-    "when": "2026-11-30T05:39:28Z",
-    "via": "lychee",
-  },
-  "https://github.com/open-telemetry/opentelemetry-collector-contrib/tree/main/receiver/postgresqlreceiver": {
-    "result": 200,
-    "when": "2026-11-30T05:39:28Z",
-    "via": "lychee",
-  },
-  "https://github.com/open-telemetry/opentelemetry-collector-contrib/tree/main/receiver/pprofreceiver": {
-    "result": 200,
-    "when": "2026-11-30T05:39:28Z",
-    "via": "lychee",
-  },
   "https://github.com/open-telemetry/opentelemetry-collector-contrib/tree/main/receiver/prometheusreceiver": {
     "result": 200,
     "when": "2026-12-03T05:45:46Z",
-    "via": "lychee",
-  },
-  "https://github.com/open-telemetry/opentelemetry-collector-contrib/tree/main/receiver/prometheusremotewritereceiver": {
-    "result": 200,
-    "when": "2026-11-30T05:39:28Z",
-    "via": "lychee",
-  },
-  "https://github.com/open-telemetry/opentelemetry-collector-contrib/tree/main/receiver/pulsarreceiver": {
-    "result": 200,
-    "when": "2026-11-30T05:39:29Z",
-    "via": "lychee",
-  },
-  "https://github.com/open-telemetry/opentelemetry-collector-contrib/tree/main/receiver/purefareceiver": {
-    "result": 200,
-    "when": "2026-11-30T05:39:28Z",
-    "via": "lychee",
-  },
-  "https://github.com/open-telemetry/opentelemetry-collector-contrib/tree/main/receiver/purefbreceiver": {
-    "result": 200,
-    "when": "2026-11-30T05:39:28Z",
-    "via": "lychee",
-  },
-  "https://github.com/open-telemetry/opentelemetry-collector-contrib/tree/main/receiver/rabbitmqreceiver": {
-    "result": 200,
-    "when": "2026-11-30T05:39:28Z",
-    "via": "lychee",
-  },
-  "https://github.com/open-telemetry/opentelemetry-collector-contrib/tree/main/receiver/receivercreator": {
-    "result": 200,
-    "when": "2026-11-30T05:39:28Z",
-    "via": "lychee",
-  },
-  "https://github.com/open-telemetry/opentelemetry-collector-contrib/tree/main/receiver/redfishreceiver": {
-    "result": 200,
-    "when": "2026-11-30T05:39:29Z",
-    "via": "lychee",
-  },
-  "https://github.com/open-telemetry/opentelemetry-collector-contrib/tree/main/receiver/redisreceiver": {
-    "result": 200,
-    "when": "2026-11-30T05:39:29Z",
-    "via": "lychee",
-  },
-  "https://github.com/open-telemetry/opentelemetry-collector-contrib/tree/main/receiver/riakreceiver": {
-    "result": 200,
-    "when": "2026-11-30T05:39:29Z",
-    "via": "lychee",
-  },
-  "https://github.com/open-telemetry/opentelemetry-collector-contrib/tree/main/receiver/saphanareceiver": {
-    "result": 200,
-    "when": "2026-11-30T05:39:28Z",
-    "via": "lychee",
-  },
-  "https://github.com/open-telemetry/opentelemetry-collector-contrib/tree/main/receiver/simpleprometheusreceiver": {
-    "result": 200,
-    "when": "2026-11-30T05:39:29Z",
-    "via": "lychee",
-  },
-  "https://github.com/open-telemetry/opentelemetry-collector-contrib/tree/main/receiver/skywalkingreceiver": {
-    "result": 200,
-    "when": "2026-11-30T05:39:28Z",
-    "via": "lychee",
-  },
-  "https://github.com/open-telemetry/opentelemetry-collector-contrib/tree/main/receiver/snmpreceiver": {
-    "result": 200,
-    "when": "2026-11-30T05:39:29Z",
-    "via": "lychee",
-  },
-  "https://github.com/open-telemetry/opentelemetry-collector-contrib/tree/main/receiver/snowflakereceiver": {
-    "result": 200,
-    "when": "2026-11-30T05:39:29Z",
-    "via": "lychee",
-  },
-  "https://github.com/open-telemetry/opentelemetry-collector-contrib/tree/main/receiver/solacereceiver": {
-    "result": 200,
-    "when": "2026-11-30T05:39:29Z",
-    "via": "lychee",
-  },
-  "https://github.com/open-telemetry/opentelemetry-collector-contrib/tree/main/receiver/splunkenterprisereceiver": {
-    "result": 200,
-    "when": "2026-11-30T05:39:29Z",
-    "via": "lychee",
-  },
-  "https://github.com/open-telemetry/opentelemetry-collector-contrib/tree/main/receiver/splunkhecreceiver": {
-    "result": 200,
-    "when": "2026-11-30T05:39:28Z",
-    "via": "lychee",
-  },
-  "https://github.com/open-telemetry/opentelemetry-collector-contrib/tree/main/receiver/sqlqueryreceiver": {
-    "result": 200,
-    "when": "2026-11-30T05:39:29Z",
-    "via": "lychee",
-  },
-  "https://github.com/open-telemetry/opentelemetry-collector-contrib/tree/main/receiver/sqlserverreceiver": {
-    "result": 200,
-    "when": "2026-11-30T05:39:29Z",
-    "via": "lychee",
-  },
-  "https://github.com/open-telemetry/opentelemetry-collector-contrib/tree/main/receiver/sshcheckreceiver": {
-    "result": 200,
-    "when": "2026-11-30T05:39:29Z",
-    "via": "lychee",
-  },
-  "https://github.com/open-telemetry/opentelemetry-collector-contrib/tree/main/receiver/statsdreceiver": {
-    "result": 200,
-    "when": "2026-11-30T05:39:29Z",
-    "via": "lychee",
-  },
-  "https://github.com/open-telemetry/opentelemetry-collector-contrib/tree/main/receiver/stefreceiver": {
-    "result": 200,
-    "when": "2026-11-30T05:39:29Z",
-    "via": "lychee",
-  },
-  "https://github.com/open-telemetry/opentelemetry-collector-contrib/tree/main/receiver/syslogreceiver": {
-    "result": 200,
-    "when": "2026-11-30T05:39:29Z",
-    "via": "lychee",
-  },
-  "https://github.com/open-telemetry/opentelemetry-collector-contrib/tree/main/receiver/systemdreceiver": {
-    "result": 200,
-    "when": "2026-11-30T05:39:29Z",
-    "via": "lychee",
-  },
-  "https://github.com/open-telemetry/opentelemetry-collector-contrib/tree/main/receiver/tcpcheckreceiver": {
-    "result": 200,
-    "when": "2026-11-30T05:39:29Z",
-    "via": "lychee",
-  },
-  "https://github.com/open-telemetry/opentelemetry-collector-contrib/tree/main/receiver/tcplogreceiver": {
-    "result": 200,
-    "when": "2026-11-30T05:39:30Z",
-    "via": "lychee",
-  },
-  "https://github.com/open-telemetry/opentelemetry-collector-contrib/tree/main/receiver/tlscheckreceiver": {
-    "result": 200,
-    "when": "2026-11-30T05:39:30Z",
-    "via": "lychee",
-  },
-  "https://github.com/open-telemetry/opentelemetry-collector-contrib/tree/main/receiver/udplogreceiver": {
-    "result": 200,
-    "when": "2026-11-30T05:39:29Z",
-    "via": "lychee",
-  },
-  "https://github.com/open-telemetry/opentelemetry-collector-contrib/tree/main/receiver/vcenterreceiver": {
-    "result": 200,
-    "when": "2026-11-30T05:39:30Z",
-    "via": "lychee",
-  },
-  "https://github.com/open-telemetry/opentelemetry-collector-contrib/tree/main/receiver/vcrreceiver": {
-    "result": 200,
-    "when": "2026-11-30T05:39:30Z",
-    "via": "lychee",
-  },
-  "https://github.com/open-telemetry/opentelemetry-collector-contrib/tree/main/receiver/webhookeventreceiver": {
-    "result": 200,
-    "when": "2026-11-30T05:39:30Z",
-    "via": "lychee",
-  },
-  "https://github.com/open-telemetry/opentelemetry-collector-contrib/tree/main/receiver/windowseventlogreceiver": {
-    "result": 200,
-    "when": "2026-11-30T05:39:30Z",
-    "via": "lychee",
-  },
-  "https://github.com/open-telemetry/opentelemetry-collector-contrib/tree/main/receiver/windowsperfcountersreceiver": {
-    "result": 200,
-    "when": "2026-11-30T05:39:30Z",
-    "via": "lychee",
-  },
-  "https://github.com/open-telemetry/opentelemetry-collector-contrib/tree/main/receiver/windowsservicereceiver": {
-    "result": 200,
-    "when": "2026-11-30T05:39:30Z",
-    "via": "lychee",
-  },
-  "https://github.com/open-telemetry/opentelemetry-collector-contrib/tree/main/receiver/yanggrpcreceiver": {
-    "result": 200,
-    "when": "2026-11-30T05:39:30Z",
-    "via": "lychee",
-  },
-  "https://github.com/open-telemetry/opentelemetry-collector-contrib/tree/main/receiver/zipkinreceiver": {
-    "result": 200,
-    "when": "2026-11-30T05:39:30Z",
-    "via": "lychee",
-  },
-  "https://github.com/open-telemetry/opentelemetry-collector-contrib/tree/main/receiver/zookeeperreceiver": {
-    "result": 200,
-    "when": "2026-11-30T05:39:30Z",
     "via": "lychee",
   },
   "https://github.com/open-telemetry/opentelemetry-collector-contrib/tree/main/testbed#opentelemetry-collector-testbed": {
@@ -9956,7 +9306,7 @@
   },
   "https://github.com/open-telemetry/opentelemetry-collector-contrib/tree/v0.166.0/extension/encoding/awscloudwatchmetricstreamsencodingextension": {
     "result": 200,
-    "when": "2026-11-30T05:39:23Z",
+    "when": "2026-12-08T05:38:09Z",
     "via": "lychee",
   },
   "https://github.com/open-telemetry/opentelemetry-collector-contrib/tree/v0.166.0/extension/encoding/awslogsencodingextension": {
@@ -9971,7 +9321,7 @@
   },
   "https://github.com/open-telemetry/opentelemetry-collector-contrib/tree/v0.166.0/extension/encoding/googlecloudlogentryencodingextension": {
     "result": 200,
-    "when": "2026-11-30T05:39:23Z",
+    "when": "2026-12-08T05:38:09Z",
     "via": "lychee",
   },
   "https://github.com/open-telemetry/opentelemetry-collector-contrib/tree/v0.166.0/extension/encoding/jaegerencodingextension": {
@@ -9981,12 +9331,12 @@
   },
   "https://github.com/open-telemetry/opentelemetry-collector-contrib/tree/v0.166.0/extension/encoding/jsonlogencodingextension": {
     "result": 200,
-    "when": "2026-11-30T05:39:23Z",
+    "when": "2026-12-08T05:38:09Z",
     "via": "lychee",
   },
   "https://github.com/open-telemetry/opentelemetry-collector-contrib/tree/v0.166.0/extension/encoding/otlpencodingextension": {
     "result": 200,
-    "when": "2026-11-30T05:39:23Z",
+    "when": "2026-12-08T05:38:09Z",
     "via": "lychee",
   },
   "https://github.com/open-telemetry/opentelemetry-collector-contrib/tree/v0.166.0/extension/encoding/skywalkingencodingextension": {
@@ -10056,7 +9406,7 @@
   },
   "https://github.com/open-telemetry/opentelemetry-collector-contrib/tree/v0.166.0/extension/observer/cfgardenobserver": {
     "result": 200,
-    "when": "2026-11-30T05:39:23Z",
+    "when": "2026-12-08T05:38:09Z",
     "via": "lychee",
   },
   "https://github.com/open-telemetry/opentelemetry-collector-contrib/tree/v0.166.0/extension/observer/dockerobserver": {
@@ -10136,12 +9486,12 @@
   },
   "https://github.com/open-telemetry/opentelemetry-collector-contrib/tree/v0.166.0/processor/adaptivetailsamplingprocessor": {
     "result": 200,
-    "when": "2026-11-30T05:39:22Z",
+    "when": "2026-12-08T05:38:07Z",
     "via": "lychee",
   },
   "https://github.com/open-telemetry/opentelemetry-collector-contrib/tree/v0.166.0/processor/attributesprocessor": {
     "result": 200,
-    "when": "2026-11-30T05:39:22Z",
+    "when": "2026-12-08T05:38:07Z",
     "via": "lychee",
   },
   "https://github.com/open-telemetry/opentelemetry-collector-contrib/tree/v0.166.0/processor/awsecsattributesprocessor": {
@@ -10181,7 +9531,7 @@
   },
   "https://github.com/open-telemetry/opentelemetry-collector-contrib/tree/v0.166.0/processor/filterprocessor": {
     "result": 200,
-    "when": "2026-11-30T05:39:22Z",
+    "when": "2026-12-08T05:38:09Z",
     "via": "lychee",
   },
   "https://github.com/open-telemetry/opentelemetry-collector-contrib/tree/v0.166.0/processor/genainormalizerprocessor": {
@@ -10191,32 +9541,32 @@
   },
   "https://github.com/open-telemetry/opentelemetry-collector-contrib/tree/v0.166.0/processor/geoipprocessor": {
     "result": 200,
-    "when": "2026-11-30T05:39:22Z",
+    "when": "2026-12-08T05:38:09Z",
     "via": "lychee",
   },
   "https://github.com/open-telemetry/opentelemetry-collector-contrib/tree/v0.166.0/processor/groupbyattrsprocessor": {
     "result": 200,
-    "when": "2026-11-30T05:39:21Z",
+    "when": "2026-12-08T05:38:09Z",
     "via": "lychee",
   },
   "https://github.com/open-telemetry/opentelemetry-collector-contrib/tree/v0.166.0/processor/groupbytraceprocessor": {
     "result": 200,
-    "when": "2026-11-30T05:39:22Z",
+    "when": "2026-12-08T05:38:09Z",
     "via": "lychee",
   },
   "https://github.com/open-telemetry/opentelemetry-collector-contrib/tree/v0.166.0/processor/intervalprocessor": {
     "result": 200,
-    "when": "2026-11-30T05:39:22Z",
+    "when": "2026-12-08T05:38:09Z",
     "via": "lychee",
   },
   "https://github.com/open-telemetry/opentelemetry-collector-contrib/tree/v0.166.0/processor/isolationforestprocessor": {
     "result": 200,
-    "when": "2026-11-30T05:39:21Z",
+    "when": "2026-12-08T05:38:08Z",
     "via": "lychee",
   },
   "https://github.com/open-telemetry/opentelemetry-collector-contrib/tree/v0.166.0/processor/k8sattributesprocessor": {
     "result": 200,
-    "when": "2026-11-30T05:39:21Z",
+    "when": "2026-12-08T05:38:08Z",
     "via": "lychee",
   },
   "https://github.com/open-telemetry/opentelemetry-collector-contrib/tree/v0.166.0/processor/logdedupprocessor": {
@@ -10226,112 +9576,112 @@
   },
   "https://github.com/open-telemetry/opentelemetry-collector-contrib/tree/v0.166.0/processor/logstransformprocessor": {
     "result": 200,
-    "when": "2026-11-30T05:39:21Z",
+    "when": "2026-12-08T05:38:08Z",
     "via": "lychee",
   },
   "https://github.com/open-telemetry/opentelemetry-collector-contrib/tree/v0.166.0/processor/lookupprocessor": {
     "result": 200,
-    "when": "2026-11-30T05:39:22Z",
+    "when": "2026-12-08T05:38:08Z",
     "via": "lychee",
   },
   "https://github.com/open-telemetry/opentelemetry-collector-contrib/tree/v0.166.0/processor/metricsgenerationprocessor": {
     "result": 200,
-    "when": "2026-11-30T05:39:21Z",
+    "when": "2026-12-08T05:38:08Z",
     "via": "lychee",
   },
   "https://github.com/open-telemetry/opentelemetry-collector-contrib/tree/v0.166.0/processor/metricstarttimeprocessor": {
     "result": 200,
-    "when": "2026-11-30T05:39:21Z",
+    "when": "2026-12-08T05:38:08Z",
     "via": "lychee",
   },
   "https://github.com/open-telemetry/opentelemetry-collector-contrib/tree/v0.166.0/processor/metricstransformprocessor": {
     "result": 200,
-    "when": "2026-11-30T05:39:23Z",
+    "when": "2026-12-08T05:38:08Z",
     "via": "lychee",
   },
   "https://github.com/open-telemetry/opentelemetry-collector-contrib/tree/v0.166.0/processor/partitioningprocessor": {
     "result": 200,
-    "when": "2026-11-30T05:39:23Z",
+    "when": "2026-12-08T05:38:08Z",
     "via": "lychee",
   },
   "https://github.com/open-telemetry/opentelemetry-collector-contrib/tree/v0.166.0/processor/probabilisticsamplerprocessor": {
     "result": 200,
-    "when": "2026-11-30T05:39:23Z",
+    "when": "2026-12-08T05:38:08Z",
     "via": "lychee",
   },
   "https://github.com/open-telemetry/opentelemetry-collector-contrib/tree/v0.166.0/processor/redactionprocessor": {
     "result": 200,
-    "when": "2026-11-30T05:39:23Z",
+    "when": "2026-12-08T05:38:08Z",
     "via": "lychee",
   },
   "https://github.com/open-telemetry/opentelemetry-collector-contrib/tree/v0.166.0/processor/remotetapprocessor": {
     "result": 200,
-    "when": "2026-11-30T05:39:22Z",
+    "when": "2026-12-08T05:38:08Z",
     "via": "lychee",
   },
   "https://github.com/open-telemetry/opentelemetry-collector-contrib/tree/v0.166.0/processor/resourcedetectionprocessor": {
     "result": 200,
-    "when": "2026-11-30T05:39:23Z",
+    "when": "2026-12-08T05:38:08Z",
     "via": "lychee",
   },
   "https://github.com/open-telemetry/opentelemetry-collector-contrib/tree/v0.166.0/processor/resourceprocessor": {
     "result": 200,
-    "when": "2026-11-30T05:39:23Z",
+    "when": "2026-12-08T05:38:08Z",
     "via": "lychee",
   },
   "https://github.com/open-telemetry/opentelemetry-collector-contrib/tree/v0.166.0/processor/rollingspanlatencyprocessor": {
     "result": 200,
-    "when": "2026-11-30T05:39:22Z",
+    "when": "2026-12-08T05:38:08Z",
     "via": "lychee",
   },
   "https://github.com/open-telemetry/opentelemetry-collector-contrib/tree/v0.166.0/processor/schemaprocessor": {
     "result": 200,
-    "when": "2026-11-30T05:39:22Z",
+    "when": "2026-12-08T05:38:08Z",
     "via": "lychee",
   },
   "https://github.com/open-telemetry/opentelemetry-collector-contrib/tree/v0.166.0/processor/signingprocessor": {
     "result": 200,
-    "when": "2026-11-30T05:39:22Z",
+    "when": "2026-12-08T05:38:07Z",
     "via": "lychee",
   },
   "https://github.com/open-telemetry/opentelemetry-collector-contrib/tree/v0.166.0/processor/spanprocessor": {
     "result": 200,
-    "when": "2026-11-30T05:39:22Z",
+    "when": "2026-12-08T05:38:08Z",
     "via": "lychee",
   },
   "https://github.com/open-telemetry/opentelemetry-collector-contrib/tree/v0.166.0/processor/spanpruningprocessor": {
     "result": 200,
-    "when": "2026-11-30T05:39:22Z",
+    "when": "2026-12-08T05:38:07Z",
     "via": "lychee",
   },
   "https://github.com/open-telemetry/opentelemetry-collector-contrib/tree/v0.166.0/processor/sumologicprocessor": {
     "result": 200,
-    "when": "2026-11-30T05:39:22Z",
+    "when": "2026-12-08T05:38:07Z",
     "via": "lychee",
   },
   "https://github.com/open-telemetry/opentelemetry-collector-contrib/tree/v0.166.0/processor/tailsamplingprocessor": {
     "result": 200,
-    "when": "2026-11-30T05:39:22Z",
+    "when": "2026-12-08T05:38:07Z",
     "via": "lychee",
   },
   "https://github.com/open-telemetry/opentelemetry-collector-contrib/tree/v0.166.0/processor/telemetrypolicyprocessor": {
     "result": 200,
-    "when": "2026-11-30T05:39:22Z",
+    "when": "2026-12-08T05:38:07Z",
     "via": "lychee",
   },
   "https://github.com/open-telemetry/opentelemetry-collector-contrib/tree/v0.166.0/processor/transformprocessor": {
     "result": 200,
-    "when": "2026-11-30T05:39:22Z",
+    "when": "2026-12-08T05:38:07Z",
     "via": "lychee",
   },
   "https://github.com/open-telemetry/opentelemetry-collector-contrib/tree/v0.166.0/processor/unrollprocessor": {
     "result": 200,
-    "when": "2026-11-30T05:39:22Z",
+    "when": "2026-12-08T05:38:07Z",
     "via": "lychee",
   },
   "https://github.com/open-telemetry/opentelemetry-collector-contrib/tree/v0.166.0/processor/verifyprocessor": {
     "result": 200,
-    "when": "2026-11-30T05:39:22Z",
+    "when": "2026-12-08T05:38:07Z",
     "via": "lychee",
   },
   "https://github.com/open-telemetry/opentelemetry-collector-contrib/tree/v0.166.0/receiver/activedirectorydsreceiver": {
@@ -11496,12 +10846,12 @@
   },
   "https://github.com/open-telemetry/opentelemetry-collector/tree/v0.166.0/processor/memorylimiterprocessor": {
     "result": 200,
-    "when": "2026-11-30T05:39:21Z",
+    "when": "2026-12-08T05:38:08Z",
     "via": "lychee",
   },
   "https://github.com/open-telemetry/opentelemetry-collector/tree/v0.166.0/processor/queuebatchprocessor": {
     "result": 200,
-    "when": "2026-11-30T05:39:23Z",
+    "when": "2026-12-08T05:38:08Z",
     "via": "lychee",
   },
   "https://github.com/open-telemetry/opentelemetry-collector/tree/v0.166.0/receiver/nopreceiver": {
@@ -11615,9 +10965,9 @@
     "via": "lychee",
   },
   "https://github.com/open-telemetry/opentelemetry-configuration/blob/v1.0.0/snippets/Sampler_rule_based_kitchen_sink.yaml#L10-L53": {
-    "result": 206,
-    "when": "2026-11-29T21:41:03Z",
-    "via": "double-check",
+    "result": 200,
+    "when": "2026-12-08T05:38:15Z",
+    "via": "lychee",
   },
   "https://github.com/open-telemetry/opentelemetry-configuration/blob/v1.2.0/examples/otel-sdk-config.yaml": {
     "result": 200,
@@ -11654,64 +11004,14 @@
     "when": "2026-12-04T19:49:43Z",
     "via": "lychee",
   },
-  "https://github.com/open-telemetry/opentelemetry-cpp-contrib/tree/main/exporters/fluentd": {
-    "result": 200,
-    "when": "2026-11-30T05:39:30Z",
-    "via": "lychee",
-  },
-  "https://github.com/open-telemetry/opentelemetry-cpp-contrib/tree/main/exporters/geneva": {
-    "result": 200,
-    "when": "2026-11-30T05:39:30Z",
-    "via": "lychee",
-  },
-  "https://github.com/open-telemetry/opentelemetry-cpp-contrib/tree/main/exporters/geneva-trace": {
-    "result": 200,
-    "when": "2026-11-30T05:39:30Z",
-    "via": "lychee",
-  },
-  "https://github.com/open-telemetry/opentelemetry-cpp-contrib/tree/main/exporters/user_events": {
-    "result": 200,
-    "when": "2026-11-30T05:39:31Z",
-    "via": "lychee",
-  },
   "https://github.com/open-telemetry/opentelemetry-cpp-contrib/tree/main/instrumentation": {
     "result": 200,
     "when": "2026-12-06T05:38:03Z",
     "via": "lychee",
   },
-  "https://github.com/open-telemetry/opentelemetry-cpp-contrib/tree/main/instrumentation/boost_log": {
-    "result": 200,
-    "when": "2026-11-30T05:39:36Z",
-    "via": "lychee",
-  },
-  "https://github.com/open-telemetry/opentelemetry-cpp-contrib/tree/main/instrumentation/glog": {
-    "result": 200,
-    "when": "2026-11-30T05:39:36Z",
-    "via": "lychee",
-  },
-  "https://github.com/open-telemetry/opentelemetry-cpp-contrib/tree/main/instrumentation/httpd": {
-    "result": 200,
-    "when": "2026-11-30T05:39:36Z",
-    "via": "lychee",
-  },
-  "https://github.com/open-telemetry/opentelemetry-cpp-contrib/tree/main/instrumentation/log4cxx": {
-    "result": 200,
-    "when": "2026-11-30T05:39:36Z",
-    "via": "lychee",
-  },
-  "https://github.com/open-telemetry/opentelemetry-cpp-contrib/tree/main/instrumentation/nginx": {
-    "result": 200,
-    "when": "2026-11-30T05:39:36Z",
-    "via": "lychee",
-  },
   "https://github.com/open-telemetry/opentelemetry-cpp-contrib/tree/main/instrumentation/otel-webserver-module": {
     "result": 200,
     "when": "2026-12-05T05:38:24Z",
-    "via": "lychee",
-  },
-  "https://github.com/open-telemetry/opentelemetry-cpp-contrib/tree/main/instrumentation/spdlog": {
-    "result": 200,
-    "when": "2026-11-30T05:39:36Z",
     "via": "lychee",
   },
   "https://github.com/open-telemetry/opentelemetry-cpp/blob/main/INSTALL.md": {
@@ -11742,31 +11042,6 @@
   "https://github.com/open-telemetry/opentelemetry-cpp/tree/main/examples/metrics_simple": {
     "result": 200,
     "when": "2026-12-04T19:49:43Z",
-    "via": "lychee",
-  },
-  "https://github.com/open-telemetry/opentelemetry-cpp/tree/main/exporters/elasticsearch": {
-    "result": 200,
-    "when": "2026-11-30T05:39:30Z",
-    "via": "lychee",
-  },
-  "https://github.com/open-telemetry/opentelemetry-cpp/tree/main/exporters/etw": {
-    "result": 200,
-    "when": "2026-11-30T05:39:31Z",
-    "via": "lychee",
-  },
-  "https://github.com/open-telemetry/opentelemetry-cpp/tree/main/exporters/memory": {
-    "result": 200,
-    "when": "2026-11-30T05:39:30Z",
-    "via": "lychee",
-  },
-  "https://github.com/open-telemetry/opentelemetry-cpp/tree/main/exporters/ostream": {
-    "result": 200,
-    "when": "2026-11-30T05:39:30Z",
-    "via": "lychee",
-  },
-  "https://github.com/open-telemetry/opentelemetry-cpp/tree/main/exporters/otlp": {
-    "result": 200,
-    "when": "2026-11-30T05:39:30Z",
     "via": "lychee",
   },
   "https://github.com/open-telemetry/opentelemetry-cpp/tree/main/exporters/prometheus": {
@@ -12049,169 +11324,14 @@
     "when": "2026-12-07T05:39:11Z",
     "via": "lychee",
   },
-  "https://github.com/open-telemetry/opentelemetry-dotnet-contrib/tree/main/src/OpenTelemetry.Exporter.Geneva": {
-    "result": 200,
-    "when": "2026-11-30T05:39:31Z",
-    "via": "lychee",
-  },
-  "https://github.com/open-telemetry/opentelemetry-dotnet-contrib/tree/main/src/OpenTelemetry.Exporter.InfluxDB": {
-    "result": 200,
-    "when": "2026-11-30T05:39:31Z",
-    "via": "lychee",
-  },
-  "https://github.com/open-telemetry/opentelemetry-dotnet-contrib/tree/main/src/OpenTelemetry.Exporter.Instana": {
-    "result": 200,
-    "when": "2026-11-30T05:39:31Z",
-    "via": "lychee",
-  },
-  "https://github.com/open-telemetry/opentelemetry-dotnet-contrib/tree/main/src/OpenTelemetry.Exporter.OneCollector": {
-    "result": 200,
-    "when": "2026-11-30T05:39:31Z",
-    "via": "lychee",
-  },
-  "https://github.com/open-telemetry/opentelemetry-dotnet-contrib/tree/main/src/OpenTelemetry.Exporter.Stackdriver": {
-    "result": 200,
-    "when": "2026-11-30T05:39:31Z",
-    "via": "lychee",
-  },
-  "https://github.com/open-telemetry/opentelemetry-dotnet-contrib/tree/main/src/OpenTelemetry.Instrumentation.AWS": {
-    "result": 200,
-    "when": "2026-11-30T05:39:36Z",
-    "via": "lychee",
-  },
-  "https://github.com/open-telemetry/opentelemetry-dotnet-contrib/tree/main/src/OpenTelemetry.Instrumentation.AWSLambda": {
-    "result": 200,
-    "when": "2026-11-30T05:39:36Z",
-    "via": "lychee",
-  },
-  "https://github.com/open-telemetry/opentelemetry-dotnet-contrib/tree/main/src/OpenTelemetry.Instrumentation.AspNet": {
-    "result": 200,
-    "when": "2026-11-30T05:39:36Z",
-    "via": "lychee",
-  },
-  "https://github.com/open-telemetry/opentelemetry-dotnet-contrib/tree/main/src/OpenTelemetry.Instrumentation.AspNet.TelemetryHttpModule": {
-    "result": 200,
-    "when": "2026-11-30T05:39:36Z",
-    "via": "lychee",
-  },
-  "https://github.com/open-telemetry/opentelemetry-dotnet-contrib/tree/main/src/OpenTelemetry.Instrumentation.AspNetCore": {
-    "result": 200,
-    "when": "2026-11-30T05:39:36Z",
-    "via": "lychee",
-  },
   "https://github.com/open-telemetry/opentelemetry-dotnet-contrib/tree/main/src/OpenTelemetry.Instrumentation.AspNetCore/README.md": {
     "result": 200,
     "when": "2026-12-06T05:38:04Z",
     "via": "lychee",
   },
-  "https://github.com/open-telemetry/opentelemetry-dotnet-contrib/tree/main/src/OpenTelemetry.Instrumentation.Cassandra": {
-    "result": 200,
-    "when": "2026-11-30T05:39:36Z",
-    "via": "lychee",
-  },
-  "https://github.com/open-telemetry/opentelemetry-dotnet-contrib/tree/main/src/OpenTelemetry.Instrumentation.ConfluentKafka": {
-    "result": 200,
-    "when": "2026-11-30T05:39:37Z",
-    "via": "lychee",
-  },
-  "https://github.com/open-telemetry/opentelemetry-dotnet-contrib/tree/main/src/OpenTelemetry.Instrumentation.ElasticsearchClient": {
-    "result": 200,
-    "when": "2026-11-30T05:39:37Z",
-    "via": "lychee",
-  },
-  "https://github.com/open-telemetry/opentelemetry-dotnet-contrib/tree/main/src/OpenTelemetry.Instrumentation.EntityFrameworkCore": {
-    "result": 200,
-    "when": "2026-11-30T05:39:37Z",
-    "via": "lychee",
-  },
-  "https://github.com/open-telemetry/opentelemetry-dotnet-contrib/tree/main/src/OpenTelemetry.Instrumentation.EventCounters": {
-    "result": 200,
-    "when": "2026-11-30T05:39:37Z",
-    "via": "lychee",
-  },
-  "https://github.com/open-telemetry/opentelemetry-dotnet-contrib/tree/main/src/OpenTelemetry.Instrumentation.GrpcCore": {
-    "result": 200,
-    "when": "2026-11-30T05:39:37Z",
-    "via": "lychee",
-  },
-  "https://github.com/open-telemetry/opentelemetry-dotnet-contrib/tree/main/src/OpenTelemetry.Instrumentation.GrpcNetClient": {
-    "result": 200,
-    "when": "2026-11-30T05:39:37Z",
-    "via": "lychee",
-  },
-  "https://github.com/open-telemetry/opentelemetry-dotnet-contrib/tree/main/src/OpenTelemetry.Instrumentation.Hangfire": {
-    "result": 200,
-    "when": "2026-11-30T05:39:37Z",
-    "via": "lychee",
-  },
-  "https://github.com/open-telemetry/opentelemetry-dotnet-contrib/tree/main/src/OpenTelemetry.Instrumentation.Http": {
-    "result": 200,
-    "when": "2026-11-30T05:39:37Z",
-    "via": "lychee",
-  },
   "https://github.com/open-telemetry/opentelemetry-dotnet-contrib/tree/main/src/OpenTelemetry.Instrumentation.Http/README.md": {
     "result": 200,
     "when": "2026-12-06T05:38:04Z",
-    "via": "lychee",
-  },
-  "https://github.com/open-telemetry/opentelemetry-dotnet-contrib/tree/main/src/OpenTelemetry.Instrumentation.Kusto": {
-    "result": 200,
-    "when": "2026-11-30T05:39:37Z",
-    "via": "lychee",
-  },
-  "https://github.com/open-telemetry/opentelemetry-dotnet-contrib/tree/main/src/OpenTelemetry.Instrumentation.MassTransit": {
-    "result": 200,
-    "when": "2026-11-30T05:39:37Z",
-    "via": "lychee",
-  },
-  "https://github.com/open-telemetry/opentelemetry-dotnet-contrib/tree/main/src/OpenTelemetry.Instrumentation.MySqlData": {
-    "result": 200,
-    "when": "2026-11-30T05:39:37Z",
-    "via": "lychee",
-  },
-  "https://github.com/open-telemetry/opentelemetry-dotnet-contrib/tree/main/src/OpenTelemetry.Instrumentation.Owin": {
-    "result": 200,
-    "when": "2026-11-30T05:39:37Z",
-    "via": "lychee",
-  },
-  "https://github.com/open-telemetry/opentelemetry-dotnet-contrib/tree/main/src/OpenTelemetry.Instrumentation.Process": {
-    "result": 200,
-    "when": "2026-11-30T05:39:37Z",
-    "via": "lychee",
-  },
-  "https://github.com/open-telemetry/opentelemetry-dotnet-contrib/tree/main/src/OpenTelemetry.Instrumentation.Quartz": {
-    "result": 200,
-    "when": "2026-11-30T05:39:38Z",
-    "via": "lychee",
-  },
-  "https://github.com/open-telemetry/opentelemetry-dotnet-contrib/tree/main/src/OpenTelemetry.Instrumentation.Remoting": {
-    "result": 200,
-    "when": "2026-11-30T05:39:38Z",
-    "via": "lychee",
-  },
-  "https://github.com/open-telemetry/opentelemetry-dotnet-contrib/tree/main/src/OpenTelemetry.Instrumentation.Runtime": {
-    "result": 200,
-    "when": "2026-11-30T05:39:38Z",
-    "via": "lychee",
-  },
-  "https://github.com/open-telemetry/opentelemetry-dotnet-contrib/tree/main/src/OpenTelemetry.Instrumentation.ServiceFabricRemoting": {
-    "result": 200,
-    "when": "2026-11-30T05:39:38Z",
-    "via": "lychee",
-  },
-  "https://github.com/open-telemetry/opentelemetry-dotnet-contrib/tree/main/src/OpenTelemetry.Instrumentation.SqlClient": {
-    "result": 200,
-    "when": "2026-11-30T05:39:38Z",
-    "via": "lychee",
-  },
-  "https://github.com/open-telemetry/opentelemetry-dotnet-contrib/tree/main/src/OpenTelemetry.Instrumentation.StackExchangeRedis": {
-    "result": 200,
-    "when": "2026-11-30T05:39:38Z",
-    "via": "lychee",
-  },
-  "https://github.com/open-telemetry/opentelemetry-dotnet-contrib/tree/main/src/OpenTelemetry.Instrumentation.Wcf": {
-    "result": 200,
-    "when": "2026-11-30T05:39:38Z",
     "via": "lychee",
   },
   "https://github.com/open-telemetry/opentelemetry-dotnet-instrumentation": {
@@ -12429,34 +11549,9 @@
     "when": "2026-12-06T05:38:04Z",
     "via": "lychee",
   },
-  "https://github.com/open-telemetry/opentelemetry-dotnet/tree/main/src/OpenTelemetry.Exporter.Console": {
-    "result": 200,
-    "when": "2026-11-30T05:39:31Z",
-    "via": "lychee",
-  },
-  "https://github.com/open-telemetry/opentelemetry-dotnet/tree/main/src/OpenTelemetry.Exporter.InMemory": {
-    "result": 200,
-    "when": "2026-11-30T05:39:31Z",
-    "via": "lychee",
-  },
   "https://github.com/open-telemetry/opentelemetry-dotnet/tree/main/src/OpenTelemetry.Exporter.OpenTelemetryProtocol": {
     "result": 200,
     "when": "2026-12-06T05:38:04Z",
-    "via": "lychee",
-  },
-  "https://github.com/open-telemetry/opentelemetry-dotnet/tree/main/src/OpenTelemetry.Exporter.Prometheus.AspNetCore": {
-    "result": 200,
-    "when": "2026-11-30T05:39:31Z",
-    "via": "lychee",
-  },
-  "https://github.com/open-telemetry/opentelemetry-dotnet/tree/main/src/OpenTelemetry.Exporter.Prometheus.HttpListener": {
-    "result": 200,
-    "when": "2026-11-30T05:39:31Z",
-    "via": "lychee",
-  },
-  "https://github.com/open-telemetry/opentelemetry-dotnet/tree/main/src/OpenTelemetry.Exporter.Zipkin": {
-    "result": 200,
-    "when": "2026-11-30T05:39:31Z",
     "via": "lychee",
   },
   "https://github.com/open-telemetry/opentelemetry-ebpf-instrumentation": {
@@ -12616,27 +11711,27 @@
   },
   "https://github.com/open-telemetry/opentelemetry-ebpf-instrumentation/issues/2793": {
     "result": 200,
-    "when": "2026-11-30T05:39:45Z",
+    "when": "2026-12-08T05:38:13Z",
     "via": "lychee",
   },
   "https://github.com/open-telemetry/opentelemetry-ebpf-instrumentation/issues/2794": {
     "result": 200,
-    "when": "2026-11-30T05:39:45Z",
+    "when": "2026-12-08T05:38:13Z",
     "via": "lychee",
   },
   "https://github.com/open-telemetry/opentelemetry-ebpf-instrumentation/issues/2932": {
     "result": 200,
-    "when": "2026-11-30T05:39:44Z",
+    "when": "2026-12-08T05:38:13Z",
     "via": "lychee",
   },
   "https://github.com/open-telemetry/opentelemetry-ebpf-instrumentation/issues/2958": {
     "result": 200,
-    "when": "2026-11-30T05:39:44Z",
+    "when": "2026-12-08T05:38:13Z",
     "via": "lychee",
   },
   "https://github.com/open-telemetry/opentelemetry-ebpf-instrumentation/issues/2959": {
     "result": 200,
-    "when": "2026-11-30T05:39:45Z",
+    "when": "2026-12-08T05:38:13Z",
     "via": "lychee",
   },
   "https://github.com/open-telemetry/opentelemetry-ebpf-instrumentation/issues?q=is%3Aissue%20is%3Aopen%20label%3A%22goal%3A%202026%22%20label%3Aepic": {
@@ -12799,29 +11894,9 @@
     "when": "2026-12-06T05:38:03Z",
     "via": "lychee",
   },
-  "https://github.com/open-telemetry/opentelemetry-erlang-contrib/tree/main/instrumentation/opentelemetry_bandit": {
-    "result": 200,
-    "when": "2026-11-30T05:39:38Z",
-    "via": "lychee",
-  },
-  "https://github.com/open-telemetry/opentelemetry-erlang-contrib/tree/main/instrumentation/opentelemetry_broadway": {
-    "result": 200,
-    "when": "2026-11-30T05:39:38Z",
-    "via": "lychee",
-  },
-  "https://github.com/open-telemetry/opentelemetry-erlang-contrib/tree/main/instrumentation/opentelemetry_commanded": {
-    "result": 200,
-    "when": "2026-11-30T05:39:38Z",
-    "via": "lychee",
-  },
   "https://github.com/open-telemetry/opentelemetry-erlang-contrib/tree/main/instrumentation/opentelemetry_cowboy": {
     "result": 200,
     "when": "2026-12-06T05:38:04Z",
-    "via": "lychee",
-  },
-  "https://github.com/open-telemetry/opentelemetry-erlang-contrib/tree/main/instrumentation/opentelemetry_dataloader": {
-    "result": 200,
-    "when": "2026-11-30T05:39:38Z",
     "via": "lychee",
   },
   "https://github.com/open-telemetry/opentelemetry-erlang-contrib/tree/main/instrumentation/opentelemetry_ecto": {
@@ -12834,64 +11909,14 @@
     "when": "2026-12-06T05:38:03Z",
     "via": "lychee",
   },
-  "https://github.com/open-telemetry/opentelemetry-erlang-contrib/tree/main/instrumentation/opentelemetry_finch": {
-    "result": 200,
-    "when": "2026-11-30T05:39:38Z",
-    "via": "lychee",
-  },
-  "https://github.com/open-telemetry/opentelemetry-erlang-contrib/tree/main/instrumentation/opentelemetry_grpc": {
-    "result": 200,
-    "when": "2026-11-30T05:39:38Z",
-    "via": "lychee",
-  },
-  "https://github.com/open-telemetry/opentelemetry-erlang-contrib/tree/main/instrumentation/opentelemetry_grpcbox": {
-    "result": 200,
-    "when": "2026-11-30T05:39:39Z",
-    "via": "lychee",
-  },
-  "https://github.com/open-telemetry/opentelemetry-erlang-contrib/tree/main/instrumentation/opentelemetry_httpoison": {
-    "result": 200,
-    "when": "2026-11-30T05:39:38Z",
-    "via": "lychee",
-  },
-  "https://github.com/open-telemetry/opentelemetry-erlang-contrib/tree/main/instrumentation/opentelemetry_nebulex": {
-    "result": 200,
-    "when": "2026-11-30T05:39:38Z",
-    "via": "lychee",
-  },
-  "https://github.com/open-telemetry/opentelemetry-erlang-contrib/tree/main/instrumentation/opentelemetry_oban": {
-    "result": 200,
-    "when": "2026-11-30T05:39:38Z",
-    "via": "lychee",
-  },
   "https://github.com/open-telemetry/opentelemetry-erlang-contrib/tree/main/instrumentation/opentelemetry_phoenix": {
     "result": 200,
     "when": "2026-12-06T05:38:03Z",
     "via": "lychee",
   },
-  "https://github.com/open-telemetry/opentelemetry-erlang-contrib/tree/main/instrumentation/opentelemetry_redix": {
-    "result": 200,
-    "when": "2026-11-30T05:39:38Z",
-    "via": "lychee",
-  },
-  "https://github.com/open-telemetry/opentelemetry-erlang-contrib/tree/main/instrumentation/opentelemetry_req": {
-    "result": 200,
-    "when": "2026-11-30T05:39:38Z",
-    "via": "lychee",
-  },
   "https://github.com/open-telemetry/opentelemetry-erlang-contrib/tree/main/instrumentation/opentelemetry_tesla": {
     "result": 200,
     "when": "2026-12-03T05:45:47Z",
-    "via": "lychee",
-  },
-  "https://github.com/open-telemetry/opentelemetry-erlang-contrib/tree/main/instrumentation/opentelemetry_xandra": {
-    "result": 200,
-    "when": "2026-11-30T05:39:38Z",
-    "via": "lychee",
-  },
-  "https://github.com/open-telemetry/opentelemetry-erlang-contrib/tree/main/utilities/opentelemetry_aws_xray": {
-    "result": 200,
-    "when": "2026-11-30T05:39:36Z",
     "via": "lychee",
   },
   "https://github.com/open-telemetry/opentelemetry-erlang/blob/main/apps/opentelemetry/include/otel_span.hrl#L19": {
@@ -12929,19 +11954,9 @@
     "when": "2026-12-06T05:38:04Z",
     "via": "lychee",
   },
-  "https://github.com/open-telemetry/opentelemetry-erlang/tree/main/apps/opentelemetry_exporter": {
-    "result": 200,
-    "when": "2026-11-30T05:39:31Z",
-    "via": "lychee",
-  },
-  "https://github.com/open-telemetry/opentelemetry-erlang/tree/main/apps/opentelemetry_zipkin": {
-    "result": 200,
-    "when": "2026-11-30T05:39:31Z",
-    "via": "lychee",
-  },
   "https://github.com/open-telemetry/opentelemetry-go": {
     "result": 200,
-    "when": "2026-11-30T05:39:43Z",
+    "when": "2026-12-08T05:38:14Z",
     "via": "lychee",
   },
   "https://github.com/open-telemetry/opentelemetry-go-compile-contrib/blob/main/docs/instrument-guide.md": {
@@ -13030,9 +12045,9 @@
     "via": "lychee",
   },
   "https://github.com/open-telemetry/opentelemetry-go-compile-instrumentation/blob/v1.0.0/docs/instrument-guide.md": {
-    "result": 206,
-    "when": "2026-11-29T21:41:03Z",
-    "via": "double-check",
+    "result": 200,
+    "when": "2026-12-08T05:38:15Z",
+    "via": "lychee",
   },
   "https://github.com/open-telemetry/opentelemetry-go-compile-instrumentation/blob/v1.0.0/docs/rules.md": {
     "result": 200,
@@ -13104,29 +12119,9 @@
     "when": "2026-12-04T19:49:43Z",
     "via": "lychee",
   },
-  "https://github.com/open-telemetry/opentelemetry-go-contrib/tree/main/instrumentation/github.com/gin-gonic/gin": {
-    "result": 200,
-    "when": "2026-11-30T05:39:39Z",
-    "via": "lychee",
-  },
-  "https://github.com/open-telemetry/opentelemetry-go-contrib/tree/main/instrumentation/google.golang.org/grpc": {
-    "result": 200,
-    "when": "2026-11-30T05:39:40Z",
-    "via": "lychee",
-  },
   "https://github.com/open-telemetry/opentelemetry-go-contrib/tree/main/instrumentation/google.golang.org/grpc/otelgrpc": {
     "result": 200,
     "when": "2026-12-05T05:38:26Z",
-    "via": "lychee",
-  },
-  "https://github.com/open-telemetry/opentelemetry-go-contrib/tree/main/instrumentation/host": {
-    "result": 200,
-    "when": "2026-11-30T05:39:40Z",
-    "via": "lychee",
-  },
-  "https://github.com/open-telemetry/opentelemetry-go-contrib/tree/main/instrumentation/runtime": {
-    "result": 200,
-    "when": "2026-11-30T05:39:41Z",
     "via": "lychee",
   },
   "https://github.com/open-telemetry/opentelemetry-go-contrib/tree/main/propagators/envcar": {
@@ -13284,19 +12279,9 @@
     "when": "2026-12-07T05:39:08Z",
     "via": "lychee",
   },
-  "https://github.com/open-telemetry/opentelemetry-go/tree/main/exporters/otlp": {
-    "result": 200,
-    "when": "2026-11-30T05:39:32Z",
-    "via": "lychee",
-  },
   "https://github.com/open-telemetry/opentelemetry-go/tree/main/exporters/prometheus": {
     "result": 200,
     "when": "2026-12-02T05:44:24Z",
-    "via": "lychee",
-  },
-  "https://github.com/open-telemetry/opentelemetry-go/tree/main/exporters/zipkin": {
-    "result": 200,
-    "when": "2026-11-30T05:39:32Z",
     "via": "lychee",
   },
   "https://github.com/open-telemetry/opentelemetry-go/tree/main/semconv/": {
@@ -13631,7 +12616,7 @@
   },
   "https://github.com/open-telemetry/opentelemetry-java-instrumentation/issues/13468": {
     "result": 200,
-    "when": "2026-11-30T05:39:48Z",
+    "when": "2026-12-08T05:38:16Z",
     "via": "lychee",
   },
   "https://github.com/open-telemetry/opentelemetry-java-instrumentation/issues/14083": {
@@ -13646,7 +12631,7 @@
   },
   "https://github.com/open-telemetry/opentelemetry-java-instrumentation/issues/8629": {
     "result": 200,
-    "when": "2026-11-30T05:39:47Z",
+    "when": "2026-12-08T05:38:16Z",
     "via": "lychee",
   },
   "https://github.com/open-telemetry/opentelemetry-java-instrumentation/releases": {
@@ -13661,7 +12646,7 @@
   },
   "https://github.com/open-telemetry/opentelemetry-java-instrumentation/releases/tag/v2.0.0": {
     "result": 200,
-    "when": "2026-11-30T05:39:48Z",
+    "when": "2026-12-08T05:38:16Z",
     "via": "lychee",
   },
   "https://github.com/open-telemetry/opentelemetry-java-instrumentation/releases/tag/v2.32.0": {
@@ -13697,191 +12682,6 @@
   "https://github.com/open-telemetry/opentelemetry-java-instrumentation/tree/main/instrumentation": {
     "result": 200,
     "when": "2026-12-07T05:38:58Z",
-    "via": "lychee",
-  },
-  "https://github.com/open-telemetry/opentelemetry-java-instrumentation/tree/main/instrumentation/activej-http-6.0": {
-    "result": 200,
-    "when": "2026-11-30T05:39:41Z",
-    "via": "lychee",
-  },
-  "https://github.com/open-telemetry/opentelemetry-java-instrumentation/tree/main/instrumentation/akka/akka-actor-2.3/": {
-    "result": 200,
-    "when": "2026-11-30T05:39:41Z",
-    "via": "lychee",
-  },
-  "https://github.com/open-telemetry/opentelemetry-java-instrumentation/tree/main/instrumentation/akka/akka-http-10.0/javaagent": {
-    "result": 200,
-    "when": "2026-11-30T05:39:43Z",
-    "via": "lychee",
-  },
-  "https://github.com/open-telemetry/opentelemetry-java-instrumentation/tree/main/instrumentation/alibaba-druid-1.0": {
-    "result": 200,
-    "when": "2026-11-30T05:39:41Z",
-    "via": "lychee",
-  },
-  "https://github.com/open-telemetry/opentelemetry-java-instrumentation/tree/main/instrumentation/apache-dbcp-2.0": {
-    "result": 200,
-    "when": "2026-11-30T05:39:42Z",
-    "via": "lychee",
-  },
-  "https://github.com/open-telemetry/opentelemetry-java-instrumentation/tree/main/instrumentation/apache-dubbo-2.7": {
-    "result": 200,
-    "when": "2026-11-30T05:39:42Z",
-    "via": "lychee",
-  },
-  "https://github.com/open-telemetry/opentelemetry-java-instrumentation/tree/main/instrumentation/apache-elasticjob-3.0": {
-    "result": 200,
-    "when": "2026-11-30T05:39:42Z",
-    "via": "lychee",
-  },
-  "https://github.com/open-telemetry/opentelemetry-java-instrumentation/tree/main/instrumentation/apache-httpasyncclient-4.1": {
-    "result": 200,
-    "when": "2026-11-30T05:39:41Z",
-    "via": "lychee",
-  },
-  "https://github.com/open-telemetry/opentelemetry-java-instrumentation/tree/main/instrumentation/apache-httpclient": {
-    "result": 200,
-    "when": "2026-11-30T05:39:42Z",
-    "via": "lychee",
-  },
-  "https://github.com/open-telemetry/opentelemetry-java-instrumentation/tree/main/instrumentation/apache-shenyu-2.4": {
-    "result": 200,
-    "when": "2026-11-30T05:39:42Z",
-    "via": "lychee",
-  },
-  "https://github.com/open-telemetry/opentelemetry-java-instrumentation/tree/main/instrumentation/armeria/armeria-1.3": {
-    "result": 200,
-    "when": "2026-11-30T05:39:42Z",
-    "via": "lychee",
-  },
-  "https://github.com/open-telemetry/opentelemetry-java-instrumentation/tree/main/instrumentation/async-http-client": {
-    "result": 200,
-    "when": "2026-11-30T05:39:42Z",
-    "via": "lychee",
-  },
-  "https://github.com/open-telemetry/opentelemetry-java-instrumentation/tree/main/instrumentation/avaje-jex-3.0": {
-    "result": 200,
-    "when": "2026-11-30T05:39:42Z",
-    "via": "lychee",
-  },
-  "https://github.com/open-telemetry/opentelemetry-java-instrumentation/tree/main/instrumentation/aws-lambda": {
-    "result": 200,
-    "when": "2026-11-30T05:39:42Z",
-    "via": "lychee",
-  },
-  "https://github.com/open-telemetry/opentelemetry-java-instrumentation/tree/main/instrumentation/aws-sdk": {
-    "result": 200,
-    "when": "2026-11-30T05:39:42Z",
-    "via": "lychee",
-  },
-  "https://github.com/open-telemetry/opentelemetry-java-instrumentation/tree/main/instrumentation/azure-core": {
-    "result": 200,
-    "when": "2026-11-30T05:39:42Z",
-    "via": "lychee",
-  },
-  "https://github.com/open-telemetry/opentelemetry-java-instrumentation/tree/main/instrumentation/c3p0-0.9": {
-    "result": 200,
-    "when": "2026-11-30T05:39:42Z",
-    "via": "lychee",
-  },
-  "https://github.com/open-telemetry/opentelemetry-java-instrumentation/tree/main/instrumentation/camel-2.20": {
-    "result": 200,
-    "when": "2026-11-30T05:39:42Z",
-    "via": "lychee",
-  },
-  "https://github.com/open-telemetry/opentelemetry-java-instrumentation/tree/main/instrumentation/cassandra": {
-    "result": 200,
-    "when": "2026-11-30T05:39:42Z",
-    "via": "lychee",
-  },
-  "https://github.com/open-telemetry/opentelemetry-java-instrumentation/tree/main/instrumentation/clickhouse": {
-    "result": 200,
-    "when": "2026-11-30T05:39:43Z",
-    "via": "lychee",
-  },
-  "https://github.com/open-telemetry/opentelemetry-java-instrumentation/tree/main/instrumentation/couchbase": {
-    "result": 200,
-    "when": "2026-11-30T05:39:42Z",
-    "via": "lychee",
-  },
-  "https://github.com/open-telemetry/opentelemetry-java-instrumentation/tree/main/instrumentation/dropwizard": {
-    "result": 200,
-    "when": "2026-11-30T05:39:42Z",
-    "via": "lychee",
-  },
-  "https://github.com/open-telemetry/opentelemetry-java-instrumentation/tree/main/instrumentation/elasticsearch": {
-    "result": 200,
-    "when": "2026-11-30T05:39:43Z",
-    "via": "lychee",
-  },
-  "https://github.com/open-telemetry/opentelemetry-java-instrumentation/tree/main/instrumentation/executors": {
-    "result": 200,
-    "when": "2026-11-30T05:39:42Z",
-    "via": "lychee",
-  },
-  "https://github.com/open-telemetry/opentelemetry-java-instrumentation/tree/main/instrumentation/failsafe-3.0": {
-    "result": 200,
-    "when": "2026-11-30T05:39:44Z",
-    "via": "lychee",
-  },
-  "https://github.com/open-telemetry/opentelemetry-java-instrumentation/tree/main/instrumentation/finagle-http-23.11": {
-    "result": 200,
-    "when": "2026-11-30T05:39:43Z",
-    "via": "lychee",
-  },
-  "https://github.com/open-telemetry/opentelemetry-java-instrumentation/tree/main/instrumentation/finatra-2.9": {
-    "result": 200,
-    "when": "2026-11-30T05:39:43Z",
-    "via": "lychee",
-  },
-  "https://github.com/open-telemetry/opentelemetry-java-instrumentation/tree/main/instrumentation/geode-1.4": {
-    "result": 200,
-    "when": "2026-11-30T05:39:43Z",
-    "via": "lychee",
-  },
-  "https://github.com/open-telemetry/opentelemetry-java-instrumentation/tree/main/instrumentation/google-http-client-1.19": {
-    "result": 200,
-    "when": "2026-11-30T05:39:43Z",
-    "via": "lychee",
-  },
-  "https://github.com/open-telemetry/opentelemetry-java-instrumentation/tree/main/instrumentation/grails-3.0": {
-    "result": 200,
-    "when": "2026-11-30T05:39:43Z",
-    "via": "lychee",
-  },
-  "https://github.com/open-telemetry/opentelemetry-java-instrumentation/tree/main/instrumentation/graphql-java": {
-    "result": 200,
-    "when": "2026-11-30T05:39:43Z",
-    "via": "lychee",
-  },
-  "https://github.com/open-telemetry/opentelemetry-java-instrumentation/tree/main/instrumentation/grizzly-2.3": {
-    "result": 200,
-    "when": "2026-11-30T05:39:43Z",
-    "via": "lychee",
-  },
-  "https://github.com/open-telemetry/opentelemetry-java-instrumentation/tree/main/instrumentation/grpc-1.6": {
-    "result": 200,
-    "when": "2026-11-30T05:39:43Z",
-    "via": "lychee",
-  },
-  "https://github.com/open-telemetry/opentelemetry-java-instrumentation/tree/main/instrumentation/guava-10.0": {
-    "result": 200,
-    "when": "2026-11-30T05:39:43Z",
-    "via": "lychee",
-  },
-  "https://github.com/open-telemetry/opentelemetry-java-instrumentation/tree/main/instrumentation/gwt-2.0": {
-    "result": 200,
-    "when": "2026-11-30T05:39:43Z",
-    "via": "lychee",
-  },
-  "https://github.com/open-telemetry/opentelemetry-java-instrumentation/tree/main/instrumentation/hbase/hbase-client-2.0": {
-    "result": 200,
-    "when": "2026-11-30T05:39:43Z",
-    "via": "lychee",
-  },
-  "https://github.com/open-telemetry/opentelemetry-java-instrumentation/tree/main/instrumentation/helidon-4.3": {
-    "result": 200,
-    "when": "2026-11-30T05:39:43Z",
     "via": "lychee",
   },
   "https://github.com/open-telemetry/opentelemetry-java-instrumentation/tree/main/instrumentation/hibernate": {
@@ -13996,7 +12796,7 @@
   },
   "https://github.com/open-telemetry/opentelemetry-java-instrumentation/tree/main/instrumentation/jmx-metrics/javaagent": {
     "result": 200,
-    "when": "2026-11-30T05:39:24Z",
+    "when": "2026-12-08T05:38:09Z",
     "via": "lychee",
   },
   "https://github.com/open-telemetry/opentelemetry-java-instrumentation/tree/main/instrumentation/jodd-http-4.2": {
@@ -14127,16 +12927,6 @@
   "https://github.com/open-telemetry/opentelemetry-java-instrumentation/tree/main/instrumentation/opensearch": {
     "result": 200,
     "when": "2026-12-01T05:45:10Z",
-    "via": "lychee",
-  },
-  "https://github.com/open-telemetry/opentelemetry-java-instrumentation/tree/main/instrumentation/opentelemetry-extension-kotlin-1.0": {
-    "result": 200,
-    "when": "2026-11-30T05:39:43Z",
-    "via": "lychee",
-  },
-  "https://github.com/open-telemetry/opentelemetry-java-instrumentation/tree/main/instrumentation/opentelemetry-instrumentation-annotations-1.16": {
-    "result": 200,
-    "when": "2026-11-30T05:39:41Z",
     "via": "lychee",
   },
   "https://github.com/open-telemetry/opentelemetry-java-instrumentation/tree/main/instrumentation/oracle-ucp-11.2": {
@@ -14444,16 +13234,6 @@
     "when": "2026-12-07T05:39:47Z",
     "via": "lychee",
   },
-  "https://github.com/open-telemetry/opentelemetry-java/tree/main/exporters/otlp": {
-    "result": 200,
-    "when": "2026-11-30T05:39:32Z",
-    "via": "lychee",
-  },
-  "https://github.com/open-telemetry/opentelemetry-java/tree/main/exporters/prometheus": {
-    "result": 200,
-    "when": "2026-11-30T05:39:32Z",
-    "via": "lychee",
-  },
   "https://github.com/open-telemetry/opentelemetry-java/tree/main/opencensus-shim": {
     "result": 200,
     "when": "2026-12-07T05:39:01Z",
@@ -14527,11 +13307,6 @@
   "https://github.com/open-telemetry/opentelemetry-js-contrib/tree/main/packages/host-metrics": {
     "result": 200,
     "when": "2026-12-01T05:45:14Z",
-    "via": "lychee",
-  },
-  "https://github.com/open-telemetry/opentelemetry-js-contrib/tree/main/packages/id-generator-aws-xray": {
-    "result": 200,
-    "when": "2026-11-30T05:39:36Z",
     "via": "lychee",
   },
   "https://github.com/open-telemetry/opentelemetry-js-contrib/tree/main/packages/instrumentation-amqplib": {
@@ -14929,11 +13704,6 @@
     "when": "2026-12-04T19:49:48Z",
     "via": "lychee",
   },
-  "https://github.com/open-telemetry/opentelemetry-js/tree/main/experimental/packages/opentelemetry-exporter-prometheus": {
-    "result": 200,
-    "when": "2026-11-30T05:39:32Z",
-    "via": "lychee",
-  },
   "https://github.com/open-telemetry/opentelemetry-js/tree/main/experimental/packages/opentelemetry-instrumentation-fetch": {
     "result": 200,
     "when": "2026-12-01T05:45:14Z",
@@ -14959,11 +13729,6 @@
     "when": "2026-12-07T05:39:48Z",
     "via": "lychee",
   },
-  "https://github.com/open-telemetry/opentelemetry-js/tree/main/packages/opentelemetry-exporter-zipkin": {
-    "result": 200,
-    "when": "2026-11-30T05:39:32Z",
-    "via": "lychee",
-  },
   "https://github.com/open-telemetry/opentelemetry-kotlin": {
     "result": 200,
     "when": "2026-12-04T19:49:42Z",
@@ -14982,31 +13747,6 @@
   "https://github.com/open-telemetry/opentelemetry-kotlin/releases/latest": {
     "result": 200,
     "when": "2026-12-04T19:49:42Z",
-    "via": "lychee",
-  },
-  "https://github.com/open-telemetry/opentelemetry-kotlin/tree/main/exporters-core": {
-    "result": 200,
-    "when": "2026-11-30T05:39:32Z",
-    "via": "lychee",
-  },
-  "https://github.com/open-telemetry/opentelemetry-kotlin/tree/main/exporters-in-memory": {
-    "result": 200,
-    "when": "2026-11-30T05:39:32Z",
-    "via": "lychee",
-  },
-  "https://github.com/open-telemetry/opentelemetry-kotlin/tree/main/exporters-otlp": {
-    "result": 200,
-    "when": "2026-11-30T05:39:32Z",
-    "via": "lychee",
-  },
-  "https://github.com/open-telemetry/opentelemetry-kotlin/tree/main/exporters-persistence": {
-    "result": 200,
-    "when": "2026-11-30T05:39:32Z",
-    "via": "lychee",
-  },
-  "https://github.com/open-telemetry/opentelemetry-kotlin/tree/main/exporters-protobuf": {
-    "result": 200,
-    "when": "2026-11-30T05:39:32Z",
     "via": "lychee",
   },
   "https://github.com/open-telemetry/opentelemetry-kotlin?tab=readme-ov-file#contributing": {
@@ -15096,7 +13836,7 @@
   },
   "https://github.com/open-telemetry/opentelemetry-operator/blob/main/docs/auto-instrumentation/resource-attributes.md#how-resource-attributes-are-calculated-from-the-pods-metadata": {
     "result": 200,
-    "when": "2026-11-30T05:39:23Z",
+    "when": "2026-12-08T05:38:08Z",
     "via": "lychee",
   },
   "https://github.com/open-telemetry/opentelemetry-operator/blob/main/docs/collector/deployment-modes.md": {
@@ -15182,11 +13922,6 @@
   "https://github.com/open-telemetry/opentelemetry-php-contrib/tree/main/examples": {
     "result": 200,
     "when": "2026-12-02T05:44:24Z",
-    "via": "lychee",
-  },
-  "https://github.com/open-telemetry/opentelemetry-php-contrib/tree/main/src/Exporter/Instana": {
-    "result": 200,
-    "when": "2026-11-30T05:39:33Z",
     "via": "lychee",
   },
   "https://github.com/open-telemetry/opentelemetry-php-contrib/tree/main/src/Instrumentation/AwsSdk": {
@@ -15342,21 +14077,6 @@
   "https://github.com/open-telemetry/opentelemetry-php/tree/main/examples": {
     "result": 200,
     "when": "2026-12-06T05:38:03Z",
-    "via": "lychee",
-  },
-  "https://github.com/open-telemetry/opentelemetry-php/tree/main/src/Contrib/Grpc": {
-    "result": 200,
-    "when": "2026-11-30T05:39:33Z",
-    "via": "lychee",
-  },
-  "https://github.com/open-telemetry/opentelemetry-php/tree/main/src/Contrib/Otlp": {
-    "result": 200,
-    "when": "2026-11-30T05:39:33Z",
-    "via": "lychee",
-  },
-  "https://github.com/open-telemetry/opentelemetry-php/tree/main/src/Contrib/Zipkin": {
-    "result": 200,
-    "when": "2026-11-30T05:39:33Z",
     "via": "lychee",
   },
   "https://github.com/open-telemetry/opentelemetry-proto": {
@@ -15607,21 +14327,6 @@
   "https://github.com/open-telemetry/opentelemetry-python-contrib/tree/main/exporter": {
     "result": 200,
     "when": "2026-12-03T05:45:46Z",
-    "via": "lychee",
-  },
-  "https://github.com/open-telemetry/opentelemetry-python-contrib/tree/main/exporter/opentelemetry-exporter-credential-provider-gcp": {
-    "result": 200,
-    "when": "2026-11-30T05:39:33Z",
-    "via": "lychee",
-  },
-  "https://github.com/open-telemetry/opentelemetry-python-contrib/tree/main/exporter/opentelemetry-exporter-prometheus-remote-write": {
-    "result": 200,
-    "when": "2026-11-30T05:39:34Z",
-    "via": "lychee",
-  },
-  "https://github.com/open-telemetry/opentelemetry-python-contrib/tree/main/exporter/opentelemetry-exporter-richconsole": {
-    "result": 200,
-    "when": "2026-11-30T05:39:34Z",
     "via": "lychee",
   },
   "https://github.com/open-telemetry/opentelemetry-python-contrib/tree/main/instrumentation": {
@@ -16019,66 +14724,6 @@
     "when": "2026-12-06T05:38:02Z",
     "via": "lychee",
   },
-  "https://github.com/open-telemetry/opentelemetry-python/tree/main/exporter/opentelemetry-exporter-http-transport": {
-    "result": 200,
-    "when": "2026-11-30T05:39:33Z",
-    "via": "lychee",
-  },
-  "https://github.com/open-telemetry/opentelemetry-python/tree/main/exporter/opentelemetry-exporter-opencensus": {
-    "result": 200,
-    "when": "2026-11-30T05:39:33Z",
-    "via": "lychee",
-  },
-  "https://github.com/open-telemetry/opentelemetry-python/tree/main/exporter/opentelemetry-exporter-otlp": {
-    "result": 200,
-    "when": "2026-11-30T05:39:33Z",
-    "via": "lychee",
-  },
-  "https://github.com/open-telemetry/opentelemetry-python/tree/main/exporter/opentelemetry-exporter-otlp-common": {
-    "result": 200,
-    "when": "2026-11-30T05:39:33Z",
-    "via": "lychee",
-  },
-  "https://github.com/open-telemetry/opentelemetry-python/tree/main/exporter/opentelemetry-exporter-otlp-json-common": {
-    "result": 200,
-    "when": "2026-11-30T05:39:33Z",
-    "via": "lychee",
-  },
-  "https://github.com/open-telemetry/opentelemetry-python/tree/main/exporter/opentelemetry-exporter-otlp-json-file": {
-    "result": 200,
-    "when": "2026-11-30T05:39:34Z",
-    "via": "lychee",
-  },
-  "https://github.com/open-telemetry/opentelemetry-python/tree/main/exporter/opentelemetry-exporter-otlp-proto-grpc": {
-    "result": 200,
-    "when": "2026-11-30T05:39:34Z",
-    "via": "lychee",
-  },
-  "https://github.com/open-telemetry/opentelemetry-python/tree/main/exporter/opentelemetry-exporter-otlp-proto-http": {
-    "result": 200,
-    "when": "2026-11-30T05:39:33Z",
-    "via": "lychee",
-  },
-  "https://github.com/open-telemetry/opentelemetry-python/tree/main/exporter/opentelemetry-exporter-prometheus": {
-    "result": 200,
-    "when": "2026-11-30T05:39:33Z",
-    "via": "lychee",
-  },
-  "https://github.com/open-telemetry/opentelemetry-python/tree/main/exporter/opentelemetry-exporter-zipkin": {
-    "result": 200,
-    "when": "2026-11-30T05:39:34Z",
-    "via": "lychee",
-  },
-  "https://github.com/open-telemetry/opentelemetry-python/tree/main/exporter/opentelemetry-exporter-zipkin-json": {
-    "result": 200,
-    "when": "2026-11-30T05:39:34Z",
-    "via": "lychee",
-  },
-  "https://github.com/open-telemetry/opentelemetry-python/tree/main/exporter/opentelemetry-exporter-zipkin-proto-http": {
-    "result": 200,
-    "when": "2026-11-30T05:39:34Z",
-    "via": "lychee",
-  },
   "https://github.com/open-telemetry/opentelemetry-python/tree/main/shim/opentelemetry-opentracing-shim": {
     "result": 200,
     "when": "2026-12-01T05:45:21Z",
@@ -16359,74 +15004,14 @@
     "when": "2026-12-06T05:38:05Z",
     "via": "lychee",
   },
-  "https://github.com/open-telemetry/opentelemetry-ruby/tree/main/exporter/jaeger": {
-    "result": 200,
-    "when": "2026-11-30T05:39:34Z",
-    "via": "lychee",
-  },
-  "https://github.com/open-telemetry/opentelemetry-ruby/tree/main/exporter/otlp-grpc": {
-    "result": 200,
-    "when": "2026-11-30T05:39:34Z",
-    "via": "lychee",
-  },
-  "https://github.com/open-telemetry/opentelemetry-ruby/tree/main/exporter/otlp-http": {
-    "result": 200,
-    "when": "2026-11-30T05:39:34Z",
-    "via": "lychee",
-  },
   "https://github.com/open-telemetry/opentelemetry-ruby/tree/main/propagator": {
     "result": 200,
     "when": "2026-12-04T19:49:45Z",
     "via": "lychee",
   },
-  "https://github.com/open-telemetry/opentelemetry-ruby/tree/opentelemetry-exporter-otlp-logs/v0.5.1/exporter/otlp-logs": {
-    "result": 200,
-    "when": "2026-11-30T05:39:34Z",
-    "via": "lychee",
-  },
-  "https://github.com/open-telemetry/opentelemetry-ruby/tree/opentelemetry-exporter-otlp-metrics/v0.10.0/exporter/otlp-metrics": {
-    "result": 200,
-    "when": "2026-11-30T05:39:34Z",
-    "via": "lychee",
-  },
-  "https://github.com/open-telemetry/opentelemetry-ruby/tree/opentelemetry-exporter-otlp/v0.34.1/exporter/otlp": {
-    "result": 200,
-    "when": "2026-11-30T05:39:34Z",
-    "via": "lychee",
-  },
-  "https://github.com/open-telemetry/opentelemetry-ruby/tree/opentelemetry-exporter-zipkin/v0.26.1/exporter/zipkin": {
-    "result": 200,
-    "when": "2026-11-30T05:39:35Z",
-    "via": "lychee",
-  },
   "https://github.com/open-telemetry/opentelemetry-rust#overview-of-crates": {
     "result": 200,
     "when": "2026-12-06T05:38:05Z",
-    "via": "lychee",
-  },
-  "https://github.com/open-telemetry/opentelemetry-rust-contrib/tree/main/opentelemetry-datadog": {
-    "result": 200,
-    "when": "2026-11-30T05:39:34Z",
-    "via": "lychee",
-  },
-  "https://github.com/open-telemetry/opentelemetry-rust-contrib/tree/main/opentelemetry-exporter-geneva": {
-    "result": 200,
-    "when": "2026-11-30T05:39:35Z",
-    "via": "lychee",
-  },
-  "https://github.com/open-telemetry/opentelemetry-rust-contrib/tree/main/opentelemetry-stackdriver": {
-    "result": 200,
-    "when": "2026-11-30T05:39:35Z",
-    "via": "lychee",
-  },
-  "https://github.com/open-telemetry/opentelemetry-rust-contrib/tree/main/opentelemetry-user-events-logs": {
-    "result": 200,
-    "when": "2026-11-30T05:39:35Z",
-    "via": "lychee",
-  },
-  "https://github.com/open-telemetry/opentelemetry-rust-contrib/tree/main/opentelemetry-user-events-metrics": {
-    "result": 200,
-    "when": "2026-11-30T05:39:35Z",
     "via": "lychee",
   },
   "https://github.com/open-telemetry/opentelemetry-rust/blob/opentelemetry-0.32.0/opentelemetry/src/context.rs#L410": {
@@ -16442,26 +15027,6 @@
   "https://github.com/open-telemetry/opentelemetry-rust/releases/latest": {
     "result": 200,
     "when": "2026-12-06T05:38:05Z",
-    "via": "lychee",
-  },
-  "https://github.com/open-telemetry/opentelemetry-rust/tree/main/opentelemetry-otlp": {
-    "result": 200,
-    "when": "2026-11-30T05:39:35Z",
-    "via": "lychee",
-  },
-  "https://github.com/open-telemetry/opentelemetry-rust/tree/main/opentelemetry-prometheus": {
-    "result": 200,
-    "when": "2026-11-30T05:39:35Z",
-    "via": "lychee",
-  },
-  "https://github.com/open-telemetry/opentelemetry-rust/tree/main/opentelemetry-stdout": {
-    "result": 200,
-    "when": "2026-11-30T05:39:35Z",
-    "via": "lychee",
-  },
-  "https://github.com/open-telemetry/opentelemetry-rust/tree/main/opentelemetry-zipkin": {
-    "result": 200,
-    "when": "2026-11-30T05:39:35Z",
     "via": "lychee",
   },
   "https://github.com/open-telemetry/opentelemetry-specification": {
@@ -16495,14 +15060,14 @@
     "via": "lychee",
   },
   "https://github.com/open-telemetry/opentelemetry-specification/blob/27b10516ad3a27c12a0ab5c63456ddc95766bc68/spec-compliance-matrix.md": {
-    "result": 206,
-    "when": "2026-11-29T21:41:03Z",
-    "via": "double-check",
+    "result": 200,
+    "when": "2026-12-08T05:38:16Z",
+    "via": "lychee",
   },
   "https://github.com/open-telemetry/opentelemetry-specification/blob/27b10516ad3a27c12a0ab5c63456ddc95766bc68/specification/compatibility/prometheus_and_openmetrics.md": {
-    "result": 206,
-    "when": "2026-11-29T21:41:03Z",
-    "via": "double-check",
+    "result": 200,
+    "when": "2026-12-08T05:38:15Z",
+    "via": "lychee",
   },
   "https://github.com/open-telemetry/opentelemetry-specification/blob/27b10516ad3a27c12a0ab5c63456ddc95766bc68/specification/metrics/sdk_exporters/prometheus.md": {
     "result": 206,
@@ -16535,9 +15100,9 @@
     "via": "lychee",
   },
   "https://github.com/open-telemetry/opentelemetry-specification/blob/af2606810c19c31850738d1fd105b4eca7aa8c98/spec-compliance-matrix.md?from_branch=main": {
-    "result": 206,
-    "when": "2026-11-29T21:41:03Z",
-    "via": "double-check",
+    "result": 200,
+    "when": "2026-12-08T05:38:15Z",
+    "via": "lychee",
   },
   "https://github.com/open-telemetry/opentelemetry-specification/blob/af2606810c19c31850738d1fd105b4eca7aa8c98/spec-compliance-matrix.md?from_branch=main#declarative-configuration": {
     "result": 200,
@@ -16565,13 +15130,13 @@
     "via": "lychee",
   },
   "https://github.com/open-telemetry/opentelemetry-specification/blob/eec6fadba46a5002f55ff88ce4405d58a1aa4aec/specification/context/env-carriers.md": {
-    "result": 206,
-    "when": "2026-11-29T21:41:03Z",
-    "via": "double-check",
+    "result": 200,
+    "when": "2026-12-08T05:38:16Z",
+    "via": "lychee",
   },
   "https://github.com/open-telemetry/opentelemetry-specification/blob/fd43145dde7e5192ebc59a20992d98a3e6af5553/oteps/4430-span-event-api-deprecation-plan.md": {
     "result": 200,
-    "when": "2026-11-29T21:56:57Z",
+    "when": "2026-12-08T05:38:16Z",
     "via": "lychee",
   },
   "https://github.com/open-telemetry/opentelemetry-specification/blob/main/development/trace/zpages.md": {
@@ -17296,18 +15861,18 @@
   },
   "https://github.com/open-telemetry/opentelemetry-specification/tree/v1.63.0/oteps/0035-opentelemetry-protocol.md": {
     "result": 200,
-    "when": "2026-11-29T21:38:25Z",
+    "when": "2026-12-08T05:38:46Z",
     "via": "lychee",
   },
   "https://github.com/open-telemetry/opentelemetry-specification/tree/v1.63.0/oteps/0066-separate-context-propagation.md": {
     "result": 200,
-    "when": "2026-11-29T21:56:59Z",
+    "when": "2026-12-08T05:38:46Z",
     "via": "lychee",
   },
   "https://github.com/open-telemetry/opentelemetry-specification/tree/v1.63.0/oteps/0152-telemetry-schemas.md": {
-    "result": 206,
-    "when": "2026-11-29T21:41:03Z",
-    "via": "double-check",
+    "result": 200,
+    "when": "2026-12-08T05:38:46Z",
+    "via": "lychee",
   },
   "https://github.com/open-telemetry/opentelemetry-specification/tree/v1.63.0/oteps/0182-otlp-remote-parent.md": {
     "result": 200,
@@ -17316,7 +15881,7 @@
   },
   "https://github.com/open-telemetry/opentelemetry-specification/tree/v1.63.0/oteps/0232-maturity-of-otel.md": {
     "result": 200,
-    "when": "2026-11-29T21:56:59Z",
+    "when": "2026-12-08T05:38:46Z",
     "via": "lychee",
   },
   "https://github.com/open-telemetry/opentelemetry-specification/tree/v1.63.0/oteps/entities/0264-resource-and-entities.md": {
@@ -17326,73 +15891,73 @@
   },
   "https://github.com/open-telemetry/opentelemetry-specification/tree/v1.63.0/oteps/logs/0091-logs-vocabulary.md": {
     "result": 200,
-    "when": "2026-11-29T21:38:24Z",
+    "when": "2026-12-08T05:38:46Z",
     "via": "lychee",
   },
   "https://github.com/open-telemetry/opentelemetry-specification/tree/v1.63.0/oteps/logs/0092-logs-vision.md": {
     "result": 200,
-    "when": "2026-11-29T21:38:24Z",
+    "when": "2026-12-08T05:38:46Z",
     "via": "lychee",
   },
   "https://github.com/open-telemetry/opentelemetry-specification/tree/v1.63.0/oteps/logs/0097-log-data-model.md": {
     "result": 200,
-    "when": "2026-11-29T21:38:23Z",
+    "when": "2026-12-08T05:38:46Z",
     "via": "lychee",
   },
   "https://github.com/open-telemetry/opentelemetry-specification/tree/v1.63.0/oteps/logs/0097-log-data-model.md#appendix-a-example-mappings": {
     "result": 200,
-    "when": "2026-11-29T21:38:24Z",
+    "when": "2026-12-08T05:38:46Z",
     "via": "lychee",
   },
   "https://github.com/open-telemetry/opentelemetry-specification/tree/v1.63.0/oteps/logs/0150-logging-library-sdk.md": {
-    "result": 206,
-    "when": "2026-11-29T21:41:03Z",
-    "via": "double-check",
+    "result": 200,
+    "when": "2026-12-08T05:38:46Z",
+    "via": "lychee",
   },
   "https://github.com/open-telemetry/opentelemetry-specification/tree/v1.63.0/oteps/metrics/0003-measure-metric-type.md": {
     "result": 200,
-    "when": "2026-11-29T21:57:00Z",
+    "when": "2026-12-08T05:38:45Z",
     "via": "lychee",
   },
   "https://github.com/open-telemetry/opentelemetry-specification/tree/v1.63.0/oteps/metrics/0008-metric-observer.md": {
-    "result": 206,
-    "when": "2026-11-29T21:41:03Z",
-    "via": "double-check",
+    "result": 200,
+    "when": "2026-12-08T05:38:45Z",
+    "via": "lychee",
   },
   "https://github.com/open-telemetry/opentelemetry-specification/tree/v1.63.0/oteps/metrics/0009-metric-handles.md": {
     "result": 200,
-    "when": "2026-11-29T21:38:23Z",
+    "when": "2026-12-08T05:38:45Z",
     "via": "lychee",
   },
   "https://github.com/open-telemetry/opentelemetry-specification/tree/v1.63.0/oteps/metrics/0010-cumulative-to-counter.md": {
     "result": 200,
-    "when": "2026-11-29T21:38:22Z",
+    "when": "2026-12-08T05:38:45Z",
     "via": "lychee",
   },
   "https://github.com/open-telemetry/opentelemetry-specification/tree/v1.63.0/oteps/metrics/0049-metric-label-set.md": {
     "result": 200,
-    "when": "2026-11-29T21:38:22Z",
+    "when": "2026-12-08T05:38:44Z",
     "via": "lychee",
   },
   "https://github.com/open-telemetry/opentelemetry-specification/tree/v1.63.0/oteps/metrics/0070-metric-bound-instrument.md": {
-    "result": 206,
-    "when": "2026-11-29T21:41:03Z",
-    "via": "double-check",
+    "result": 200,
+    "when": "2026-12-08T05:38:45Z",
+    "via": "lychee",
   },
   "https://github.com/open-telemetry/opentelemetry-specification/tree/v1.63.0/oteps/metrics/0072-metric-observer.md": {
     "result": 200,
-    "when": "2026-11-29T21:38:22Z",
+    "when": "2026-12-08T05:38:44Z",
     "via": "lychee",
   },
   "https://github.com/open-telemetry/opentelemetry-specification/tree/v1.63.0/oteps/metrics/0080-remove-metric-gauge.md": {
-    "result": 206,
-    "when": "2026-11-29T21:41:03Z",
-    "via": "double-check",
+    "result": 200,
+    "when": "2026-12-08T05:38:45Z",
+    "via": "lychee",
   },
   "https://github.com/open-telemetry/opentelemetry-specification/tree/v1.63.0/oteps/metrics/0088-metric-instrument-optional-refinements.md": {
-    "result": 206,
-    "when": "2026-11-29T21:41:03Z",
-    "via": "double-check",
+    "result": 200,
+    "when": "2026-12-08T05:38:45Z",
+    "via": "lychee",
   },
   "https://github.com/open-telemetry/opentelemetry-specification/tree/v1.63.0/oteps/metrics/0090-remove-labelset-from-metrics-api.md": {
     "result": 200,
@@ -17401,28 +15966,28 @@
   },
   "https://github.com/open-telemetry/opentelemetry-specification/tree/v1.63.0/oteps/metrics/0098-metric-instruments-explained.md": {
     "result": 200,
-    "when": "2026-11-29T21:38:22Z",
+    "when": "2026-12-08T05:38:44Z",
     "via": "lychee",
   },
   "https://github.com/open-telemetry/opentelemetry-specification/tree/v1.63.0/oteps/metrics/0108-naming-guidelines.md": {
     "result": 200,
-    "when": "2026-11-29T21:38:22Z",
+    "when": "2026-12-08T05:38:44Z",
     "via": "lychee",
   },
   "https://github.com/open-telemetry/opentelemetry-specification/tree/v1.63.0/oteps/metrics/0113-exemplars.md": {
     "result": 200,
-    "when": "2026-11-29T21:38:22Z",
+    "when": "2026-12-08T05:38:45Z",
     "via": "lychee",
   },
   "https://github.com/open-telemetry/opentelemetry-specification/tree/v1.63.0/oteps/metrics/0126-Configurable-Metric-Aggregations.md": {
     "result": 200,
-    "when": "2026-11-29T21:38:23Z",
+    "when": "2026-12-08T05:38:45Z",
     "via": "lychee",
   },
   "https://github.com/open-telemetry/opentelemetry-specification/tree/v1.63.0/oteps/metrics/0131-otlp-export-behavior.md": {
-    "result": 206,
-    "when": "2026-11-29T21:41:03Z",
-    "via": "double-check",
+    "result": 200,
+    "when": "2026-12-08T05:38:45Z",
+    "via": "lychee",
   },
   "https://github.com/open-telemetry/opentelemetry-specification/tree/v1.63.0/oteps/metrics/0146-metrics-prototype-scenarios.md": {
     "result": 200,
@@ -17431,33 +15996,33 @@
   },
   "https://github.com/open-telemetry/opentelemetry-specification/tree/v1.63.0/oteps/profiles/0212-profiling-vision.md": {
     "result": 200,
-    "when": "2026-11-29T21:38:24Z",
+    "when": "2026-12-08T05:38:46Z",
     "via": "lychee",
   },
   "https://github.com/open-telemetry/opentelemetry-specification/tree/v1.63.0/oteps/trace/0059-otlp-trace-data-format.md": {
     "result": 200,
-    "when": "2026-11-29T21:38:23Z",
+    "when": "2026-12-08T05:38:45Z",
     "via": "lychee",
   },
   "https://github.com/open-telemetry/opentelemetry-specification/tree/v1.63.0/oteps/trace/0205-messaging-semantic-conventions-context-propagation.md": {
     "result": 200,
-    "when": "2026-11-29T21:56:59Z",
+    "when": "2026-12-08T05:38:45Z",
     "via": "lychee",
   },
   "https://github.com/open-telemetry/opentelemetry-specification/tree/v1.63.0/oteps/trace/0220-messaging-semantic-conventions-span-structure.md": {
-    "result": 206,
-    "when": "2026-11-29T21:41:03Z",
-    "via": "double-check",
+    "result": 200,
+    "when": "2026-12-08T05:38:45Z",
+    "via": "lychee",
   },
   "https://github.com/open-telemetry/opentelemetry-specification/tree/v1.63.0/oteps/trace/0235-sampling-threshold-in-trace-state.md": {
-    "result": 206,
-    "when": "2026-11-29T21:41:03Z",
-    "via": "double-check",
+    "result": 200,
+    "when": "2026-12-08T05:38:45Z",
+    "via": "lychee",
   },
   "https://github.com/open-telemetry/opentelemetry-specification/tree/v1.63.0/oteps/trace/0250-Composite_Samplers.md": {
-    "result": 206,
-    "when": "2026-11-29T21:41:03Z",
-    "via": "double-check",
+    "result": 200,
+    "when": "2026-12-08T05:38:45Z",
+    "via": "lychee",
   },
   "https://github.com/open-telemetry/opentelemetry-swift": {
     "result": 200,
@@ -17472,11 +16037,6 @@
   "https://github.com/open-telemetry/opentelemetry-swift-core/blob/main/Sources/OpenTelemetrySdk/Trace/Propagation/EnvironmentContextPropagator.swift": {
     "result": 200,
     "when": "2026-12-07T05:39:47Z",
-    "via": "lychee",
-  },
-  "https://github.com/open-telemetry/opentelemetry-swift-core/tree/main/Sources/Exporters/Stdout": {
-    "result": 200,
-    "when": "2026-11-30T05:39:35Z",
     "via": "lychee",
   },
   "https://github.com/open-telemetry/opentelemetry-swift/blob/cc8fff2d3e72171d559f1d9a4a13d87b0f55427f/Sources/OpenTelemetryApi/OpenTelemetry.swift": {
@@ -17502,46 +16062,6 @@
   "https://github.com/open-telemetry/opentelemetry-swift/tree/main/Sources/Exporters": {
     "result": 200,
     "when": "2026-12-06T05:38:02Z",
-    "via": "lychee",
-  },
-  "https://github.com/open-telemetry/opentelemetry-swift/tree/main/Sources/Exporters/InMemory": {
-    "result": 200,
-    "when": "2026-11-30T05:39:35Z",
-    "via": "lychee",
-  },
-  "https://github.com/open-telemetry/opentelemetry-swift/tree/main/Sources/Exporters/Jaeger": {
-    "result": 200,
-    "when": "2026-11-30T05:39:35Z",
-    "via": "lychee",
-  },
-  "https://github.com/open-telemetry/opentelemetry-swift/tree/main/Sources/Exporters/OpenTelemetryProtocolCommon": {
-    "result": 200,
-    "when": "2026-11-30T05:39:35Z",
-    "via": "lychee",
-  },
-  "https://github.com/open-telemetry/opentelemetry-swift/tree/main/Sources/Exporters/OpenTelemetryProtocolGrpc": {
-    "result": 200,
-    "when": "2026-11-30T05:39:36Z",
-    "via": "lychee",
-  },
-  "https://github.com/open-telemetry/opentelemetry-swift/tree/main/Sources/Exporters/OpenTelemetryProtocolHttp": {
-    "result": 200,
-    "when": "2026-11-30T05:39:35Z",
-    "via": "lychee",
-  },
-  "https://github.com/open-telemetry/opentelemetry-swift/tree/main/Sources/Exporters/Persistence": {
-    "result": 200,
-    "when": "2026-11-30T05:39:35Z",
-    "via": "lychee",
-  },
-  "https://github.com/open-telemetry/opentelemetry-swift/tree/main/Sources/Exporters/Prometheus": {
-    "result": 200,
-    "when": "2026-11-30T05:39:35Z",
-    "via": "lychee",
-  },
-  "https://github.com/open-telemetry/opentelemetry-swift/tree/main/Sources/Exporters/Zipkin": {
-    "result": 200,
-    "when": "2026-11-30T05:39:35Z",
     "via": "lychee",
   },
   "https://github.com/open-telemetry/opentelemetry-swift/tree/main/Sources/Instrumentation": {
@@ -17585,9 +16105,9 @@
     "via": "lychee",
   },
   "https://github.com/open-telemetry/opentelemetry.io/blob/main/.agents/skills/approve-registry-update/SKILL.md": {
-    "result": 206,
-    "when": "2026-11-29T21:41:03Z",
-    "via": "double-check",
+    "result": 200,
+    "when": "2026-12-08T05:38:50Z",
+    "via": "lychee",
   },
   "https://github.com/open-telemetry/opentelemetry.io/blob/main/.agents/skills/draft-issue/SKILL.md": {
     "result": 200,
@@ -17625,9 +16145,9 @@
     "via": "lychee",
   },
   "https://github.com/open-telemetry/opentelemetry.io/blob/main/.agents/skills/update-i18n-drift-status/SKILL.md": {
-    "result": 206,
-    "when": "2026-11-29T21:41:03Z",
-    "via": "double-check",
+    "result": 200,
+    "when": "2026-12-08T05:38:50Z",
+    "via": "lychee",
   },
   "https://github.com/open-telemetry/opentelemetry.io/blob/main/.agents/skills/update-old-blog-ignores/SKILL.md": {
     "result": 200,
@@ -18055,9 +16575,9 @@
     "via": "lychee",
   },
   "https://github.com/open-telemetry/opentelemetry.io/tree/main/archetypes/blog.md": {
-    "result": 206,
-    "when": "2026-11-29T21:41:03Z",
-    "via": "double-check",
+    "result": 200,
+    "when": "2026-12-08T05:38:11Z",
+    "via": "lychee",
   },
   "https://github.com/open-telemetry/opentelemetry.io/tree/main/config": {
     "result": 200,
@@ -18150,9 +16670,9 @@
     "via": "lychee",
   },
   "https://github.com/open-telemetry/otel-arrow/blob/c6ed105cab28e537bf5c2c81a97e9b63677d3cff/docs/phase1-overview.md": {
-    "result": 206,
-    "when": "2026-11-29T21:41:03Z",
-    "via": "double-check",
+    "result": 200,
+    "when": "2026-12-08T05:38:16Z",
+    "via": "lychee",
   },
   "https://github.com/open-telemetry/otel-arrow/discussions": {
     "result": 200,
@@ -18231,7 +16751,7 @@
   },
   "https://github.com/open-telemetry/semantic-conventions-conformance": {
     "result": 200,
-    "when": "2026-11-30T05:39:47Z",
+    "when": "2026-12-08T05:38:15Z",
     "via": "lychee",
   },
   "https://github.com/open-telemetry/semantic-conventions-genai": {
@@ -18875,9 +17395,9 @@
     "via": "lychee",
   },
   "https://github.com/open-telemetry/semantic-conventions/tree/v1.45.0/model/README.md": {
-    "result": 206,
-    "when": "2026-11-29T21:41:03Z",
-    "via": "double-check",
+    "result": 200,
+    "when": "2026-12-08T05:38:44Z",
+    "via": "lychee",
   },
   "https://github.com/open-telemetry/sig-contributor-experience": {
     "result": 200,
@@ -18915,9 +17435,9 @@
     "via": "lychee",
   },
   "https://github.com/open-telemetry/sig-end-user/blob/c483a44b12e95c093e0a8b0d7542d470e82ff7fc/architecture/reference-implementation-template.md?plain=1&from_branch=main": {
-    "result": 206,
-    "when": "2026-11-29T21:41:03Z",
-    "via": "double-check",
+    "result": 200,
+    "when": "2026-12-08T05:38:17Z",
+    "via": "lychee",
   },
   "https://github.com/open-telemetry/sig-end-user/blob/main/architecture/README.md": {
     "result": 200,
@@ -19276,7 +17796,7 @@
   },
   "https://github.com/owent": {
     "result": 200,
-    "when": "2026-11-30T05:39:52Z",
+    "when": "2026-12-08T05:38:20Z",
     "via": "lychee",
   },
   "https://github.com/oxeye-nikolay": {
@@ -19301,7 +17821,7 @@
   },
   "https://github.com/paulojmdias": {
     "result": 200,
-    "when": "2026-11-30T05:39:47Z",
+    "when": "2026-12-08T05:38:16Z",
     "via": "lychee",
   },
   "https://github.com/paulosman": {
@@ -19386,7 +17906,7 @@
   },
   "https://github.com/pinoOgni": {
     "result": 200,
-    "when": "2026-11-30T05:39:47Z",
+    "when": "2026-12-08T05:38:15Z",
     "via": "lychee",
   },
   "https://github.com/pirgeo": {
@@ -19396,12 +17916,12 @@
   },
   "https://github.com/pjanotti": {
     "result": 200,
-    "when": "2026-11-30T05:39:52Z",
+    "when": "2026-12-08T05:38:20Z",
     "via": "lychee",
   },
   "https://github.com/pkanal": {
     "result": 200,
-    "when": "2026-11-30T05:39:51Z",
+    "when": "2026-12-08T05:38:20Z",
     "via": "lychee",
   },
   "https://github.com/playframework/play-ws": {
@@ -19426,12 +17946,12 @@
   },
   "https://github.com/pmcollins": {
     "result": 200,
-    "when": "2026-11-30T05:39:51Z",
+    "when": "2026-12-08T05:38:19Z",
     "via": "lychee",
   },
   "https://github.com/povilasv": {
     "result": 200,
-    "when": "2026-11-30T05:39:51Z",
+    "when": "2026-12-08T05:38:19Z",
     "via": "lychee",
   },
   "https://github.com/ppittle": {
@@ -19456,7 +17976,7 @@
   },
   "https://github.com/pratik-mahalle": {
     "result": 200,
-    "when": "2026-11-30T05:40:52Z",
+    "when": "2026-12-08T05:38:06Z",
     "via": "lychee",
   },
   "https://github.com/pratik50": {
@@ -19471,7 +17991,7 @@
   },
   "https://github.com/priettt": {
     "result": 200,
-    "when": "2026-11-30T05:39:51Z",
+    "when": "2026-12-08T05:38:20Z",
     "via": "lychee",
   },
   "https://github.com/prisma/prisma/tree/7.9.1/packages/instrumentation": {
@@ -19631,7 +18151,7 @@
   },
   "https://github.com/ps-mir": {
     "result": 200,
-    "when": "2026-11-30T05:39:51Z",
+    "when": "2026-12-08T05:38:20Z",
     "via": "lychee",
   },
   "https://github.com/ps48": {
@@ -19641,17 +18161,17 @@
   },
   "https://github.com/psx95": {
     "result": 200,
-    "when": "2026-11-30T05:39:51Z",
+    "when": "2026-12-08T05:38:19Z",
     "via": "lychee",
   },
   "https://github.com/punya": {
     "result": 200,
-    "when": "2026-11-30T05:40:52Z",
+    "when": "2026-12-08T05:38:21Z",
     "via": "lychee",
   },
   "https://github.com/pyohannes": {
     "result": 200,
-    "when": "2026-11-30T05:39:51Z",
+    "when": "2026-12-08T05:38:19Z",
     "via": "lychee",
   },
   "https://github.com/quarkusio": {
@@ -19666,17 +18186,12 @@
   },
   "https://github.com/rads-1996": {
     "result": 200,
-    "when": "2026-11-30T05:39:52Z",
+    "when": "2026-12-08T05:38:19Z",
     "via": "lychee",
   },
   "https://github.com/rafaelroquetto": {
     "result": 200,
     "when": "2026-12-06T05:38:12Z",
-    "via": "lychee",
-  },
-  "https://github.com/raito-io/neo4j-tracing": {
-    "result": 200,
-    "when": "2026-11-30T05:39:41Z",
     "via": "lychee",
   },
   "https://github.com/rajkumar-rangaraj": {
@@ -19691,7 +18206,7 @@
   },
   "https://github.com/raphael-theriault-swi": {
     "result": 200,
-    "when": "2026-11-30T05:39:51Z",
+    "when": "2026-12-08T05:38:19Z",
     "via": "lychee",
   },
   "https://github.com/ratpack/ratpack": {
@@ -19702,11 +18217,6 @@
   "https://github.com/rauno56": {
     "result": 200,
     "when": "2026-12-05T05:38:44Z",
-    "via": "lychee",
-  },
-  "https://github.com/ravilushqa/otelgqlgen": {
-    "result": 200,
-    "when": "2026-11-30T05:39:40Z",
     "via": "lychee",
   },
   "https://github.com/ravishankar-sumo": {
@@ -19729,16 +18239,6 @@
     "when": "2026-12-01T05:45:06Z",
     "via": "lychee",
   },
-  "https://github.com/redis/": {
-    "result": 200,
-    "when": "2026-11-30T05:39:39Z",
-    "via": "lychee",
-  },
-  "https://github.com/redis/go-redis/tree/master/extra/redisotel": {
-    "result": 200,
-    "when": "2026-11-30T05:39:39Z",
-    "via": "lychee",
-  },
   "https://github.com/redisson/redisson": {
     "result": 200,
     "when": "2026-12-01T05:45:06Z",
@@ -19752,11 +18252,6 @@
   "https://github.com/reyang": {
     "result": 200,
     "when": "2026-12-07T05:39:16Z",
-    "via": "lychee",
-  },
-  "https://github.com/riandyrn/otelchi": {
-    "result": 200,
-    "when": "2026-11-30T05:39:41Z",
     "via": "lychee",
   },
   "https://github.com/richardchukwu": {
@@ -19781,7 +18276,7 @@
   },
   "https://github.com/robert-northmind": {
     "result": 200,
-    "when": "2026-11-30T05:39:48Z",
+    "when": "2026-12-08T05:38:17Z",
     "via": "lychee",
   },
   "https://github.com/robertlaurin": {
@@ -19831,7 +18326,7 @@
   },
   "https://github.com/sajibAdhi": {
     "result": 200,
-    "when": "2026-11-30T05:39:50Z",
+    "when": "2026-12-08T05:38:19Z",
     "via": "lychee",
   },
   "https://github.com/salaboy": {
@@ -19846,7 +18341,7 @@
   },
   "https://github.com/samiura": {
     "result": 200,
-    "when": "2026-11-30T05:39:51Z",
+    "when": "2026-12-08T05:38:19Z",
     "via": "lychee",
   },
   "https://github.com/sandy2008": {
@@ -19881,7 +18376,7 @@
   },
   "https://github.com/scottgerring": {
     "result": 200,
-    "when": "2026-11-30T05:39:48Z",
+    "when": "2026-12-08T05:38:17Z",
     "via": "lychee",
   },
   "https://github.com/secustor": {
@@ -19891,7 +18386,7 @@
   },
   "https://github.com/seemk": {
     "result": 200,
-    "when": "2026-11-30T05:40:52Z",
+    "when": "2026-12-08T05:38:21Z",
     "via": "lychee",
   },
   "https://github.com/serkan-ozal": {
@@ -19949,49 +18444,14 @@
     "when": "2026-12-03T05:45:44Z",
     "via": "lychee",
   },
-  "https://github.com/signalfx/splunk-otel-go/tree/main/instrumentation/database/sql/splunksql": {
-    "result": 200,
-    "when": "2026-11-30T05:39:41Z",
-    "via": "lychee",
-  },
   "https://github.com/signalfx/splunk-otel-go/tree/main/instrumentation/github.com/confluentinc/confluent-kafka-go/v2/kafka/splunkkafka": {
     "result": 200,
     "when": "2026-12-01T05:45:08Z",
     "via": "lychee",
   },
-  "https://github.com/signalfx/splunk-otel-go/tree/main/instrumentation/github.com/go-sql-driver/mysql/splunkmysql": {
-    "result": 200,
-    "when": "2026-11-30T05:39:41Z",
-    "via": "lychee",
-  },
-  "https://github.com/signalfx/splunk-otel-go/tree/main/instrumentation/github.com/jackc/pgx/splunkpgx": {
-    "result": 200,
-    "when": "2026-11-30T05:39:41Z",
-    "via": "lychee",
-  },
-  "https://github.com/signalfx/splunk-otel-go/tree/main/instrumentation/github.com/jinzhu/gorm/splunkgorm": {
-    "result": 200,
-    "when": "2026-11-30T05:39:41Z",
-    "via": "lychee",
-  },
-  "https://github.com/signalfx/splunk-otel-go/tree/main/instrumentation/github.com/jmoiron/sqlx/splunksqlx": {
-    "result": 200,
-    "when": "2026-11-30T05:39:41Z",
-    "via": "lychee",
-  },
-  "https://github.com/signalfx/splunk-otel-go/tree/main/instrumentation/github.com/lib/pq/splunkpq": {
-    "result": 200,
-    "when": "2026-11-30T05:39:41Z",
-    "via": "lychee",
-  },
-  "https://github.com/signalfx/splunk-otel-go/tree/main/instrumentation/net/http/splunkhttp": {
-    "result": 200,
-    "when": "2026-11-30T05:39:41Z",
-    "via": "lychee",
-  },
   "https://github.com/simi": {
     "result": 200,
-    "when": "2026-11-30T05:39:50Z",
+    "when": "2026-12-08T05:38:20Z",
     "via": "lychee",
   },
   "https://github.com/simpleqt": {
@@ -20016,7 +18476,7 @@
   },
   "https://github.com/skl": {
     "result": 200,
-    "when": "2026-11-30T05:39:47Z",
+    "when": "2026-12-08T05:38:15Z",
     "via": "lychee",
   },
   "https://github.com/slsa-framework/slsa?tab=License-1-ov-file": {
@@ -20026,7 +18486,7 @@
   },
   "https://github.com/smith": {
     "result": 200,
-    "when": "2026-11-30T05:39:51Z",
+    "when": "2026-12-08T05:38:20Z",
     "via": "lychee",
   },
   "https://github.com/sofastack/sofa-rpc/": {
@@ -20061,12 +18521,12 @@
   },
   "https://github.com/sophiesage": {
     "result": 200,
-    "when": "2026-11-30T05:39:51Z",
+    "when": "2026-12-08T05:38:20Z",
     "via": "lychee",
   },
   "https://github.com/sourabh1007": {
     "result": 200,
-    "when": "2026-11-30T05:39:50Z",
+    "when": "2026-12-08T05:38:20Z",
     "via": "lychee",
   },
   "https://github.com/spirosx": {
@@ -20131,7 +18591,7 @@
   },
   "https://github.com/sudarshan12s": {
     "result": 200,
-    "when": "2026-11-30T05:40:52Z",
+    "when": "2026-12-08T05:38:21Z",
     "via": "lychee",
   },
   "https://github.com/sumo-drosiek": {
@@ -20141,7 +18601,7 @@
   },
   "https://github.com/surbhiia": {
     "result": 200,
-    "when": "2026-11-30T05:39:50Z",
+    "when": "2026-12-08T05:38:20Z",
     "via": "lychee",
   },
   "https://github.com/sveltejs/": {
@@ -20156,7 +18616,7 @@
   },
   "https://github.com/svencowart": {
     "result": 200,
-    "when": "2026-11-30T05:39:50Z",
+    "when": "2026-12-08T05:38:20Z",
     "via": "lychee",
   },
   "https://github.com/svrnm": {
@@ -20181,12 +18641,12 @@
   },
   "https://github.com/t2t2": {
     "result": 200,
-    "when": "2026-11-30T05:40:52Z",
+    "when": "2026-12-08T05:38:21Z",
     "via": "lychee",
   },
   "https://github.com/tammy-baylis-swi": {
     "result": 200,
-    "when": "2026-11-30T05:39:50Z",
+    "when": "2026-12-08T05:38:20Z",
     "via": "lychee",
   },
   "https://github.com/techiesinha/react-telemetry-open": {
@@ -20401,12 +18861,12 @@
   },
   "https://github.com/trisch-me": {
     "result": 200,
-    "when": "2026-11-30T05:39:51Z",
+    "when": "2026-12-08T05:38:20Z",
     "via": "lychee",
   },
   "https://github.com/trivikr": {
     "result": 200,
-    "when": "2026-11-30T05:40:53Z",
+    "when": "2026-12-08T05:38:22Z",
     "via": "lychee",
   },
   "https://github.com/tsloughter": {
@@ -20421,17 +18881,12 @@
   },
   "https://github.com/twitter/finagle": {
     "result": 200,
-    "when": "2026-11-30T05:39:24Z",
+    "when": "2026-12-08T05:38:09Z",
     "via": "lychee",
   },
   "https://github.com/twitter/finatra": {
     "result": 200,
     "when": "2026-12-04T19:49:40Z",
-    "via": "lychee",
-  },
-  "https://github.com/twmb/franz-go/tree/master/plugin/kotel": {
-    "result": 200,
-    "when": "2026-11-30T05:39:40Z",
     "via": "lychee",
   },
   "https://github.com/txabman42": {
@@ -20446,7 +18901,7 @@
   },
   "https://github.com/tylerbenson": {
     "result": 200,
-    "when": "2026-11-30T05:39:48Z",
+    "when": "2026-12-08T05:38:18Z",
     "via": "lychee",
   },
   "https://github.com/ua-parser": {
@@ -20464,39 +18919,9 @@
     "when": "2026-12-07T05:39:12Z",
     "via": "lychee",
   },
-  "https://github.com/uptrace": {
-    "result": 200,
-    "when": "2026-11-30T05:39:40Z",
-    "via": "lychee",
-  },
-  "https://github.com/uptrace/opentelemetry-go-extra/tree/main/otelgorm": {
-    "result": 200,
-    "when": "2026-11-30T05:39:41Z",
-    "via": "lychee",
-  },
-  "https://github.com/uptrace/opentelemetry-go-extra/tree/main/otelgraphql": {
-    "result": 200,
-    "when": "2026-11-30T05:39:39Z",
-    "via": "lychee",
-  },
-  "https://github.com/uptrace/opentelemetry-go-extra/tree/main/otelsql": {
-    "result": 200,
-    "when": "2026-11-30T05:39:41Z",
-    "via": "lychee",
-  },
-  "https://github.com/uptrace/opentelemetry-go-extra/tree/main/otelsqlx": {
-    "result": 200,
-    "when": "2026-11-30T05:39:41Z",
-    "via": "lychee",
-  },
-  "https://github.com/uptrace/opentelemetry-go-extra/tree/main/otelzap": {
-    "result": 200,
-    "when": "2026-11-30T05:39:41Z",
-    "via": "lychee",
-  },
   "https://github.com/utpilla": {
     "result": 200,
-    "when": "2026-11-30T05:39:48Z",
+    "when": "2026-12-08T05:38:19Z",
     "via": "lychee",
   },
   "https://github.com/v0y4g3r": {
@@ -20526,7 +18951,7 @@
   },
   "https://github.com/viorel-alexandrescu": {
     "result": 200,
-    "when": "2026-11-30T05:40:53Z",
+    "when": "2026-12-08T05:38:21Z",
     "via": "lychee",
   },
   "https://github.com/vipinvkmenon": {
@@ -20551,7 +18976,7 @@
   },
   "https://github.com/vvydier": {
     "result": 200,
-    "when": "2026-11-30T05:39:52Z",
+    "when": "2026-12-08T05:38:21Z",
     "via": "lychee",
   },
   "https://github.com/vyagh": {
@@ -20576,22 +19001,17 @@
   },
   "https://github.com/wehzzz": {
     "result": 200,
-    "when": "2026-11-30T05:39:52Z",
+    "when": "2026-12-08T05:38:20Z",
     "via": "lychee",
   },
   "https://github.com/weyert": {
     "result": 200,
-    "when": "2026-11-30T05:39:52Z",
+    "when": "2026-12-08T05:38:20Z",
     "via": "lychee",
   },
   "https://github.com/wgliang": {
     "result": 200,
     "when": "2026-12-06T05:38:17Z",
-    "via": "lychee",
-  },
-  "https://github.com/whatyouhide/xandra": {
-    "result": 200,
-    "when": "2026-11-30T05:39:38Z",
     "via": "lychee",
   },
   "https://github.com/williazz": {
@@ -20606,12 +19026,12 @@
   },
   "https://github.com/wolfgangcodes": {
     "result": 200,
-    "when": "2026-11-30T05:39:48Z",
+    "when": "2026-12-08T05:38:19Z",
     "via": "lychee",
   },
   "https://github.com/wpessers": {
     "result": 200,
-    "when": "2026-11-30T05:39:48Z",
+    "when": "2026-12-08T05:38:18Z",
     "via": "lychee",
   },
   "https://github.com/wph95": {
@@ -20621,22 +19041,22 @@
   },
   "https://github.com/x1unix": {
     "result": 200,
-    "when": "2026-11-30T05:39:48Z",
+    "when": "2026-12-08T05:38:18Z",
     "via": "lychee",
   },
   "https://github.com/xetorthio/jedis": {
     "result": 200,
-    "when": "2026-11-30T05:39:24Z",
+    "when": "2026-12-08T05:38:09Z",
     "via": "lychee",
   },
   "https://github.com/xrmx": {
     "result": 200,
-    "when": "2026-11-30T05:39:48Z",
+    "when": "2026-12-08T05:38:18Z",
     "via": "lychee",
   },
   "https://github.com/xuan-cao-swi": {
     "result": 200,
-    "when": "2026-11-30T05:39:48Z",
+    "when": "2026-12-08T05:38:18Z",
     "via": "lychee",
   },
   "https://github.com/y1yang0": {
@@ -20651,7 +19071,7 @@
   },
   "https://github.com/yiyuan-he": {
     "result": 200,
-    "when": "2026-11-30T05:40:52Z",
+    "when": "2026-12-08T05:38:21Z",
     "via": "lychee",
   },
   "https://github.com/ymotongpoo": {
@@ -20661,7 +19081,7 @@
   },
   "https://github.com/yonch": {
     "result": 200,
-    "when": "2026-11-30T05:39:51Z",
+    "when": "2026-12-08T05:38:18Z",
     "via": "lychee",
   },
   "https://github.com/yordis": {
@@ -20696,7 +19116,7 @@
   },
   "https://github.com/yuriolisa": {
     "result": 200,
-    "when": "2026-11-30T05:39:51Z",
+    "when": "2026-12-08T05:38:21Z",
     "via": "lychee",
   },
   "https://github.com/yurishkuro": {
@@ -20716,22 +19136,17 @@
   },
   "https://github.com/yuzurihaaa": {
     "result": 200,
-    "when": "2026-11-30T05:39:52Z",
+    "when": "2026-12-08T05:38:22Z",
     "via": "lychee",
   },
   "https://github.com/zacharycmontoya": {
     "result": 200,
-    "when": "2026-11-30T05:39:49Z",
+    "when": "2026-12-08T05:38:18Z",
     "via": "lychee",
   },
   "https://github.com/zeitlinger": {
     "result": 200,
     "when": "2026-12-06T05:38:10Z",
-    "via": "lychee",
-  },
-  "https://github.com/zstone12": {
-    "result": 200,
-    "when": "2026-11-30T05:39:40Z",
     "via": "lychee",
   },
   "https://github.github.com/gfm/": {
@@ -20761,7 +19176,7 @@
   },
   "https://go.dev/doc/code#Command": {
     "result": 200,
-    "when": "2026-11-30T05:39:21Z",
+    "when": "2026-12-08T05:38:07Z",
     "via": "lychee",
   },
   "https://go.dev/doc/install": {
@@ -20794,14 +19209,9 @@
     "when": "2026-12-05T05:38:37Z",
     "via": "lychee",
   },
-  "https://go.opentelemetry.io/contrib/instrumentation/github.com/aws/aws-lambda-go/otellambda": {
-    "result": 200,
-    "when": "2026-11-30T05:39:37Z",
-    "via": "lychee",
-  },
   "https://gohugo.io/": {
     "result": 200,
-    "when": "2026-11-30T05:39:41Z",
+    "when": "2026-12-08T05:38:06Z",
     "via": "lychee",
   },
   "https://gohugo.io/configuration/markup/#goldmark": {
@@ -20901,7 +19311,7 @@
   },
   "https://grails.org/": {
     "result": 200,
-    "when": "2026-11-30T05:39:22Z",
+    "when": "2026-12-08T05:38:07Z",
     "via": "lychee",
   },
   "https://graphql.org/learn/response/#errors": {
@@ -20991,7 +19401,7 @@
   },
   "https://hbase.apache.org/": {
     "result": 200,
-    "when": "2026-11-30T05:39:22Z",
+    "when": "2026-12-08T05:38:07Z",
     "via": "lychee",
   },
   "https://hc.apache.org/index.html": {
@@ -21049,29 +19459,9 @@
     "when": "2026-12-03T05:45:46Z",
     "via": "lychee",
   },
-  "https://hex.pm/packages/opentelemetry_bandit": {
-    "result": 200,
-    "when": "2026-11-30T05:39:35Z",
-    "via": "lychee",
-  },
-  "https://hex.pm/packages/opentelemetry_broadway": {
-    "result": 200,
-    "when": "2026-11-30T05:39:35Z",
-    "via": "lychee",
-  },
-  "https://hex.pm/packages/opentelemetry_ecto": {
-    "result": 200,
-    "when": "2026-11-30T05:39:35Z",
-    "via": "lychee",
-  },
   "https://hex.pm/packages/opentelemetry_exporter": {
     "result": 200,
     "when": "2026-12-06T05:38:03Z",
-    "via": "lychee",
-  },
-  "https://hex.pm/packages/opentelemetry_req": {
-    "result": 200,
-    "when": "2026-11-30T05:39:36Z",
     "via": "lychee",
   },
   "https://hex.pm/packages/opentelemetry_semantic_conventions": {
@@ -21079,19 +19469,9 @@
     "when": "2026-12-06T05:38:03Z",
     "via": "lychee",
   },
-  "https://hex.pm/packages/opentelemetry_xandra": {
-    "result": 200,
-    "when": "2026-11-30T05:39:36Z",
-    "via": "lychee",
-  },
   "https://hex.pm/packages?search=opentelemetry&sort=recent_downloads": {
     "result": 200,
     "when": "2026-12-06T05:38:03Z",
-    "via": "lychee",
-  },
-  "https://hexdocs.pm/bandit/Bandit.Telemetry.html#content": {
-    "result": 200,
-    "when": "2026-11-30T05:39:35Z",
     "via": "lychee",
   },
   "https://hexdocs.pm/ecto/Ecto.html": {
@@ -21146,7 +19526,7 @@
   },
   "https://http.jodd.org/": {
     "result": 200,
-    "when": "2026-11-30T05:39:22Z",
+    "when": "2026-12-08T05:38:07Z",
     "via": "lychee",
   },
   "https://hub.docker.com/r/otel/ebpf-instrument": {
@@ -21246,7 +19626,7 @@
   },
   "https://javaee.github.io/javaee-spec/javadocs/javax/jms/package-summary.html": {
     "result": 200,
-    "when": "2026-11-30T05:39:22Z",
+    "when": "2026-12-08T05:38:07Z",
     "via": "lychee",
   },
   "https://javaee.github.io/javaee-spec/javadocs/javax/servlet/jsp/package-summary.html": {
@@ -21261,7 +19641,7 @@
   },
   "https://javaee.github.io/javaee-spec/javadocs/javax/ws/rs/client/package-summary.html": {
     "result": 200,
-    "when": "2026-11-30T05:39:22Z",
+    "when": "2026-12-08T05:38:07Z",
     "via": "lychee",
   },
   "https://javaee.github.io/javaee-spec/javadocs/javax/ws/rs/package-summary.html": {
@@ -21271,22 +19651,12 @@
   },
   "https://javalin.io/": {
     "result": 200,
-    "when": "2026-11-30T05:39:22Z",
+    "when": "2026-12-08T05:38:07Z",
     "via": "lychee",
   },
   "https://jaydeluca.github.io/instrumentation-explorer/": {
     "result": 200,
     "when": "2026-12-05T05:38:37Z",
-    "via": "lychee",
-  },
-  "https://jdbi.org/": {
-    "result": 200,
-    "when": "2026-11-30T05:39:41Z",
-    "via": "lychee",
-  },
-  "https://jdbi.org/#_opentelemetry_tracing": {
-    "result": 200,
-    "when": "2026-11-30T05:39:41Z",
     "via": "lychee",
   },
   "https://joinmastodon.org/": {
@@ -21331,7 +19701,7 @@
   },
   "https://kafka.apache.org/documentation/streams/": {
     "result": 200,
-    "when": "2026-11-30T05:39:22Z",
+    "when": "2026-12-08T05:38:07Z",
     "via": "lychee",
   },
   "https://kcdnewyork.com/": {
@@ -21351,7 +19721,7 @@
   },
   "https://kotlinlang.org/docs/coroutines-overview.html": {
     "result": 200,
-    "when": "2026-11-30T05:39:22Z",
+    "when": "2026-12-08T05:38:08Z",
     "via": "lychee",
   },
   "https://kotlinlang.org/multiplatform/": {
@@ -22396,12 +20766,12 @@
   },
   "https://logging.apache.org/log4j/1.2/": {
     "result": 200,
-    "when": "2026-11-30T05:39:22Z",
+    "when": "2026-12-08T05:38:07Z",
     "via": "lychee",
   },
   "https://logging.apache.org/log4j/2.x/": {
     "result": 200,
-    "when": "2026-11-30T05:39:22Z",
+    "when": "2026-12-08T05:38:07Z",
     "via": "lychee",
   },
   "https://logging.apache.org/log4j/2.x/index.html": {
@@ -22615,7 +20985,7 @@
   },
   "https://metrics.dropwizard.io/": {
     "result": 200,
-    "when": "2026-11-30T05:39:22Z",
+    "when": "2026-12-08T05:38:07Z",
     "via": "lychee",
   },
   "https://micrometer.io/": {
@@ -22655,17 +21025,17 @@
   },
   "https://mongodb.github.io/mongo-java-driver/": {
     "result": 200,
-    "when": "2026-11-30T05:39:22Z",
+    "when": "2026-12-08T05:38:07Z",
     "via": "lychee",
   },
   "https://mybatis.org/mybatis-3/": {
     "result": 200,
-    "when": "2026-11-30T05:39:22Z",
+    "when": "2026-12-08T05:38:07Z",
     "via": "lychee",
   },
   "https://myfaces.apache.org/": {
     "result": 200,
-    "when": "2026-11-30T05:39:22Z",
+    "when": "2026-12-08T05:38:07Z",
     "via": "lychee",
   },
   "https://mypy-lang.org/": {
@@ -23065,7 +21435,7 @@
   },
   "https://opentelemetry.io/docs/contributing/issues/#parked": {
     "result": 200,
-    "when": "2026-11-30T05:39:41Z",
+    "when": "2026-12-08T05:38:11Z",
     "via": "lychee",
   },
   "https://opentelemetry.io/img/logos/opentelemetry-logo-nav.png": {
@@ -23106,16 +21476,6 @@
   "https://packagist.org/packages/open-telemetry/": {
     "result": 200,
     "when": "2026-12-06T05:38:02Z",
-    "via": "lychee",
-  },
-  "https://packagist.org/packages/open-telemetry/exporter-otlp": {
-    "result": 200,
-    "when": "2026-11-30T05:39:30Z",
-    "via": "lychee",
-  },
-  "https://packagist.org/packages/open-telemetry/exporter-zipkin": {
-    "result": 200,
-    "when": "2026-11-30T05:39:30Z",
     "via": "lychee",
   },
   "https://packagist.org/packages/open-telemetry/opentelemetry-auto-cakephp": {
@@ -23275,7 +21635,7 @@
   },
   "https://pekko.apache.org/": {
     "result": 200,
-    "when": "2026-11-30T05:39:21Z",
+    "when": "2026-12-08T05:38:07Z",
     "via": "lychee",
   },
   "https://perfwiki.github.io/": {
@@ -23290,7 +21650,7 @@
   },
   "https://pkg.go.dev/cmd/go#hdr-Environment_variables": {
     "result": 200,
-    "when": "2026-11-30T05:39:21Z",
+    "when": "2026-12-08T05:38:07Z",
     "via": "lychee",
   },
   "https://pkg.go.dev/database/sql": {
@@ -23298,19 +21658,9 @@
     "when": "2026-12-03T05:45:50Z",
     "via": "lychee",
   },
-  "https://pkg.go.dev/github.com/Cyprinus12138/otelgin": {
-    "result": 200,
-    "when": "2026-11-30T05:39:32Z",
-    "via": "lychee",
-  },
   "https://pkg.go.dev/github.com/Moby/Moby@v28.5.2+incompatible/api/types/container#CPUUsage": {
     "result": 200,
     "when": "2026-12-03T05:46:17Z",
-    "via": "lychee",
-  },
-  "https://pkg.go.dev/github.com/XSAM/otelsql": {
-    "result": 200,
-    "when": "2026-11-30T05:39:39Z",
     "via": "lychee",
   },
   "https://pkg.go.dev/github.com/anthropics/anthropic-sdk-go": {
@@ -23318,160 +21668,15 @@
     "when": "2026-12-01T05:45:17Z",
     "via": "lychee",
   },
-  "https://pkg.go.dev/github.com/dnwe/otelsarama": {
-    "result": 200,
-    "when": "2026-11-30T05:39:37Z",
-    "via": "lychee",
-  },
-  "https://pkg.go.dev/github.com/gin-gonic/gin": {
-    "result": 200,
-    "when": "2026-11-30T05:39:36Z",
-    "via": "lychee",
-  },
   "https://pkg.go.dev/github.com/google/cadvisor@v0.56.2/info/v1#CpuUsage": {
     "result": 200,
     "when": "2026-12-03T05:46:17Z",
-    "via": "lychee",
-  },
-  "https://pkg.go.dev/github.com/hertz-contrib/obs-opentelemetry": {
-    "result": 200,
-    "when": "2026-11-30T05:39:36Z",
-    "via": "lychee",
-  },
-  "https://pkg.go.dev/github.com/jurabek/otelkafka": {
-    "result": 200,
-    "when": "2026-11-30T05:39:37Z",
     "via": "lychee",
   },
   "https://pkg.go.dev/github.com/mitchellh/mapstructure": {
     "result": 200,
     "when": "2026-12-05T05:38:24Z",
     "via": "lychee",
-  },
-  "https://pkg.go.dev/github.com/olgasafonova/mcp-otel-go/mcpotel": {
-    "result": 200,
-    "when": "2026-11-30T05:39:37Z",
-    "via": "lychee",
-  },
-  "https://pkg.go.dev/github.com/open-telemetry/opentelemetry-collector-contrib/exporter/rabbitmqexporter": {
-    "result": 206,
-    "when": "2026-11-29T21:41:03Z",
-    "via": "double-check",
-  },
-  "https://pkg.go.dev/github.com/open-telemetry/opentelemetry-collector-contrib/extension/encoding/otlpencodingextension": {
-    "result": 206,
-    "when": "2026-11-29T21:41:03Z",
-    "via": "double-check",
-  },
-  "https://pkg.go.dev/github.com/open-telemetry/opentelemetry-collector-contrib/extension/encoding/skywalkingencodingextension": {
-    "result": 206,
-    "when": "2026-11-29T21:41:03Z",
-    "via": "double-check",
-  },
-  "https://pkg.go.dev/github.com/open-telemetry/opentelemetry-collector-contrib/extension/encoding/textencodingextension": {
-    "result": 206,
-    "when": "2026-11-29T21:41:03Z",
-    "via": "double-check",
-  },
-  "https://pkg.go.dev/github.com/open-telemetry/opentelemetry-collector-contrib/extension/encoding/zipkinencodingextension": {
-    "result": 206,
-    "when": "2026-11-29T21:41:03Z",
-    "via": "double-check",
-  },
-  "https://pkg.go.dev/github.com/open-telemetry/opentelemetry-collector-contrib/extension/jaegerremotesampling": {
-    "result": 206,
-    "when": "2026-11-29T21:41:03Z",
-    "via": "double-check",
-  },
-  "https://pkg.go.dev/github.com/open-telemetry/opentelemetry-collector-contrib/extension/observer/hostobserver": {
-    "result": 206,
-    "when": "2026-11-29T21:41:03Z",
-    "via": "double-check",
-  },
-  "https://pkg.go.dev/github.com/open-telemetry/opentelemetry-collector-contrib/extension/pprofextension": {
-    "result": 206,
-    "when": "2026-11-29T21:41:03Z",
-    "via": "double-check",
-  },
-  "https://pkg.go.dev/github.com/open-telemetry/opentelemetry-collector-contrib/extension/remotetapextension": {
-    "result": 206,
-    "when": "2026-11-29T21:41:03Z",
-    "via": "double-check",
-  },
-  "https://pkg.go.dev/github.com/open-telemetry/opentelemetry-collector-contrib/extension/sigv4authextension": {
-    "result": 206,
-    "when": "2026-11-29T21:41:03Z",
-    "via": "double-check",
-  },
-  "https://pkg.go.dev/github.com/open-telemetry/opentelemetry-collector-contrib/extension/solarwindsapmsettingsextension": {
-    "result": 206,
-    "when": "2026-11-29T21:41:03Z",
-    "via": "double-check",
-  },
-  "https://pkg.go.dev/github.com/open-telemetry/opentelemetry-collector-contrib/extension/storage/redisstorageextension": {
-    "result": 206,
-    "when": "2026-11-29T21:41:03Z",
-    "via": "double-check",
-  },
-  "https://pkg.go.dev/github.com/open-telemetry/opentelemetry-collector-contrib/extension/sumologicextension": {
-    "result": 206,
-    "when": "2026-11-29T21:41:03Z",
-    "via": "double-check",
-  },
-  "https://pkg.go.dev/github.com/open-telemetry/opentelemetry-collector-contrib/extension/tailstorage/pebbletailstorageextension": {
-    "result": 206,
-    "when": "2026-11-29T21:41:03Z",
-    "via": "double-check",
-  },
-  "https://pkg.go.dev/github.com/open-telemetry/opentelemetry-collector-contrib/processor/attributesprocessor": {
-    "result": 206,
-    "when": "2026-11-29T21:41:03Z",
-    "via": "double-check",
-  },
-  "https://pkg.go.dev/github.com/open-telemetry/opentelemetry-collector-contrib/processor/coralogixprocessor": {
-    "result": 206,
-    "when": "2026-11-29T21:41:03Z",
-    "via": "double-check",
-  },
-  "https://pkg.go.dev/github.com/open-telemetry/opentelemetry-collector-contrib/processor/cumulativetodeltaprocessor": {
-    "result": 206,
-    "when": "2026-11-29T21:41:03Z",
-    "via": "double-check",
-  },
-  "https://pkg.go.dev/github.com/open-telemetry/opentelemetry-collector-contrib/processor/deltatocumulativeprocessor": {
-    "result": 206,
-    "when": "2026-11-29T21:41:03Z",
-    "via": "double-check",
-  },
-  "https://pkg.go.dev/github.com/open-telemetry/opentelemetry-collector-contrib/processor/deltatorateprocessor": {
-    "result": 206,
-    "when": "2026-11-29T21:41:03Z",
-    "via": "double-check",
-  },
-  "https://pkg.go.dev/github.com/open-telemetry/opentelemetry-collector-contrib/processor/dnslookupprocessor": {
-    "result": 206,
-    "when": "2026-11-29T21:41:03Z",
-    "via": "double-check",
-  },
-  "https://pkg.go.dev/github.com/open-telemetry/opentelemetry-collector-contrib/processor/filterprocessor": {
-    "result": 206,
-    "when": "2026-11-29T21:41:03Z",
-    "via": "double-check",
-  },
-  "https://pkg.go.dev/github.com/open-telemetry/opentelemetry-collector-contrib/processor/groupbyattrsprocessor": {
-    "result": 206,
-    "when": "2026-11-29T21:41:03Z",
-    "via": "double-check",
-  },
-  "https://pkg.go.dev/github.com/open-telemetry/opentelemetry-collector-contrib/processor/groupbytraceprocessor": {
-    "result": 206,
-    "when": "2026-11-29T21:41:03Z",
-    "via": "double-check",
-  },
-  "https://pkg.go.dev/github.com/open-telemetry/opentelemetry-collector-contrib/processor/intervalprocessor": {
-    "result": 206,
-    "when": "2026-11-29T21:41:03Z",
-    "via": "double-check",
   },
   "https://pkg.go.dev/github.com/open-telemetry/opentelemetry-collector-contrib/processor/k8sattributesprocessor": {
     "result": 200,
@@ -23483,384 +21688,14 @@
     "when": "2026-12-05T05:38:24Z",
     "via": "lychee",
   },
-  "https://pkg.go.dev/github.com/open-telemetry/opentelemetry-collector-contrib/processor/logstransformprocessor": {
-    "result": 200,
-    "when": "2026-11-29T21:38:17Z",
-    "via": "lychee",
-  },
-  "https://pkg.go.dev/github.com/open-telemetry/opentelemetry-collector-contrib/processor/lookupprocessor": {
-    "result": 200,
-    "when": "2026-11-29T21:38:17Z",
-    "via": "lychee",
-  },
-  "https://pkg.go.dev/github.com/open-telemetry/opentelemetry-collector-contrib/processor/metricsgenerationprocessor": {
-    "result": 200,
-    "when": "2026-11-29T21:38:18Z",
-    "via": "lychee",
-  },
-  "https://pkg.go.dev/github.com/open-telemetry/opentelemetry-collector-contrib/processor/metricstarttimeprocessor": {
-    "result": 200,
-    "when": "2026-11-29T21:38:19Z",
-    "via": "lychee",
-  },
-  "https://pkg.go.dev/github.com/open-telemetry/opentelemetry-collector-contrib/processor/metricstransformprocessor": {
-    "result": 200,
-    "when": "2026-11-29T21:38:18Z",
-    "via": "lychee",
-  },
-  "https://pkg.go.dev/github.com/open-telemetry/opentelemetry-collector-contrib/processor/probabilisticsamplerprocessor": {
-    "result": 200,
-    "when": "2026-11-29T21:38:21Z",
-    "via": "lychee",
-  },
-  "https://pkg.go.dev/github.com/open-telemetry/opentelemetry-collector-contrib/processor/redactionprocessor": {
-    "result": 206,
-    "when": "2026-11-29T21:41:03Z",
-    "via": "double-check",
-  },
-  "https://pkg.go.dev/github.com/open-telemetry/opentelemetry-collector-contrib/processor/remotetapprocessor": {
-    "result": 200,
-    "when": "2026-11-29T21:38:17Z",
-    "via": "lychee",
-  },
-  "https://pkg.go.dev/github.com/open-telemetry/opentelemetry-collector-contrib/processor/resourcedetectionprocessor": {
-    "result": 200,
-    "when": "2026-11-30T05:39:28Z",
-    "via": "lychee",
-  },
-  "https://pkg.go.dev/github.com/open-telemetry/opentelemetry-collector-contrib/processor/resourceprocessor": {
-    "result": 200,
-    "when": "2026-11-29T21:38:17Z",
-    "via": "lychee",
-  },
-  "https://pkg.go.dev/github.com/open-telemetry/opentelemetry-collector-contrib/processor/schemaprocessor": {
-    "result": 200,
-    "when": "2026-11-29T21:38:18Z",
-    "via": "lychee",
-  },
-  "https://pkg.go.dev/github.com/open-telemetry/opentelemetry-collector-contrib/processor/spanprocessor": {
-    "result": 200,
-    "when": "2026-11-29T21:38:18Z",
-    "via": "lychee",
-  },
-  "https://pkg.go.dev/github.com/open-telemetry/opentelemetry-collector-contrib/processor/sumologicprocessor": {
-    "result": 200,
-    "when": "2026-11-29T21:38:18Z",
-    "via": "lychee",
-  },
-  "https://pkg.go.dev/github.com/open-telemetry/opentelemetry-collector-contrib/processor/tailsamplingprocessor": {
-    "result": 200,
-    "when": "2026-11-30T05:39:28Z",
-    "via": "lychee",
-  },
-  "https://pkg.go.dev/github.com/open-telemetry/opentelemetry-collector-contrib/processor/transformprocessor": {
-    "result": 200,
-    "when": "2026-11-29T21:38:18Z",
-    "via": "lychee",
-  },
-  "https://pkg.go.dev/github.com/open-telemetry/opentelemetry-collector-contrib/processor/unrollprocessor": {
-    "result": 200,
-    "when": "2026-11-29T21:38:18Z",
-    "via": "lychee",
-  },
-  "https://pkg.go.dev/github.com/open-telemetry/opentelemetry-collector-contrib/receiver/activedirectorydsreceiver": {
-    "result": 200,
-    "when": "2026-11-29T21:38:18Z",
-    "via": "lychee",
-  },
-  "https://pkg.go.dev/github.com/open-telemetry/opentelemetry-collector-contrib/receiver/aerospikereceiver": {
-    "result": 200,
-    "when": "2026-11-29T21:38:18Z",
-    "via": "lychee",
-  },
-  "https://pkg.go.dev/github.com/open-telemetry/opentelemetry-collector-contrib/receiver/apachereceiver": {
-    "result": 200,
-    "when": "2026-11-30T05:39:28Z",
-    "via": "lychee",
-  },
-  "https://pkg.go.dev/github.com/open-telemetry/opentelemetry-collector-contrib/receiver/apachesparkreceiver": {
-    "result": 200,
-    "when": "2026-11-30T05:39:28Z",
-    "via": "lychee",
-  },
-  "https://pkg.go.dev/github.com/open-telemetry/opentelemetry-collector-contrib/receiver/awscontainerinsightreceiver": {
-    "result": 200,
-    "when": "2026-11-30T05:39:28Z",
-    "via": "lychee",
-  },
-  "https://pkg.go.dev/github.com/open-telemetry/opentelemetry-collector-contrib/receiver/awsecscontainermetricsreceiver": {
-    "result": 200,
-    "when": "2026-11-30T05:39:28Z",
-    "via": "lychee",
-  },
-  "https://pkg.go.dev/github.com/open-telemetry/opentelemetry-collector-contrib/receiver/awss3receiver": {
-    "result": 200,
-    "when": "2026-11-29T21:38:18Z",
-    "via": "lychee",
-  },
-  "https://pkg.go.dev/github.com/open-telemetry/opentelemetry-collector-contrib/receiver/awsxrayreceiver": {
-    "result": 200,
-    "when": "2026-11-30T05:39:28Z",
-    "via": "lychee",
-  },
-  "https://pkg.go.dev/github.com/open-telemetry/opentelemetry-collector-contrib/receiver/azureblobreceiver": {
-    "result": 200,
-    "when": "2026-11-30T05:39:28Z",
-    "via": "lychee",
-  },
-  "https://pkg.go.dev/github.com/open-telemetry/opentelemetry-collector-contrib/receiver/dockerstatsreceiver": {
-    "result": 200,
-    "when": "2026-11-30T05:39:28Z",
-    "via": "lychee",
-  },
-  "https://pkg.go.dev/github.com/open-telemetry/opentelemetry-collector-contrib/receiver/envoyalsreceiver": {
-    "result": 200,
-    "when": "2026-11-29T21:38:18Z",
-    "via": "lychee",
-  },
-  "https://pkg.go.dev/github.com/open-telemetry/opentelemetry-collector-contrib/receiver/expvarreceiver": {
-    "result": 200,
-    "when": "2026-11-30T05:39:28Z",
-    "via": "lychee",
-  },
-  "https://pkg.go.dev/github.com/open-telemetry/opentelemetry-collector-contrib/receiver/faroreceiver": {
-    "result": 200,
-    "when": "2026-11-30T05:39:28Z",
-    "via": "lychee",
-  },
-  "https://pkg.go.dev/github.com/open-telemetry/opentelemetry-collector-contrib/receiver/gitlabreceiver": {
-    "result": 200,
-    "when": "2026-11-29T21:38:18Z",
-    "via": "lychee",
-  },
-  "https://pkg.go.dev/github.com/open-telemetry/opentelemetry-collector-contrib/receiver/googlecloudpubsubpushreceiver": {
-    "result": 200,
-    "when": "2026-11-30T05:39:28Z",
-    "via": "lychee",
-  },
-  "https://pkg.go.dev/github.com/open-telemetry/opentelemetry-collector-contrib/receiver/googlecloudpubsubreceiver": {
-    "result": 200,
-    "when": "2026-11-30T05:39:28Z",
-    "via": "lychee",
-  },
-  "https://pkg.go.dev/github.com/open-telemetry/opentelemetry-collector-contrib/receiver/googlecloudspannerreceiver": {
-    "result": 200,
-    "when": "2026-11-30T05:39:28Z",
-    "via": "lychee",
-  },
-  "https://pkg.go.dev/github.com/open-telemetry/opentelemetry-collector-contrib/receiver/haproxyreceiver": {
-    "result": 200,
-    "when": "2026-11-30T05:39:28Z",
-    "via": "lychee",
-  },
-  "https://pkg.go.dev/github.com/open-telemetry/opentelemetry-collector-contrib/receiver/hostmetricsreceiver": {
-    "result": 200,
-    "when": "2026-11-30T05:39:28Z",
-    "via": "lychee",
-  },
-  "https://pkg.go.dev/github.com/open-telemetry/opentelemetry-collector-contrib/receiver/httpcheckreceiver": {
-    "result": 200,
-    "when": "2026-11-30T05:39:28Z",
-    "via": "lychee",
-  },
-  "https://pkg.go.dev/github.com/open-telemetry/opentelemetry-collector-contrib/receiver/huaweicloudcesreceiver": {
-    "result": 200,
-    "when": "2026-11-29T21:38:18Z",
-    "via": "lychee",
-  },
-  "https://pkg.go.dev/github.com/open-telemetry/opentelemetry-collector-contrib/receiver/icmpcheckreceiver": {
-    "result": 200,
-    "when": "2026-11-30T05:39:29Z",
-    "via": "lychee",
-  },
-  "https://pkg.go.dev/github.com/open-telemetry/opentelemetry-collector-contrib/receiver/iisreceiver": {
-    "result": 200,
-    "when": "2026-11-30T05:39:29Z",
-    "via": "lychee",
-  },
-  "https://pkg.go.dev/github.com/open-telemetry/opentelemetry-collector-contrib/receiver/influxdbreceiver": {
-    "result": 200,
-    "when": "2026-11-30T05:39:28Z",
-    "via": "lychee",
-  },
-  "https://pkg.go.dev/github.com/open-telemetry/opentelemetry-collector-contrib/receiver/jaegerreceiver": {
-    "result": 200,
-    "when": "2026-11-30T05:39:29Z",
-    "via": "lychee",
-  },
-  "https://pkg.go.dev/github.com/open-telemetry/opentelemetry-collector-contrib/receiver/jmxreceiver": {
-    "result": 200,
-    "when": "2026-11-30T05:39:28Z",
-    "via": "lychee",
-  },
-  "https://pkg.go.dev/github.com/open-telemetry/opentelemetry-collector-contrib/receiver/journaldreceiver": {
-    "result": 200,
-    "when": "2026-11-30T05:39:29Z",
-    "via": "lychee",
-  },
-  "https://pkg.go.dev/github.com/open-telemetry/opentelemetry-collector-contrib/receiver/k8sclusterreceiver": {
-    "result": 200,
-    "when": "2026-11-30T05:39:29Z",
-    "via": "lychee",
-  },
-  "https://pkg.go.dev/github.com/open-telemetry/opentelemetry-collector-contrib/receiver/k8seventsreceiver": {
-    "result": 200,
-    "when": "2026-11-30T05:39:30Z",
-    "via": "lychee",
-  },
-  "https://pkg.go.dev/github.com/open-telemetry/opentelemetry-collector-contrib/receiver/k8sobjectsreceiver": {
-    "result": 200,
-    "when": "2026-11-30T05:39:29Z",
-    "via": "lychee",
-  },
-  "https://pkg.go.dev/github.com/open-telemetry/opentelemetry-collector-contrib/receiver/libhoneyreceiver": {
-    "result": 200,
-    "when": "2026-11-29T21:38:18Z",
-    "via": "lychee",
-  },
-  "https://pkg.go.dev/github.com/open-telemetry/opentelemetry-collector-contrib/receiver/mongodbreceiver": {
-    "result": 200,
-    "when": "2026-11-30T05:39:29Z",
-    "via": "lychee",
-  },
-  "https://pkg.go.dev/github.com/open-telemetry/opentelemetry-collector-contrib/receiver/namedpipereceiver": {
-    "result": 200,
-    "when": "2026-11-30T05:39:29Z",
-    "via": "lychee",
-  },
-  "https://pkg.go.dev/github.com/open-telemetry/opentelemetry-collector-contrib/receiver/netflowreceiver": {
-    "result": 200,
-    "when": "2026-11-29T21:38:18Z",
-    "via": "lychee",
-  },
-  "https://pkg.go.dev/github.com/open-telemetry/opentelemetry-collector-contrib/receiver/nginxreceiver": {
-    "result": 200,
-    "when": "2026-11-30T05:39:29Z",
-    "via": "lychee",
-  },
-  "https://pkg.go.dev/github.com/open-telemetry/opentelemetry-collector-contrib/receiver/nsxtreceiver": {
-    "result": 200,
-    "when": "2026-11-30T05:39:29Z",
-    "via": "lychee",
-  },
-  "https://pkg.go.dev/github.com/open-telemetry/opentelemetry-collector-contrib/receiver/otelarrowreceiver": {
-    "result": 200,
-    "when": "2026-11-29T21:38:18Z",
-    "via": "lychee",
-  },
-  "https://pkg.go.dev/github.com/open-telemetry/opentelemetry-collector-contrib/receiver/podmanreceiver": {
-    "result": 200,
-    "when": "2026-11-30T05:39:29Z",
-    "via": "lychee",
-  },
-  "https://pkg.go.dev/github.com/open-telemetry/opentelemetry-collector-contrib/receiver/postgresqlreceiver": {
-    "result": 200,
-    "when": "2026-11-30T05:39:29Z",
-    "via": "lychee",
-  },
-  "https://pkg.go.dev/github.com/open-telemetry/opentelemetry-collector-contrib/receiver/pprofreceiver": {
-    "result": 200,
-    "when": "2026-11-29T21:38:19Z",
-    "via": "lychee",
-  },
-  "https://pkg.go.dev/github.com/open-telemetry/opentelemetry-collector-contrib/receiver/prometheusreceiver": {
-    "result": 200,
-    "when": "2026-11-30T05:39:29Z",
-    "via": "lychee",
-  },
-  "https://pkg.go.dev/github.com/open-telemetry/opentelemetry-collector-contrib/receiver/prometheusremotewritereceiver": {
-    "result": 200,
-    "when": "2026-11-30T05:39:30Z",
-    "via": "lychee",
-  },
-  "https://pkg.go.dev/github.com/open-telemetry/opentelemetry-collector-contrib/receiver/rabbitmqreceiver": {
-    "result": 200,
-    "when": "2026-11-30T05:39:29Z",
-    "via": "lychee",
-  },
-  "https://pkg.go.dev/github.com/open-telemetry/opentelemetry-collector-contrib/receiver/redfishreceiver": {
-    "result": 200,
-    "when": "2026-11-30T05:39:29Z",
-    "via": "lychee",
-  },
-  "https://pkg.go.dev/github.com/open-telemetry/opentelemetry-collector-contrib/receiver/riakreceiver": {
-    "result": 200,
-    "when": "2026-11-30T05:39:29Z",
-    "via": "lychee",
-  },
-  "https://pkg.go.dev/github.com/open-telemetry/opentelemetry-collector-contrib/receiver/saphanareceiver": {
-    "result": 200,
-    "when": "2026-11-30T05:39:29Z",
-    "via": "lychee",
-  },
-  "https://pkg.go.dev/github.com/open-telemetry/opentelemetry-collector-contrib/receiver/skywalkingreceiver": {
-    "result": 200,
-    "when": "2026-11-30T05:39:29Z",
-    "via": "lychee",
-  },
-  "https://pkg.go.dev/github.com/open-telemetry/opentelemetry-collector-contrib/receiver/splunkhecreceiver": {
-    "result": 200,
-    "when": "2026-11-30T05:39:30Z",
-    "via": "lychee",
-  },
-  "https://pkg.go.dev/github.com/open-telemetry/opentelemetry-collector-contrib/receiver/stefreceiver": {
-    "result": 200,
-    "when": "2026-11-29T21:38:18Z",
-    "via": "lychee",
-  },
-  "https://pkg.go.dev/github.com/open-telemetry/opentelemetry-collector-contrib/receiver/tcpcheckreceiver": {
-    "result": 200,
-    "when": "2026-11-29T21:38:18Z",
-    "via": "lychee",
-  },
-  "https://pkg.go.dev/github.com/open-telemetry/opentelemetry-collector-contrib/receiver/tcplogreceiver": {
-    "result": 200,
-    "when": "2026-11-30T05:39:30Z",
-    "via": "lychee",
-  },
-  "https://pkg.go.dev/github.com/open-telemetry/opentelemetry-collector-contrib/receiver/windowsservicereceiver": {
-    "result": 200,
-    "when": "2026-11-29T21:38:18Z",
-    "via": "lychee",
-  },
-  "https://pkg.go.dev/github.com/open-telemetry/opentelemetry-collector-contrib/receiver/zipkinreceiver": {
-    "result": 200,
-    "when": "2026-11-30T05:39:29Z",
-    "via": "lychee",
-  },
-  "https://pkg.go.dev/github.com/open-telemetry/opentelemetry-collector-contrib/receiver/zookeeperreceiver": {
-    "result": 200,
-    "when": "2026-11-30T05:39:29Z",
-    "via": "lychee",
-  },
-  "https://pkg.go.dev/github.com/openai/openai-go": {
-    "result": 200,
-    "when": "2026-11-30T05:39:40Z",
-    "via": "lychee",
-  },
   "https://pkg.go.dev/github.com/opencontainers/cgroups@v0.0.6#CpuUsage": {
     "result": 200,
     "when": "2026-12-03T05:46:17Z",
     "via": "lychee",
   },
-  "https://pkg.go.dev/github.com/redis/go-redis/v9": {
-    "result": 200,
-    "when": "2026-11-30T05:39:42Z",
-    "via": "lychee",
-  },
   "https://pkg.go.dev/github.com/segmentio/kafka-go": {
     "result": 200,
-    "when": "2026-11-29T21:38:19Z",
-    "via": "lychee",
-  },
-  "https://pkg.go.dev/github.com/sirupsen/logrus": {
-    "result": 200,
-    "when": "2026-11-30T05:39:36Z",
-    "via": "lychee",
-  },
-  "https://pkg.go.dev/github.com/zalando/otelcol-lightstep-receiver": {
-    "result": 200,
-    "when": "2026-11-30T05:39:28Z",
+    "when": "2026-12-08T05:38:14Z",
     "via": "lychee",
   },
   "https://pkg.go.dev/go.opentelemetry.io/auto/sdk": {
@@ -23893,21 +21728,6 @@
     "when": "2026-12-02T05:44:32Z",
     "via": "lychee",
   },
-  "https://pkg.go.dev/go.opentelemetry.io/collector/processor/batchprocessor": {
-    "result": 206,
-    "when": "2026-11-29T21:41:03Z",
-    "via": "double-check",
-  },
-  "https://pkg.go.dev/go.opentelemetry.io/collector/receiver/nopreceiver": {
-    "result": 200,
-    "when": "2026-11-29T21:38:18Z",
-    "via": "lychee",
-  },
-  "https://pkg.go.dev/go.opentelemetry.io/collector/receiver/otlpreceiver": {
-    "result": 200,
-    "when": "2026-11-29T21:38:19Z",
-    "via": "lychee",
-  },
   "https://pkg.go.dev/go.opentelemetry.io/contrib/bridges/otellogr": {
     "result": 200,
     "when": "2026-12-02T05:44:32Z",
@@ -23915,17 +21735,17 @@
   },
   "https://pkg.go.dev/go.opentelemetry.io/contrib/bridges/otellogrus": {
     "result": 200,
-    "when": "2026-11-30T05:39:41Z",
+    "when": "2026-12-08T05:38:14Z",
     "via": "lychee",
   },
   "https://pkg.go.dev/go.opentelemetry.io/contrib/bridges/otelslog": {
     "result": 200,
-    "when": "2026-11-30T05:39:41Z",
+    "when": "2026-12-08T05:38:14Z",
     "via": "lychee",
   },
   "https://pkg.go.dev/go.opentelemetry.io/contrib/bridges/otelzap": {
     "result": 200,
-    "when": "2026-11-30T05:39:41Z",
+    "when": "2026-12-08T05:38:14Z",
     "via": "lychee",
   },
   "https://pkg.go.dev/go.opentelemetry.io/contrib/bridges/otelzerolog": {
@@ -23979,9 +21799,9 @@
     "via": "lychee",
   },
   "https://pkg.go.dev/go.opentelemetry.io/contrib/processors/minsev": {
-    "result": 206,
-    "when": "2026-11-29T21:41:03Z",
-    "via": "double-check",
+    "result": 200,
+    "when": "2026-12-08T05:38:44Z",
+    "via": "lychee",
   },
   "https://pkg.go.dev/go.opentelemetry.io/otel": {
     "result": 200,
@@ -24140,7 +21960,7 @@
   },
   "https://pkg.go.dev/google.golang.org/grpc": {
     "result": 200,
-    "when": "2026-11-29T21:38:19Z",
+    "when": "2026-12-08T05:38:14Z",
     "via": "lychee",
   },
   "https://pkg.go.dev/google.golang.org/grpc/codes": {
@@ -24161,11 +21981,6 @@
   "https://pkg.go.dev/k8s.io/api@v0.31.3/core/v1#NamespacePhase": {
     "result": 200,
     "when": "2026-12-04T19:50:34Z",
-    "via": "lychee",
-  },
-  "https://pkg.go.dev/k8s.io/client-go": {
-    "result": 200,
-    "when": "2026-11-30T05:39:36Z",
     "via": "lychee",
   },
   "https://pkg.go.dev/k8s.io/kubelet@v0.33.0/pkg/apis/stats/v1alpha1#NodeStats": {
@@ -24210,7 +22025,7 @@
   },
   "https://pkg.go.dev/k8s.io/kubernetes@v1.19.16/pkg/kubelet/apis/stats/v1alpha1": {
     "result": 200,
-    "when": "2026-11-29T21:38:19Z",
+    "when": "2026-12-08T05:38:15Z",
     "via": "lychee",
   },
   "https://pkg.go.dev/net/http": {
@@ -24225,7 +22040,7 @@
   },
   "https://pkg.go.dev/runtime#Compiler": {
     "result": 200,
-    "when": "2026-11-29T21:38:20Z",
+    "when": "2026-12-08T05:38:42Z",
     "via": "lychee",
   },
   "https://pkg.go.dev/runtime/debug#Stack": {
@@ -24485,7 +22300,7 @@
   },
   "https://pub.dev/packages/dartastic_opentelemetry": {
     "result": 200,
-    "when": "2026-11-30T05:39:41Z",
+    "when": "2026-12-08T05:38:15Z",
     "via": "lychee",
   },
   "https://publicsuffix.org/": {
@@ -24505,17 +22320,12 @@
   },
   "https://pulsar.apache.org/": {
     "result": 200,
-    "when": "2026-11-30T05:39:22Z",
+    "when": "2026-12-08T05:38:07Z",
     "via": "lychee",
   },
   "https://puppet.com/": {
     "result": 200,
     "when": "2026-12-06T05:38:04Z",
-    "via": "lychee",
-  },
-  "https://pypi.org/project/azure-monitor-opentelemetry-exporter": {
-    "result": 200,
-    "when": "2026-11-30T05:39:30Z",
     "via": "lychee",
   },
   "https://pypi.org/project/genai-otel-instrument": {
@@ -24570,7 +22380,7 @@
   },
   "https://quarkus.io/extensions/io.quarkus/quarkus-resteasy-reactive/": {
     "result": 200,
-    "when": "2026-11-30T05:39:22Z",
+    "when": "2026-12-08T05:38:07Z",
     "via": "lychee",
   },
   "https://quarkus.io/guides/opentelemetry": {
@@ -24756,36 +22566,6 @@
   "https://rubygems.org/gems/elasticsearch": {
     "result": 200,
     "when": "2026-12-01T05:45:21Z",
-    "via": "lychee",
-  },
-  "https://rubygems.org/gems/opentelemetry-exporter-jaeger": {
-    "result": 200,
-    "when": "2026-11-30T05:39:31Z",
-    "via": "lychee",
-  },
-  "https://rubygems.org/gems/opentelemetry-exporter-otlp": {
-    "result": 200,
-    "when": "2026-11-30T05:39:31Z",
-    "via": "lychee",
-  },
-  "https://rubygems.org/gems/opentelemetry-exporter-otlp-logs": {
-    "result": 200,
-    "when": "2026-11-30T05:39:31Z",
-    "via": "lychee",
-  },
-  "https://rubygems.org/gems/opentelemetry-exporter-otlp-metrics": {
-    "result": 200,
-    "when": "2026-11-30T05:39:31Z",
-    "via": "lychee",
-  },
-  "https://rubygems.org/gems/opentelemetry-exporter-zipkin": {
-    "result": 200,
-    "when": "2026-11-30T05:39:31Z",
-    "via": "lychee",
-  },
-  "https://rubygems.org/gems/opentelemetry-exporters-datadog": {
-    "result": 200,
-    "when": "2026-11-30T05:39:31Z",
     "via": "lychee",
   },
   "https://rubygems.org/gems/opentelemetry-instrumentation-action_mailer": {
@@ -25445,7 +23225,7 @@
   },
   "https://web.archive.org/web/20260213013016/https://github.com/IBM/wxflows": {
     "result": 200,
-    "when": "2026-11-30T05:39:47Z",
+    "when": "2026-12-08T05:38:18Z",
     "via": "lychee",
   },
   "https://web.dev/articles/cls": {
@@ -26629,7 +24409,7 @@
   },
   "https://www.keycloak.org/observability/tracing": {
     "result": 200,
-    "when": "2026-11-30T05:39:46Z",
+    "when": "2026-12-08T05:38:15Z",
     "via": "lychee",
   },
   "https://www.langchain.com/langgraph": {
@@ -26686,7 +24466,7 @@
   },
   "https://www.man7.org/linux/man-pages/man7/bpf-helpers.7.html": {
     "result": 200,
-    "when": "2026-11-30T05:39:43Z",
+    "when": "2026-12-08T05:38:12Z",
     "via": "lychee",
   },
   "https://www.man7.org/linux/man-pages/man7/capabilities.7.html": {
@@ -26870,11 +24650,6 @@
     "when": "2026-12-03T05:45:44Z",
     "via": "lychee",
   },
-  "https://www.nuget.org/packages/KafkaFlow.OpenTelemetry": {
-    "result": 200,
-    "when": "2026-11-30T05:39:37Z",
-    "via": "lychee",
-  },
   "https://www.nuget.org/packages/MassTransit": {
     "result": 200,
     "when": "2026-12-03T05:45:48Z",
@@ -26960,11 +24735,6 @@
     "when": "2026-12-03T05:45:52Z",
     "via": "lychee",
   },
-  "https://www.nuget.org/packages/OpenTelemetry.Exporter.Geneva": {
-    "result": 200,
-    "when": "2026-11-30T05:39:28Z",
-    "via": "lychee",
-  },
   "https://www.nuget.org/packages/OpenTelemetry.Exporter.OpenTelemetryProtocol": {
     "result": 200,
     "when": "2026-12-07T05:39:09Z",
@@ -26995,24 +24765,9 @@
     "when": "2026-12-03T05:45:53Z",
     "via": "lychee",
   },
-  "https://www.nuget.org/packages/OpenTelemetry.Instrumentation.AWS": {
-    "result": 200,
-    "when": "2026-11-30T05:39:37Z",
-    "via": "lychee",
-  },
-  "https://www.nuget.org/packages/OpenTelemetry.Instrumentation.AWSLambda": {
-    "result": 200,
-    "when": "2026-11-30T05:39:38Z",
-    "via": "lychee",
-  },
   "https://www.nuget.org/packages/OpenTelemetry.Instrumentation.AspNet": {
     "result": 200,
     "when": "2026-12-06T05:38:07Z",
-    "via": "lychee",
-  },
-  "https://www.nuget.org/packages/OpenTelemetry.Instrumentation.AspNet.TelemetryHttpModule": {
-    "result": 200,
-    "when": "2026-11-30T05:39:33Z",
     "via": "lychee",
   },
   "https://www.nuget.org/packages/OpenTelemetry.Instrumentation.AspNetCore": {
@@ -27020,89 +24775,9 @@
     "when": "2026-12-06T05:38:08Z",
     "via": "lychee",
   },
-  "https://www.nuget.org/packages/OpenTelemetry.Instrumentation.Cassandra": {
-    "result": 200,
-    "when": "2026-11-30T05:39:36Z",
-    "via": "lychee",
-  },
-  "https://www.nuget.org/packages/OpenTelemetry.Instrumentation.ElasticsearchClient": {
-    "result": 200,
-    "when": "2026-11-30T05:39:38Z",
-    "via": "lychee",
-  },
-  "https://www.nuget.org/packages/OpenTelemetry.Instrumentation.EntityFrameworkCore": {
-    "result": 200,
-    "when": "2026-11-30T05:39:33Z",
-    "via": "lychee",
-  },
-  "https://www.nuget.org/packages/OpenTelemetry.Instrumentation.EventCounters": {
-    "result": 200,
-    "when": "2026-11-30T05:39:34Z",
-    "via": "lychee",
-  },
-  "https://www.nuget.org/packages/OpenTelemetry.Instrumentation.GrpcCore": {
-    "result": 200,
-    "when": "2026-11-30T05:39:34Z",
-    "via": "lychee",
-  },
-  "https://www.nuget.org/packages/OpenTelemetry.Instrumentation.GrpcNetClient": {
-    "result": 200,
-    "when": "2026-11-30T05:39:39Z",
-    "via": "lychee",
-  },
-  "https://www.nuget.org/packages/OpenTelemetry.Instrumentation.Hangfire": {
-    "result": 200,
-    "when": "2026-11-30T05:39:34Z",
-    "via": "lychee",
-  },
-  "https://www.nuget.org/packages/OpenTelemetry.Instrumentation.Http": {
-    "result": 200,
-    "when": "2026-11-30T05:39:40Z",
-    "via": "lychee",
-  },
-  "https://www.nuget.org/packages/OpenTelemetry.Instrumentation.MassTransit": {
-    "result": 200,
-    "when": "2026-11-30T05:39:38Z",
-    "via": "lychee",
-  },
-  "https://www.nuget.org/packages/OpenTelemetry.Instrumentation.MySqlData": {
-    "result": 200,
-    "when": "2026-11-30T05:39:34Z",
-    "via": "lychee",
-  },
-  "https://www.nuget.org/packages/OpenTelemetry.Instrumentation.Owin": {
-    "result": 200,
-    "when": "2026-11-30T05:39:34Z",
-    "via": "lychee",
-  },
   "https://www.nuget.org/packages/OpenTelemetry.Instrumentation.Process": {
     "result": 200,
     "when": "2026-12-06T05:38:11Z",
-    "via": "lychee",
-  },
-  "https://www.nuget.org/packages/OpenTelemetry.Instrumentation.Quartz": {
-    "result": 200,
-    "when": "2026-11-30T05:39:34Z",
-    "via": "lychee",
-  },
-  "https://www.nuget.org/packages/OpenTelemetry.Instrumentation.ServiceFabricRemoting": {
-    "result": 200,
-    "when": "2026-11-30T05:39:35Z",
-    "via": "lychee",
-  },
-  "https://www.nuget.org/packages/OpenTelemetry.Instrumentation.SqlClient": {
-    "result": 200,
-    "when": "2026-11-30T05:39:35Z",
-    "via": "lychee",
-  },
-  "https://www.nuget.org/packages/OpenTelemetry.Instrumentation.StackExchangeRedis": {
-    "result": 200,
-    "when": "2026-11-30T05:39:40Z",
-    "via": "lychee",
-  },
-  "https://www.nuget.org/packages/OpenTelemetry.Instrumentation.Wcf": {
-    "result": 200,
-    "when": "2026-11-30T05:39:39Z",
     "via": "lychee",
   },
   "https://www.nuget.org/packages/Oracle.ManagedDataAccess": {
@@ -27143,16 +24818,6 @@
   "https://www.nuget.org/packages/System.Diagnostics.DiagnosticSource/": {
     "result": 200,
     "when": "2026-12-06T05:38:07Z",
-    "via": "lychee",
-  },
-  "https://www.nuget.org/packages/ThrottlingTroll": {
-    "result": 200,
-    "when": "2026-11-30T05:39:38Z",
-    "via": "lychee",
-  },
-  "https://www.nuget.org/packages/ZiggyCreatures.FusionCache": {
-    "result": 200,
-    "when": "2026-11-30T05:39:33Z",
     "via": "lychee",
   },
   "https://www.nuget.org/packages/log4net": {
@@ -27562,7 +25227,7 @@
   },
   "https://www.w3.org/TR/baggage/#security-considerations": {
     "result": 200,
-    "when": "2026-11-29T23:18:07Z",
+    "when": "2026-12-08T05:38:14Z",
     "via": "lychee",
   },
   "https://www.w3.org/TR/trace-context-1": {
@@ -27742,7 +25407,7 @@
   },
   "https://www.youtube.com/watch?v=TUiVX-44S9s": {
     "result": 200,
-    "when": "2026-11-30T05:39:43Z",
+    "when": "2026-12-08T05:38:12Z",
     "via": "lychee",
   },
   "https://www.youtube.com/watch?v=VAgT7CY572U": {
