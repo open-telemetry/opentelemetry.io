@@ -288,6 +288,11 @@
     "when": "2026-12-03T05:46:48Z",
     "via": "double-check",
   },
+  "https://build.opensuse.org/project/show/home:opentelemetry:stable": {
+    "result": 200,
+    "when": "2026-12-08T09:58:57Z",
+    "via": "lychee",
+  },
   "https://bundler.io/": {
     "result": 200,
     "when": "2026-12-06T05:38:04Z",
@@ -15157,6 +15162,11 @@
   "https://github.com/open-telemetry/opentelemetry-packaging#installing": {
     "result": 200,
     "when": "2026-12-02T05:44:38Z",
+    "via": "lychee",
+  },
+  "https://github.com/open-telemetry/opentelemetry-packaging/issues/217": {
+    "result": 200,
+    "when": "2026-12-08T09:58:57Z",
     "via": "lychee",
   },
   "https://github.com/open-telemetry/opentelemetry-packaging/issues/23": {
