@@ -252,6 +252,10 @@ The service name depends on which resource detectors you include (see
 
 {{% /tab %}} {{< /tabpane >}}
 
+> When the Java agent reads a multi-document `application.properties` file, it
+> uses the last `spring.application.name` value, regardless of the active Spring
+> profile. Set `OTEL_SERVICE_NAME` or `-Dotel.service.name` to override it.
+
 Use the following snippet in your pom.xml file to generate the
 `build-info.properties` file:
 
@@ -287,36 +291,3 @@ springBoot {
 ```
 
 {{% /tab %}} {{< /tabpane>}}
-
-
-> **Note:** The OpenTelemetry Java agent and the Spring Boot starter handle
-> `spring.application.name` differently. The Spring Boot starter reads the
-> resolved Spring `Environment`, while the Java agent reads
-> `application.properties` directly using `java.util.Properties.load`
-> before Spring is initialized.
->
-> When using multi-document `application.properties` files, Spring Boot
-> supports profile-specific configuration through the `#---` separator.
-> However, `Properties.load` treats `#---` as a comment and does not
-> process Spring Boot's multi-document or profile activation rules.
-> As a result, when `spring.application.name` is defined multiple times,
-> the Java agent uses the last occurrence, regardless of the active profile.
->
-> For example:
->
-> ```properties
-> spring.application.name=dev-service
-> #---
-> spring.config.activate.on-profile=prod
-> spring.application.name=prod-service
-> ```
->
-> In this example, the Java agent detects `prod-service` even when the
-> `prod` profile is not active.
->
-> To avoid unexpected service names when using the Java agent with
-> multi-document `application.properties` files, explicitly configure
-> the service name using the `OTEL_SERVICE_NAME` environment variable
-> or the `-Dotel.service.name` system property.
-> See the [Java agent configuration](/docs/zero-code/java/agent/configuration/)
-> documentation for more details.
