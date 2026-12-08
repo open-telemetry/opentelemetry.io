@@ -131,10 +131,10 @@ Python applications there, run them on a newer interpreter from AppStream, such
 as `python3.11`. We track a better solution in
 [opentelemetry-packaging#217](https://github.com/open-telemetry/opentelemetry-packaging/issues/217).
 
-The OpenTelemetry Collector is not (yet?) part of the `opentelemetry`
-metapackage yet. Out of the box, the auto-instrumentation exports OTLP to
-`localhost`, and we recommend running a Collector on the host to receive the
-telemetry and forward it to your backend. Follow
+The OpenTelemetry Collector is not part of the `opentelemetry` metapackage yet.
+Out of the box, the auto-instrumentation exports OTLP to `localhost`, and we
+recommend running a Collector on the host to receive the telemetry and forward
+it to your backend. Follow
 [Install the Collector on Linux](/docs/collector/install/binary/linux/), then
 see [Configuration](/docs/platforms/linux/configuration/) for how to point the
 SDKs at the Collector or directly at a backend.
