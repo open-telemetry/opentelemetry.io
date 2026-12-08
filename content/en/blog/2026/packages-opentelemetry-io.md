@@ -145,4 +145,4 @@ Open an issue in the
 repository, find us in the
 [#otel-packaging channel](https://cloud-native.slack.com/archives/C0AD17NMBLZ)
 of the CNCF Slack, or join the Packaging SIG meeting,
-[weekly on Wednesdays at 10:00 AM PT](https://github.com/open-telemetry/community#sig-packaging).
+[weekly on Thursdays at 8:00 AM PT](https://github.com/open-telemetry/community/blob/main/sigs.md#packaging).
