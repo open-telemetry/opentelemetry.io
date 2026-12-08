@@ -3,7 +3,7 @@ title: デモのアーキテクチャ
 linkTitle: アーキテクチャ
 aliases: [current_architecture]
 body_class: otel-mermaid-max-width
-default_lang_commit: ce13abdfc9fac8e92bf420b1f758451f63082c69
+default_lang_commit: 4b6a212bd7c34042ded30cbefdd190506943d28a
 ---
 
 **OpenTelemetryデモ** は、異なるプログラミング言語で書かれた複数のマイクロサービスから構成されており、gRPCとHTTPを使って相互に通信を行います。
@@ -32,7 +32,7 @@ mcp(MCP):::python
 payment(支払い):::javascript
 product-catalog(商品カタログ):::golang
 quoteservice(見積サービス):::php
-recommendation(レコメンデーション):::python
+recommendation(レコメンデーション):::java
 shipping(配送):::rust
 queue[(キュー<br/>Kafka)]:::java
 react-native-app(React Native<br>アプリケーション):::typescript
