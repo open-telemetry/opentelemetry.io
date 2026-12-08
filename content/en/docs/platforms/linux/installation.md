@@ -293,7 +293,7 @@ the [Debian](#debian), [Ubuntu](#ubuntu), and [Fedora and RHEL](#yum) sections:
 > package without `opentelemetry-injector`, the agent is on disk, but nothing
 > loads it into your applications automatically.
 
-## Install a specific version {#specific-version}
+## Install a specific version
 
 The commands above install the latest packages. To match a version you tested,
 or to roll back a regression, install a specific version and keep it from being
@@ -311,9 +311,7 @@ component version are available, pick the highest one.
 
 A release of a package normally has the same version string in the Debian,
 Ubuntu, and RPM repositories. The repositories keep earlier versions, but the
-project does not guarantee how long a version stays available. The RPM
-repository started later than the Debian and Ubuntu ones, so it lists fewer
-earlier versions.
+project does not guarantee how long a version stays available.
 
 ### List available versions
 
