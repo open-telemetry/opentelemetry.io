@@ -107,7 +107,7 @@ it into your applications. Install `opentelemetry-injector` alongside it.
 
 The GitHub Pages repositories from the first announcement have been retired
 ([opentelemetry-packaging#230](https://github.com/open-telemetry/opentelemetry-packaging/pull/230)),
-and they no longer receive updates.
+and they no longer exist.
 
 If you followed the July instructions, the migration is one extra step at most.
 On Debian and Ubuntu, remove the old source file and then add the new repository
