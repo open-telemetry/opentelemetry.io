@@ -2,10 +2,12 @@
 title: Signed OpenTelemetry packages for Linux, now at packages.opentelemetry.io
 linkTitle: Signed Linux packages at packages.opentelemetry.io
 date: 2026-12-08 # TODO: set to the publication date before merging
-author: '[Michele Mancioppi](https://github.com/mmanciop) (Dash0)'
+author: >-
+  [Michele Mancioppi](https://github.com/mmanciop) (Dash0), [Denys
+  Sedchenko](https://github.com/x1unix) (Grafana Labs)
 issue: TODO # TODO: replace with the number of the blog post tracking issue
 sig: Packaging SIG
-cSpell:ignore: AlmaLinux COPR debian gpgcheck Mancioppi metapackage
+cSpell:ignore: AlmaLinux COPR debian gpgcheck Mancioppi metapackage Sedchenko
 ---
 
 In July, we
@@ -129,10 +131,10 @@ Python applications there, run them on a newer interpreter from AppStream, such
 as `python3.11`. We track a better solution in
 [opentelemetry-packaging#217](https://github.com/open-telemetry/opentelemetry-packaging/issues/217).
 
-The OpenTelemetry Collector is not (yet?) part of the `opentelemetry` metapackage yet.
-Out of the box, the auto-instrumentation exports OTLP to `localhost`, and we
-recommend running a Collector on the host to receive the telemetry and forward
-it to your backend. Follow
+The OpenTelemetry Collector is not (yet?) part of the `opentelemetry`
+metapackage yet. Out of the box, the auto-instrumentation exports OTLP to
+`localhost`, and we recommend running a Collector on the host to receive the
+telemetry and forward it to your backend. Follow
 [Install the Collector on Linux](/docs/collector/install/binary/linux/), then
 see [Configuration](/docs/platforms/linux/configuration/) for how to point the
 SDKs at the Collector or directly at a backend.
