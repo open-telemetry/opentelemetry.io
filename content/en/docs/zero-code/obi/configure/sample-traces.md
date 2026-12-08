@@ -49,6 +49,8 @@ The `name` property accepts the following standard sampler names:
 - `parentbased_always_off`: parent-based version of `always_off` sampler
 - `parentbased_traceidratio`: parent-based version of `traceidratio` sampler
 
+If the configured sampler name is unsupported or the ratio argument cannot be parsed, OBI logs a warning and falls back to `parentbased_always_on`. This fallback applies only to the Config v1 sampler described on this page.
+
 Parent-based samplers are composite samplers that behave differently based on
 the parent of the traced span. If the span has no parent, the root sampler is
 used to make the sampling decision. If the span has a parent, the sampling
