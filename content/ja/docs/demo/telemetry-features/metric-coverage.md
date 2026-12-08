@@ -2,8 +2,7 @@
 title: サービス別メトリクスカバレッジ
 linkTitle: メトリクスカバレッジ
 aliases: [metric_service_features, metric-features, ../metric-features]
-default_lang_commit: 2b0cbe123f65c6d3d6271fa5c0692fc45c574597
-drifted_from_default: true
+default_lang_commit: 667a06dadd82743bb549b1998f2771f47a223198
 ---
 
 | サービス           | 言語       | 計装ライブラリ | 手動計装 | 複数の計装 | ビュー | カスタム属性 | リソース検出 | Exemplar |
@@ -11,20 +10,20 @@ drifted_from_default: true
 | 会計               | .NET       | ✅             | 🚧       | 🚧         | 🚧     | 🚧           | 🚧           | 🚧       |
 | 広告               | Java       | ✅             | ✅       | 🚧         | 🚧     | ✅           | ✅           | ✅       |
 | エージェント       | Python     | 🚧             | 🚧       | 🚧         | 🚧     | 🚧           | 🚧           | 🚧       |
-| カート             | .NET       | ✅             | 🚧       | 🚧         | 🚧     | 🚧           | 🚧           | ✅       |
+| カート             | .NET       | ✅             | ✅       | 🚧         | 🚧     | 🚧           | ✅           | ✅       |
 | チャットボット     | Python     | 🚧             | 🚧       | 🚧         | 🚧     | 🚧           | 🚧           | 🚧       |
 | 決済               | Go         | ✅             | 🚧       | 🚧         | 🚧     | 🚧           | 🚧           | 🚧       |
 | 通貨               | C++        | 🔕             | ✅       | 🚧         | 🚧     | 🚧           | 🚧           | 🚧       |
 | メール             | Ruby       | 🚧             | 🚧       | 🚧         | 🚧     | 🚧           | 🚧           | 🚧       |
 | Flagd-ui           | Elixir     | 🚧             | 🚧       | 🚧         | 🚧     | 🚧           | 🚧           | 🚧       |
-| 不正検知           | Kotlin     | ✅             | 🚧       | 🚧         | 🚧     | 🚧           | ✅           | 🚧       |
+| 不正検知           | Kotlin     | ✅             | ✅       | 🚧         | 🚧     | ✅           | ✅           | 🚧       |
 | フロントエンド     | TypeScript | 🚧             | 🚧       | 🚧         | 🚧     | 🚧           | 🚧           | 🚧       |
 | 負荷生成ツール     | Python     | 🚧             | 🚧       | 🚧         | 🚧     | 🚧           | 🚧           | 🚧       |
 | MCP                | Python     | 🚧             | 🚧       | 🚧         | 🚧     | 🚧           | 🚧           | 🚧       |
 | 支払い             | JavaScript | 🚧             | ✅       | 🚧         | 🚧     | 🚧           | ✅           | 🚧       |
-| 商品カタログ       | Go         | 🚧             | 🚧       | 🚧         | 🚧     | 🚧           | 🚧           | 🚧       |
+| 商品カタログ       | Go         | ✅             | 🚧       | 🚧         | 🚧     | 🚧           | ✅           | 🚧       |
 | 見積               | PHP        | 🚧             | 🚧       | 🚧         | 🚧     | 🚧           | 🚧           | 🚧       |
-| レコメンデーション | Python     | ✅             | ✅       | 🚧         | 🚧     | 🚧           | 🚧           | 🚧       |
+| レコメンデーション | Java       | ✅             | ✅       | 🚧         | 🚧     | ✅           | 🚧           | 🚧       |
 | 配送               | Rust       | ✅             | ✅       | 🚧         | 🚧     | 🚧           | ✅           | 🚧       |
 
 絵文字の凡例：
