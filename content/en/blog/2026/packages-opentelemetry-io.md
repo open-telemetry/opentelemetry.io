@@ -7,9 +7,12 @@ author: >-
   Sedchenko](https://github.com/x1unix) (Grafana Labs)
 issue: 13056
 sig: Packaging SIG
-cSpell:ignore: AlmaLinux debian gpgcheck Mancioppi metapackage Sedchenko
 announcement:
-  OpenTelemetry system packages for Linux now ship from signed APT and DNF repositories at packages.opentelemetry.io. One command auto-instruments all the Java, .NET, Node.js, and Python services on a Linux host: https://opentelemetry.io/docs/platforms/linux/installation/
+  ? OpenTelemetry system packages for Linux now ship from signed APT and DNF
+    repositories at packages.opentelemetry.io. One command auto-instruments all
+    the Java, .NET, Node.js, and Python services on a Linux host
+  : https://opentelemetry.io/docs/platforms/linux/installation/
+cSpell:ignore: AlmaLinux debian gpgcheck Mancioppi metapackage Sedchenko
 ---
 
 In July, we
@@ -147,4 +150,4 @@ Open an issue in the
 repository, find us in the
 [#otel-packaging channel](https://cloud-native.slack.com/archives/C0AD17NMBLZ)
 of the CNCF Slack, or join the Packaging SIG meeting,
-[weekly on Thursdays at 8:00 AM PT](https://github.com/open-telemetry/community/blob/main/sigs.md#packaging).
+[weekly on Thursdays at 8:00 AM PT](https://github.com/open-telemetry/community/blob/4fd806eafaa0d379a98eedd45ce11e47c92921f4/sigs.md?from_branch=main#packaging).
