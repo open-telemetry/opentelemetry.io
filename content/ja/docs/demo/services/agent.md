@@ -91,7 +91,7 @@ async def run_agent(self, input_prompt, history: List[Dict] | None = None):
 ### フィーチャーフラグの評価 {#feature-flag-evaluations}
 
 このサービスは OpenFeature SDK を通じて、`aiSlowResponse` と `aiRunawayAgent` の[フィーチャーフラグ](../../feature-flags/)を読み取ります。
-`init_feature_flags` では、`FLAGD_PROTOCOL` 環境変数によって、サービスが flagd に接続する方法を flagd gRPC プロバイダー（`grpc`、デフォルト）または OFREP プロバイダー（`ofrep`）から選択します。
+`init_feature_flags` では、`FLAGD_PROTOCOL` 環境変数の値に応じて、サービスが flagd への接続に使うプロバイダーとして、flagd gRPC プロバイダー（`grpc`、デフォルト）または OFREP プロバイダー（`ofrep`）が選択されます。
 その後、OpenTelemetry の `TracingHook` が登録され、各フラグの評価がアクティブなスパン上のイベントとして記録されます。
 
 ```python
