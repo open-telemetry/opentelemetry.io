@@ -8179,6 +8179,11 @@
     "when": "2026-11-30T05:39:52Z",
     "via": "lychee",
   },
+  "https://github.com/open-telemetry/community/blob/main/sigs.md#packaging": {
+    "result": 200,
+    "when": "2026-12-08T19:59:40Z",
+    "via": "lychee",
+  },
   "https://github.com/open-telemetry/community/blob/main/social-media-guide.md": {
     "result": 200,
     "when": "2026-12-07T05:39:04Z",
