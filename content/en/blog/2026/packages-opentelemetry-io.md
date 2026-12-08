@@ -5,7 +5,7 @@ date: 2026-12-08 # TODO: set to the publication date before merging
 author: >-
   [Michele Mancioppi](https://github.com/mmanciop) (Dash0), [Denys
   Sedchenko](https://github.com/x1unix) (Grafana Labs)
-issue: TODO # TODO: replace with the number of the blog post tracking issue
+issue: 13056
 sig: Packaging SIG
 cSpell:ignore: AlmaLinux debian gpgcheck Mancioppi metapackage Sedchenko
 announcement:
