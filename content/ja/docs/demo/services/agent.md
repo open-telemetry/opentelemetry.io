@@ -2,6 +2,7 @@
 title: エージェントサービス
 linkTitle: エージェント
 default_lang_commit: a449f75ace18eca8e9633c7057c29c59056f743c
+drifted_from_default: true
 cSpell:ignore: fastapi httpx langchain langgraph openai
 ---
 
