@@ -4,6 +4,7 @@ weight: 10
 description:
   Add the OpenTelemetry package repository and install the system packages on
   Debian, Ubuntu, Fedora, or RHEL and derivatives.
+# prettier-ignore
 cSpell:ignore: AppStream keyrings metapackage showduplicates unhold versionlock
 ---
 
