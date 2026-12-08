@@ -1,8 +1,7 @@
 ---
 title: 手動スパン属性
 aliases: [manual_span_attributes, ../manual-span-attributes]
-default_lang_commit: bf53e16042a4ec7ae37779f944c49d1cde3719d3
-drifted_from_default: true
+default_lang_commit: 4b6a212bd7c34042ded30cbefdd190506943d28a
 cSpell:ignore: enduser
 ---
 
@@ -125,6 +124,13 @@ cSpell:ignore: enduser
 | `demo.product.count`                     | number   | 利用可能な商品の合計数                           |
 | `demo.product.filtered.count`            | number   | フィルタリング後の商品数                         |
 | `demo.product.filtered.list`             | string[] | フィルタリングされた商品 ID のリスト             |
+
+## React Native アプリ {#react-native-app}
+
+| 名前         | 型     | 説明                                     |
+| ------------ | ------ | ---------------------------------------- |
+| `session.id` | string | セッションの一意な識別子                 |
+| `enduser.id` | string | システム内のエンドユーザーの一意な識別子 |
 
 ## 配送 {#shipping}
 
