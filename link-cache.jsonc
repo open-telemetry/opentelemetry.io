@@ -7544,6 +7544,11 @@
     "when": "2026-12-02T05:44:33Z",
     "via": "lychee",
   },
+  "https://github.com/open-telemetry/community/blob/4fd806eafaa0d379a98eedd45ce11e47c92921f4/sigs.md?from_branch=main#packaging": {
+    "result": 200,
+    "when": "2026-12-08T23:09:14Z",
+    "via": "lychee",
+  },
   "https://github.com/open-telemetry/community/blob/5125996b5d159ff9aaa906f9a25226a821dc7bed/projects/gen-ai.md": {
     "result": 200,
     "when": "2026-12-08T05:38:16Z",
@@ -7752,6 +7757,11 @@
   "https://github.com/open-telemetry/community/blob/main/sigs.md#localization-teams-part-of-sig-communications": {
     "result": 200,
     "when": "2026-12-08T05:38:17Z",
+    "via": "lychee",
+  },
+  "https://github.com/open-telemetry/community/blob/main/sigs.md#packaging": {
+    "result": 200,
+    "when": "2026-12-08T19:59:40Z",
     "via": "lychee",
   },
   "https://github.com/open-telemetry/community/blob/main/social-media-guide.md": {
@@ -13909,9 +13919,19 @@
     "when": "2026-12-02T05:44:38Z",
     "via": "lychee",
   },
+  "https://github.com/open-telemetry/opentelemetry-packaging/blob/a7489809a121353b18bc7f966e91cb14dff29f7b/docs/design/package-publishing.md": {
+    "result": 200,
+    "when": "2026-12-08T10:47:50Z",
+    "via": "lychee",
+  },
+  "https://github.com/open-telemetry/opentelemetry-packaging/issues": {
+    "result": 200,
+    "when": "2026-12-08T10:47:50Z",
+    "via": "lychee",
+  },
   "https://github.com/open-telemetry/opentelemetry-packaging/issues/217": {
     "result": 200,
-    "when": "2026-12-08T09:58:57Z",
+    "when": "2026-12-08T10:47:50Z",
     "via": "lychee",
   },
   "https://github.com/open-telemetry/opentelemetry-packaging/issues/23": {
@@ -13922,6 +13942,16 @@
   "https://github.com/open-telemetry/opentelemetry-packaging/issues/4": {
     "result": 200,
     "when": "2026-12-02T05:44:39Z",
+    "via": "lychee",
+  },
+  "https://github.com/open-telemetry/opentelemetry-packaging/pull/220": {
+    "result": 200,
+    "when": "2026-12-08T10:47:50Z",
+    "via": "lychee",
+  },
+  "https://github.com/open-telemetry/opentelemetry-packaging/pull/230": {
+    "result": 200,
+    "when": "2026-12-08T10:47:50Z",
     "via": "lychee",
   },
   "https://github.com/open-telemetry/opentelemetry-php": {
