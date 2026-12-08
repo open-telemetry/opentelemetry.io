@@ -288,6 +288,11 @@
     "when": "2026-12-03T05:46:48Z",
     "via": "double-check",
   },
+  "https://build.opensuse.org/project/show/home:opentelemetry:stable": {
+    "result": 200,
+    "when": "2026-12-08T10:47:50Z",
+    "via": "lychee",
+  },
   "https://bundler.io/": {
     "result": 200,
     "when": "2026-12-06T05:38:04Z",
@@ -15159,6 +15164,21 @@
     "when": "2026-12-02T05:44:38Z",
     "via": "lychee",
   },
+  "https://github.com/open-telemetry/opentelemetry-packaging/blob/a7489809a121353b18bc7f966e91cb14dff29f7b/docs/design/package-publishing.md": {
+    "result": 200,
+    "when": "2026-12-08T10:47:50Z",
+    "via": "lychee",
+  },
+  "https://github.com/open-telemetry/opentelemetry-packaging/issues": {
+    "result": 200,
+    "when": "2026-12-08T10:47:50Z",
+    "via": "lychee",
+  },
+  "https://github.com/open-telemetry/opentelemetry-packaging/issues/217": {
+    "result": 200,
+    "when": "2026-12-08T10:47:50Z",
+    "via": "lychee",
+  },
   "https://github.com/open-telemetry/opentelemetry-packaging/issues/23": {
     "result": 200,
     "when": "2026-12-02T05:44:38Z",
@@ -15167,6 +15187,16 @@
   "https://github.com/open-telemetry/opentelemetry-packaging/issues/4": {
     "result": 200,
     "when": "2026-12-02T05:44:39Z",
+    "via": "lychee",
+  },
+  "https://github.com/open-telemetry/opentelemetry-packaging/pull/220": {
+    "result": 200,
+    "when": "2026-12-08T10:47:50Z",
+    "via": "lychee",
+  },
+  "https://github.com/open-telemetry/opentelemetry-packaging/pull/230": {
+    "result": 200,
+    "when": "2026-12-08T10:47:50Z",
     "via": "lychee",
   },
   "https://github.com/open-telemetry/opentelemetry-php": {
