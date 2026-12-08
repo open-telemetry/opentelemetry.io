@@ -10,7 +10,8 @@ default_lang_commit: b03c5611921dc1742d0e66f19ddd56002dbb51e0
 cSpell:ignore: debugexporter gomod otlpexporter otlpreceiver wyrtw
 ---
 
-OpenTelemetry Collectorには、特定のコンポーネントがあらかじめ設定された公式の[ディストリビューション](/docs/collector/distributions/)があります。より柔軟性が必要な場合は、[OpenTelemetry Collector Builder][ocb](または「ocb」)を使って、カスタムコンポーネント、アップストリームコンポーネント、その他の公開コンポーネントを含む独自のディストリビューションを生成できます。
+OpenTelemetry Collectorには、特定のコンポーネントが事前に構成された5つの公式[ディストリビューション](/docs/collector/distributions/)があります。
+より柔軟性が必要な場合は、[OpenTelemetry Collector Builder][ocb]（または`ocb`）を使用して、カスタムコンポーネント、アップストリームコンポーネント、およびほかの公開されている利用可能なコンポーネントを含む独自のディストリビューションのカスタムバイナリを生成できます。
 
 次のガイドでは、`ocb`を使用して独自のコレクターをビルドする方法を説明します。
 この例では、カスタムコンポーネントの開発とテストをサポートするコレクターディストリビューションを作成します。

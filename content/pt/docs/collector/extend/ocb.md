@@ -11,12 +11,13 @@ drifted_from_default: true
 cSpell:ignore: Conteinerizar darwin debugexporter gomod otlpexporter otlpreceiver wyrtw
 ---
 
-O OpenTelemetry Collector possui [distribuições](/docs/collector/distributions/)
-oficiais que vêm pré-configuradas com certos componentes. Se você precisar de
-mais flexibilidade, pode usar o [OpenTelemetry Collector Builder][ocb] (ou
-`ocb`) para gerar um binário personalizado da sua própria distribuição que
-inclua componentes personalizados, componentes _upstream_ e outros componentes
-disponíveis publicamente.
+O OpenTelemetry Collector possui cinco
+[distribuições](/docs/collector/distributions/) oficiais que vêm
+pré-configuradas com certos componentes. Se você precisar de mais flexibilidade,
+pode usar o [OpenTelemetry Collector Builder][ocb] (ou `ocb`) para gerar um
+binário personalizado da sua própria distribuição que inclua componentes
+personalizados, componentes _upstream_ e outros componentes disponíveis
+publicamente.
 
 O guia a seguir mostra como começar a usar o `ocb` para compilar seu próprio
 Collector. Neste exemplo, será criada uma distribuição do Collector voltada para
