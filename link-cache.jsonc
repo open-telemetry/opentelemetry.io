@@ -12154,6 +12154,11 @@
     "when": "2026-12-01T05:46:22Z",
     "via": "lychee",
   },
+  "https://github.com/open-telemetry/opentelemetry-go-instrumentation/blob/main/MIGRATION.md": {
+    "result": 200,
+    "when": "2026-12-08T14:46:02Z",
+    "via": "lychee",
+  },
   "https://github.com/open-telemetry/opentelemetry-go-instrumentation/blob/main/docs/how-it-works.md": {
     "result": 200,
     "when": "2026-12-05T05:38:24Z",
