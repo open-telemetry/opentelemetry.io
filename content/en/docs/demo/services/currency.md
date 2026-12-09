@@ -2,7 +2,7 @@
 title: Currency Service
 linkTitle: Currency
 aliases: [currencyservice]
-cSpell:ignore: decltype labelkv noexcept nostd
+cSpell:ignore: decltype labelkv noexcept nostd oteldemo
 ---
 
 This service provides functionality to convert amounts between different
@@ -68,6 +68,11 @@ auto span =
                                   options);
 auto scope = get_tracer("currency")->WithActiveSpan(span);
 ```
+
+The Collector's `transform/sanitize_spans` processor renames spans according to
+the semantic conventions using `set_semconv_span_name`, so this span appears in
+Jaeger as `oteldemo.CurrencyService/Convert` rather than `Currency/Convert`. The
+original name is kept in the `original_span_name` attribute.
 
 ### Adding attributes to spans
 
