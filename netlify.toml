@@ -19,6 +19,33 @@ from = "https://blog.opentelemetry.io/*"
 to = "https://opentelemetry.io/blog/:splat"
 force = true
 
+# R2 custom domains serve no index document for directory paths, so proxy the
+# repository landing pages explicitly. Remove once the CDN zone rewrites
+# directory paths to index.html: open-telemetry/community#3909.
+[[redirects]]
+from = "https://packages.opentelemetry.io/"
+to = "https://opentelemetry.cdn.cncf.io/index.html"
+status = 200
+force = true
+
+[[redirects]]
+from = "https://packages.opentelemetry.io/debian/"
+to = "https://opentelemetry.cdn.cncf.io/debian/index.html"
+status = 200
+force = true
+
+[[redirects]]
+from = "https://packages.opentelemetry.io/ubuntu/"
+to = "https://opentelemetry.cdn.cncf.io/ubuntu/index.html"
+status = 200
+force = true
+
+[[redirects]]
+from = "https://packages.opentelemetry.io/rpm/"
+to = "https://opentelemetry.cdn.cncf.io/rpm/index.html"
+status = 200
+force = true
+
 [[redirects]]
 from = "https://packages.opentelemetry.io/*"
 to = "https://opentelemetry.cdn.cncf.io/:splat"
