@@ -20,11 +20,11 @@ Kafka からレコードを取得すると、データベース（PostgreSQL）�
 
 起動時に、サービスは `DOTNET_`、`CORECLR_`、`OTEL_`、`KAFKA_` の環境変数を出力します。
 これは計装の設定を確認するのに役立ちます。
-`OTEL_EXPORTER_OTLP_HEADERS` や `KAFKA_SASL_PASSWORD` のように、名前がシークレットであることを示す変数の値は `[REDACTED]` と表示されます。
+`OTEL_EXPORTER_OTLP_HEADERS` や `KAFKA_SASL_PASSWORD` のように、変数名からシークレットを含むと分かる場合、その値は `[REDACTED]` と表示されます。
 
 ## Kafka 接続 {#kafka-connection}
 
-このサービスは、`KAFKA_ADDR` に設定された Kafka ブローカーから、`KAFKA_TOPIC` に設定されたトピックを使用して注文を消費します。
+このサービスは `KAFKA_ADDR` で指定された Kafka ブローカーに接続し、`KAFKA_TOPIC` で指定されたトピックから注文を読み取ります。
 以下のオプションの環境変数は、TLS および SASL 認証を必要とする Kafka クラスターに対して設定します。
 
 - `KAFKA_SECURITY_PROTOCOL`: `PLAINTEXT`（未設定時のデフォルト）、`SSL`、`SASL_PLAINTEXT`、または `SASL_SSL`。
@@ -34,7 +34,7 @@ Kafka からレコードを取得すると、データベース（PostgreSQL）�
 - `KAFKA_SSL_CA_LOCATION`: `SSL` および `SASL_SSL` 接続用の CA バンドルへのオプションのパス。
   たとえば、プライベート CA に使用します。
 
-サポートされていない値、または SASL セキュリティプロトコルなしの SASL 設定は、黙って無視されるのではなく、起動時にサービスを失敗させます。
+サポートされていない値を指定した場合や、SASL セキュリティプロトコルを指定せずに SASL を設定した場合、その設定が黙って無視されることはなく、サービスの起動が失敗します。
 
 ## パブリッシング {#publishing}
 
