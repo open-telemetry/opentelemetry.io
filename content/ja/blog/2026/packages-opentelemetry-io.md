@@ -75,7 +75,7 @@ sudo curl -fsSL -o /etc/yum.repos.d/opentelemetry.repo \
 sudo dnf install opentelemetry
 ```
 
-[インストールガイド](/docs/platforms/linux/installation/)には、すべてのディストリビューションと単一の言語のインストール方法が記載されています。
+[インストールガイド](/docs/platforms/linux/installation/)には、各ディストリビューションでのインストール手順と、1つの言語向けの自動計装パッケージだけをインストールする方法が記載されています。
 
 ## サポート対象 {#whats-supported}
 
@@ -111,7 +111,7 @@ Fedora、RHEL、およびその派生ディストリビューションでは、�
 
 ## 既知の制限事項 {#known-limitations}
 
-EL 9（RHEL 9、AlmaLinux 9、Rocky Linux 9）では、デフォルトの `python3` は Python 3.9 であり、Python 自動計装はサポートしていません。
+EL 9（RHEL 9、AlmaLinux 9、Rocky Linux 9）ではデフォルトの `python3` は Python 3.9 であり、Python 自動計装はこのバージョンをサポートしていません。
 そこで Python アプリケーションを計装するには、AppStream の `python3.11` などの新しいインタープリターで実行してください。
 より良い解決策を [opentelemetry-packaging#217](https://github.com/open-telemetry/opentelemetry-packaging/issues/217) で追跡しています。
 
