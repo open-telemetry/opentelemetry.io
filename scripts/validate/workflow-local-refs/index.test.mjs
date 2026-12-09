@@ -5,13 +5,15 @@
 import { describe, test } from 'node:test';
 import assert from 'node:assert/strict';
 import { existsSync, readdirSync, readFileSync } from 'node:fs';
+import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 import { candidatePaths, findWorkflowReferences } from './index.mjs';
 
 const repoRoot = fileURLToPath(new URL('../../../', import.meta.url));
-const workflowsDir = new URL('.github/workflows/', `file://${repoRoot}`)
-  .pathname;
+const workflowsDir = fileURLToPath(
+  new URL('../../../.github/workflows/', import.meta.url),
+);
 
 describe('findWorkflowReferences', () => {
   test('finds a node script invocation', () => {
@@ -101,7 +103,7 @@ describe('every workflow references files that exist', () => {
   test('at least one same-repository use is found across workflows', () => {
     const actionRefs = files
       .flatMap((file) =>
-        findWorkflowReferences(readFileSync(`${workflowsDir}${file}`, 'utf8')),
+        findWorkflowReferences(readFileSync(join(workflowsDir, file), 'utf8')),
       )
       .filter((reference) => reference.kind === 'action');
     assert.ok(actionRefs.length > 0, 'same-repository uses are extracted');
@@ -109,10 +111,10 @@ describe('every workflow references files that exist', () => {
 
   for (const file of files) {
     test(file, () => {
-      const text = readFileSync(`${workflowsDir}${file}`, 'utf8');
+      const text = readFileSync(join(workflowsDir, file), 'utf8');
       for (const reference of findWorkflowReferences(text)) {
         const candidates = candidatePaths(reference);
-        const found = candidates.some((p) => existsSync(`${repoRoot}${p}`));
+        const found = candidates.some((p) => existsSync(join(repoRoot, p)));
         assert.ok(
           found,
           `${file}:${reference.line} references "${reference.ref}" but none of ` +
