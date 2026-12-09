@@ -15660,6 +15660,11 @@
     "when": "2026-12-01T05:45:07Z",
     "via": "lychee",
   },
+  "https://github.com/open-telemetry/opentelemetry-go-compile-contrib/blob/main/docs/troubleshooting.md": {
+    "result": 200,
+    "when": "2026-12-09T14:28:23Z",
+    "via": "lychee",
+  },
   "https://github.com/open-telemetry/opentelemetry-go-compile-contrib/blob/v0.1.0/docs/troubleshooting.md": {
     "result": 200,
     "when": "2026-12-01T13:44:01Z",
@@ -15753,6 +15758,11 @@
   "https://github.com/open-telemetry/opentelemetry-go-compile-instrumentation/blob/main/docs/rules.md": {
     "result": 200,
     "when": "2026-11-29T15:35:46Z",
+    "via": "lychee",
+  },
+  "https://github.com/open-telemetry/opentelemetry-go-compile-instrumentation/blob/main/docs/troubleshooting.md": {
+    "result": 200,
+    "when": "2026-12-09T14:28:23Z",
     "via": "lychee",
   },
   "https://github.com/open-telemetry/opentelemetry-go-compile-instrumentation/blob/v1.0.0/docs/instrument-guide.md": {
