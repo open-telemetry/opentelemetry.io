@@ -4,6 +4,7 @@ weight: 20
 description: OpenTelemetry Injector の参照先をコレクター
   またはバックエンドに変更し、Linux ホスト上で計装する対象を制御します。
 default_lang_commit: 6fa8e87cacb431b31061635fcddb55990e80538a
+drifted_from_default: true
 ---
 
 システムパッケージの[インストール](../installation/)後、[OpenTelemetry Injector](https://github.com/open-telemetry/opentelemetry-injector) はサポートされているアプリケーションを計装し、デフォルトで OTLP を使用してテレメトリーを `localhost` のポート `4317`（gRPC）および `4318`（HTTP）にエクスポートします。

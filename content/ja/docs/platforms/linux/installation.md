@@ -5,6 +5,7 @@ description:
   OpenTelemetry パッケージリポジトリを追加し、Debian、Ubuntu、Fedora、または RHEL
   とその派生ディストリビューションにシステムパッケージをインストールします。
 default_lang_commit: 6fa8e87cacb431b31061635fcddb55990e80538a
+drifted_from_default: true
 ---
 
 OpenTelemetry システムパッケージは、Debian ベースのディストリビューション向けの APT リポジトリと、RPM ベースのディストリビューション向けの YUM リポジトリに公開されています。
