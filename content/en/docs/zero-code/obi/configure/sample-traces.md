@@ -61,3 +61,7 @@ The `arg` property specifies the argument for the selected sampler. Only
 
 In YAML, you MUST provide this value as a string. Even if the value is numeric,
 make sure to enclose it in quotes in the YAML file (for example, `arg: "0.25"`).
+
+In Config v1, if an unsupported sampler name is specified or the sampler
+argument cannot be parsed as a sampling ratio, OBI logs a warning and falls back
+to the default `parentbased_always_on` sampler.
