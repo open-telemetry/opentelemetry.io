@@ -76,9 +76,8 @@ scenarios, it helps reduce dropped trace events.
 ## eBPF map resizing
 
 The `maps_config.global_scale_factor` option allows you to adjust eBPF
-map sizes when they are loaded. Changes to this setting affect newly
-loaded maps and do not resize maps that are already loaded, allowing you
-to tune performance based on your workload characteristics.
+map sizes when they are loaded, allowing you
+to tune performance based on your workload characteristics. Changes to this setting do not resize maps that are already loaded.
 
 - **Values > 0** increase map sizes by powers of two (for example, `1` means 2x,
   `2` means 4x).
