@@ -2,8 +2,7 @@
 title: 広告サービス
 linkTitle: 広告
 aliases: [adservice]
-default_lang_commit: 055e4933b5a29eb283300a071158d7caa0542b1c
-drifted_from_default: true
+default_lang_commit: 183b94bdc77ff12a9da51b7aeb58eac2492d555c
 ---
 
 このサービスは、コンテキストキーに基づいてユーザーに表示する適切な広告を決定します。
@@ -18,8 +17,41 @@ drifted_from_default: true
 コマンドライン引数は `Dockerfile` の `JAVA_TOOL_OPTIONS` を通じて追加され、自動生成された Gradle 起動スクリプトで利用されます。
 
 ```dockerfile
-ENV JAVA_TOOL_OPTIONS=-javaagent:/app/opentelemetry-javaagent.jar
+ENV JAVA_TOOL_OPTIONS="-javaagent:/usr/src/app/opentelemetry-javaagent.jar -Xmx200m"
 ```
+
+### 宣言的設定 {#declarative-configuration}
+
+`OTEL_*` 環境変数のかわりに、Java エージェントは[宣言的設定ファイル](/docs/zero-code/java/agent/declarative-configuration/)で設定します。
+デモリポジトリのルートにある `otel-config.yml` ファイルです。
+Docker Compose はこのファイルをコンテナにマウントし、`OTEL_CONFIG_FILE` を通じてエージェントに参照先を指定します。
+
+```yaml
+ad:
+  environment:
+    - OTEL_CONFIG_FILE=/otel-config.yml
+  volumes:
+    - ./otel-config.yml:/otel-config.yml
+```
+
+このファイルは `OTEL_EXPORTER_OTLP_ENDPOINT` や `OTEL_RESOURCE_ATTRIBUTES` などの環境変数を参照し、`service` リソースディテクターは `OTEL_SERVICE_NAME` を読み取るため、これらの環境変数は引き続き設定が必要です。
+`instrumentation/development.java` セクションには Java エージェント固有の設定が含まれています。
+
+```yaml
+instrumentation/development:
+  java:
+    log4j_appender:
+      mdc_attributes/development:
+        included:
+          - demo.ad.request_type
+          - demo.ad.response_type
+    otel_sdk:
+      internal_telemetry_version: latest
+```
+
+- `log4j_appender` は、リストされた Log4j コンテキスト（MDC）エントリをログレコードの属性としてキャプチャします。
+  [ログ](#logs)を参照してください。
+- `otel_sdk.internal_telemetry_version` は、実験的な SDK の自己オブザーバビリティメトリクス（`otel.sdk.*`）を有効にします。
 
 ## トレース {#traces}
 
@@ -35,8 +67,8 @@ Span span = Span.current();
 `getAds` 関数では、スパンに複数の属性が追加されます。
 
 ```java
-span.setAttribute("app.ads.contextKeys", req.getContextKeysList().toString());
-span.setAttribute("app.ads.contextKeys.count", req.getContextKeysCount());
+span.setAttribute("demo.ad.context_keys", req.getContextKeysList().toString());
+span.setAttribute("demo.ad.context_keys.count", req.getContextKeysCount());
 ```
 
 ### スパンイベントの追加 {#add-span-events}
@@ -75,7 +107,7 @@ try (Scope ignored = span.makeCurrent()) {
   for (int i = 0; i < MAX_ADS_TO_SERVE; i++) {
     ads.add(Iterables.get(allAds, random.nextInt(allAds.size())));
   }
-  span.setAttribute("app.ads.count", ads.size());
+  span.setAttribute("demo.ad.count", ads.size());
 
 } finally {
   span.end();
@@ -93,7 +125,7 @@ try (Scope ignored = span.makeCurrent()) {
 
 ```java
 meter
-  .counterBuilder("app.ads.ad_requests")
+  .counterBuilder("demo.ad.requests")
   .setDescription("Counts ad requests by request and response type")
   .build();
 ```
@@ -154,7 +186,7 @@ receivers:
 
 現在利用可能なカスタムメトリクスは以下のとおりです。
 
-- `app.ads.ad_requests`（OpenTelemetry SDK）：広告リクエストのカウンターで、リクエストがコンテキストキーでターゲット指定されたかどうか、およびレスポンスがターゲット広告かランダム広告かを示すディメンションを持ちます。
+- `demo.ad.requests`（OpenTelemetry SDK）：広告リクエストのカウンターで、リクエストがコンテキストキーでターゲット指定されたかどうか、およびレスポンスがターゲット広告かランダム広告かを示すディメンションを持ちます。
 - `demo_ad_served_total`（Prometheus クライアントライブラリ、Collector によりスクレイプ）：配信された広告のカウンターで、`category`（例：`telescopes`、`binoculars`、`random`）でラベル付けされています。
   上記の [OTel 以外のカスタムメトリクスの橋渡し](#bridging-non-otel-custom-metrics-prometheus-client-library)を参照してください。
 
@@ -164,9 +196,29 @@ receivers:
 
 - [JVM のランタイムメトリクス](/docs/specs/semconv/runtime/jvm-metrics/)
 - [RPC のレイテンシーメトリクス](/docs/specs/semconv/rpc/rpc-metrics/#rpc-server)
+- SDK の自己オブザーバビリティメトリクス（`otel.sdk.*`）。
+  [宣言的設定](#declarative-configuration)で有効化されます。
 
 ## ログ {#logs}
 
 広告サービスは Log4J を使用しており、OTel Java エージェントによって自動的に設定されます。
 
 ログレコードにトレースコンテキストが含まれるため、ログとトレースの相関が可能です。
+
+広告を配信する際、`getAds` 関数はログ出力の前にリクエストタイプとレスポンスタイプを Log4j コンテキストに格納します。
+
+```java
+try (CloseableThreadContext.Instance ignored =
+    CloseableThreadContext.put("demo.ad.request_type", adRequestType.name())
+        .put("demo.ad.response_type", adResponseType.name())) {
+  if (adResponseType == AdResponseType.TARGETED) {
+    logger.info("Served {} ads for context keys {} in {} ms", allAds.size(), req.getContextKeysList(), durationMs);
+  } else if (adRequestType == AdRequestType.TARGETED) {
+    logger.info("Served {} random ads for unmatched context keys {} in {} ms", allAds.size(), req.getContextKeysList(), durationMs);
+  } else {
+    logger.info("Served {} random ads in {} ms", allAds.size(), durationMs);
+  }
+}
+```
+
+Java エージェントは、[宣言的設定](#declarative-configuration)の `log4j_appender` セクションを通じて、これらのコンテキストエントリをログレコードの属性としてキャプチャするよう設定されています。
