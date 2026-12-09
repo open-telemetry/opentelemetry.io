@@ -26,12 +26,12 @@ application produces.
 
 Flags are passed before the subcommand:
 
-| Flag                   | Environment variable  | Purpose                                                              |
-| ---------------------- | --------------------- | -------------------------------------------------------------------- |
-| `--rules <file>`       | `OTELC_RULES`         | Use a custom instrumentation rules file or directory                 |
-| `--debug`, `-d`        | `OTELC_DEBUG=1`       | Enable debug logging for the build                                   |
-| `--work-dir`, `-w`     | `OTELC_WORK_DIR`      | Directory for working files written during the build                 |
-| `--timeout <duration>` | `OTELC_BUILD_TIMEOUT` | Limit the entire `otelc go` invocation (setup, `go`, and `toolexec`) |
+| Flag                   | Environment variable  | Purpose                                                                     |
+| ---------------------- | --------------------- | --------------------------------------------------------------------------- |
+| `--rules <path>`       | `OTELC_RULES`         | Use a custom instrumentation rules file, directory, or comma-separated list |
+| `--debug`, `-d`        | `OTELC_DEBUG=1`       | Enable debug logging for the build                                          |
+| `--work-dir`, `-w`     | `OTELC_WORK_DIR`      | Directory for working files written during the build                        |
+| `--timeout <duration>` | `OTELC_BUILD_TIMEOUT` | Limit the entire `otelc go` invocation (setup, `go`, and `toolexec`)        |
 
 For example, to build with a custom rules file and debug output:
 
@@ -39,14 +39,22 @@ For example, to build with a custom rules file and debug output:
 otelc --rules my-rules.yaml --debug go build -o myapp .
 ```
 
+> [!NOTE]
+>
+> `OTELC_RULES` takes precedence over `--rules` and all other rule sources. When
+> `OTELC_RULES` is set, `--rules`, `otel.instrumentation.go`, and automatic
+> manifest discovery are ignored.
+
 To fail fast if a build exceeds a fixed duration (added in `otelc v1.3.0`):
 
 ```sh
 otelc --timeout 10m go build -o myapp .
 ```
 
-> [!NOTE] For `otelc go test`, `--timeout` bounds the entire `otelc` invocation
-> including setup. Prefer `go test -timeout` to bound individual tests.
+> [!NOTE]
+>
+> For `otelc go test`, `--timeout` bounds the entire `otelc` invocation
+> including setup. Prefer `go test -timeout` to bound only the test binary run.
 
 ## Pinning instrumentations (`otelc pin`)
 
@@ -119,11 +127,10 @@ instrument_sql_exec:
         path: github.com/example/sqlinstr
 ```
 
-Pass a custom rules file to the build with `--rules`. Rules can also ship inside
-Go packages: a package declares instrumentation with an
-`otel.instrumentation.go` (or `otelc.tool.go`) file and provides its rules in
-`otelc.yml` or `*.otelc.yml` files next to the code, and the tool discovers and
-loads them when it instruments your application. Rules support several injection
+Pass a custom rules path to the build with `--rules` (or `OTELC_RULES`). Go
+packages can also ship rules in `otelc.yml` or `*.otelc.yml` files next to the
+code; a blank import for that package in your application's
+`otel.instrumentation.go` activates them. Rules support several injection
 mechanisms beyond function hooks, including struct field injection, call-site
 wrapping, and file addition. For the complete schema and rule type reference,
 see the
@@ -141,4 +148,7 @@ annotating your Go source code directly (with **no space after `//`**):
   the `package` clause. Use `//otelc:instrument` above a specific function in
   that file to opt it back into function rules.
 - **Ignore a call site**: place `//otelc:ignore` directly above a single-call
-  statement (such as `db, err := sql.Open(...)`).
+  statement (such as `db, err := sql.Open(...)`). The annotated statement must
+  not `return`, `break`, `continue`, or jump out of its enclosing block (for
+  example, `return db.Query(...)` fails the build; assign the call result to a
+  variable first).

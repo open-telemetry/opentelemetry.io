@@ -16,7 +16,8 @@ required.
 > [!NOTE]
 >
 > The `otelc` compiler toolchain is stable and ready for production use as of
-> v1.0.0. To follow development or get involved, visit the
+> v1.0.0, while `opentelemetry-go-compile-contrib` is currently experimental. To
+> follow development or get involved, visit the
 > [opentelemetry-go-compile-instrumentation repository](https://github.com/open-telemetry/opentelemetry-go-compile-instrumentation)
 > for the compiler toolchain and the
 > [opentelemetry-go-compile-contrib repository](https://github.com/open-telemetry/opentelemetry-go-compile-contrib)

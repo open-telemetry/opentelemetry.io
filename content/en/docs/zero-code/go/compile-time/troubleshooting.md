@@ -52,10 +52,10 @@ otelc cleanup
 For deeper diagnostics, see the upstream troubleshooting guides in each
 repository:
 
-- [Toolchain troubleshooting (`otelc`)](https://github.com/open-telemetry/opentelemetry-go-compile-instrumentation/blob/v1.3.0/docs/troubleshooting.md):
+- [Toolchain troubleshooting (`otelc`)](https://github.com/open-telemetry/opentelemetry-go-compile-instrumentation/blob/main/docs/troubleshooting.md):
   `-toolexec` build failures, rule matching diagnostics, instrumentation diffs,
   and build cache issues
-- [Instrumentation troubleshooting (`otelc-contrib`)](https://github.com/open-telemetry/opentelemetry-go-compile-contrib/blob/v0.1.0/docs/troubleshooting.md):
+- [Instrumentation troubleshooting (`otelc-contrib`)](https://github.com/open-telemetry/opentelemetry-go-compile-contrib/blob/main/docs/troubleshooting.md):
   runtime selection, duplicate spans with wrapper libraries, and hook or GLS
   limitations
 

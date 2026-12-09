@@ -47,7 +47,7 @@ automatically at build time, or you can pin them explicitly in
 |                           | `slog` (standard library) | `log/slog`                                       | `trace_id` / `span_id` in `slog` handler (`otelc >= v1.3.0`)    |
 |                           | Logrus                    | `github.com/sirupsen/logrus`                     | `trace_id` / `span_id` fields in Logrus (`otelc >= v1.3.0`)     |
 |                           | Zap                       | `go.uber.org/zap`                                | `trace_id` / `span_id` fields in Zap (`otelc >= v1.3.0`)        |
-| **SDK & Runtime**         | OTel Init                 | `go.opentelemetry.io/otel/init`                  | Automatic SDK initialization and runtime metrics                |
+| **SDK & Runtime**         | OTel Init                 | `main` (`otel/init`)                             | Automatic SDK initialization and runtime metrics                |
 |                           | OTel API                  | `go.opentelemetry.io/otel`                       | Global tracer provider protection                               |
 |                           | OTel SDK Trace            | `go.opentelemetry.io/otel/sdk/trace`             | Goroutine-local storage (GLS) span tracking (`otelc >= v1.3.0`) |
 |                           | OTel Trace                | `go.opentelemetry.io/otel/trace`                 | GLS fallback for `SpanFromContext` (`otelc >= v1.3.0`)          |
