@@ -2,8 +2,7 @@
 title: エクスポーター
 aliases: [exporting_data]
 weight: 50
-default_lang_commit: d9537d639f2ca842d214072ff746a1052b7886e8
-drifted_from_default: true
+default_lang_commit: 667a06dadd82743bb549b1998f2771f47a223198
 # prettier-ignore
 cSpell:ignore: autoexport otlplog otlploggrpc otlploghttp otlpmetric otlpmetricgrpc otlpmetrichttp otlptrace otlptracegrpc otlptracehttp sdkmetric sdktrace stdoutlog stdouttrace
 ---
@@ -32,10 +31,14 @@ cSpell:ignore: autoexport otlplog otlploggrpc otlploghttp otlpmetric otlpmetricg
 使用例:
 
 ```go
+package main
+
 import (
 	"context"
+	"log"
 
 	"go.opentelemetry.io/contrib/exporters/autoexport"
+	"go.opentelemetry.io/otel"
 	sdkmetric "go.opentelemetry.io/otel/sdk/metric"
 	sdktrace "go.opentelemetry.io/otel/sdk/trace"
 )
@@ -46,24 +49,40 @@ func main() {
 	// 環境変数によるトレースエクスポーターの作成
 	spanExporter, err := autoexport.NewSpanExporter(ctx)
 	if err != nil {
-		// エラー処理
+		log.Print(err)
+		return
 	}
 
 	// エクスポーターを使用したトレースプロバイダーの作成
 	tracerProvider := sdktrace.NewTracerProvider(
 		sdktrace.WithBatcher(spanExporter),
 	)
+	defer func() {
+		if err := tracerProvider.Shutdown(ctx); err != nil {
+			log.Print(err)
+		}
+	}()
+	otel.SetTracerProvider(tracerProvider)
 
 	// 環境変数によるメトリクスリーダーの作成
 	metricReader, err := autoexport.NewMetricReader(ctx)
 	if err != nil {
-		// エラー処理
+		log.Print(err)
+		return
 	}
 
 	// リーダーを使用したメータープロバイダーの作成
 	meterProvider := sdkmetric.NewMeterProvider(
 		sdkmetric.WithReader(metricReader),
 	)
+	defer func() {
+		if err := meterProvider.Shutdown(ctx); err != nil {
+			log.Print(err)
+		}
+	}()
+	otel.SetMeterProvider(meterProvider)
+
+	// これらのプロバイダーを使用してアプリケーションを実行します。
 }
 ```
 
@@ -73,7 +92,6 @@ func main() {
 >
 > `autoexport` パッケージにより、**エクスポーターセレクター変数**（`OTEL_TRACES_EXPORTER`、`OTEL_METRICS_EXPORTER`、`OTEL_LOGS_EXPORTER`）のサポートが追加されます。
 > これらの変数で、_どの_ エクスポーター実装を使うかを選択します。
-> この分離により、明示的にインポートしない限り、エクスポーターの依存関係（gRPC など）をバンドルしないため、バイナリサイズを小さくすることができます。
 >
 > なお、`OTEL_SDK_DISABLED` は現在、Go SDK ではサポートされていません。
 
@@ -81,7 +99,8 @@ Go SDK と contrib パッケージでサポートされる環境変数の完全�
 
 ## コンソール {#console}
 
-コンソールエクスポーターは開発およびデバッグタスクに役立ち、設定が最も簡単です。
+コンソールエクスポーターは、テストやデバッグ用に簡単に設定できます。
+出力形式はリリース間で変更される可能性があります。
 
 ### コンソールトレース {#console-traces}
 
@@ -91,9 +110,9 @@ Go SDK と contrib パッケージでサポートされる環境変数の完全�
 
 [`go.opentelemetry.io/otel/exporters/stdout/stdoutmetric`](https://pkg.go.dev/go.opentelemetry.io/otel/exporters/stdout/stdoutmetric)パッケージには、コンソールメトリクスエクスポーターの実装が含まれています。
 
-### コンソールログ（実験的） {#console-logs}
+### コンソールログ {#console-logs}
 
-[`go.opentelemetry.io/otel/exporters/stdout/stdoutlog`](https://pkg.go.dev/go.opentelemetry.io/otel/exporters/stdout/stdoutlog)パッケージには、コンソールログエクスポーターの実装が含まれています。
+[`go.opentelemetry.io/otel/exporters/stdout/stdoutlog`](https://pkg.go.dev/go.opentelemetry.io/otel/exporters/stdout/stdoutlog)パッケージには、コンソールログエクスポーターが含まれています。
 
 ## OTLP {#otlp}
 
