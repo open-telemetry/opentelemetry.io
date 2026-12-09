@@ -16109,6 +16109,11 @@
     "when": "2026-12-02T05:44:26Z",
     "via": "lychee",
   },
+  "https://github.com/open-telemetry/sig-security/blob/main/security-response.md#public-fixes-for-confirmed-vulnerabilities": {
+    "result": 200,
+    "when": "2026-12-09T16:48:53Z",
+    "via": "lychee",
+  },
   "https://github.com/open-telemetry/weaver": {
     "result": 200,
     "when": "2026-12-04T19:49:37Z",
