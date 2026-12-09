@@ -4,6 +4,7 @@ linkTitle: トレースのサンプリング
 description: OpenTelemetry トレースのサンプリング方法を設定する
 weight: 70
 default_lang_commit: 055e4933b5a29eb283300a071158d7caa0542b1c
+drifted_from_default: true
 ---
 
 > [!NOTE]

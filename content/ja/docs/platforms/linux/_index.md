@@ -5,6 +5,7 @@ description: OpenTelemetry をシステムパッケージとしてインスト�
   ホスト上で動作するアプリケーションを自動的に計装します。
 weight: 250
 default_lang_commit: 6fa8e87cacb431b31061635fcddb55990e80538a
+drifted_from_default: true
 ---
 
 OpenTelemetry のセットアップは通常、アプリケーションの実行環境に依存します。
