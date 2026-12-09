@@ -51,7 +51,7 @@ instrumentation/development:
 
 - `log4j_appender` は、リストされた Log4j コンテキスト（MDC）エントリをログレコードの属性としてキャプチャします。
   [ログ](#logs)を参照してください。
-- `otel_sdk.internal_telemetry_version` は、実験的な SDK の自己オブザーバビリティメトリクス（`otel.sdk.*`）を有効にします。
+- `otel_sdk.internal_telemetry_version` は SDK の実験的なセルフオブザーバビリティメトリクス（`otel.sdk.*`）を有効にします。
 
 ## トレース {#traces}
 
@@ -196,7 +196,7 @@ receivers:
 
 - [JVM のランタイムメトリクス](/docs/specs/semconv/runtime/jvm-metrics/)
 - [RPC のレイテンシーメトリクス](/docs/specs/semconv/rpc/rpc-metrics/#rpc-server)
-- SDK の自己オブザーバビリティメトリクス（`otel.sdk.*`）。
+- SDK のセルフオブザーバビリティメトリクス（`otel.sdk.*`）。
   [宣言的設定](#declarative-configuration)で有効化されます。
 
 ## ログ {#logs}
