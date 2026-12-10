@@ -14999,6 +14999,11 @@
     "when": "2026-12-03T05:45:55Z",
     "via": "lychee",
   },
+  "https://github.com/open-telemetry/opentelemetry.io/branches/all?query=semconv-genai-integration": {
+    "result": 200,
+    "when": "2026-11-21T01:29:05Z",
+    "via": "lychee",
+  },
   "https://github.com/open-telemetry/opentelemetry.io/branches/all?query=semconv-integration": {
     "result": 200,
     "when": "2026-12-03T05:45:48Z",
