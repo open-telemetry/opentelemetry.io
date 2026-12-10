@@ -83,14 +83,15 @@ properties:
 ### JMX Scraper Configuration
 
 When using the standalone JMX Scraper to collect metrics from a remote JVM,
-configure using these properties (note: `otel.instrumentation.jmx.enabled` is
-not needed).
+configure using these properties.
 
 | System Property          | Environment Variable     | Description                                           | Default    |
 | ------------------------ | ------------------------ | ----------------------------------------------------- | ---------- |
 | `otel.jmx.service.url`   | `OTEL_JMX_SERVICE_URL`   | JMX service URL for remote JVM connection             | (required) |
 | `otel.jmx.target.system` | `OTEL_JMX_TARGET_SYSTEM` | Comma-separated list of predefined metric sets to use | none       |
 | `otel.jmx.config`        | `OTEL_JMX_CONFIG`        | Path to custom YAML for metric mapping                | none       |
+
+Set at least one of `otel.jmx.target.system` or `otel.jmx.config`.
 
 For complete configuration reference, see the
 [JMX Scraper documentation](https://github.com/open-telemetry/opentelemetry-java-contrib/tree/main/jmx-scraper#configuration-reference).
@@ -103,10 +104,15 @@ working as expected.
 ### Predefined Target Systems
 
 OpenTelemetry provides predefined metric mappings for popular Java frameworks
-and application servers. With the Java agent, stable bundled metrics are
-collected automatically, and unstable predefined metrics can be enabled by
-metric name pattern using `otel.jmx.metrics.experimental.included` (with the JMX
-Scraper, use `otel.jmx.target.system` instead):
+and application servers. The Java agent and JMX Scraper select them differently:
+
+- **Java agent:** Stable bundled JMX metrics are enabled by default, except for
+  the JMX-based `jvm` definitions covered by `runtime-telemetry`. To opt in to
+  unstable bundled metrics, set `otel.jmx.metrics.experimental.included` to a
+  comma-separated list of metric name patterns.
+- **JMX Scraper:** Predefined metrics are not enabled by default. To enable
+  them, set `otel.jmx.target.system` to a comma-separated list of target
+  systems. The scraper does not support the Java agent's metric name filters.
 
 **Example - Monitoring Tomcat (Java agent):**
 
@@ -120,9 +126,6 @@ For a complete list of available target systems, see:
 
 - [Java agent predefined target systems](https://github.com/open-telemetry/opentelemetry-java-instrumentation/blob/main/instrumentation/jmx-metrics/README.md#predefined-metrics)
 - [JMX Scraper predefined target systems](https://github.com/open-telemetry/opentelemetry-java-contrib/tree/main/jmx-scraper#configuration-reference)
-
-You can specify multiple metric name patterns (or target systems when using the
-JMX Scraper) by separating them with commas.
 
 ### Remote JMX Connections
 
