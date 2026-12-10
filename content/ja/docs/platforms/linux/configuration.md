@@ -35,7 +35,7 @@ SDK を設定する推奨の方法は、[宣言的設定](/docs/languages/sdk-co
 各言語パッケージには `/etc/opentelemetry/<language>/otel-config.yaml` にリファレンスファイルが用意されています。
 `<language>` は `java`、`nodejs`、`dotnet`、または `python` です。
 スキーマはすべての言語で同じですが、各リファレンスファイルにはその SDK が必要とするセクションのみが含まれています。
-リファレンスファイルを任意の場所にコピーまたは編集してください。
+リファレンスファイルをコピーするか編集し、任意の場所に保存してください。
 
 リファレンスファイルは OTLP/HTTP を使用してエクスポートし、エクスポーターのエンドポイント、ヘッダー、サービス名を標準の環境変数から読み取ります。
 そのため、送信先は `default_env.conf` で設定します。
@@ -82,7 +82,7 @@ OTEL_CONFIG_FILE=/etc/opentelemetry/config.yaml
 {{< tabpane text=true >}} {{% tab "ローカルコレクター" %}}
 
 SDK はデフォルトで `localhost` にエクスポートします。
-すべての言語をコレクターの OTLP/HTTP ポートに送信するには以下のように設定します。
+すべての言語の SDK がテレメトリーをコレクターの OTLP/HTTP ポートに送信するよう、以下のとおり設定します。
 
 ```conf
 OTEL_EXPORTER_OTLP_ENDPOINT=http://localhost:4318
