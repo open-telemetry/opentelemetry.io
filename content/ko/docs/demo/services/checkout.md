@@ -3,6 +3,7 @@ title: 주문 처리 서비스
 linkTitle: 주문 처리
 aliases: [checkoutservice]
 default_lang_commit: f9a0439ac56dba1515283e1a1cb6d6a90634a20f
+drifted_from_default: true
 # prettier-ignore
 cSpell:ignore: fatalf otelgrpc otelsarama otlpmetricgrpc otlptracegrpc sarama sdkmetric sdktrace
 ---

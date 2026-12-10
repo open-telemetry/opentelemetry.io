@@ -7,6 +7,7 @@ aliases: [/docs/collector/custom-collector]
 params:
   providers-vers: v1.48.0
 default_lang_commit: b03c5611921dc1742d0e66f19ddd56002dbb51e0
+drifted_from_default: true
 cSpell:ignore: debugexporter gomod otlpexporter otlpreceiver wyrtw
 ---
 
