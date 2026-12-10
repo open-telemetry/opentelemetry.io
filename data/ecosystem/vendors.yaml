@@ -403,8 +403,8 @@
   commercial: true
 - name: Randoli
   nativeOTLP: true
-  url: https://docs.randoli.io/troubleshooting-observability/config/open-telemetry/
-  contact: rajith@randoli.ca
+  url: https://docs.randoli.io/opentelemetry
+  contact: support@randoli.ca
   oss: false
   commercial: true
 - name: s2.dev
