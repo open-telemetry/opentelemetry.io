@@ -4,8 +4,7 @@ linkTitle: Linux
 description: OpenTelemetry をシステムパッケージとしてインストールし、Linux
   ホスト上で動作するアプリケーションを自動的に計装します。
 weight: 250
-default_lang_commit: 6fa8e87cacb431b31061635fcddb55990e80538a
-drifted_from_default: true
+default_lang_commit: a1165fa3c221eb2b4fbb054645f07796cfeb453d
 ---
 
 OpenTelemetry のセットアップは通常、アプリケーションの実行環境に依存します。
@@ -36,20 +35,11 @@ Packaging SIG と OBI SIG は、[OpenTelemetry eBPF Instrumentation](/docs/zero-
 ## はじめに {#get-started}
 
 - [インストール](installation/)：リポジトリを追加し、Debian、Ubuntu、Fedora、または RHEL とその派生ディストリビューションにパッケージをインストールします。
-- [設定](configuration/)：インジェクターがコレクターまたはバックエンドを参照するよう設定し、計装対象を調整します。
+- [設定](configuration/)：インジェクターがコレクターまたはバックエンドを参照するよう設定します。
 
 ## ステータスと制限事項 {#status-and-limitations}
 
-> [!WARNING]
->
-> システムパッケージはまだ初期段階にあり、**本番ワークロードでの使用は想定されていません**。
-> パッケージングの成熟に伴い、変更が発生する可能性があります。
->
-> 具体的には以下のとおりです。
->
-> - APT および YUM リポジトリは現在 GitHub Pages 上でホストされていますが、これは**最終的な提供場所ではありません**。
-> - パッケージは**まだ署名されていない**ため、インストール手順では署名検証を無効にしています。
-> - [OpenTelemetry コレクター](/docs/collector/)はまだベースのメタパッケージに含まれていないため、現時点では別途インストールして実行する必要があります。
+> [OpenTelemetry コレクター](/docs/collector/)はまだベースのメタパッケージに含まれていないため、現時点では別途インストールして実行する必要があります。
 >
 > Packaging SIG はエンドユーザーからのフィードバックを積極的に求めています。
 > パッケージを試して、[opentelemetry-packaging](https://github.com/open-telemetry/opentelemetry-packaging) リポジトリにイシューを報告してください。
