@@ -112,10 +112,12 @@ docker compose --env-file .env --env-file .env.override \
 
     {{% /tab %}} {{< /tabpane >}}
 
-    This adds the Chatbot UI at <http://localhost:8080/chatbot/>. By default the
-    agent replays recorded LLM responses (`USE_VCR=True`), so no API key is
-    required. To talk to a real LLM, set `LLM_BASE_URL`, `LLM_MODEL`, and
-    `API_KEY` in `.env.override`.
+    This adds the Chatbot UI at <http://localhost:8080/chatbot/> and turns on
+    the opt-in **Ask the assistant** panel in the web store at
+    <http://localhost:8080/> (`ASSISTANT_ENABLED=true`). By default the agent
+    replays recorded LLM responses (`USE_VCR=True`), so no API key is required.
+    Unrecorded prompts return HTTP 422 in replay mode. To talk to a real LLM,
+    set `LLM_BASE_URL`, `LLM_MODEL`, and `API_KEY` in `.env.override`.
 
     ### Run with continuous profiling
 
@@ -218,7 +220,8 @@ in `*-no-o11y` modes):
 The following are available only in specific deployment modes:
 
 - Firepit UI (profiling mode): <http://localhost:8080/profiles/>
-- Chatbot (agentic mode): <http://localhost:8080/chatbot/>
+- Chatbot (agentic mode): <http://localhost:8080/chatbot/> (also enables the
+  storefront **Ask the assistant** panel at <http://localhost:8080/>)
 
 ## Changing the demo's primary port number
 

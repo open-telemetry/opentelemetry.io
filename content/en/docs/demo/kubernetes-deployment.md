@@ -166,6 +166,20 @@ components:
         value: http://otel-demo.my-domain.com/otlp-http/v1/logs
 ```
 
+#### Enable the storefront assistant
+
+The storefront **Ask the assistant** panel is disabled by default. To enable it
+with the Helm chart, override `ASSISTANT_ENABLED` on the frontend component (the
+chart sets `AGENT_ADDR` to `agent:8010` by default):
+
+```yaml
+components:
+  frontend:
+    envOverrides:
+      - name: ASSISTANT_ENABLED
+        value: 'true'
+```
+
 ## Bring your own backend
 
 Likely you want to use the web store as a demo application for an observability
