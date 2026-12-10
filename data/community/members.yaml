@@ -2028,7 +2028,6 @@ approvers:
   - name: keith-decker
     teams:
       - opentelemetry-python-contrib-approvers
-      - python-genai-approvers
     html_url: https://github.com/keith-decker
     avatar_url: https://avatars.githubusercontent.com/u/47755047?v=4
   - name: kinyoklion
