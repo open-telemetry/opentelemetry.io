@@ -26,6 +26,6 @@ Google のキャンパスや Zoom を通じて集まった少数の OpenTracing 
 皆さんのご要望をぜひお聞かせください！
 GitHub のコミュニティディスカッションに[スレッド](https://github.com/open-telemetry/community/discussions/1203)を立てましたので、コミュニティの取り組みやプログラムに関する質問、コメント、提案をお寄せいただければ幸いです。
 これは OpenTelemetry のエンドユーザーに限った話ではありません。
-既存および新規のコントリビューター体験の向上にどのように貢献できるかもお聞かせください！
+これまでのコントリビューターと新しく参加するコントリビューターの体験をより良くするために、私に何ができるかもぜひお聞かせください！
 
 他の方法で連絡を取りたい場合は、[Twitter](https://twitter.com/@austinlparker) または [Cloud Native Community Slack](https://cloud-native.slack.com/archives/CJFCJHG4Q) で私を見つけることができます。
