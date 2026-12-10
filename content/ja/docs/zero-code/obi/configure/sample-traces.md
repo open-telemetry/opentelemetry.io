@@ -3,8 +3,7 @@ title: OBI で OpenTelemetry トレースのサンプリングを設定する
 linkTitle: トレースのサンプリング
 description: OpenTelemetry トレースのサンプリング方法を設定する
 weight: 70
-default_lang_commit: 055e4933b5a29eb283300a071158d7caa0542b1c
-drifted_from_default: true
+default_lang_commit: a1165fa3c221eb2b4fbb054645f07796cfeb453d
 ---
 
 > [!NOTE]
@@ -61,3 +60,5 @@ otel_traces_export:
 
 YAML ではこの値を必ず文字列として指定してください。
 値が数値であっても、YAML ファイル内では引用符で囲んでください(たとえば、`arg: "0.25"`)。
+
+Config v1 では、サポートされていないサンプラー名が指定された場合やサンプラー引数がサンプリング比率として解析できない場合、OBI は警告をログに記録し、デフォルトの `parentbased_always_on` サンプラーにフォールバックします。
