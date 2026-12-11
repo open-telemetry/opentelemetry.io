@@ -1,8 +1,7 @@
 ---
 title: コミュニティインシデント対応ガイドライン
 weight: 102
-default_lang_commit: 9804fb55065c1cfa004c08f50e48c37e39bbe73c
-drifted_from_default: true
+default_lang_commit: 7c6c5dcc0e0ff397a3fa798a909369cfd88bd59f
 ---
 
 このセキュリティポリシーは、GitHub の [OpenTelemetry organization][gh-organization] 配下のすべてのプロジェクトに適用されます。
@@ -144,8 +143,10 @@ GitHub に Issue の削除を依頼できますが、それだけでは十分な
 
 ### 非公開の脆弱性 {#non-public-vulnerabilities}
 
-脆弱性が公に知られていない、または未公開であると判断された場合、リポジトリのメンテナーが対応を開始します。
-報告者は、修正がリリースされ、秩序ある方法で公開されるまで、脆弱性を非公開に保つ公開猶予（エンバーゴ）期間を遵守するよう求められます。
+評価期間中は報告を非公開のままにしてください。
+メンテナーが[公開修正ワークフロー][public-fix-workflow]を承認した場合、公開プルリクエストがオープンされた時点で、プライベートな報告内にそのリンクを共有します。
+
+アドバイザリーワークフローを通じて処理される非公開の脆弱性については、リポジトリのメンテナーが報告者と連携し、修正をリリースし、秩序立てて公表できるようになるまでのエンバーゴ期間中は脆弱性を非公開に保つよう求めます。
 報告者がセキュリティカンファレンスまたはその他の義務のために、さらに情報を公開する必要がある場合は、修正担当のメンテナーと公開日を調整するよう求められます。
 いかなる場合も、メンテナーは修正とリリースのプロセスを迅速に進めるために最善を尽くします。
 
@@ -159,3 +160,4 @@ GitHub に Issue の削除を依頼できますが、それだけでは十分な
 詳細については、GitHub の [Security SIG documentation](https://github.com/open-telemetry/sig-security/blob/main/security-response.md) を参照してください。
 
 [gh-organization]: https://github.com/open-telemetry
+[public-fix-workflow]: https://github.com/open-telemetry/sig-security/blob/main/security-response.md#public-fixes-for-confirmed-vulnerabilities
