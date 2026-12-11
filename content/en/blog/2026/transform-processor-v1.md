@@ -1,7 +1,7 @@
 ---
 title: Transform processor reaches v1
 linkTitle: Transform Processor v1
-date: 2026-12-01 # TODO: update to the publish date
+date: 2026-12-11 # TODO: update to the publish date
 author: '[Tyler Helmuth](https://github.com/TylerHelmuth) (Grafana Labs)'
 issue: https://github.com/open-telemetry/opentelemetry.io/issues/12935
 sig: Collector SIG
