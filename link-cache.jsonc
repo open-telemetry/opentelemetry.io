@@ -19498,6 +19498,11 @@
     "when": "2026-12-11T05:41:24Z",
     "via": "lychee",
   },
+  "https://opentelemetry-python.readthedocs.io/en/latest/api/logs.html": {
+    "result": 200,
+    "when": "2026-12-11T15:12:55Z",
+    "via": "lychee",
+  },
   "https://opentelemetry-python.readthedocs.io/en/latest/api/metrics.html": {
     "result": 200,
     "when": "2026-12-06T05:38:07Z",
@@ -19516,6 +19521,11 @@
   "https://opentelemetry-python.readthedocs.io/en/latest/sdk/_logs.html": {
     "result": "error",
     "when": "2026-12-11T05:41:24Z",
+    "via": "lychee",
+  },
+  "https://opentelemetry-python.readthedocs.io/en/latest/sdk/logs.html": {
+    "result": 200,
+    "when": "2026-12-11T15:12:55Z",
     "via": "lychee",
   },
   "https://opentelemetry-python.readthedocs.io/en/latest/sdk/metrics.html": {
