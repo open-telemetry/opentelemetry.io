@@ -3,6 +3,7 @@ title: チェックアウトサービス
 linkTitle: チェックアウト
 aliases: [checkoutservice]
 default_lang_commit: 7333fc19a0fc19b5aae57f2aae72861f76cbae3e
+drifted_from_default: true
 # prettier-ignore
 cSpell:ignore: fatalf otelgrpc otelsarama otlpmetricgrpc otlptracegrpc sarama sdkmetric sdktrace
 ---

@@ -2,6 +2,7 @@
 title: コミュニティインシデント対応ガイドライン
 weight: 102
 default_lang_commit: 9804fb55065c1cfa004c08f50e48c37e39bbe73c
+drifted_from_default: true
 ---
 
 このセキュリティポリシーは、GitHub の [OpenTelemetry organization][gh-organization] 配下のすべてのプロジェクトに適用されます。
