@@ -3,6 +3,7 @@ title: Instrumentación sin código para Go
 linkTitle: Go
 weight: 16
 default_lang_commit: 66e1c96252b29f7476045a1e8bad3c348c87f78b
+drifted_from_default: true
 ---
 
 La instrumentación sin código en Go proporciona una forma de instrumentar

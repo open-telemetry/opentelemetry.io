@@ -3929,6 +3929,11 @@
     "when": "2026-12-10T05:41:22Z",
     "via": "lychee",
   },
+  "https://github.com/Bharat0522": {
+    "result": 200,
+    "when": "2026-12-11T03:47:48Z",
+    "via": "lychee",
+  },
   "https://github.com/Brilly-Bohyun": {
     "result": 200,
     "when": "2026-12-07T05:39:18Z",
@@ -4102,6 +4107,11 @@
   "https://github.com/IliaBrahinets": {
     "result": 200,
     "when": "2026-12-09T05:41:45Z",
+    "via": "lychee",
+  },
+  "https://github.com/IshwarKanse": {
+    "result": 200,
+    "when": "2026-12-11T03:47:48Z",
     "via": "lychee",
   },
   "https://github.com/JPeer264": {
@@ -10272,6 +10282,36 @@
   "https://github.com/open-telemetry/opentelemetry-collector/blob/v0.166.0/receiver/receiver.go#L58": {
     "result": 200,
     "when": "2026-12-09T05:41:24Z",
+    "via": "lychee",
+  },
+  "https://github.com/open-telemetry/opentelemetry-collector/blob/v0.167.0/component/config.go": {
+    "result": 200,
+    "when": "2026-12-11T14:12:27Z",
+    "via": "lychee",
+  },
+  "https://github.com/open-telemetry/opentelemetry-collector/blob/v0.167.0/config/configtls/README.md": {
+    "result": 200,
+    "when": "2026-12-11T14:12:27Z",
+    "via": "lychee",
+  },
+  "https://github.com/open-telemetry/opentelemetry-collector/blob/v0.167.0/pdata/pcommon/map.go": {
+    "result": 200,
+    "when": "2026-12-11T14:12:27Z",
+    "via": "lychee",
+  },
+  "https://github.com/open-telemetry/opentelemetry-collector/blob/v0.167.0/pdata/ptrace/generated_resourcespans.go": {
+    "result": 200,
+    "when": "2026-12-11T14:12:27Z",
+    "via": "lychee",
+  },
+  "https://github.com/open-telemetry/opentelemetry-collector/blob/v0.167.0/receiver/receiver.go": {
+    "result": 200,
+    "when": "2026-12-11T14:12:27Z",
+    "via": "lychee",
+  },
+  "https://github.com/open-telemetry/opentelemetry-collector/blob/v0.167.0/receiver/receiver.go#L58": {
+    "result": 200,
+    "when": "2026-12-11T14:12:27Z",
     "via": "lychee",
   },
   "https://github.com/open-telemetry/opentelemetry-collector/issues/10808": {
