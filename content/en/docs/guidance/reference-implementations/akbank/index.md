@@ -2,7 +2,7 @@
 title: 'Akbank: OpenTelemetry across an on-premises banking platform'
 linkTitle: Akbank
 # prettier-ignore
-cSpell:ignore: Akbank atilsensalduz inhouse Atıl Sensalduz Cirit emrullahcirit Emrullah otelbin loadbalancing Cenk sattributes spanmetrics Çil cilcenk OperatorHub Türkiye WildFly
+cSpell:ignore: Akbank atilsensalduz Atıl Cenk cilcenk Cirit Emrullah emrullahcirit inhouse loadbalancing OperatorHub otelbin sattributes Sensalduz spanmetrics Türkiye WildFly Çil
 ---
 
 By [Cenk Çil](https://github.com/cilcenk) (Akbank),
