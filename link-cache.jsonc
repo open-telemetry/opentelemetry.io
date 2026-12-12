@@ -4739,6 +4739,11 @@
     "when": "2026-12-06T05:38:12Z",
     "via": "lychee",
   },
+  "https://github.com/atilsensalduz": {
+    "result": 200,
+    "when": "2026-12-12T18:54:15Z",
+    "via": "lychee",
+  },
   "https://github.com/atoulme": {
     "result": 200,
     "when": "2026-12-04T19:49:55Z",
@@ -5097,6 +5102,11 @@
   "https://github.com/cijothomas": {
     "result": 200,
     "when": "2026-12-06T05:38:13Z",
+    "via": "lychee",
+  },
+  "https://github.com/cilcenk": {
+    "result": 200,
+    "when": "2026-12-12T18:54:15Z",
     "via": "lychee",
   },
   "https://github.com/cloudevents/spec/blob/v1.0.2/cloudevents/extensions/distributed-tracing.md": {
@@ -5557,6 +5567,11 @@
   "https://github.com/emreyalvac": {
     "result": 200,
     "when": "2026-12-05T05:38:42Z",
+    "via": "lychee",
+  },
+  "https://github.com/emrullahcirit": {
+    "result": 200,
+    "when": "2026-12-12T18:54:15Z",
     "via": "lychee",
   },
   "https://github.com/eruizdechavez": {
