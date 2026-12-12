@@ -16,13 +16,13 @@ cSpell:ignore: otelslog
 
 このサービスは、OpenTelemetry Go のコンパイル時計装ツールである [`otelc`](https://github.com/open-telemetry/opentelemetry-go-compile-instrumentation) を使用して、Go アプリケーションをコンパイル時に計装する方法を示しています。
 [商品カタログサービス](../product-catalog/)はデモに含まれるもう1つの Go サービスです。
-商品カタログサービスは OpenTelemetry SDK を手動でセットアップするため、2つのサービスを合わせることで Go の両方の計装モード、つまり `otelc` と手動 SDK インスタンス化をデモしています。
+商品カタログサービスは OpenTelemetry SDK を手動でセットアップするため、2つのサービスを合わせると、Go の計装で `otelc` を使う方法と SDK を手動でインスタンス化する方法の両方を確認できます。
 
 チェックアウトサービスの Dockerfile は `go build` のかわりに `go tool otelc go build` でバイナリをビルドします。
 コンパイル時に `otelc` は以下を行います。
 
 - OpenTelemetry SDK を初期化し、プロセス終了時にシャットダウンします。
-  このサービスには `initTracerProvider`、`initMeterProvider`、`initLoggerProvider` やリソースセットアップのコードはなく、遅延 `Shutdown()` 呼び出しもありません。
+  このサービスには `initTracerProvider`、`initMeterProvider`、`initLoggerProvider` やリソースセットアップのコードはなく、`defer` による `Shutdown()` の呼び出しもありません。
 - gRPC サーバーとクライアント、および `net/http` クライアントを計装します。
 - Go ランタイムメトリクスを登録します。
 - `log/slog` の出力にトレース ID とスパン ID を追加します。
