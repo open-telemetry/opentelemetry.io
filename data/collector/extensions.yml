@@ -16,7 +16,7 @@
   distributions:
     - contrib
   stability:
-    extension: beta
+    extension: deprecated
 - name: avrologencodingextension
   display_name: AVRO Log Encoding Extension
   repo: contrib
@@ -35,7 +35,7 @@
     extension: alpha
   subtype: encoding
 - name: awsiamdbauthextension
-  display_name: awsiamdbauthextension
+  display_name: AWS IAM Database Authentication Extension
   repo: contrib
   distributions:
     - contrib
