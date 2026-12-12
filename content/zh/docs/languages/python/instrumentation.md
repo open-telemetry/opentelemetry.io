@@ -399,8 +399,8 @@ logging.getLogger(__name__).info("This is an OpenTelemetry log record!")
 
 - [日志概念](/docs/concepts/signals/logs/)
 - [日志规范](/docs/specs/otel/logs/)
-- [Python 日志 API 文档](https://opentelemetry-python.readthedocs.io/en/latest/api/_logs.html)
-- [Python 日志 SDK 文档](https://opentelemetry-python.readthedocs.io/en/latest/sdk/_logs.html)
+- [Python 日志 API 文档](https://opentelemetry-python.readthedocs.io/en/latest/api/logs.html)
+- [Python 日志 SDK 文档](https://opentelemetry-python.readthedocs.io/en/latest/sdk/logs.html)
 
 ## 语义约定稳定性 {#semantic-convention-stability}
 
