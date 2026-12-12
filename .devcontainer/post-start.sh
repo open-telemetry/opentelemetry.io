@@ -1,4 +1,3 @@
 #!/bin/bash
 
-nvm install
-npm run install:safe
+. "$NVM_DIR/nvm.sh" && nvm install --default && npm run install:safe
