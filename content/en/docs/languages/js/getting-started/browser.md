@@ -7,281 +7,125 @@ weight: 20
 
 {{% include browser-instrumentation-warning.md %}}
 
-While this guide uses the example application presented below, the steps to
-instrument your own application should be similar.
+This guide sends a document-load span from a browser to a local
+[OpenTelemetry Collector](/docs/collector/install/). You need
+[Node.js](https://nodejs.org/en/download/) and the Collector installed locally.
 
-## Prerequisites
+## Start the Collector
 
-Ensure that you have the following installed locally:
+Save this file as `collector.yaml`. The OTLP receiver accepts HTTP requests from
+the local app origin, and the debug exporter prints received spans.
 
-- [Node.js](https://nodejs.org/en/download/)
-- [TypeScript](https://www.typescriptlang.org/download), if you will be using
-  TypeScript.
+```yaml
+receivers:
+  otlp:
+    protocols:
+      http:
+        endpoint: 127.0.0.1:4318
+        cors:
+          allowed_origins: ['http://127.0.0.1:1234']
+exporters:
+  debug:
+    verbosity: detailed
+service:
+  pipelines:
+    traces:
+      receivers: [otlp]
+      exporters: [debug]
+```
 
-## Example Application
+Run the Collector (`otelcol`, or `otelcol-contrib` depending on your
+installation):
 
-This is a very simple guide, if you'd like to see more complex examples go to
-[examples/opentelemetry-web](https://github.com/open-telemetry/opentelemetry-js/tree/main/examples/opentelemetry-web).
+```sh
+otelcol --config=collector.yaml
+```
 
-Copy the following file into an empty directory and call it `index.html`.
+## Create the browser app
+
+Leave the Collector running. In a second terminal and a separate directory,
+install `@opentelemetry/api`, the Browser SDK, the browser instrumentations
+package, and `esbuild`:
+
+```sh
+npm init -y
+npm install @opentelemetry/api @opentelemetry/browser-sdk @opentelemetry/browser-instrumentation
+npm install --save-dev esbuild
+```
+
+Save this file as `index.html`:
 
 ```html
 <!doctype html>
 <html lang="en">
   <head>
     <meta charset="utf-8" />
-    <title>Document Load Instrumentation Example</title>
-    <base href="/" />
-    <!--
-      https://www.w3.org/TR/trace-context/
-      Set the `traceparent` in the server's HTML template code. It should be
-      dynamically generated server side to have the server's request trace ID,
-      a parent span ID that was set on the server's request span, and the trace
-      flags to indicate the server's sampling decision
-      (01 = sampled, 00 = not sampled).
-      '{version}-{traceId}-{spanId}-{sampleDecision}'
-    -->
-    <meta
-      name="traceparent"
-      content="00-ab42124a3c573678d4d8b21ba52df3bf-d21f7bc17caa5aba-01"
-    />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>OpenTelemetry Browser example</title>
   </head>
   <body>
-    Example of using Web Tracer with document load instrumentation with console
-    exporter and collector exporter
+    <h1>OpenTelemetry Browser example</h1>
+    <script type="module" src="/bundle.js"></script>
   </body>
 </html>
 ```
 
-### Installation
-
-To create traces in the browser, you will need `@opentelemetry/sdk-trace`, and
-the instrumentation `@opentelemetry/instrumentation-document-load`:
-
-```shell
-npm init -y
-npm install @opentelemetry/api \
-  @opentelemetry/core \
-  @opentelemetry/sdk-trace \
-  @opentelemetry/context-zone \
-  @opentelemetry/instrumentation \
-  @opentelemetry/instrumentation-document-load
-```
-
-### Initialization and Configuration
-
-If you are coding in TypeScript, then run the following command:
-
-```shell
-tsc --init
-```
-
-Then acquire [parcel](https://parceljs.org/), which will (among other things)
-let you work in TypeScript.
-
-```shell
-npm install --save-dev parcel
-```
-
-Create an empty code file named `document-load` with a `.ts` or `.js` extension,
-as appropriate, based on the language you've chosen to write your app in. Add
-the following code to your HTML right before the `</body>` closing tag:
-
-{{< tabpane text=true >}} {{% tab TypeScript %}}
-
-```html
-<script type="module" src="document-load.ts"></script>
-```
-
-{{% /tab %}} {{% tab JavaScript %}}
-
-```html
-<script type="module" src="document-load.js"></script>
-```
-
-{{% /tab %}} {{< /tabpane >}}
-
-We will add some code that will trace the document load timings and output those
-as OpenTelemetry Spans.
-
-### Creating a Tracer Provider
-
-Add the following code to the `document-load.ts|js` to create a tracer provider,
-which brings the instrumentation to trace document load:
+Save this file as `main.js`. `quickStartBrowserSdk` configures W3C trace context
+propagation, registers `DocumentLoadInstrumentation`, and exports spans to
+`/v1/traces` under `exportUrl`.
 
 ```js
-/* document-load.ts|js file - the code snippet is the same for both the languages */
-import { context, propagation, trace } from '@opentelemetry/api';
-import { TracerProvider } from '@opentelemetry/sdk-trace';
-import { ZoneContextManager } from '@opentelemetry/context-zone';
-import {
-  CompositePropagator,
-  W3CBaggagePropagator,
-  W3CTraceContextPropagator,
-} from '@opentelemetry/core';
-import { registerInstrumentations } from '@opentelemetry/instrumentation';
-import { DocumentLoadInstrumentation } from '@opentelemetry/instrumentation-document-load';
+import { quickStartBrowserSdk } from '@opentelemetry/browser-sdk';
+import { DocumentLoadInstrumentation } from '@opentelemetry/browser-instrumentation/experimental/document-load';
 
-const tracerProvider = new TracerProvider();
-trace.setGlobalTracerProvider(tracerProvider);
-
-const contextManager = new ZoneContextManager().enable();
-context.setGlobalContextManager(contextManager);
-
-const propagator = new CompositePropagator({
-  propagators: [new W3CTraceContextPropagator(), new W3CBaggagePropagator()],
-});
-propagation.setGlobalPropagator(propagator);
-
-registerInstrumentations({
+quickStartBrowserSdk({
+  serviceName: 'browser-example',
+  exportUrl: 'http://127.0.0.1:4318',
   instrumentations: [new DocumentLoadInstrumentation()],
 });
 ```
 
-Now build the app with parcel:
+## Check the span
 
-```shell
-npx parcel index.html
-```
-
-and open the development web server (e.g. at `http://localhost:1234`) to see if
-your code works.
-
-There will be no output of traces yet, for this we need to add an exporter.
-
-### Creating an Exporter
-
-In the following example, we will use the `ConsoleSpanExporter` which prints all
-spans to the console.
-
-In order to visualize and analyze your traces, you will need to export them to a
-tracing backend. Follow [these instructions](../../exporters) for setting up a
-backend and exporter.
-
-You may also want to use the `BatchSpanProcessor` to export spans in batches in
-order to more efficiently use resources.
-
-To export traces to the console, modify `document-load.ts|js` so that it matches
-the following code snippet:
-
-```js
-/* document-load.ts|js file - the code is the same for both the languages */
-import { context, propagation, trace } from '@opentelemetry/api';
-import {
-  ConsoleSpanExporter,
-  SimpleSpanProcessor,
-  TracerProvider,
-} from '@opentelemetry/sdk-trace';
-import { ZoneContextManager } from '@opentelemetry/context-zone';
-import {
-  CompositePropagator,
-  W3CBaggagePropagator,
-  W3CTraceContextPropagator,
-} from '@opentelemetry/core';
-import { registerInstrumentations } from '@opentelemetry/instrumentation';
-import { DocumentLoadInstrumentation } from '@opentelemetry/instrumentation-document-load';
-
-const tracerProvider = new TracerProvider({
-  spanProcessors: [
-    new SimpleSpanProcessor({ exporter: new ConsoleSpanExporter() }),
-  ],
-});
-trace.setGlobalTracerProvider(tracerProvider);
-
-const contextManager = new ZoneContextManager().enable();
-context.setGlobalContextManager(contextManager);
-
-const propagator = new CompositePropagator({
-  propagators: [new W3CTraceContextPropagator(), new W3CBaggagePropagator()],
-});
-propagation.setGlobalPropagator(propagator);
-
-registerInstrumentations({
-  instrumentations: [new DocumentLoadInstrumentation()],
-});
-```
-
-Now, rebuild your application and open the browser again. In the console of the
-developer toolbar you should see some traces being exported:
-
-```json
-{
-  "traceId": "ab42124a3c573678d4d8b21ba52df3bf",
-  "parentId": "cfb565047957cb0d",
-  "name": "documentFetch",
-  "id": "5123fc802ffb5255",
-  "kind": 0,
-  "timestamp": 1606814247811266,
-  "duration": 9390,
-  "attributes": {
-    "component": "document-load",
-    "http.response_content_length": 905
-  },
-  "status": {
-    "code": 0
-  },
-  "events": [
-    {
-      "name": "fetchStart",
-      "time": [1606814247, 811266158]
-    },
-    {
-      "name": "domainLookupStart",
-      "time": [1606814247, 811266158]
-    },
-    {
-      "name": "domainLookupEnd",
-      "time": [1606814247, 811266158]
-    },
-    {
-      "name": "connectStart",
-      "time": [1606814247, 811266158]
-    },
-    {
-      "name": "connectEnd",
-      "time": [1606814247, 811266158]
-    },
-    {
-      "name": "requestStart",
-      "time": [1606814247, 819101158]
-    },
-    {
-      "name": "responseStart",
-      "time": [1606814247, 819791158]
-    },
-    {
-      "name": "responseEnd",
-      "time": [1606814247, 820656158]
-    }
-  ]
-}
-```
-
-### Add Instrumentations
-
-If you want to instrument Ajax requests, User Interactions and others, you can
-add the additional instrumentation libraries and register them:
+Build and serve the app:
 
 ```sh
-npm install @opentelemetry/instrumentation-user-interaction \
-  @opentelemetry/instrumentation-xml-http-request \
+npx esbuild main.js --bundle --format=esm --outfile=bundle.js --servedir=. --serve=127.0.0.1:1234
 ```
 
-```javascript
-import { UserInteractionInstrumentation } from '@opentelemetry/instrumentation-user-interaction';
-import { XMLHttpRequestInstrumentation } from '@opentelemetry/instrumentation-xml-http-request';
+Open `http://127.0.0.1:1234` in a browser (use `127.0.0.1`, not `localhost`, to
+match `allowed_origins`). The batch processor flushes after a few seconds, or
+when you reload or leave the page. Look for a span named `documentLoad` with
+resource attribute `service.name` set to `browser-example` and a `url.full`
+attribute in the Collector terminal output.
 
-registerInstrumentations({
-  instrumentations: [
-    new DocumentLoadInstrumentation(),
-    new UserInteractionInstrumentation(),
-    new XMLHttpRequestInstrumentation(),
-  ],
-});
+## Join the server trace
+
+For a server-rendered page, add a `<meta name="traceparent">` tag inside
+`<head>` and set `content` on each request from the active server span using the
+W3C [`traceparent`](https://www.w3.org/TR/trace-context/#traceparent-header)
+format. Include a `<meta name="tracestate">` tag as well if your trace carries
+vendor state.
+
+```html
+<meta
+  name="traceparent"
+  content="00-4bf92f3577b34da6a3ce929d0e0e4736-00f067aa0ba902b7-01"
+/>
 ```
 
-## Meta Packages for Web
+`DocumentLoadInstrumentation` reads those meta tags with the configured
+propagator, so the `documentLoad` span keeps the server's trace ID and uses the
+server span as its parent. To test this locally, paste the sample tag into
+`<head>` in `index.html`, reload the page, and confirm the new `documentLoad`
+span reports trace ID `4bf92f3577b34da6a3ce929d0e0e4736` and parent span ID
+`00f067aa0ba902b7`.
 
-To leverage the most common instrumentations all in one you can simply use the
-[OpenTelemetry Meta Packages for Web](https://www.npmjs.com/package/@opentelemetry/auto-instrumentations-web)
+## Next steps
+
+For additional instrumentations, Web Vitals, SDK options, and session
+correlation, see [OpenTelemetry for Web](/docs/platforms/client-apps/web/). That
+guide also uses log-emitting instrumentations, so add a `logs` pipeline to
+`collector.yaml` when you enable them. When serving your app over HTTPS, use an
+HTTPS telemetry endpoint and
+[configure the receiver's CORS settings](/docs/languages/js/exporters/#configure-cors-headers).
