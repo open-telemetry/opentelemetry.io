@@ -1772,6 +1772,7 @@ approvers:
   - name: adityareddy-dev
     teams:
       - browser-approvers
+      - ecosystem-explorer-triagers
     html_url: https://github.com/adityareddy-dev
     avatar_url: https://avatars.githubusercontent.com/u/82123567?v=4
   - name: ajimenez1503
@@ -1935,6 +1936,7 @@ approvers:
     avatar_url: https://avatars.githubusercontent.com/u/76922290?v=4
   - name: harshitt13
     teams:
+      - collector-contrib-triagers
       - dart-approvers
       - dart-triagers
     html_url: https://github.com/harshitt13
@@ -2027,7 +2029,6 @@ approvers:
   - name: keith-decker
     teams:
       - opentelemetry-python-contrib-approvers
-      - python-genai-approvers
     html_url: https://github.com/keith-decker
     avatar_url: https://avatars.githubusercontent.com/u/47755047?v=4
   - name: kinyoklion
@@ -2758,6 +2759,9 @@ members:
   - name: bg451
     html_url: https://github.com/bg451
     avatar_url: https://avatars.githubusercontent.com/u/1350653?v=4
+  - name: Bharat0522
+    html_url: https://github.com/Bharat0522
+    avatar_url: https://avatars.githubusercontent.com/u/44524457?v=4
   - name: billmeyer
     html_url: https://github.com/billmeyer
     avatar_url: https://avatars.githubusercontent.com/u/5712808?v=4
@@ -2959,6 +2963,9 @@ members:
   - name: ishleenk17
     html_url: https://github.com/ishleenk17
     avatar_url: https://avatars.githubusercontent.com/u/102962586?v=4
+  - name: IshwarKanse
+    html_url: https://github.com/IshwarKanse
+    avatar_url: https://avatars.githubusercontent.com/u/10349173?v=4
   - name: itssaharsh
     html_url: https://github.com/itssaharsh
     avatar_url: https://avatars.githubusercontent.com/u/71026625?v=4
@@ -3367,6 +3374,9 @@ members:
   - name: wph95
     html_url: https://github.com/wph95
     avatar_url: https://avatars.githubusercontent.com/u/2732352?v=4
+  - name: yashdotrv
+    html_url: https://github.com/yashdotrv
+    avatar_url: https://avatars.githubusercontent.com/u/289871087?v=4
   - name: yuluo-yx
     html_url: https://github.com/yuluo-yx
     avatar_url: https://avatars.githubusercontent.com/u/77964041?v=4
