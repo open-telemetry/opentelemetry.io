@@ -294,8 +294,6 @@ maintainers:
     avatar_url: https://avatars.githubusercontent.com/u/1910782?v=4
   - name: bobstrecansky
     teams:
-      - php-contrib-approvers
-      - php-contrib-maintainers
       - php-distro-approvers
       - php-distro-maintainers
       - php-triagers
@@ -1320,6 +1318,8 @@ maintainers:
   - name: Nevay
     teams:
       - php-approvers
+      - php-contrib-approvers
+      - php-contrib-maintainers
       - php-maintainers
       - php-triagers
     html_url: https://github.com/Nevay
@@ -1943,6 +1943,7 @@ approvers:
     avatar_url: https://avatars.githubusercontent.com/u/143245429?v=4
   - name: hectorhdzg
     teams:
+      - browser-approvers
       - javascript-approvers
       - javascript-contrib-triagers
       - javascript-triagers
