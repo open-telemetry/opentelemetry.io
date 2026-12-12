@@ -6,11 +6,11 @@ weight: 200
 aliases: [/docs/collector/custom-collector]
 params:
   providers-vers: v1.48.0
-default_lang_commit: b03c5611921dc1742d0e66f19ddd56002dbb51e0
+default_lang_commit: a1165fa3c221eb2b4fbb054645f07796cfeb453d
 cSpell:ignore: debugexporter gomod otlpexporter otlpreceiver wyrtw
 ---
 
-OpenTelemetry Collectorには、特定のコンポーネントが事前に構成された5つの公式[ディストリビューション](/docs/collector/distributions/)があります。
+OpenTelemetry Collectorには、特定のコンポーネントが事前に構成された公式[ディストリビューション](/docs/collector/distributions/)があります。
 より柔軟性が必要な場合は、[OpenTelemetry Collector Builder][ocb]（または`ocb`）を使用して、カスタムコンポーネント、アップストリームコンポーネント、およびほかの公開されている利用可能なコンポーネントを含む独自のディストリビューションのカスタムバイナリを生成できます。
 
 次のガイドでは、`ocb`を使用して独自のコレクターをビルドする方法を説明します。
