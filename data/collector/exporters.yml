@@ -213,6 +213,7 @@
     - contrib
   stability:
     logs: alpha
+    metrics: development
     traces: development
 - name: googlemanagedprometheusexporter
   display_name: Google Cloud Managed Prometheus Exporter
@@ -264,16 +265,18 @@
   distributions:
     - contrib
   stability:
-    logs: alpha
-    traces: alpha
+    logs: unmaintained
+    traces: unmaintained
+  unmaintained: true
 - name: logzioexporter
   display_name: Logz.io Exporter
   repo: contrib
   distributions:
     - contrib
   stability:
-    logs: beta
-    traces: beta
+    logs: unmaintained
+    traces: unmaintained
+  unmaintained: true
 - name: natsexporter
   display_name: NATS Exporter
   repo: contrib
@@ -398,17 +401,16 @@
   stability:
     logs: beta
     metrics: beta
-    traces: deprecated
 - name: splunkhecexporter
   display_name: Splunk HTTP Event Collector (HEC) Exporter
   repo: contrib
   distributions:
     - contrib
   stability:
+    profiles: alpha
     logs: beta
     metrics: beta
     traces: beta
-    profiles: development
 - name: stefexporter
   display_name: STEF Exporter
   repo: contrib

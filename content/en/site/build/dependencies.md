@@ -4,7 +4,7 @@ description: >-
   Install contracts, update recipes, and the supply-chain controls on the site's
   npm dependencies
 weight: 5
-cSpell:ignore: EBADENGINE
+cSpell:ignore: EBADENGINE ERESOLVE
 ---
 
 npm dependencies are pinned by the committed `package-lock.json`, and installs
@@ -74,10 +74,12 @@ Clear the affected [build cache][] rather than adding the path to `.gitignore`:
 ## Updating dependencies {#updating}
 
 Routine version bumps arrive as [Renovate][] PRs, gated by the
-[release cooldown](#release-cooldown), and known-vulnerability fixes arrive
-alert-driven ([Security updates](#security-updates)). The remaining cases are
-manual; in each, commit the regenerated lock together with any `package.json`
-change.
+[release cooldown](#release-cooldown) and grouped by update type: patch groups
+merge automatically after the longer cooldown; minor and major updates merge
+after review. The [OpenTelemetry npm packages](#peer-coupled-packages) arrive as
+one PR instead. Known-vulnerability fixes arrive as alert-driven
+([Security updates](#security-updates)). The remaining cases are manual; in
+each, commit the regenerated lock together with any `package.json` change.
 
 ### Manifest changes {#manifest-changes}
 
@@ -100,19 +102,52 @@ and rerun the command.
 
 ### Script-bearing packages
 
-When adding or updating a package that has, or needs, an `allowScripts` entry,
-the contributor making the change:
+When a dependency change adds a package with install scripts, or bumps a package
+that has an approval, review them under the [script policy][]:
 
-1. Reviews the new version's lifecycle scripts.
-2. Records the outcome, committed together with the dependency change and vetted
-   in PR review: a needed script as an exact-version approval, an unneeded one
-   as a name-level denial (`false`, which needs no update on later bumps).
-3. For a new approval of a direct dependency, also gives the package its own
-   Renovate group, excluded from automatic merging, in
-   [`.github/renovate.jsonc`][], modeled on the `Puppeteer` rule (placement
-   included). Every bump of an approved package needs the steps above, so its
-   update PRs must wait for a contributor without holding up the shared patch
-   and minor groups.
+1. Run `npm view PACKAGE_NAME@VERSION scripts`, with the locked name and version
+   for _`PACKAGE_NAME`_ and _`VERSION`_. Read the files that the version's
+   install scripts (`preinstall`, `install`, `postinstall`) run, without running
+   them: `npm run ci:min` installs the locked tree under `node_modules` and runs
+   no script.
+2. Update `allowScripts` in [`package.json`][] with the
+   [dependency change](#updating):
+   - Use `"PACKAGE_NAME": false` if no site workflow needs the scripts during
+     setup.
+   - Use `"PACKAGE_NAME@VERSION": true` only if a site workflow requires them as
+     a setup step and all of them pass review. Approval alone runs nothing on a
+     script-free [install path](#install-contracts): the path must also run
+     them, as `ci:prepare` does for Hugo.
+   - For a new entry, add its reason to the
+     [current entries](#lifecycle-script-allowlist).
+   - For obsolete entries, see [Supply-chain audit](#audit).
+3. Run `npm run test:local-tools` and `npm run install:safe`. Explain in the PR
+   why setup needs the scripts or how it works without them.
+
+### Peer-coupled packages
+
+Among the OpenTelemetry npm packages (`@opentelemetry/*`), the SDK packages
+accept only a narrow range of `@opentelemetry/api` versions, a single minor
+since the SDK's 3.0, and `@opentelemetry/instrumentation` shares that range. The
+exporter and web auto-instrumentations depend on the SDK packages of their own
+release. A partial set of a coordinated release fails lock regeneration with
+`ERESOLVE` when it crosses the API boundary, and can otherwise resolve with
+duplicate OpenTelemetry packages nested in the lock.
+
+Left to the shared groups, a release that spans update types (an SDK major with
+its API minor) splits between a major PR and the shared minor group, and the
+failed lock holds up the minor group's unrelated bumps. The
+`OpenTelemetry npm packages` rule in [`.github/renovate.jsonc`][] groups every
+`@opentelemetry/*` update, across update types, into one PR. That PR:
+
+- **Merges under the [shared policy](#updating)**: a patch-only set
+  automatically, any other set after review.
+- **Can't be closed to defer a release**: a PR whose updates have different
+  target versions is recreated on the next run.
+- **Can arrive partial yet green**: its updates may clear the
+  [cooldown](#release-cooldown) on different runs (a staggered publish, or the
+  patch members' longer cooldown); check its package list against the release,
+  and let Renovate add the rest as they age in.
 
 ### Hugo {#hugo}
 
@@ -206,23 +241,40 @@ setting stays on. When neither opens a PR, a maintainer refreshes the package
   a younger-than-cooldown fix arrives as a failed artifact update; adopting it
   early takes the [scoped exemption](#transitive-refresh) run by a maintainer.
 
+When a parent's declared range excludes the fixed version, no refresh can reach
+it. Bump the parent if a release admits the fix; otherwise add a root
+[`overrides`][] entry with its row in the audit's `REVIEWED_OVERRIDES` register,
+and [reconcile the lock](#manifest-changes). The audit fails when the parent's
+declared range moves, prompting a [reassessment](#audit).
+
 ## Supply-chain controls {#controls}
 
 ### Supply-chain audit {#audit}
 
 The supply-chain audit test, [`scripts/supply-chain-audit.test.mjs`][], verifies
-the controls below from committed files alone on every `test:local-tools` run,
-so a regressed control fails a test rather than waiting for an incident. For the
-verification principles behind the audit itself, see its
+the controls below, and each [security override](#security-updates), from
+committed files alone on every `test:local-tools` run, so a regressed control
+fails a test rather than waiting for an incident. For the verification
+principles behind the audit itself, see its
 [design page](../../design/supply-chain-audit/).
 
 When the audit fails on your PR, the assertion message states the expected
 condition; the common cases:
 
-- **You bumped a dependency that has an `allowScripts` entry**: follow
+- **You bumped a dependency that has an `allowScripts` approval**. Follow
   [script-bearing packages](#script-bearing-packages); the failure message names
-  the version the entry must move to.
-- **You changed an install-path script, `.npmrc`, or `netlify.toml`**: that
+  the newly locked version.
+- **A bump removed a package's install script**. Remove the package's
+  `allowScripts` entry, approval or denial: the audit accepts an entry only for
+  a locked package that has an install script.
+- **Your change moved a security override's parent range**. If the new range
+  admits the fixed version, drop the override,
+  [reconcile the lock](#manifest-changes), confirm no copy below the row's
+  `firstFixed` remains, then drop the row; otherwise update the row's
+  `parentRange`.
+- **A bot bumped a security override**. Update the row's `spec`, and its
+  `firstFixed` and advisory IDs when the bump answers a new advisory.
+- **You changed an install-path script, `.npmrc`, or `netlify.toml`**. That
   failure is the point. The audit pins the install surface so that every change
   to it gets a deliberate review. Update the corresponding assertion together
   with your change, and say why in the PR.
@@ -256,13 +308,13 @@ Version resolution ignores releases younger than the configured minimum age.
     variable, which outranks both.
 - **[Renovate][]**: applies its own cooldown to the update PRs it opens, set by
   `minimumReleaseAge` in [`.github/renovate.jsonc`][]; longer for the updates
-  that merge without human review. The preset-supplied 3-day npm cooldown
-  (`security:minimumReleaseAgeNpm`) is excluded so that it can't override these
-  ages, its age exemptions included; caution: an upstream rename of that preset
-  would silently re-admit it. Update types Renovate can't date (such as `pin`,
-  `replacement`, `rollback`) fall outside its cooldown: their PRs open normally,
-  at most showing a permanently pending stability status (not a required check),
-  so normal review is the gate.
+  that [merge without human review](#updating). The preset-supplied 3-day npm
+  cooldown (`security:minimumReleaseAgeNpm`) is excluded so that it can't
+  override these ages, its age exemptions included; caution: an upstream rename
+  of that preset would silently re-admit it. Update types Renovate can't date
+  (such as `pin`, `replacement`, `rollback`) fall outside its cooldown: their
+  PRs open normally, at most showing a permanently pending stability status (not
+  a required check), so normal review is the gate.
 
 ### Lifecycle-script allowlist
 
@@ -272,13 +324,22 @@ are listed in the `allowScripts` allowlist:
 - **Enforcement**: the `allowScripts` map in [`package.json`][], made
   fail-closed by `strict-allow-scripts` in [`.npmrc`][].
 - **Where it fires**: on script-enabled installs only, which here means the
-  `hugo-extended` rebuild step of the [install contracts](#install-contracts),
-  where npm checks the whole installed tree, and a local `npm install` run
-  without `--ignore-scripts`.
+  `hugo-extended` rebuild step of the [install contracts](#install-contracts)
+  and a local `npm install` run without `--ignore-scripts`. The rebuild step
+  checks every installed dependency against the allowlist but runs only
+  `hugo-extended`'s script.
 - **Denials**:
   - An entry set to `false` records a reviewed denial: the package installs, its
     script is skipped.
   - Denials grant nothing, so they cover the package by name, across versions.
+- **Current entries**:
+  - `hugo-extended`, approved: the install contracts fetch the pinned Hugo
+    binary through its script.
+  - `puppeteer`, denied: its script downloads browsers, and the [double-check
+    probe][] takes Chrome from `CHROME_PATH` or installs it on demand.
+  - `@parcel/watcher`, denied: an optional dependency of `sass`, the fallback
+    that `sass-embedded` installs only where it has no prebuilt compiler; its
+    script builds from source only on request.
 - **Local masking**: `ignore-scripts=true` in your user `.npmrc` makes a plain
   local `npm install` script-free, so that path skips the allowlist; the rebuild
   step still evaluates it, so `npm run install:safe` checks the repository's
@@ -305,11 +366,6 @@ version that supports the controls above.
     construction; [Renovate][] keeps the pin updated. (A floating `.nvmrc` such
     as `lts/*` can't promise this: CI runners resolve it from possibly stale
     caches.)
-- **Netlify**:
-  - Netlify's Node-bundled default npm may be older than the floor;
-    [`NPM_VERSION`][netlify-deps] in [`netlify.toml`][] pins one that satisfies
-    it.
-  - Bump the pin at least when the floor rises.
 
 ### Inert Netlify auto-install
 
@@ -351,6 +407,7 @@ with this rule through [drift tracking][].
 [`.npmrc`]: https://github.com/open-telemetry/opentelemetry.io/blob/main/.npmrc
 [`module-template.yaml`]: https://github.com/open-telemetry/opentelemetry.io/blob/main/config/_default/module-template.yaml
 [`netlify.toml`]: https://github.com/open-telemetry/opentelemetry.io/blob/main/netlify.toml
+[`overrides`]: https://docs.npmjs.com/cli/v11/configuring-npm/package-json/#overrides
 [`package.json`]: https://github.com/open-telemetry/opentelemetry.io/blob/main/package.json
 [`scripts/supply-chain-audit.test.mjs`]: https://github.com/open-telemetry/opentelemetry.io/blob/main/scripts/supply-chain-audit.test.mjs
 [build cache]: https://docs.netlify.com/build/configure-builds/troubleshooting-tips/
@@ -361,6 +418,7 @@ with this rule through [drift tracking][].
 [deploy context]: https://docs.netlify.com/deploy/deploy-overview/#deploy-contexts
 [Docsy upgrade guides]: https://www.docsy.dev/tags/hugo/
 [Docsy]: https://www.docsy.dev/
+[double-check probe]: ../link-checking/#double-check
 [drift tracking]: /docs/contributing/localization/#track-changes
 [includes a clone of the repository]: https://answers.netlify.com/t/what-does-clear-cache-and-deploy-site-do-specifically/9419/2
 [install contracts]: #install-contracts
@@ -368,5 +426,6 @@ with this rule through [drift tracking][].
 [netlify-deps]: https://docs.netlify.com/build/configure-builds/manage-dependencies/#npm
 [Netlify]: https://www.netlify.com/
 [Renovate]: https://docs.renovatebot.com/
+[script policy]: ../../design/supply-chain-security/#scripts
 [Supply-chain security]: ../../design/supply-chain-security/
 <!-- prettier-ignore-end -->

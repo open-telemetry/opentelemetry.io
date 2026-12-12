@@ -75,6 +75,7 @@ sig:enduser:
   - changed-files:
       - any-glob-to-any-file:
           - content/en/community/end-user/**
+          - content/en/docs/guidance/**
 sig:erlang:
   - changed-files:
       - any-glob-to-any-file:
@@ -159,7 +160,6 @@ CI/infra: # including config
           - .devcontainer/**
           - .editorconfig
           - .github/**
-          - .gitpod.yml
           - .markdown*.*
           - content/**/.markdownlint.yaml
           - .nvmrc

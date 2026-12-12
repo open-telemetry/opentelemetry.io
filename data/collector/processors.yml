@@ -38,9 +38,9 @@
     - core
     - k8s
   stability:
-    logs: beta
-    metrics: beta
-    traces: beta
+    logs: deprecated
+    metrics: deprecated
+    traces: deprecated
 - name: cardinalityguardianprocessor
   display_name: Cardinality Guardian Processor
   repo: contrib
@@ -225,10 +225,10 @@
   distributions:
     - contrib
   stability:
-    logs: development
-    metrics: development
+    logs: alpha
+    metrics: alpha
+    traces: alpha
     profiles: development
-    traces: development
 - name: probabilisticsamplerprocessor
   display_name: Probabilistic Sampling Processor
   repo: contrib
@@ -245,10 +245,10 @@
   distributions:
     - core
   stability:
-    logs: development
-    metrics: development
-    profiles: development
-    traces: development
+    profiles: alpha
+    logs: beta
+    metrics: beta
+    traces: beta
 - name: redactionprocessor
   display_name: Redaction Processor
   repo: contrib
@@ -274,6 +274,7 @@
   repo: contrib
   distributions:
     - contrib
+    - core
     - k8s
   stability:
     logs: beta
@@ -293,7 +294,7 @@
     traces: beta
     profiles: development
 - name: rollingspanlatencyprocessor
-  display_name: rollingspanlatencyprocessor
+  display_name: Rolling Span Latency Processor
   repo: contrib
   distributions:
     - contrib
@@ -315,6 +316,7 @@
     - contrib
   stability:
     logs: development
+    traces: development
 - name: spanprocessor
   display_name: Span Processor
   repo: contrib
@@ -361,16 +363,24 @@
   repo: contrib
   distributions:
     - contrib
+    - core
     - k8s
   stability:
-    logs: beta
-    metrics: beta
-    traces: beta
     profiles: development
+    logs: stable
+    metrics: stable
+    traces: stable
 - name: unrollprocessor
   display_name: Unroll Processor
   repo: contrib
   distributions:
     - contrib
   stability:
-    logs: alpha
+    logs: beta
+- name: verifyprocessor
+  display_name: Verify Processor
+  repo: contrib
+  distributions:
+    - contrib
+  stability:
+    logs: development

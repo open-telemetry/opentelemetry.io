@@ -294,7 +294,7 @@ Text.
     assert.equal(nested, '---\ntitle: General attributes\n---\n');
   });
 
-  it("overrides linkTitle for the OpAMP wire protocol's Design Goals page", () => {
+  it('overrides linkTitle for the OTLP Design Goals page', () => {
     const out = adjust(
       'tmp/otlp/docs/design-goals.md',
       '# Design Goals for OpenTelemetry Wire Protocol\n',
@@ -370,7 +370,7 @@ describe('transform: link rewriting', () => {
     return out.replace('---\ntitle: T\n---\n', '');
   }
 
-  it('localizes semconv /docs/ links and /model/ paths', () => {
+  it('localizes semconv /docs/ links and sends inline repo-root links to GitHub', () => {
     assert.equal(
       body('tmp/semconv/docs/general/a.md', '[x](/docs/attributes.md)\n'),
       '[x](/docs/specs/semconv/attributes.md)\n',
@@ -379,10 +379,20 @@ describe('transform: link rewriting', () => {
       body('tmp/semconv/docs/general/a.md', '[x]: /docs/attributes.md\n'),
       '[x]: /docs/specs/semconv/attributes.md\n',
     );
-    // The double slash after the version is long-standing generated output:
     assert.equal(
       body('tmp/semconv/docs/general/a.md', '[m](/model/trace/http.yaml)\n'),
-      '[m](https://github.com/open-telemetry/semantic-conventions/tree/v1.42.0//model/trace/http.yaml)\n',
+      '[m](https://github.com/open-telemetry/semantic-conventions/tree/v1.42.0/model/trace/http.yaml)\n',
+    );
+    assert.equal(
+      body('tmp/semconv/docs/general/a.md', '[p](/policies/README.md)\n'),
+      '[p](https://github.com/open-telemetry/semantic-conventions/tree/v1.42.0/policies/README.md)\n',
+    );
+    assert.equal(
+      body(
+        'tmp/semconv/docs/general/a.md',
+        '[c](/CONTRIBUTING.md#5-changelog) and [d](/CONTRIBUTING.md)\n',
+      ),
+      '[c](https://github.com/open-telemetry/semantic-conventions/tree/v1.42.0/CONTRIBUTING.md#5-changelog) and [d](https://github.com/open-telemetry/semantic-conventions/tree/v1.42.0/CONTRIBUTING.md)\n',
     );
   });
 
@@ -549,6 +559,16 @@ describe('patches', () => {
     });
     assert.equal(scoped('body', 'tmp/semconv/docs/a.md', 'old'), 'old');
     assert.equal(scoped('body', 'tmp/semconv/docs/http/a.md', 'old'), 'new');
+  });
+
+  it('defaults an opamp patch to tmp/opamp/', () => {
+    const { applyPatches, log } = compileOne({
+      module: 'opamp',
+      minVers: '0.17.0',
+    });
+    assert.equal(applyPatches('body', 'tmp/opamp/index.md', 'old'), 'new');
+    assert.equal(applyPatches('body', 'tmp/opamp-x/index.md', 'old'), 'old');
+    assert.equal(log.warns.length, 0, 'opamp is a known module');
   });
 
   it('only applies patches matching the given context', () => {

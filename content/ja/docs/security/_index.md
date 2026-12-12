@@ -1,10 +1,9 @@
 ---
 title: セキュリティ
 cascade:
-  collector_vers: 0.162.0
+  collector_vers: 0.166.0
 weight: 970
-default_lang_commit: 16224c0a6749f639a6f37af66e37501987940bfd
-drifted_from_default: true
+default_lang_commit: 9667281f4d05e607d2d7d466b3a55b954dced564
 ---
 
 このセクションでは、OpenTelemetryプロジェクトがどのように脆弱性を公開し、インシデントに対応しているかを学び、あなたがテレメトリーを安全に収集し、送信するために何ができるかを知ることができます。
