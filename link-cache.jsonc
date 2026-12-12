@@ -12204,6 +12204,11 @@
     "when": "2026-12-09T05:41:40Z",
     "via": "lychee",
   },
+  "https://github.com/open-telemetry/opentelemetry-demo/issues/1368": {
+    "result": 200,
+    "when": "2026-12-05T10:44:53Z",
+    "via": "lychee",
+  },
   "https://github.com/open-telemetry/opentelemetry-demo/issues/1601": {
     "result": 200,
     "when": "2026-12-06T05:38:17Z",
@@ -12217,6 +12222,11 @@
   "https://github.com/open-telemetry/opentelemetry-demo/pull/3604": {
     "result": 200,
     "when": "2026-12-06T05:38:17Z",
+    "via": "lychee",
+  },
+  "https://github.com/open-telemetry/opentelemetry-demo/pull/3966": {
+    "result": 200,
+    "when": "2026-12-05T10:44:53Z",
     "via": "lychee",
   },
   "https://github.com/open-telemetry/opentelemetry-demo/tree/main/src/agent#readme": {
@@ -13532,6 +13542,11 @@
   "https://github.com/open-telemetry/opentelemetry-java-instrumentation/blob/v2.29.0/instrumentation/spring/spring-boot-autoconfigure/src/main/java/io/opentelemetry/instrumentation/spring/autoconfigure/EmbeddedConfigFile.java#L66-L82": {
     "result": 200,
     "when": "2026-12-07T05:39:14Z",
+    "via": "lychee",
+  },
+  "https://github.com/open-telemetry/opentelemetry-java-instrumentation/blob/v2.31.1/instrumentation/grpc-1.6/library/README.md": {
+    "result": 200,
+    "when": "2026-12-05T10:44:52Z",
     "via": "lychee",
   },
   "https://github.com/open-telemetry/opentelemetry-java-instrumentation/issues": {
