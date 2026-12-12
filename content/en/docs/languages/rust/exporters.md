@@ -7,7 +7,7 @@ weight: 50
 
 ## OTLP endpoint
 
-To send trace data to a OTLP endpoint (like the [collector](/docs/collector) or
+To send trace data to an OTLP endpoint (like the [collector](/docs/collector) or
 Jaeger) you'll want to use an exporter crate, such as
 [opentelemetry-otlp](https://crates.io/crates/opentelemetry-otlp):
 
