@@ -2,8 +2,8 @@
 title: Solução de problemas
 description: Recomendações para solucionar problemas do Collector.
 weight: 25
-cSpell:ignore: confmap pprof tracez zpages
 default_lang_commit: e75af5ff9e415f62cc1136f3170708c2567b3370
+cSpell:ignore: confmap pprof tracez zpages
 ---
 
 Nesta página, você aprenderá como diagnosticar problemas relacionados à
