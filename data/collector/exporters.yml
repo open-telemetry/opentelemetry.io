@@ -401,17 +401,16 @@
   stability:
     logs: beta
     metrics: beta
-    traces: deprecated
 - name: splunkhecexporter
   display_name: Splunk HTTP Event Collector (HEC) Exporter
   repo: contrib
   distributions:
     - contrib
   stability:
+    profiles: alpha
     logs: beta
     metrics: beta
     traces: beta
-    profiles: development
 - name: stefexporter
   display_name: STEF Exporter
   repo: contrib

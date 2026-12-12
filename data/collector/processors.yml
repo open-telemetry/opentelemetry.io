@@ -38,9 +38,9 @@
     - core
     - k8s
   stability:
-    logs: beta
-    metrics: beta
-    traces: beta
+    logs: deprecated
+    metrics: deprecated
+    traces: deprecated
 - name: cardinalityguardianprocessor
   display_name: Cardinality Guardian Processor
   repo: contrib
@@ -366,10 +366,10 @@
     - core
     - k8s
   stability:
-    logs: beta
-    metrics: beta
-    traces: beta
     profiles: development
+    logs: stable
+    metrics: stable
+    traces: stable
 - name: unrollprocessor
   display_name: Unroll Processor
   repo: contrib
@@ -378,7 +378,7 @@
   stability:
     logs: beta
 - name: verifyprocessor
-  display_name: verifyprocessor
+  display_name: Verify Processor
   repo: contrib
   distributions:
     - contrib
