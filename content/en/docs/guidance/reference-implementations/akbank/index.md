@@ -2,7 +2,7 @@
 title: 'Akbank: OpenTelemetry across an on-premises banking platform'
 linkTitle: Akbank
 # prettier-ignore
-cSpell:ignore: Akbank atilsensalduz Atıl Cenk cilcenk Cirit Emrullah emrullahcirit inhouse loadbalancing OperatorHub otelbin sattributes Sensalduz spanmetrics Türkiye WildFly Çil
+cSpell:ignore: Akbank atilsensalduz Atıl Cenk cilcenk Cirit Emrullah emrullahcirit exemplars inhouse loadbalancing OperatorHub otelbin sattributes Sensalduz spanmetrics Türkiye WildFly Çil
 ---
 
 By [Cenk Çil](https://github.com/cilcenk) (Akbank),
@@ -81,18 +81,20 @@ down to the databases, the mainframe and message queues.
 Instrumentation is a combination of zero-code auto-instrumentation and manual
 instrumentation:
 
-- **Java (BFF services):** the OpenTelemetry Java agent on JBoss EAP / WildFly
+- **Java (BFF services):** the
+  [OpenTelemetry Java agent](/docs/zero-code/java/agent/) on JBoss EAP / WildFly
   and Spring applications, with no code changes in the first phase. The agent
   JAR is added to the application images and enabled with a `-javaagent` JVM
   flag, which is how the bank's Java applications started sending traces and
   metrics. HTTP servers and clients, JDBC, JMS and Kafka are covered by the
   agent's instrumentations.
 - **.NET, other languages and vendor applications:** zero-code
-  auto-instrumentation injected by the OpenTelemetry Operator through an
-  `Instrumentation` resource and an annotation at namespace or deployment level;
-  the Operator adds the instrumentation libraries through an init container.
-  This is what let the team cover applications it cannot rebuild without asking
-  every vendor for a code change.
+  [auto-instrumentation injected](/docs/platforms/kubernetes/operator/automatic/)
+  by the OpenTelemetry Operator through an `Instrumentation` resource and an
+  annotation at namespace or deployment level; the Operator adds the
+  instrumentation libraries through an init container. This is what let the team
+  cover applications it cannot rebuild without asking every vendor for a code
+  change.
 - **Entry points:** the API gateway, where client requests first enter the
   bank's systems, is instrumented as well. A trace therefore starts at the
   gateway and runs through the BFF services and the microservices behind them
@@ -111,26 +113,29 @@ instrumentation:
 
 ### OpenTelemetry Collector
 
-The Collectors run in three tiers: an agent in every cluster, and the
-load-balancing and gateway tiers in a central cluster:
+The Collectors run in three tiers: an [agent](/docs/collector/deploy/agent/) in
+every cluster, and the load-balancing and
+[gateway](/docs/collector/deploy/gateway/) tiers in a central cluster:
 
 1. **Agent:** a DaemonSet on every node of every cluster. Applications send OTLP
    to a node-local endpoint. The agent does the work that is cheapest close to
    the source:
    - drops noise spans (health, readiness and liveness checks, actuator, metrics
      scrapes, Swagger, favicon) before they cross the network;
-   - adds Kubernetes metadata with `k8sattributes` (pod, node, namespace,
-     deployment, container image and tag) and copies two **team ownership pod
-     labels** (the development team and the SRE team) onto every span, which is
-     how every trace is attributed to a team;
+   - adds Kubernetes metadata with
+     [`k8sattributes`](/docs/platforms/kubernetes/collector/components/#kubernetes-attributes-processor)
+     (pod, node, namespace, deployment, container image and tag) and copies two
+     **team ownership pod labels** (the development team and the SRE team) onto
+     every span, which is how every trace is attributed to a team;
    - deletes `process.command_line` / `process.command_args`, which can carry
      secrets;
    - extracts business codes (function code, channel code) from the Kafka
      message key into span attributes.
 2. **Load-balancing tier:** a Deployment in the central cluster running the
-   `loadbalancing` exporter with `routing_key: traceID` and the `k8s` resolver
-   on the gateway's headless Service, so every span of a trace, whichever
-   cluster, node and service produced it, reaches the same gateway pod.
+   [`loadbalancing` exporter][lb-exporter] with `routing_key: traceID` and the
+   `k8s` resolver on the gateway's headless Service, so every span of a trace,
+   whichever cluster, node and service produced it, reaches the same gateway
+   pod.
 3. **Gateway:** a Deployment in the central cluster that sees each trace
    complete. It derives span metrics, applies tail sampling per backend, drops
    high-cardinality attributes and exports.
@@ -147,10 +152,11 @@ deployments.
 
 ### OpenTelemetry Operator
 
-The Operator is installed with its Helm chart (OperatorHub is also an option on
-OpenShift). It manages auto-instrumentation injection for .NET, other-language
-and vendor workloads. The Collectors themselves are deployed with the
-OpenTelemetry Collector Helm chart.
+The [Operator](/docs/platforms/kubernetes/operator/) is installed with its Helm
+chart (OperatorHub is also an option on OpenShift). It manages
+auto-instrumentation injection for .NET, other-language and vendor workloads.
+The Collectors themselves are deployed with the
+[OpenTelemetry Collector Helm chart](/docs/platforms/kubernetes/helm/collector/).
 
 ### Other components
 
@@ -250,14 +256,14 @@ cluster by cluster.
 
 ### Sampling and data governance
 
-Sampling is tail-based and happens only at the gateway tier. Because the
-load-balancing tier routes by trace ID, each keep-or-drop decision is made once
-per complete trace, never per fragment.
+Sampling is [tail-based](/docs/concepts/sampling/#tail-sampling) and happens
+only at the gateway tier. Because the load-balancing tier routes by trace ID,
+each keep-or-drop decision is made once per complete trace, never per fragment.
 
 Different backends need different shares of the data, so the gateway does not
 sample once. Incoming traces enter a single pipeline that ends in a `forward`
 connector; from there they fan out to one pipeline per backend, each with its
-own `tail_sampling` processor:
+own [`tail_sampling` processor][tailsample-processor]:
 
 - **In-house backend:** traces with an error are always kept, plus a 5%
   probabilistic share; one known noisy service is dropped.
@@ -267,13 +273,16 @@ own `tail_sampling` processor:
   hosts are dropped.
 
 **Span metrics before sampling.** The same `forward` connector also feeds
-`spanmetrics` connectors, which compute request-rate, error and duration
-histograms (`http.request.method`, `http.response.status_code`, `http.route`,
-`server.address`) from **every** span, before any sampling decision. Dashboards
-and alerts therefore stay accurate even though only a fraction of traces is
-stored. Separate `spanmetrics` instances with their own dimensions serve teams
-that need extra ones (for example `db.name` for one domain), using filter
-processors to keep each one's input small.
+[`spanmetrics` connectors][spanmetrics-connector], which compute request-rate,
+error and duration histograms (`http.request.method`,
+`http.response.status_code`, `http.route`, `server.address`) from **every**
+span, before any sampling decision. Dashboards and alerts therefore stay
+accurate even though only a fraction of traces is stored. The connector also
+attaches exemplars, so each duration histogram carries the trace IDs of sample
+requests; because the metrics are computed before sampling, an exemplar can
+point to a trace that was not kept. Separate `spanmetrics` instances with their
+own dimensions serve teams that need extra ones (for example `db.name` for one
+domain), using filter processors to keep each one's input small.
 
 **Cardinality and volume.** The gateway removes `service.instance.id`,
 `messaging.kafka.message.offset` and `thread.id` before export, and a `routing`
@@ -669,6 +678,12 @@ Based on Akbank's experience, a few lessons stand out:
   CPU and memory profiles carry the same resource attributes as traces and can
   be opened from a slow span.
 
+[lb-exporter]:
+  https://github.com/open-telemetry/opentelemetry-collector-contrib/tree/main/exporter/loadbalancingexporter
+[tailsample-processor]:
+  https://github.com/open-telemetry/opentelemetry-collector-contrib/tree/main/processor/tailsamplingprocessor
+[spanmetrics-connector]:
+  https://github.com/open-telemetry/opentelemetry-collector-contrib/tree/main/connector/spanmetricsconnector
 [agent-otelbin]:
   https://www.otelbin.io/#config=receivers%3A*N__otlp%3A*N____protocols%3A*N______grpc%3A_%7B_endpoint%3A_0.0.0.0%3A4317_%7D*N______http%3A_%7B_endpoint%3A_0.0.0.0%3A4318_%7D*Nprocessors%3A*N__memory*_limiter%3A*N____%7B_check*_interval%3A_5s%2C_limit*_percentage%3A_80%2C_spike*_limit*_percentage%3A_25_%7D*N__filter/noise%3A_*H_drop_health_/_scrape_noise_at_the_node*N____error*_mode%3A_ignore*N____traces%3A*N______span%3A*N________-_IsMatch*Cattributes%5B%22http.route%22%5D%2C_%22.***Chealth%7Cactuator%7Cmetrics*D.**%22*D*N________-_IsMatch*Cattributes%5B%22url.path%22%5D%2C*N__________%22.***Cactuator%7Cmetrics%7Cprometheus%7Cswagger%7Cfavicon*D.**%22*D*N__resource/delete%3A_*H_command_lines_can_carry_secrets*N____attributes%3A*N______-_%7B_key%3A_process.command*_line%2C_action%3A_delete_%7D*N______-_%7B_key%3A_process.command*_args%2C_action%3A_delete_%7D*N__attributes/kafka*_key%3A_*H_business_codes_from_the_Kafka_message_key*N____actions%3A*N______-_key%3A_messaging.kafka.message.key*N________pattern%3A_%5E*C%3FP%3Cfunction*_code%3E%5B%5E%7C%5D%2B*D*N________action%3A_extract*N__k8sattributes%3A*N____extract%3A*N______metadata%3A*N________%5B*N__________k8s.pod.name%2C*N__________k8s.node.name%2C*N__________k8s.namespace.name%2C*N__________k8s.deployment.name%2C*N__________container.image.name%2C*N__________container.image.tag%2C*N________%5D*N______labels%3A_*H_team_ownership_on_every_span*N________-_%7B_tag*_name%3A_dev-team%2C_key%3A_dev-team%2C_from%3A_pod_%7D*N________-_%7B_tag*_name%3A_sre-team%2C_key%3A_sre-team%2C_from%3A_pod_%7D*N__batch%3A_%7B_send*_batch*_size%3A_4096%2C_send*_batch*_max*_size%3A_32768%2C_timeout%3A_5s_%7D*Nexporters%3A*N__otlphttp/lb%3A_*H_traces_-%3E_load-balancing_tier*N____endpoint%3A_*S%7Benv%3ALB*_COLLECTOR*_ENDPOINT%7D*N____sending*_queue%3A_%7B_enabled%3A_true%2C_num*_consumers%3A_10%2C_queue*_size%3A_500000_%7D*N__otlphttp/gateway%3A_*H_metrics_-%3E_gateway_directly*N____endpoint%3A_*S%7Benv%3AGATEWAY*_COLLECTOR*_ENDPOINT%7D*N____sending*_queue%3A_%7B_enabled%3A_true%2C_num*_consumers%3A_10%2C_queue*_size%3A_500000_%7D*Nservice%3A*N__pipelines%3A*N____traces%3A*N______receivers%3A_%5Botlp%5D*N______processors%3A*N________%5B*N__________memory*_limiter%2C*N__________filter/noise%2C*N__________resource/delete%2C*N__________attributes/kafka*_key%2C*N__________k8sattributes%2C*N__________batch%2C*N________%5D*N______exporters%3A_%5Botlphttp/lb%5D*N____metrics%3A*N______receivers%3A_%5Botlp%5D*N______processors%3A_%5Bmemory*_limiter%2C_resource/delete%2C_batch%5D*N______exporters%3A_%5Botlphttp/gateway%5D
 [lb-otelbin]:
