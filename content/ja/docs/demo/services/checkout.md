@@ -2,91 +2,76 @@
 title: チェックアウトサービス
 linkTitle: チェックアウト
 aliases: [checkoutservice]
-default_lang_commit: 7333fc19a0fc19b5aae57f2aae72861f76cbae3e
-drifted_from_default: true
-# prettier-ignore
-cSpell:ignore: fatalf otelgrpc otelsarama otlpmetricgrpc otlptracegrpc sarama sdkmetric sdktrace
+default_lang_commit: ee4432b2616388953be73097ca6742e339ba817a
+cSpell:ignore: otelslog
 ---
 
 このサービスはユーザーからのチェックアウト注文を処理する役割を担います。
 チェックアウトサービスは注文を処理するために他の多くのサービスを呼び出します。
+このサービスは OpenTelemetry Go のコンパイル時計装ツールである `otelc` によってコンパイル時に計装されます。
 
 [チェックアウトサービスのソースコード](https://github.com/open-telemetry/opentelemetry-demo/blob/main/src/checkout/)
 
+## 計装アプローチ {#instrumentation-approach}
+
+このサービスは、OpenTelemetry Go のコンパイル時計装ツールである [`otelc`](https://github.com/open-telemetry/opentelemetry-go-compile-instrumentation) を使用して、Go アプリケーションをコンパイル時に計装する方法を示しています。
+[商品カタログサービス](../product-catalog/)はデモに含まれるもう1つの Go サービスです。
+商品カタログサービスは OpenTelemetry SDK を手動でセットアップするため、2つのサービスを合わせると、Go の計装で `otelc` を使う方法と SDK を手動でインスタンス化する方法の両方を確認できます。
+
+チェックアウトサービスの Dockerfile は `go build` のかわりに `go tool otelc go build` でバイナリをビルドします。
+コンパイル時に `otelc` は以下を行います。
+
+- OpenTelemetry SDK を初期化し、プロセス終了時にシャットダウンします。
+  このサービスには `initTracerProvider`、`initMeterProvider`、`initLoggerProvider` やリソースセットアップのコードはなく、`defer` による `Shutdown()` の呼び出しもありません。
+- gRPC サーバーとクライアント、および `net/http` クライアントを計装します。
+- Go ランタイムメトリクスを登録します。
+- `log/slog` の出力にトレース ID とスパン ID を追加します。
+
+`otelc` はサービスの `go.mod` で `tool` 依存として宣言されています。
+計装は `OTEL_EXPORTER_OTLP_ENDPOINT` などの標準的な `OTEL_*` 環境変数を通じて設定されます。
+
+`otelc` が置き換えないコードはサービスに残ります。
+カスタムスパンの作成、属性やイベントの追加を行う OpenTelemetry API 呼び出しと、[ログ](#logs)で説明するログブリッジです。
+
 ## トレース {#traces}
 
-### トレースの初期化 {#initializing-tracing}
+### gRPC と HTTP の計装 {#instrumenting-grpc-and-http}
 
-OpenTelemetry SDK は `main` から `initTracerProvider` 関数を使用して初期化されます。
-
-```go
-func initTracerProvider() *sdktrace.TracerProvider {
-    ctx := context.Background()
-
-    exporter, err := otlptracegrpc.New(ctx)
-    if err != nil {
-        log.Fatal(err)
-    }
-    tp := sdktrace.NewTracerProvider(
-        sdktrace.WithBatcher(exporter),
-        sdktrace.WithResource(initResource()),
-    )
-    otel.SetTracerProvider(tp)
-    otel.SetTextMapPropagator(propagation.NewCompositeTextMapPropagator(propagation.TraceContext{}, propagation.Baggage{}))
-    return tp
-}
-```
-
-すべてのスパンがエクスポートされることを保証するため、サービスのシャットダウン時に `TracerProvider.Shutdown()` を呼び出す必要があります。
-このサービスでは main の遅延関数の一部としてこの呼び出しを行います。
+gRPC サーバー、送信 gRPC クライアント、および送信 HTTP クライアントには計装コードは不要です。
+`otelc` がコンパイル時にそれらを計装するため、サーバーとクライアントは OpenTelemetry のオプションやラッパーなしで作成されます。
 
 ```go
-tp := initTracerProvider()
-defer func() {
-    if err := tp.Shutdown(context.Background()); err != nil {
-        log.Printf("Error shutting down tracer provider: %v", err)
-    }
-}()
+srv := grpc.NewServer()
 ```
-
-### gRPC 自動計装の追加 {#adding-grpc-auto-instrumentation}
-
-このサービスは gRPC リクエストを受信し、main 関数で gRPC サーバー作成の一部として計装されます。
 
 ```go
-var srv = grpc.NewServer(
-    grpc.StatsHandler(otelgrpc.NewServerHandler()),
-)
+svc.httpClient = &http.Client{}
 ```
 
-このサービスはいくつかの送信 gRPC 呼び出しを発行し、gRPC クライアントを計装でラップすることですべて計装されます。
+### OpenTelemetry API によるスパンの作成 {#creating-spans-with-the-opentelemetry-api}
+
+`otelc` で計装しても、独自のスパンを作成することは可能です。
+このサービスはグローバルトレーサープロバイダーからトレーサーを取得します。
+グローバルトレーサープロバイダーはプロセス開始時に `otelc` がセットアップします。
 
 ```go
-func createClient(ctx context.Context, svcAddr string) (*grpc.ClientConn, error) {
-    return grpc.DialContext(ctx, svcAddr,
-        grpc.WithTransportCredentials(insecure.NewCredentials()),
-        grpc.WithStatsHandler(otelgrpc.NewClientHandler()),
-    )
-}
+tracer = otel.Tracer("checkout")
 ```
 
-### Kafka（Sarama）自動計装の追加 {#adding-kafka--sarama--auto-instrumentation}
-
-このサービスは処理結果を Kafka トピックに書き込み、その後他のマイクロサービスによって処理されます。
-Kafka クライアントを計装するには、Producer の作成後にラップする必要があります。
+スパンは `tracer.Start` を使用して作成されます。
+以下は、このサービスが `prepareOrderItemsAndShippingQuoteFromCart` スパンと Kafka プロデューサースパンを作成する方法です。
 
 ```go
-saramaConfig := sarama.NewConfig()
-producer, err := sarama.NewAsyncProducer(brokers, saramaConfig)
-if err != nil {
-    return nil, err
-}
-producer = otelsarama.WrapAsyncProducer(saramaConfig, producer)
+ctx, span := tracer.Start(ctx, "prepareOrderItemsAndShippingQuoteFromCart")
+defer span.End()
 ```
 
-### 自動計装されたスパンへの属性の追加 {#add-attributes-to-auto-instrumented-spans}
+Kafka プロデューサーは `otelc` によって計装されません。
+このサービスはプロデューサースパンを作成し、グローバルプロパゲーターを使用して Kafka メッセージヘッダーにトレースコンテキストを注入します。
 
-自動計装されたコードの実行中に、コンテキストから現在のスパンを取得できます。
+### スパンへの属性の追加 {#add-attributes-to-spans}
+
+計装されたコードの実行中に、コンテキストから現在のスパンを取得できます。
 
 ```go
 span := trace.SpanFromContext(ctx)
@@ -97,10 +82,11 @@ span := trace.SpanFromContext(ctx)
 
 ```go
 span.SetAttributes(
-    attribute.String("app.order.id", orderID.String()), shippingTrackingAttribute,
-    attribute.Float64("app.shipping.amount", shippingCostFloat),
-    attribute.Float64("app.order.amount", totalPriceFloat),
-    attribute.Int("app.order.items.count", len(prep.orderItems)),
+    attribute.String("demo.order.id", orderID.String()),
+    attribute.Float64("demo.shipping.amount", shippingCostFloat),
+    attribute.Float64("demo.order.amount", totalPriceFloat),
+    attribute.Int("demo.order.items.count", len(prep.orderItems)),
+    shippingTrackingAttribute,
 )
 ```
 
@@ -120,52 +106,13 @@ span.AddEvent("prepared")
 
 ```go
 span.AddEvent("charged",
-    trace.WithAttributes(attribute.String("app.payment.transaction.id", txID)))
+    trace.WithAttributes(attribute.String("demo.payment.transaction.id", txID)))
 ```
 
 ## メトリクス {#metrics}
 
-### メトリクスの初期化 {#initializing-metrics}
-
-OpenTelemetry SDK は `main` から `initMeterProvider` 関数を使用して初期化されます。
-
-```go
-func initMeterProvider() *sdkmetric.MeterProvider {
-    ctx := context.Background()
-
-    exporter, err := otlpmetricgrpc.New(ctx)
-    if err != nil {
-        log.Fatalf("new otlp metric grpc exporter failed: %v", err)
-    }
-
-    mp := sdkmetric.NewMeterProvider(sdkmetric.WithReader(sdkmetric.NewPeriodicReader(exporter)))
-    global.SetMeterProvider(mp)
-    return mp
-}
-```
-
-すべてのレコードがエクスポートされることを保証するため、サービスのシャットダウン時に `MeterProvider.Shutdown()` を呼び出す必要があります。
-このサービスでは main の遅延関数の一部としてこの呼び出しを行います。
-
-```go
-mp := initMeterProvider()
-defer func() {
-    if err := mp.Shutdown(context.Background()); err != nil {
-        log.Printf("Error shutting down meter provider: %v", err)
-    }
-}()
-```
-
-### Goランタイム自動計装の追加 {#adding-golang-runtime-auto-instrumentation}
-
-Goランタイムは main 関数で計装されます。
-
-```go
-err := runtime.Start(runtime.WithMinimumReadMemStatsInterval(time.Second))
-if err != nil {
-    log.Fatal(err)
-}
-```
+このサービスにはメトリクスのセットアップコードはありません。
+`otelc` がコンパイル時にメータープロバイダーを初期化し、Go ランタイムメトリクスを登録するため、このサービスは `runtime.Start()` や `MeterProvider.Shutdown()` を呼び出しません。
 
 ## ログ {#logs}
 
@@ -178,71 +125,50 @@ OpenTelemetry Collector にログを送信するには2つの方法がありま�
 
 チェックアウトサービスはログを Collector に直接送信し、ログブリッジを使用して `slog` ロギングパッケージにブリッジし、構造化ログを出力します。
 
-## LoggerProvider の初期化 {#loggerprovider-initialization}
-
-OpenTelemetry SDK は `main` から `initLoggerProvider` 関数を使用して初期化されます。
-
-```go
-ctx := context.Background()
-
-logExporter, err := otlploggrpc.New(ctx)
-if err != nil {
-	return nil
-}
-
-loggerProvider := sdklog.NewLoggerProvider(
-	sdklog.WithProcessor(sdklog.NewBatchProcessor(logExporter)),
-)
-global.SetLoggerProvider(loggerProvider)
-
-return loggerProvider
-```
-
-すべてのログがエクスポートされることを保証するため、サービスの終了時に `LoggerProvider.Shutdown()` を呼び出します。
-このサービスでは `main` の遅延関数の一部としてこの呼び出しを行います。
-
-```go
-lp := initLoggerProvider()
-defer func() {
-	if err := lp.Shutdown(context.Background()); err != nil {
-		logger.Error(fmt.Sprintf("Logger Provider Shutdown: %v", err))
-	}
-	logger.Info("Shutdown logger provider")
-}()
-```
+ログブリッジは `otelc` を使用する場合でも引き続き必要です。
+`otelc` の `log/slog` 計装はログ出力にトレース ID とスパン ID を追加するだけで、OTLP 経由でログをエクスポートしません。
+[opentelemetry-go-compile-instrumentation#1414](https://github.com/open-telemetry/opentelemetry-go-compile-instrumentation/issues/1414) を参照してください。
 
 ### ロギング機能 {#logging-functionality}
 
-このサービスは gRPC 呼び出しを使用して Collector にログを送信します。
 ログは `slog` パッケージを使用して構造化されたフォーマットで出力されます。
 
 まず、ロガーを初期化します。
 
 ```go
-logger   *slog.Logger
+logger *slog.Logger
 logger = otelslog.NewLogger("checkout")
+slog.SetDefault(logger)
 ```
 
 ロガーに送信する前に出力をフォーマットするために `fmt.Sprintf` を使用していることに注意してください。
 
 ```go
-logger.Info(fmt.Sprintf("order confirmation email sent to %q", req.Email))
-logger.Warn(fmt.Sprintf("failed to send order confirmation to %q: %+v", req.Email, err))
-logger.Error(fmt.Sprintf("Error shutting down logger provider: %v", err))
+logger.Info(fmt.Sprintf("starting to listen on tcp: %q", lis.Addr().String()))
+logger.Error(fmt.Sprintf("Failed to write message: %+v", err))
 ```
 
 `slog` を使用する利点は、出力に追加の属性を付与できることです。
-次の例では `orderID`、`shippingCost`、`totalPrice` などのいくつかの属性を付与しています。
+次の例では注文 ID、配送料、合計金額、ユーザー ID などのいくつかの属性を付与しています。
 これにより、ログ出力の一部としてこれらを確認・解析できるようになり、Grafana で別々のカラムとして表示しやすくなります。
 
 ```go
 logger.LogAttrs(
     ctx,
-    slog.LevelInfo, "order placed",
-    slog.String("app.order.id", orderID.String()),
-    slog.Float64("app.shipping.amount", shippingCostFloat),
-    slog.Float64("app.order.amount", totalPriceFloat),
-    slog.Int("app.order.items.count", len(prep.orderItems)),
-    slog.String("app.shipping.tracking.id", shippingTrackingID),
+    slog.LevelInfo,
+    fmt.Sprintf(
+        "Order placed: %s, %d distinct items, total %.2f %s in %d ms",
+        orderID.String(),
+        len(prep.orderItems),
+        totalPriceFloat,
+        req.UserCurrency,
+        time.Since(start).Milliseconds(),
+    ),
+    slog.String("demo.order.id", orderID.String()),
+    slog.Float64("demo.shipping.amount", shippingCostFloat),
+    slog.Float64("demo.order.amount", totalPriceFloat),
+    slog.Int("demo.order.items.count", len(prep.orderItems)),
+    slog.String("demo.shipping.tracking.id", shippingTrackingID),
+    slog.String("user.id", req.UserId),
 )
 ```

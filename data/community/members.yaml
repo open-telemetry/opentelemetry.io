@@ -294,8 +294,6 @@ maintainers:
     avatar_url: https://avatars.githubusercontent.com/u/1910782?v=4
   - name: bobstrecansky
     teams:
-      - php-contrib-approvers
-      - php-contrib-maintainers
       - php-distro-approvers
       - php-distro-maintainers
       - php-triagers
@@ -1320,6 +1318,8 @@ maintainers:
   - name: Nevay
     teams:
       - php-approvers
+      - php-contrib-approvers
+      - php-contrib-maintainers
       - php-maintainers
       - php-triagers
     html_url: https://github.com/Nevay
@@ -1936,12 +1936,14 @@ approvers:
     avatar_url: https://avatars.githubusercontent.com/u/76922290?v=4
   - name: harshitt13
     teams:
+      - collector-contrib-triagers
       - dart-approvers
       - dart-triagers
     html_url: https://github.com/harshitt13
     avatar_url: https://avatars.githubusercontent.com/u/143245429?v=4
   - name: hectorhdzg
     teams:
+      - browser-approvers
       - javascript-approvers
       - javascript-contrib-triagers
       - javascript-triagers
@@ -2758,6 +2760,9 @@ members:
   - name: bg451
     html_url: https://github.com/bg451
     avatar_url: https://avatars.githubusercontent.com/u/1350653?v=4
+  - name: Bharat0522
+    html_url: https://github.com/Bharat0522
+    avatar_url: https://avatars.githubusercontent.com/u/44524457?v=4
   - name: billmeyer
     html_url: https://github.com/billmeyer
     avatar_url: https://avatars.githubusercontent.com/u/5712808?v=4
@@ -2959,6 +2964,9 @@ members:
   - name: ishleenk17
     html_url: https://github.com/ishleenk17
     avatar_url: https://avatars.githubusercontent.com/u/102962586?v=4
+  - name: IshwarKanse
+    html_url: https://github.com/IshwarKanse
+    avatar_url: https://avatars.githubusercontent.com/u/10349173?v=4
   - name: itssaharsh
     html_url: https://github.com/itssaharsh
     avatar_url: https://avatars.githubusercontent.com/u/71026625?v=4
