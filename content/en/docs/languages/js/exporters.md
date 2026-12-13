@@ -68,12 +68,14 @@ const sdk = new opentelemetry.NodeSDK({
     // optional - collection of custom headers to be sent with each request, empty by default
     headers: {},
   }),
-  metricReader: new PeriodicExportingMetricReader({
-    exporter: new OTLPMetricExporter({
-      url: '<your-otlp-endpoint>/v1/metrics', // url is optional and can be omitted - default is http://localhost:4318/v1/metrics
-      headers: {}, // an optional object containing custom headers to be sent with each request
+  metricReaders: [
+    new PeriodicExportingMetricReader({
+      exporter: new OTLPMetricExporter({
+        url: '<your-otlp-endpoint>/v1/metrics', // url is optional and can be omitted - default is http://localhost:4318/v1/metrics
+        headers: {}, // an optional object containing custom headers to be sent with each request
+      }),
     }),
-  }),
+  ],
   instrumentations: [getNodeAutoInstrumentations()],
 });
 sdk.start();
@@ -102,13 +104,15 @@ const sdk = new opentelemetry.NodeSDK({
     // optional - collection of custom headers to be sent with each request, empty by default
     headers: {},
   }),
-  metricReader: new PeriodicExportingMetricReader({
-    exporter: new OTLPMetricExporter({
-      url: '<your-otlp-endpoint>/v1/metrics', // url is optional and can be omitted - default is http://localhost:4318/v1/metrics
-      headers: {}, // an optional object containing custom headers to be sent with each request
-      concurrencyLimit: 1, // an optional limit on pending requests
+  metricReaders: [
+    new PeriodicExportingMetricReader({
+      exporter: new OTLPMetricExporter({
+        url: '<your-otlp-endpoint>/v1/metrics', // url is optional and can be omitted - default is http://localhost:4318/v1/metrics
+        headers: {}, // an optional object containing custom headers to be sent with each request
+        concurrencyLimit: 1, // an optional limit on pending requests
+      }),
     }),
-  }),
+  ],
   instrumentations: [getNodeAutoInstrumentations()],
 });
 sdk.start();
@@ -264,9 +268,11 @@ import { getNodeAutoInstrumentations } from '@opentelemetry/auto-instrumentation
 import { PrometheusExporter } from '@opentelemetry/exporter-prometheus';
 
 const sdk = new opentelemetry.NodeSDK({
-  metricReader: new PrometheusExporter({
-    port: 9464, // optional - default is 9464
-  }),
+  metricReaders: [
+    new PrometheusExporter({
+      port: 9464, // optional - default is 9464
+    }),
+  ],
   instrumentations: [getNodeAutoInstrumentations()],
 });
 sdk.start();
@@ -282,9 +288,11 @@ const {
 const { PrometheusExporter } = require('@opentelemetry/exporter-prometheus');
 const { PeriodicExportingMetricReader } = require('@opentelemetry/sdk-metrics');
 const sdk = new opentelemetry.NodeSDK({
-  metricReader: new PrometheusExporter({
-    port: 9464, // optional - default is 9464
-  }),
+  metricReaders: [
+    new PrometheusExporter({
+      port: 9464, // optional - default is 9464
+    }),
+  ],
   instrumentations: [getNodeAutoInstrumentations()],
 });
 sdk.start();
@@ -353,9 +361,10 @@ const sdk = new opentelemetry.NodeSDK({
 /*instrumentation.ts*/
 import * as opentelemetry from '@opentelemetry/sdk-node';
 import { getNodeAutoInstrumentations } from '@opentelemetry/auto-instrumentations-node';
+import { SimpleSpanProcessor } from '@opentelemetry/sdk-trace';
 
-const sdk = new NodeSDK({
-  spanProcessors: [new SimpleSpanProcessor(exporter)],
+const sdk = new opentelemetry.NodeSDK({
+  spanProcessors: [new SimpleSpanProcessor({ exporter })],
   instrumentations: [getNodeAutoInstrumentations()],
 });
 sdk.start();
@@ -369,9 +378,10 @@ const opentelemetry = require('@opentelemetry/sdk-node');
 const {
   getNodeAutoInstrumentations,
 } = require('@opentelemetry/auto-instrumentations-node');
+const { SimpleSpanProcessor } = require('@opentelemetry/sdk-trace');
 
 const sdk = new opentelemetry.NodeSDK({
-  spanProcessors: [new SimpleSpanProcessor(exporter)],
+  spanProcessors: [new SimpleSpanProcessor({ exporter })],
   instrumentations: [getNodeAutoInstrumentations()],
 });
 sdk.start();
