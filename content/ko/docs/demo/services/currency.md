@@ -3,6 +3,7 @@ title: 통화 서비스
 linkTitle: 통화
 aliases: [currencyservice]
 default_lang_commit: ae417344d183999236c22834435e0dfeb109da29
+drifted_from_default: true
 cSpell:ignore: decltype labelkv noexcept nostd
 ---
 

@@ -3,6 +3,7 @@ title: 宣言的設定
 linkTitle: 宣言的設定
 weight: 30
 default_lang_commit: d9537d639f2ca842d214072ff746a1052b7886e8
+drifted_from_default: true
 ---
 
 <!-- markdownlint-disable blanks-around-fences -->

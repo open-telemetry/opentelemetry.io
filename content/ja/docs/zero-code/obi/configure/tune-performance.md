@@ -4,6 +4,7 @@ linkTitle: パフォーマンスチューニング
 description: eBPF トレーサーコンポーネントが外部プロセスの HTTP および gRPC サービスを計装し、パイプラインの次のステージに転送するトレースを作成する方法を設定します。
 weight: 90
 default_lang_commit: e54edb9d673c8f70765acdaab44485e8d00896b8
+drifted_from_default: true
 cSpell:ignore: qdisc
 ---
 

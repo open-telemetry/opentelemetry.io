@@ -3,6 +3,7 @@ title: 通貨サービス
 linkTitle: 通貨
 aliases: [currencyservice]
 default_lang_commit: 123ef3a30290c929afac866dae2f9ab09f3778f1
+drifted_from_default: true
 cSpell:ignore: decltype labelkv noexcept nostd
 ---
 
