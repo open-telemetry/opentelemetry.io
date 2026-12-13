@@ -7,7 +7,7 @@ cSpell:ignore: Akbank atilsensalduz Atıl Cenk cilcenk Cirit ContribFest Emrulla
 
 By [Cenk Çil](https://github.com/cilcenk) (Akbank),
 [Emrullah Cirit](https://github.com/emrullahcirit) (Akbank),
-[Atıl Sensalduz](https://github.com/atilsensalduz) (Akbank) | December 2, 2026
+[Atıl Sensalduz](https://github.com/atilsensalduz) (Akbank) | December 13, 2026
 
 Akbank is one of Türkiye's largest private banks. Its digital channels (mobile
 and internet banking, branch systems, lending and payments) run on more than
@@ -18,8 +18,7 @@ in other languages such as .NET Core and Python, and applications bought from
 third-party vendors whose code the bank cannot change or rebuild.
 
 Today **more than 20,000 production pods** running these services are
-instrumented with OpenTelemetry. Akbank is also listed among the
-[OpenTelemetry adopters](/ecosystem/adopters/).
+instrumented with OpenTelemetry.
 
 Banking regulation shapes every observability decision: telemetry contains
 customer and transaction context, so the platform runs on-premises in a
