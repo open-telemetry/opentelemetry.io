@@ -1,7 +1,7 @@
 ---
 title: 'Reliability and Security Share More Signals Than We Think'
 linkTitle: 'Shared signals'
-date: 2026-12-15
+date: 2026-12-17
 author: '[anarwal](https://github.com/anarwal)'
 issue: https://github.com/open-telemetry/opentelemetry.io/issues/12670
 sig: 'Collector SIG'
