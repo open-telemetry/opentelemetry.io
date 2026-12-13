@@ -229,9 +229,11 @@ const sdk = new NodeSDK({
     [ATTR_SERVICE_VERSION]: '0.1.0',
   }),
   traceExporter: new ConsoleSpanExporter(),
-  metricReader: new PeriodicExportingMetricReader({
-    exporter: new ConsoleMetricExporter(),
-  }),
+  metricReaders: [
+    new PeriodicExportingMetricReader({
+      exporter: new ConsoleMetricExporter(),
+    }),
+  ],
 });
 
 sdk.start();
@@ -259,9 +261,11 @@ const sdk = new NodeSDK({
     [ATTR_SERVICE_VERSION]: '0.1.0',
   }),
   traceExporter: new ConsoleSpanExporter(),
-  metricReader: new PeriodicExportingMetricReader({
-    exporter: new ConsoleMetricExporter(),
-  }),
+  metricReaders: [
+    new PeriodicExportingMetricReader({
+      exporter: new ConsoleMetricExporter(),
+    }),
+  ],
 });
 
 sdk.start();
