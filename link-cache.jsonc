@@ -8234,6 +8234,11 @@
     "when": "2026-12-03T05:45:55Z",
     "via": "lychee",
   },
+  "https://github.com/open-telemetry/opentelemetry-collector-contrib/pull/52989": {
+    "result": 200,
+    "when": "2026-12-13T19:45:18Z",
+    "via": "lychee",
+  },
   "https://github.com/open-telemetry/opentelemetry-collector-contrib/releases/tag/v0.111.0": {
     "result": 200,
     "when": "2026-12-06T05:38:10Z",
@@ -13257,6 +13262,11 @@
   "https://github.com/open-telemetry/opentelemetry-helm-charts/blob/main/charts/opentelemetry-operator/values.yaml": {
     "result": 200,
     "when": "2026-12-10T05:41:18Z",
+    "via": "lychee",
+  },
+  "https://github.com/open-telemetry/opentelemetry-helm-charts/pull/2551": {
+    "result": 200,
+    "when": "2026-12-13T19:45:18Z",
     "via": "lychee",
   },
   "https://github.com/open-telemetry/opentelemetry-helm-charts/tree/main/charts/opentelemetry-collector": {
