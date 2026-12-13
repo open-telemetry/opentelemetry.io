@@ -3,7 +3,7 @@ title: 插桩
 aliases: [manual]
 weight: 20
 description: OpenTelemetry Python 手动插桩
-default_lang_commit: 849387f51615f3f2127385cae60454ced8c4560c
+default_lang_commit: 17a61dcfe06c68c5028f45d2ecbd90dc9cc46e6d
 cSpell:ignore: millis ottrace textmap
 ---
 
