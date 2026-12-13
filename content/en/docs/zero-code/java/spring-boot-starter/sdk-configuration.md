@@ -1,7 +1,7 @@
 ---
 title: SDK configuration
 weight: 30
-cSpell:ignore: distro
+cSpell:ignore: distro Dotel
 ---
 
 <!-- markdownlint-disable blanks-around-fences -->
