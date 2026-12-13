@@ -3,6 +3,7 @@ title: 프론트엔드 프록시(엔보이, Envoy)
 linkTitle: 프론트엔드 프록시
 aliases: [frontendproxy]
 default_lang_commit: 90cfef1d5f0f28c5b11c06a14dc0f7842c8dab2b
+drifted_from_default: true
 cSpell:ignore: upstreams
 ---
 

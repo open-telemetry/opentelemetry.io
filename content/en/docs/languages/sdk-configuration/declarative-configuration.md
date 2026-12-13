@@ -23,12 +23,9 @@ This approach is useful when:
 
 ## Supported languages
 
-The following OpenTelemetry SDKs support declarative configuration:
-
-- [Java](/docs/zero-code/java/agent/declarative-configuration/)
-
-For details, refer to the
-[Compliance Matrix](https://github.com/open-telemetry/opentelemetry-specification/blob/main/spec-compliance-matrix.md#declarative-configuration)
+Support for declarative configuration varies by language. For the current status
+of each OpenTelemetry language implementation, see the
+[compliance matrix](https://github.com/open-telemetry/opentelemetry-specification/blob/main/spec-compliance-matrix.md#declarative-configuration).
 
 ## Getting started
 
