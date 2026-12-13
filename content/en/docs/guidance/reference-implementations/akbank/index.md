@@ -2,7 +2,7 @@
 title: 'Akbank: OpenTelemetry across an on-premises banking platform'
 linkTitle: Akbank
 # prettier-ignore
-cSpell:ignore: Akbank atilsensalduz Atıl Cenk cilcenk Cirit Emrullah emrullahcirit exemplars inhouse loadbalancing OperatorHub otelbin sattributes Sensalduz spanmetrics Türkiye WildFly Çil
+cSpell:ignore: Akbank atilsensalduz Atıl Cenk cilcenk Cirit ContribFest Emrullah emrullahcirit exemplars inhouse loadbalancing OperatorHub otelbin sattributes Sensalduz spanmetrics Türkiye WildFly Çil
 ---
 
 By [Cenk Çil](https://github.com/cilcenk) (Akbank),
@@ -162,7 +162,12 @@ The Collectors themselves are deployed with the
 
 The bank also runs an internally developed backend for traces, metrics and logs.
 It is one of the observability backends behind the gateway tier: it receives
-traces over OTLP and reads metrics from the metrics backend.
+traces over OTLP and reads metrics from the metrics backend. A trace opened
+there has Trace, Logs and Metrics tabs, so the logs and the pod metrics that
+belong to the same request sit next to its spans. The screenshot below shows
+this view in a demo environment with synthetic data:
+
+![Trace view of the in-house backend: a money transfer request across nine services shown as a waterfall, with Trace, Logs and Metrics tabs](trace-view.png)
 
 ## Architecture
 
@@ -677,7 +682,15 @@ Based on Akbank's experience, a few lessons stand out:
 - **Profiling.** The team plans to adopt the OpenTelemetry profiling signal, so
   CPU and memory profiles carry the same resource attributes as traces and can
   be opened from a slow span.
+- **Upstream contributions.** The team has started contributing back to the
+  project: a template fix in the [Collector Helm chart][helm-pr] and sum
+  temporality support in the [Elasticsearch exporter][es-pr], both from the
+  KubeCon NA 2026 ContribFest. The plan is to keep sending fixes upstream as
+  gaps show up.
 
+[helm-pr]: https://github.com/open-telemetry/opentelemetry-helm-charts/pull/2551
+[es-pr]:
+  https://github.com/open-telemetry/opentelemetry-collector-contrib/pull/52989
 [lb-exporter]:
   https://github.com/open-telemetry/opentelemetry-collector-contrib/tree/main/exporter/loadbalancingexporter
 [tailsample-processor]:
