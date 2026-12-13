@@ -5,6 +5,7 @@ weight: 40
 cascade:
   collector_vers: 0.166.0
 default_lang_commit: f73c0ca547d4c6160a6afa492e36992b1876299b
+drifted_from_default: true
 cSpell:ignore: distro
 ---
 

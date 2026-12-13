@@ -10,6 +10,7 @@ cascade:
     otel: 1.68.0
     contrib: 1.54.0
 default_lang_commit: f4d4541a2ea5a21c67422fc99c4260ae3feb2baa
+drifted_from_default: true
 ---
 
 Javaでゼロコード計装を行う一般的なオプションには、Java エージェント JAR、Spring Boot Starter、Quarkus OpenTelemetry Extension があります。
