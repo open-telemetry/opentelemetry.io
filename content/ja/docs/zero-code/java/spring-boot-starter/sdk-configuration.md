@@ -2,6 +2,7 @@
 title: SDK 設定
 weight: 30
 default_lang_commit: 4cc5cb830e724c286159bf143639b914f876ab17
+drifted_from_default: true
 cSpell:ignore: distro
 ---
 

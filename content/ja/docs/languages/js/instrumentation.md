@@ -6,6 +6,7 @@ aliases:
 weight: 30
 description: OpenTelemetry JavaScript の計装
 default_lang_commit: 41477529b5ad5d600c36c57803b3df9cda150941
+drifted_from_default: true
 cSpell:ignore: dicelib Millis rolldice
 ---
 
