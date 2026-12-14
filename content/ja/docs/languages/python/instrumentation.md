@@ -3,8 +3,7 @@ title: 計装
 aliases: [manual]
 weight: 20
 description: OpenTelemetry Pythonの手動計装
-default_lang_commit: 09bba5d336b5b8d93e4e94530cbe51cdb83bd7d7
-drifted_from_default: true
+default_lang_commit: 69f4a39de9c16ad4baf65459be40f6771896aba1
 cSpell:ignore: millis ottrace textmap
 ---
 
@@ -391,8 +390,8 @@ logging.getLogger(__name__).info("This is an OpenTelemetry log record!")
 
 - [ログのコンセプト](/docs/concepts/signals/logs/)
 - [ログ仕様](/docs/specs/otel/logs/)
-- [Python Logs APIドキュメント](https://opentelemetry-python.readthedocs.io/en/latest/api/_logs.html)
-- [Python Logs SDKドキュメント](https://opentelemetry-python.readthedocs.io/en/latest/sdk/_logs.html)
+- [Python Logs APIドキュメント](https://opentelemetry-python.readthedocs.io/en/latest/api/logs.html)
+- [Python Logs SDKドキュメント](https://opentelemetry-python.readthedocs.io/en/latest/sdk/logs.html)
 
 ## セマンティック規約の安定性 {#semantic-convention-stability}
 
