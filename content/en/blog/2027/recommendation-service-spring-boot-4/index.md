@@ -3,7 +3,7 @@ title:
   'Preserving telemetry when rewriting the recommendation service in Spring Boot
   4'
 linkTitle: Preserving telemetry in a service rewrite
-date: 2026-12-05
+date: 2027-01-05
 author: '[Aditya Reddy](https://github.com/adityareddy-dev)'
 issue: 12100
 sig: SIG Demo
@@ -177,7 +177,7 @@ differences show up across the languages:
 ## The behavior behind the signals
 
 The API route in the frontend does something weird where it sends the product
-IDs as a comma separated query string to the gRPC client but as if it was an
+IDs as a comma-separated query string to the gRPC client but as if it was an
 array, so the Python code would receive a list of characters. The Python code
 then joins these characters and splits by commas.
 
@@ -218,3 +218,6 @@ forward, or people questioning whether you should be making the change in the
 first place, don't panic. You didn't necessarily mess up. What you need to do is
 figure out what behavior needs to remain constant (for me it was the trace) and
 make sure to keep verifying against it.
+
+[Join a SIG Call](https://groups.google.com/a/opentelemetry.io/g/calendar-demo-app)
+· [`#otel-community-demo`](https://cloud-native.slack.com/archives/C03B4CWV4DA)
