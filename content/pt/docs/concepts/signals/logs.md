@@ -3,6 +3,7 @@ title: Logs
 description: Um registro de um evento.
 weight: 3
 default_lang_commit: 6ce0f45ce4b7bbb4e85bef99709711edccec8a21
+drifted_from_default: true
 cSpell:ignore: filelogreceiver semistructured transformprocessor
 ---
 

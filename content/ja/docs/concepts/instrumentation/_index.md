@@ -3,6 +3,7 @@ title: 計装
 description: OpenTelemetryはどのように計装を促進するか
 weight: 15
 default_lang_commit: 68c29178b21e7ace970d27c5817a4edcff3ea9fb
+drifted_from_default: true
 ---
 
 システムを[観測可能][observable]にするため、システムが **計装** されなければなりません。
