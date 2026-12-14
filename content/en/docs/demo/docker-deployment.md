@@ -16,6 +16,13 @@ cSpell:ignore: Firepit span_metrics
   [minimal mode](#deployment-modes))
 - 14 GB of disk space
 
+> [!note]: If running on `colima` (usually macOS), increasing the RAM limit to
+> 8GB using
+
+```bash
+colima stop && colima start --memory 8
+```
+
 ## Get and run the demo
 
 1.  Clone the Demo repository:
