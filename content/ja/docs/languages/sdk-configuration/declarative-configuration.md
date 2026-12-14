@@ -2,7 +2,7 @@
 title: 宣言的設定
 linkTitle: 宣言的設定
 weight: 30
-default_lang_commit: d9537d639f2ca842d214072ff746a1052b7886e8
+default_lang_commit: c056094bded3bd5794319005aad71bfda3c374be
 ---
 
 <!-- markdownlint-disable blanks-around-fences -->
@@ -23,11 +23,8 @@ default_lang_commit: d9537d639f2ca842d214072ff746a1052b7886e8
 
 ## 対応言語 {#supported-languages}
 
-以下の OpenTelemetry SDK が宣言的設定をサポートしています。
-
-- [Java](/docs/zero-code/java/agent/declarative-configuration/)
-
-詳細は[準拠マトリクス](https://github.com/open-telemetry/opentelemetry-specification/blob/main/spec-compliance-matrix.md#declarative-configuration)を参照してください。
+宣言的設定のサポートは言語によって異なります。
+各 OpenTelemetry 言語実装の現在のステータスについては、[準拠マトリクス](https://github.com/open-telemetry/opentelemetry-specification/blob/main/spec-compliance-matrix.md#declarative-configuration)を参照してください。
 
 ## はじめに {#getting-started}
 
