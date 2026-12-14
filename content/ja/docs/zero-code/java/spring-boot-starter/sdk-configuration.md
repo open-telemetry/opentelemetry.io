@@ -1,9 +1,8 @@
 ---
 title: SDK 設定
 weight: 30
-default_lang_commit: 4cc5cb830e724c286159bf143639b914f876ab17
-drifted_from_default: true
-cSpell:ignore: distro
+default_lang_commit: 69f4a39de9c16ad4baf65459be40f6771896aba1
+cSpell:ignore: distro Dotel
 ---
 
 <!-- markdownlint-disable blanks-around-fences -->
@@ -223,6 +222,9 @@ otel:
 4. デフォルト値は `unknown_service:java`（最も優先度が低い）
 
 {{% /tab %}} {{< /tabpane >}}
+
+> Java エージェントが複数ドキュメントの `application.properties` ファイルを読み込む場合、アクティブな Spring プロファイルに関係なく、最後の `spring.application.name` の値が使用されます。
+> オーバーライドするには `OTEL_SERVICE_NAME` または `-Dotel.service.name` を設定してください。
 
 `build-info.properties` ファイルを生成するには、pom.xml ファイルで以下のスニペットを使用してください。
 
