@@ -42,7 +42,7 @@ second. Using one window for both can make it harder to tell which path needs
 attention.
 
 OpenTelemetry records and exports signals, but it doesn't know what you expect.
-Missing-data alerts and their evaluation windows are set up in your monitoring
+You set up missing-data alerts and their evaluation windows in your monitoring
 system, using the expectations above.
 
 ## Count workflow milestones
@@ -65,8 +65,8 @@ that total.
 In this example, a file rejected at upload never entered the workflow, so it
 isn't counted. A file that was accepted and then failed validation did enter, so
 it counts as accepted with an unsuccessful outcome. Cancellation and expiry are
-unsuccessful outcomes too, if the service supports them. Each item is counted
-once when it's accepted and once when it finishes.
+unsuccessful outcomes too, if the service supports them. The application counts
+each item once when it accepts the item and once when the item finishes.
 
 Over any interval, the counts for a workflow should balance:
 
@@ -82,9 +82,9 @@ in progress at the end.
 
 A few workflow behaviors need explicit counting rules.
 
-- **Retries.** A retry is another attempt at the same item, not a new item. It
-  doesn't add another acceptance, and the final outcome is recorded only when
-  the item succeeds or no further attempts remain.
+- **Retries.** A retry is another attempt at the same item, not a new item. Your
+  instrumentation should count acceptance only once and record the final outcome
+  only when the item succeeds or no further attempts remain.
 - **Duplicate deliveries.** Deduplication keeps a repeated queue message from
   being counted as new work or producing a second final outcome.
 - **Fan-out.** When one input produces several outputs, separate output counters
@@ -93,20 +93,19 @@ A few workflow behaviors need explicit counting rules.
 Checking the balance requires each counter's increase over the interval and the
 in-progress count at both ends. For cumulative counters, the backend's
 calculation of interval increases must account for resets after process
-restarts. A rate measures items per unit of time, so it must be converted to an
-interval count before it can be used in this equation.
+restarts. A rate measures items per unit of time, so you must convert it to an
+interval count before using it in this equation.
 
 Collection delays can cause a temporary mismatch while recent samples are still
-arriving. Jobs can also change state between measurements. Allowing for the
-documented observation delay helps separate these timing effects from a
+arriving. Jobs can also change state between measurements. Allow for the
+documented observation delay when you distinguish these timing effects from a
 sustained mismatch that needs investigation.
 
 Even with those allowances, metrics provide an approximate check. A process can
 fail between updating application state and incrementing a counter, or before an
 increment is exported. Accounting for a counter reset cannot recover
-measurements that were never observed. The application's own retained records
-are the place to investigate when the counts disagree or an exact answer is
-needed.
+measurements that were never observed. Check the application's own retained
+records when the counts disagree or you need an exact answer.
 
 Keep metric attributes to a small, fixed set of values, such as workflow type or
 outcome. File identifiers and trace IDs don't belong in metric attributes. See
