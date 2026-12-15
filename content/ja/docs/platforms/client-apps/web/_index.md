@@ -2,8 +2,7 @@
 title: Web
 description: >-
   ウェブブラウザ上で動作するアプリで OpenTelemetry を使う
-default_lang_commit: da8c5447f8c016ed7dd05903cb169274ff5c1378
-drifted_from_default: true
+default_lang_commit: 502a015a5c012b6abc6e042d6f3850f47776234d
 ---
 
 OpenTelemetry Browser は、ウェブアプリケーション向けの SDK と計装を提供します。
@@ -64,6 +63,17 @@ CORS を使用して、アプリケーションのオリジンからのリクエ
 HTTPS アプリケーションには HTTPS テレメトリーエンドポイントも必要です。
 [エクスポーターの設定](/docs/languages/js/exporters/#configure-cors-headers)を参照してください。
 ブラウザコードで設定されたヘッダーはユーザーに見えるため、アプリケーションバンドルにプライベートな認証情報を含めないでください。
+
+### Web Vitals の収集 {#collect-web-vitals}
+
+Core Web Vitals を収集するには、`WebVitalsInstrumentation` をインポートし、SDK 初期化の例にある `instrumentations` 配列に `new WebVitalsInstrumentation()` を追加します。
+
+```javascript
+import { WebVitalsInstrumentation } from '@opentelemetry/browser-instrumentation/experimental/web-vitals';
+```
+
+この計装は `browser.web_vital` ログレコードを出力します。
+`browser.web_vital.name` でレコードをメトリクスごとにグループ化し、`browser.web_vital.value` で測定値を取得してください。
 
 ## 設定 {#configuration}
 

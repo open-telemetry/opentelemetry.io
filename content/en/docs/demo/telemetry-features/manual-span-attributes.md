@@ -124,6 +124,13 @@ This page lists the manual Span Attributes used throughout the demo:
 | `demo.product.filtered.count`            | number   | Number of products after filtering        |
 | `demo.product.filtered.list`             | string[] | List of filtered product IDs              |
 
+## React Native App
+
+| Name         | Type   | Description                                    |
+| ------------ | ------ | ---------------------------------------------- |
+| `session.id` | string | Unique identifier of a session                 |
+| `enduser.id` | string | Unique identifier of an end user in the system |
+
 ## Shipping
 
 | Name                       | Type   | Description         |

@@ -4,6 +4,7 @@ description: Cum facilitează OpenTelemetry instrumentarea
 aliases: [instrumenting]
 weight: 15
 default_lang_commit: 8ed9f745d6252000e153fae8c1913dc15a03b5cd
+drifted_from_default: true
 ---
 
 Pentru ca un sistem să fie [observabil][observable], acesta trebuie să fie
