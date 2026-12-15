@@ -68,8 +68,9 @@ throughput without introducing processors or an external telemetry backend.
 
 ### Prerequisites
 
-- An OpenTelemetry Collector distribution that includes the OTLP receiver
-  and the nop exporter.
+- An [OpenTelemetry Collector distribution](../distributions/) that includes
+  the [OTLP receiver](https://github.com/open-telemetry/opentelemetry-collector/tree/main/receiver/otlpreceiver)
+  and the [nop exporter](https://github.com/open-telemetry/opentelemetry-collector/tree/main/exporter/nopexporter).
 - Telemetrygen.
 - Docker.
 - A tool such as `curl` to retrieve the Collector's internal metrics.
