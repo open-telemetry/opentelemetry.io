@@ -41,6 +41,11 @@ clusters that require it:
 Unsupported values, or a SASL security protocol without credentials, make the
 service fail at startup.
 
+The service doesn't configure a custom trust store, so with `SSL` and `SASL_SSL`
+the Kafka client validates the broker certificate against the JVM's default
+trust store. To connect to a broker whose certificate was issued by a private
+certificate authority (CA), the JVM must trust that CA.
+
 ## Traces
 
 The Java agent instruments the Kafka consumer. The demo enables receive
@@ -51,9 +56,12 @@ telemetry and experimental Kafka span attributes for this service:
 - OTEL_INSTRUMENTATION_MESSAGING_EXPERIMENTAL_RECEIVE_TELEMETRY_ENABLED=true
 ```
 
-With receive telemetry enabled, the consumer spans use span links, rather than a
-parent-child relationship, to connect to the checkout spans that produced the
-orders.
+With receive telemetry enabled, the agent creates an `orders receive` span for
+each poll that returns records, and an `orders process` span for each order as a
+child of that `orders receive` span. Each `orders process` span carries a span
+link, rather than a parent-child relationship, to the checkout service's
+`orders publish` span that produced the order. To follow an order from checkout
+to fraud detection in Jaeger, look for the `orders process` span.
 
 ## Metrics
 
@@ -101,8 +109,11 @@ service also opts in to SDK self-observability metrics, shown in the
 ## Logs
 
 The service logs using Log4j, which is automatically configured by the Java
-agent. Log records include the trace context, enabling log correlation with
-traces.
+agent. The agent adds the trace and span IDs to log records written while a span
+is active, enabling log correlation with traces. The per-record logs are written
+inside the `orders process` span, so they include the trace context. Logs
+written outside a span, such as the consumer leaving and rejoining the consumer
+group or a failed poll, don't include trace and span IDs.
 
 The consumer loop puts the Kafka topic and consumer group into the Log4j thread
 context:
