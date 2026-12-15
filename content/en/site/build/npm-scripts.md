@@ -13,10 +13,11 @@ script, use `npm run` _`SCRIPT_NAME`_.
 ## Nomenclature
 
 - **Internal scripts**
-  - Names starting with `_` are internal helpers and are not intended to be run
-    directly.
-  - So are `NAME::pre` and `NAME::post` scripts, the explicitly called pre and
-    post steps of `NAME`.
+  - Names starting with `_` are internal helpers. Maintainers and experienced
+    contributors run one directly where a task needs it, such as [building with
+    another Hugo version][]; other contributors should generally avoid them.
+  - `NAME::pre` and `NAME::post` scripts are internal too: the explicitly called
+    pre and post steps of `NAME`.
 - **Default vs `:all` script variants**
   - The **`check`**, **`fix`**, and **`test`** scripts run the most commonly
     needed subscripts for each action.
@@ -167,6 +168,7 @@ telemetry differs.
 [`link-cache.jsonc`]: ../link-checking/#link-cache
 [`package.json`]: https://github.com/open-telemetry/opentelemetry.io/blob/main/package.json
 [build kinds]: ../#build-kinds
+[building with another Hugo version]: ../dependencies/#hugo
 [dc]: ../link-checking/#double-check
 [fn]: /docs/contributing/pr-checks/#filename-check
 [link check]: ../link-checking/
