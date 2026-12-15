@@ -1773,6 +1773,7 @@ approvers:
     teams:
       - browser-approvers
       - ecosystem-explorer-triagers
+      - semconv-genai-approvers
     html_url: https://github.com/adityareddy-dev
     avatar_url: https://avatars.githubusercontent.com/u/82123567?v=4
   - name: ajimenez1503
@@ -1852,6 +1853,12 @@ approvers:
       - docs-fr-approvers
     html_url: https://github.com/bertysentry
     avatar_url: https://avatars.githubusercontent.com/u/32521698?v=4
+  - name: Brilly-Bohyun
+    teams:
+      - docs-ko-approvers
+      - docs-triagers
+    html_url: https://github.com/Brilly-Bohyun
+    avatar_url: https://avatars.githubusercontent.com/u/102973953?v=4
   - name: chluknight1224
     teams:
       - docs-zh-approvers
@@ -2472,11 +2479,6 @@ triagers:
       - sig-contributor-experience-triagers
     html_url: https://github.com/bogdan-st
     avatar_url: https://avatars.githubusercontent.com/u/102800531?v=4
-  - name: Brilly-Bohyun
-    teams:
-      - docs-triagers
-    html_url: https://github.com/Brilly-Bohyun
-    avatar_url: https://avatars.githubusercontent.com/u/102973953?v=4
   - name: d4nyll
     teams:
       - javascript-contrib-triagers
@@ -2844,6 +2846,9 @@ members:
   - name: djaglowski
     html_url: https://github.com/djaglowski
     avatar_url: https://avatars.githubusercontent.com/u/5255616?v=4
+  - name: Dotify71
+    html_url: https://github.com/Dotify71
+    avatar_url: https://avatars.githubusercontent.com/u/222976357?v=4
   - name: DotSpy
     html_url: https://github.com/DotSpy
     avatar_url: https://avatars.githubusercontent.com/u/11577813?v=4
@@ -2958,6 +2963,9 @@ members:
   - name: IliaBrahinets
     html_url: https://github.com/IliaBrahinets
     avatar_url: https://avatars.githubusercontent.com/u/13045792?v=4
+  - name: IluckySi
+    html_url: https://github.com/IluckySi
+    avatar_url: https://avatars.githubusercontent.com/u/11611061?v=4
   - name: iredelmeier
     html_url: https://github.com/iredelmeier
     avatar_url: https://avatars.githubusercontent.com/u/3298606?v=4
@@ -2982,6 +2990,9 @@ members:
   - name: jiekun
     html_url: https://github.com/jiekun
     avatar_url: https://avatars.githubusercontent.com/u/30280396?v=4
+  - name: jijo-OO7
+    html_url: https://github.com/jijo-OO7
+    avatar_url: https://avatars.githubusercontent.com/u/106513760?v=4
   - name: jkoronaAtCisco
     html_url: https://github.com/jkoronaAtCisco
     avatar_url: https://avatars.githubusercontent.com/u/201937218?v=4
@@ -3357,6 +3368,9 @@ members:
   - name: VenuEmmadi
     html_url: https://github.com/VenuEmmadi
     avatar_url: https://avatars.githubusercontent.com/u/57027311?v=4
+  - name: vignesh2027
+    html_url: https://github.com/vignesh2027
+    avatar_url: https://avatars.githubusercontent.com/u/207180873?v=4
   - name: vincentfree
     html_url: https://github.com/vincentfree
     avatar_url: https://avatars.githubusercontent.com/u/820860?v=4
