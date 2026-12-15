@@ -3,6 +3,9 @@
   "workspaces": [
     "scripts/generate-community-data"
   ],
+  "config": {
+    "hugo": "0.166.0"
+  },
   "scripts": {
     "__check:format:nowrap": "npm run _check:format:any -- --prose-wrap preserve",
     "__check:format": "prettier --ignore-unknown",
@@ -28,6 +31,7 @@
     "_get:submodule": "bash -c '[ $# -gt 0 ] || git submodule status | grep -q \"^[^ ]\" || exit 0; set -x && git submodule update --init ${DEPTH:- --depth 999} \"$@\"' -",
     "_git:submodule-status": "git submodule",
     "_hugo": "hugo --cleanDestinationDir",
+    "_install:hugo": "hugo-gh-installer",
     "_install:cspell": "npm install -D $(npm run -s _list:cspell)",
     "_list:check:*": "npm run --loglevel=warn | grep -Ee '^\\s*check:[^:]+$' | grep -Ev \"check:all|${CMD_SKIP:-noop}\"",
     "_list:check:for-test-and-fix": "npm -s run _list:check:* | grep -Ev \"collector-sync|i18n\"",
@@ -81,7 +85,7 @@
     "check:text": "npm run _check:text -- ",
     "check": "CMD_SKIP=collector-sync npm run check:all",
     "ci:min": "npm ci --ignore-scripts",
-    "ci:prepare": "node scripts/rebuild-hugo-extended.mjs && npm run prepare",
+    "ci:prepare": "npm run install:hugo && npm run prepare",
     "clean": "make clean",
     "code-excerpts": "node -e 'console.error(\"\\x1b[31mWARNING: THIS IS A DEPRECATED ALIAS, instead use: `fix:code-excerpts` or `check:code-excerpts`\\x1b[0m\")' && npm run fix:code-excerpts --",
     "cp:spec": "scripts/content-modules/cp-pages.sh",
@@ -115,6 +119,8 @@
     "generate:config-types": "node scripts/generate-config-types.mjs",
     "generate:config:links": "node scripts/lychee/config/index.mjs",
     "get:submodule": "bash -c 'npm run \"_get:${GET:-submodule}\" -- \"$@\" && npm run -s _postget:submodule' -",
+    "hugo": "hugo",
+    "install:hugo": "npm run -s _install:hugo -- $npm_package_config_hugo",
     "install:safe": "npm ci --ignore-scripts && npm run ci:prepare",
     "is:clean": "bash -c 'o=$(git status --porcelain -uall) && { echo \"$o\"; [ -z \"$o\" ]; }'",
     "lean": "HUGO_PARAMS_TD_CHROME=shared npm run",
@@ -127,7 +133,6 @@
     "netlify-build:preview": "npm run seq -- _netlify:prepare build:preview diff:check",
     "netlify-build:production": "npm run seq -- _netlify:prepare build:production diff:check",
     "pin:submodule": "npm run _pin:submodule -- $PIN_SKIP",
-    "postinstall": "git diff --quiet -- package-lock.json || echo '⚠️ package-lock.json differs after this install. If you changed dependencies, commit the lock together with package.json; otherwise restore the lock and investigate before committing.'",
     "prepare": "npm run seq -- get:submodule _prepare:docsy",
     "schemas:update": "npm run update:submodule -- content-modules/opentelemetry-specification",
     "seq": "bash -c 'for cmd in \"$@\"; do npm run $cmd || exit 1; done' - ",
@@ -148,8 +153,7 @@
     "test:public": "node --test \"tests/public/**/*.test.mjs\"",
     "test:redirects:live": "npm run _test:redirects:live --",
     "test": "CMD_SKIP=collector-sync npm run test:base",
-    "update:hugo": "npm install --save-dev --save-exact hugo-extended@latest",
-    "update:packages:no-hugo": "npm run update:packages -- -x hugo-extended",
+    "uninstall:hugo": "rm -f node_modules/.bin/hugo node_modules/.bin/hugo.exe",
     "update:packages": "npm exec --no -- npm-check-updates --dep 'prod,dev,optional,peer' -u",
     "update:submodule": "set -x && git submodule update --remote ${DEPTH:- --depth 999} && git submodule foreach 'git fetch $(git remote | tail -1) --tags'",
     "zzz": "echo 'bogus script used to help keep the script collection sorted'"
@@ -162,10 +166,10 @@
     "@cspell/dict-pt-br": "2.4.4",
     "@cspell/dict-ro-ro": "2.0.9",
     "@cspell/dict-uk-ua": "4.0.7",
+    "@docsy/hugo-gh-installer": "github:docsy/hugo-gh-installer#v0.1.0",
     "@pchalin/markdownlint-rule-link-pattern": "0.3.0",
     "code-excerpter": "0.2.0",
     "cspell": "10.7.0",
-    "hugo-extended": "0.166.0",
     "js-yaml": "5.5.0",
     "link-cache": "0.6.0",
     "markdown-it": "15.0.3",
@@ -200,7 +204,6 @@
     "npm-check-updates": "23.1.1"
   },
   "overrides": {
-    "adm-zip": "0.6.1",
     "katex": "^0.19.0"
   },
   "overridesComment": "Security-override register: REVIEWED_OVERRIDES in scripts/supply-chain-audit.test.mjs. Maintenance: https://opentelemetry.io/site/build/dependencies/#security-updates",
@@ -218,7 +221,6 @@
   "spelling": "cSpell:ignore elemetry katex loglevel minisearch mypy nowrap precheck pytest startswith -",
   "allowScripts": {
     "@parcel/watcher": false,
-    "hugo-extended@0.166.0": true,
     "puppeteer": false
   }
 }

@@ -16,8 +16,6 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { parse as parseToml } from 'smol-toml';
 
-import { UNSAFE_HUGO_ENV } from './rebuild-hugo-extended.mjs';
-
 const repoRoot = path.resolve(
   path.dirname(fileURLToPath(import.meta.url)),
   '..',
@@ -33,7 +31,10 @@ const manifest = readJSON('package.json');
 
 // Dependencies allowed to bypass the npm registry in the lock check; a
 // reviewed exception populates this.
-const gitDependencyRepos = {};
+// FIXME: drop the entry once @docsy/hugo-gh-installer is on npm.
+const gitDependencyRepos = {
+  'node_modules/@docsy/hugo-gh-installer': 'docsy/hugo-gh-installer',
+};
 
 // A workspace member appears in the lock as a directory entry plus a
 // node_modules/ symlink, neither a registry artifact. Excluded from the
@@ -60,16 +61,9 @@ const lockEntries = Object.entries(lock.packages).filter(
     ),
 );
 
-// The helper's own unit test pins UNSAFE_HUGO_ENV's content literally.
-const unsafeHugoEnv = new Set(UNSAFE_HUGO_ENV);
 const envLeavesInstallConfigUntouched = (key) => {
   const normalized = key.toUpperCase();
-  return (
-    !normalized.startsWith('NPM_CONFIG_') &&
-    normalized !== 'HUGO' &&
-    normalized !== 'NODE_OPTIONS' &&
-    !unsafeHugoEnv.has(normalized)
-  );
+  return !normalized.startsWith('NPM_CONFIG_') && normalized !== 'NODE_OPTIONS';
 };
 
 test('lock: every package is registry+integrity or an allowlisted git pin', () => {
@@ -123,8 +117,7 @@ test('lock and manifest: install scripts stay inventoried in allowScripts', () =
       covered.add(name);
       continue;
     }
-    // A stale approval fails at the hugo-extended rebuild step and on
-    // script-enabled local installs:
+    // A stale approval fails script-enabled installs:
     // https://opentelemetry.io/site/build/dependencies/#lifecycle-script-allowlist
     assert.equal(
       allowScripts[`${name}@${pkg.version}`],
@@ -160,7 +153,12 @@ test('.npmrc carries exactly the reviewed npm settings', () => {
   // https://opentelemetry.io/site/build/dependencies/#controls
   assert.deepEqual(
     npmrcSettings('.npmrc'),
-    ['engine-strict=true', 'min-release-age=7', 'strict-allow-scripts=true'],
+    [
+      'engine-strict=true',
+      'ignore-scripts=true',
+      'min-release-age=7',
+      'strict-allow-scripts=true',
+    ],
     'the npm settings match the reviewed set',
   );
 });
@@ -293,14 +291,6 @@ test('manifest: the engines floor keeps its binding shape', () => {
 // https://opentelemetry.io/site/design/supply-chain-security/#verify
 // https://opentelemetry.io/site/build/dependencies/#security-updates
 const REVIEWED_OVERRIDES = {
-  // GHSA-xcpc-8h2w-3j85, GHSA-vwc7-r8mq-g2x9, GHSA-7q85-xj36-vmfc. Retire with
-  // jakejarvis/hugo-extended#256.
-  'adm-zip': {
-    spec: '0.6.1',
-    firstFixed: '0.6.1',
-    parent: 'hugo-extended',
-    parentRange: '^0.5.17',
-  },
   // GHSA-238p-pmpm-9mq7. markdownlint loads katex but never renders with it.
   katex: {
     spec: '^0.19.0',
@@ -377,7 +367,9 @@ test('manifest: the install path keeps its locked, script-free form', () => {
   const pins = {
     'install:safe': 'npm ci --ignore-scripts && npm run ci:prepare',
     'ci:min': 'npm ci --ignore-scripts',
-    'ci:prepare': 'node scripts/rebuild-hugo-extended.mjs && npm run prepare',
+    'ci:prepare': 'npm run install:hugo && npm run prepare',
+    'install:hugo': 'npm run -s _install:hugo -- $npm_package_config_hugo',
+    '_install:hugo': 'hugo-gh-installer',
     '_netlify:prepare':
       'npm run -s is:clean && npm run install:safe && npm run -s is:clean',
     'netlify-build:preview':
@@ -400,22 +392,21 @@ test('manifest: the install path keeps its locked, script-free form', () => {
       'npm run -s _git:submodule-status && echo && scripts/update-semconv-mounts.pl',
     '_git:submodule-status': 'git submodule',
     '_prepare:docsy': 'cd themes/docsy && npm run install:theme-deps',
-    postinstall:
-      "git diff --quiet -- package-lock.json || echo '⚠️ package-lock.json differs after this install. If you changed dependencies, commit the lock together with package.json; otherwise restore the lock and investigate before committing.'",
   };
   for (const [name, pin] of Object.entries(pins)) {
     assert.equal(scripts[name], pin, `${name} keeps its reviewed form`);
   }
-  // Root lifecycle entries run on local `npm install`, a documented
-  // install path, and strict-allow-scripts gates dependency scripts
-  // only, never the root project's. Enumerate npm's full install-time
-  // root surface explicitly, including the standalone entries that no
-  // pre/post pairing reveals (prepublish runs on install; `dependencies`
-  // runs after node_modules changes), and sanction only prepare and
-  // postinstall, both pinned above.
+  // Root lifecycle entries run on any install that turns scripts back on
+  // (.npmrc sets ignore-scripts), and strict-allow-scripts gates
+  // dependency scripts only, never the root project's. Enumerate npm's
+  // full install-time root surface explicitly, including the standalone
+  // entries that no pre/post pairing reveals (prepublish runs on install;
+  // `dependencies` runs after node_modules changes), and sanction only
+  // prepare, pinned above.
   for (const lifecycle of [
     'preinstall',
     'install',
+    'postinstall',
     'prepublish',
     'preprepare',
     'postprepare',
@@ -464,7 +455,7 @@ test('netlify.toml: auto-install stays inert and build commands stay pinned', ()
   // The build table is the execution surface: command and any ignore
   // command run in the build container, and [build.environment] feeds
   // every build process (NPM_CONFIG_* outranks .npmrc, NODE_OPTIONS
-  // injects code, HUGO_* steers the installer).
+  // injects code).
   const { build, context } = config;
   assert.deepEqual(
     Object.keys(build).sort(),
@@ -490,7 +481,7 @@ test('netlify.toml: auto-install stays inert and build commands stay pinned', ()
   for (const key of Object.keys(build.environment)) {
     assert.ok(
       envLeavesInstallConfigUntouched(key),
-      `Netlify env ${key} leaves npm, Node, and Hugo config untouched`,
+      `Netlify env ${key} leaves npm and Node config untouched`,
     );
   }
   assert.equal(
