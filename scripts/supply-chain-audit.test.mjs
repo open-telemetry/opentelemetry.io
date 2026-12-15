@@ -153,12 +153,7 @@ test('.npmrc carries exactly the reviewed npm settings', () => {
   // https://opentelemetry.io/site/build/dependencies/#controls
   assert.deepEqual(
     npmrcSettings('.npmrc'),
-    [
-      'engine-strict=true',
-      'ignore-scripts=true',
-      'min-release-age=7',
-      'strict-allow-scripts=true',
-    ],
+    ['engine-strict=true', 'min-release-age=7', 'strict-allow-scripts=true'],
     'the npm settings match the reviewed set',
   );
 });
@@ -392,21 +387,22 @@ test('manifest: the install path keeps its locked, script-free form', () => {
       'npm run -s _git:submodule-status && echo && scripts/update-semconv-mounts.pl',
     '_git:submodule-status': 'git submodule',
     '_prepare:docsy': 'cd themes/docsy && npm run install:theme-deps',
+    postinstall:
+      "git diff --quiet -- package-lock.json || echo '⚠️ package-lock.json differs after this install. If you changed dependencies, commit the lock together with package.json; otherwise restore the lock and investigate before committing.'",
   };
   for (const [name, pin] of Object.entries(pins)) {
     assert.equal(scripts[name], pin, `${name} keeps its reviewed form`);
   }
-  // Root lifecycle entries run on any install that turns scripts back on
-  // (.npmrc sets ignore-scripts), and strict-allow-scripts gates
-  // dependency scripts only, never the root project's. Enumerate npm's
-  // full install-time root surface explicitly, including the standalone
-  // entries that no pre/post pairing reveals (prepublish runs on install;
-  // `dependencies` runs after node_modules changes), and sanction only
-  // prepare, pinned above.
+  // Root lifecycle entries run on local `npm install`, a documented
+  // install path, and strict-allow-scripts gates dependency scripts
+  // only, never the root project's. Enumerate npm's full install-time
+  // root surface explicitly, including the standalone entries that no
+  // pre/post pairing reveals (prepublish runs on install; `dependencies`
+  // runs after node_modules changes), and sanction only prepare and
+  // postinstall, both pinned above.
   for (const lifecycle of [
     'preinstall',
     'install',
-    'postinstall',
     'prepublish',
     'preprepare',
     'postprepare',

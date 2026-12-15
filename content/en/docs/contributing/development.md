@@ -60,16 +60,24 @@ Your development environment will be initialized via the
     for /f %v in (.nvmrc) do nvm install %v && nvm use %v
     ```
 
-4.  Get npm packages and other prerequisites, using the [lock-exact, script-free
-    setup][ci-install] that the devcontainer uses:
+4.  Get npm packages and other prerequisites, using the [lock-exact,
+    script-suppressing setup][ci-install] that the devcontainer uses:
 
     ```sh
     npm run install:safe
     ```
 
-    The install uses the dependency versions pinned in the committed
-    `package-lock.json`, then gets the pinned Hugo and the Git submodules.
-    Related: [updating dependencies][dep-updates].
+    Or, use a standard install, then get Hugo:
+
+    ```sh
+    npm install
+    npm run install:hugo
+    ```
+
+    Both installs use the dependency versions pinned in the committed
+    `package-lock.json`, and any dependency lifecycle script that runs is
+    subject to the reviewed allowlist. Related: [updating
+    dependencies][dep-updates].
 
 Launch your favorite IDE. {{% param what-next %}}
 
@@ -101,7 +109,7 @@ The generated site files are under `public`.
 > [local setup](#local-setup). In particular, (re)run this command:
 >
 > ```sh
-> npm run install:safe
+> npm install
 > ```
 
 ### Serve

@@ -74,8 +74,7 @@ closing table maps decisions to their enforcement.
 - _A package's install-time scripts run attacker code on contributor hosts and
   build machines: the worm's payload path._
   - **Run only reviewed lifecycle scripts**: <a id="scripts"></a> [lifecycle
-    scripts][] are off for every install, and [default-deny][allowlist] for one
-    that turns them back on.
+    scripts][] are [default-deny][allowlist].
     - Approvals are version-exact, so a compromised patch release can't inherit
       its predecessor's approval.
     - Reviews record denials too, so silence always means unreviewed.
@@ -110,18 +109,18 @@ closing table maps decisions to their enforcement.
 
 Enforcement at a glance:
 
-| Decision                                | Enforced by                                                                              |
-| --------------------------------------- | ---------------------------------------------------------------------------------------- |
-| [Minimize dependencies][]               | Maintainer judgment in dependency review; no mechanical control                          |
-| [Install from the lock][]               | `npm ci` in every [install contract][install contracts]                                  |
-| [Resolve deliberately][]                | [Convention][dep-updates] and disabled [`lockFileMaintenance`][] in [`renovate.jsonc`][] |
-| [Resolve only cooled-down releases][]   | [Cooldown][] in npm and [Renovate][`renovate.jsonc`]                                     |
-| [Run only reviewed lifecycle scripts][] | `ignore-scripts` in `.npmrc`; the [allowlist][] in strict mode once scripts are on       |
-| [Pin and verify the Hugo download][]    | The [install step][hugo install]: the manifest's pin and the installer's checksum check  |
-| [Neutralize the auto-install][]         | The [inert auto-install][] control                                                       |
-| [Invoke bins, not names][]              | The [no bare npx][] rule; review discipline, no mechanical control                       |
-| [Fail closed on old npm][]              | The [npm engines floor][] with strict engine checking                                    |
-| [Verify, don't trust][]                 | [Supply-chain audit][], [clean-working-tree checks][install contracts]                   |
+| Decision                                | Enforced by                                                                                                                  |
+| --------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------- |
+| [Minimize dependencies][]               | Maintainer judgment in dependency review; no mechanical control                                                              |
+| [Install from the lock][]               | `npm ci` in every [install contract][install contracts]                                                                      |
+| [Resolve deliberately][]                | [Convention][dep-updates] and disabled [`lockFileMaintenance`][] in [`renovate.jsonc`][]                                     |
+| [Resolve only cooled-down releases][]   | [Cooldown][] in npm and [Renovate][`renovate.jsonc`]                                                                         |
+| [Run only reviewed lifecycle scripts][] | The [allowlist][] in strict mode: unreviewed fails the install, or the [supply-chain audit][] where installs are script-free |
+| [Pin and verify the Hugo download][]    | The [install step][hugo install]: the manifest's pin and the installer's checksum check                                      |
+| [Neutralize the auto-install][]         | The [inert auto-install][] control                                                                                           |
+| [Invoke bins, not names][]              | The [no bare npx][] rule; review discipline, no mechanical control                                                           |
+| [Fail closed on old npm][]              | The [npm engines floor][] with strict engine checking                                                                        |
+| [Verify, don't trust][]                 | [Supply-chain audit][], [clean-working-tree checks][install contracts], a `postinstall` warning on lock rewrites             |
 
 ## Prior art
 

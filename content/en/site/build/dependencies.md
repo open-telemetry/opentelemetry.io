@@ -13,11 +13,11 @@ these controls, see [Supply-chain security][].
 
 ## Install contracts
 
-Every install is lock-exact and script-free. A separate step, `install:hugo`,
-then gets the [pinned Hugo binary](#hugo). Installs keep optional dependencies:
-npm delivers platform-specific binaries (for example, the Dart Sass compiler in
-`sass-embedded`) as optional dependencies selected by `os`/`cpu`, so omitting
-them breaks the build. Per environment:
+CI, the devcontainer, and Netlify install lock-exact and script-free. A separate
+step, `install:hugo`, then gets the [pinned Hugo binary](#hugo). Installs keep
+optional dependencies: npm delivers platform-specific binaries (for example, the
+Dart Sass compiler in `sass-embedded`) as optional dependencies selected by
+`os`/`cpu`, so omitting them breaks the build. Per environment:
 
 - **CI**: `npm run ci:min`; jobs that build the site follow with
   `npm run ci:prepare`, which gets Hugo.
@@ -28,9 +28,11 @@ them breaks the build. Per environment:
   - Lock drift or any other Git-visible change fails the build.
   - For failures on paths the install never touched, see
     [Stale Netlify build cache](#netlify-build-cache) below.
-- **Local**: `npm run install:safe`; see [local setup][]. A plain `npm install`
-  runs no lifecycle script either, so it gets neither Hugo nor the submodules:
-  follow it with `npm run ci:prepare`.
+- **Local**: `npm run install:safe`, or a standard `npm install`, which follows
+  the lock while it agrees with `package.json` and gates lifecycle scripts by
+  the [allowlist](#lifecycle-script-allowlist) rather than disabling them; see
+  [local setup][]. A standard install doesn't get Hugo: follow it with
+  `npm run install:hugo`.
 
 The nested [Docsy][] theme setup follows the same contract: the `prepare` step
 invokes Docsy's own lock-exact, script-free theme-dependency install.
@@ -110,9 +112,9 @@ that has an approval, review them under the [script policy][]:
    - Use `"PACKAGE_NAME": false` if no site workflow needs the scripts during
      setup.
    - Use `"PACKAGE_NAME@VERSION": true` only if a site workflow requires them as
-     a setup step and all of them pass review. Approval alone runs nothing:
-     every [install path](#install-contracts) is script-free, so the path must
-     also run them.
+     a setup step and all of them pass review. Approval alone runs nothing on a
+     script-free [install path](#install-contracts): the path must also run
+     them.
    - For a new entry, add its reason to the
      [current entries](#lifecycle-script-allowlist).
    - For obsolete entries, see [Supply-chain audit](#audit).
@@ -218,8 +220,9 @@ permanently waive the cooldown for that name.
 
 ### Unexpected lock changes {#lock-drift}
 
-If the lock changed but you didn't change dependencies, that signals drift:
-restore the lock and investigate rather than committing the rewrite.
+If the lock changed but you didn't change dependencies (a `postinstall` check
+warns when an install does this), that signals drift: restore the lock and
+investigate rather than committing the rewrite.
 
 ### Security updates {#security-updates}
 
@@ -323,17 +326,15 @@ Version resolution ignores releases younger than the configured minimum age.
 
 ### Lifecycle-script allowlist
 
-Installs run no lifecycle scripts. An install that turns them back on runs a
-package's scripts only when its exact name and version are listed in the
-`allowScripts` allowlist:
+Installs run a package's lifecycle scripts only when its exact name and version
+are listed in the `allowScripts` allowlist:
 
-- **Enforcement**: `ignore-scripts` in [`.npmrc`][] turns lifecycle scripts off,
-  the root project's included; the `allowScripts` map in [`package.json`][],
-  made fail-closed by `strict-allow-scripts`, gates an install that overrides
-  the setting.
-- **Where it fires**: on script-enabled installs only, and no
-  [install contract](#install-contracts) is one. The [audit](#audit) holds the
-  allowlist to the lock on every run.
+- **Enforcement**: the `allowScripts` map in [`package.json`][], made
+  fail-closed by `strict-allow-scripts` in [`.npmrc`][].
+- **Where it fires**: on script-enabled installs only, which here means a local
+  `npm install` run without `--ignore-scripts`. On the script-free
+  [install paths](#install-contracts), the [audit](#audit) holds the allowlist
+  to the lock instead.
 - **Denials**:
   - An entry set to `false` records a reviewed denial: the package installs, its
     script is skipped.
@@ -344,6 +345,10 @@ package's scripts only when its exact name and version are listed in the
   - `@parcel/watcher`, denied: an optional dependency of `sass`, the fallback
     that `sass-embedded` installs only where it has no prebuilt compiler; its
     script builds from source only on request.
+- **Local masking**: `ignore-scripts=true` in your user `.npmrc` makes a plain
+  local `npm install` script-free, so that path skips the allowlist; the
+  [audit](#audit) checks the repository's posture regardless of your user
+  config.
 
 ### npm version floor
 
