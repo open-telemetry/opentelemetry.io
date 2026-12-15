@@ -11729,6 +11729,11 @@
     "when": "2026-12-13T05:39:34Z",
     "via": "lychee",
   },
+  "https://github.com/open-telemetry/opentelemetry-collector/tree/main/exporter/nopexporter": {
+    "result": 200,
+    "when": "2026-12-15T09:55:06Z",
+    "via": "lychee",
+  },
   "https://github.com/open-telemetry/opentelemetry-collector/tree/main/exporter/otlpexporter": {
     "result": 200,
     "when": "2026-12-10T05:41:23Z",
