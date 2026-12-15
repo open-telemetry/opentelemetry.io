@@ -2,7 +2,7 @@
 title: Kubernetesデプロイ
 linkTitle: Kubernetes
 aliases: [kubernetes_deployment]
-default_lang_commit: ef74cd393090313b5ad970e74d499a97505fffb8
+default_lang_commit: 667a06dadd82743bb549b1998f2771f47a223198
 cSpell:ignore: loadgen otlphttp spanmetrics
 ---
 
@@ -133,7 +133,7 @@ components:
 
 #### ブラウザテレメトリーの構成 {#configure-browser-telemetry}
 
-ブラウザからスパンを適切に収集するには、OpenTelemetry Collectorが公開されている場所も指定する必要があります。
+ブラウザからスパンとログを適切に収集するには、OpenTelemetry Collectorが公開されている場所も指定する必要があります。
 frontend-proxyは、コレクターへのルートをパス接頭辞`/otlp-http`で定義します。
 次の環境変数をfrontendコンポーネントに設定することで、コレクターのエンドポイントを設定できます。
 
@@ -143,6 +143,8 @@ components:
     envOverrides:
       - name: PUBLIC_OTEL_EXPORTER_OTLP_TRACES_ENDPOINT
         value: http://otel-demo.my-domain.com/otlp-http/v1/traces
+      - name: PUBLIC_OTEL_EXPORTER_OTLP_LOGS_ENDPOINT
+        value: http://otel-demo.my-domain.com/otlp-http/v1/logs
 ```
 
 ## 独自のバックエンドを使用する {#bring-your-own-backend}

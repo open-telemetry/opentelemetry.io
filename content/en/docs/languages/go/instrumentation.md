@@ -5,7 +5,8 @@ aliases:
   - manual_instrumentation
 weight: 30
 description: Manual instrumentation for OpenTelemetry Go
-cSpell:ignore: fatalf logr logrus otlplog otlploghttp sdktrace sighup
+# prettier-ignore
+cSpell:ignore: fatalf logr logrus otellogr otellogrus otelslog otelzap otlplog otlploghttp sdktrace sighup stdouttrace
 ---
 
 {{% include instrumentation-intro.md %}}
@@ -22,32 +23,29 @@ Ensure you have the right packages installed:
 
 ```sh
 go get go.opentelemetry.io/otel \
-  go.opentelemetry.io/otel/trace \
+  go.opentelemetry.io/otel/exporters/stdout/stdouttrace \
   go.opentelemetry.io/otel/sdk \
+  go.opentelemetry.io/otel/trace
 ```
 
 Then initialize an exporter, resources, tracer provider, and finally a tracer.
 
 ```go
-package app
+package main
 
 import (
 	"context"
-	"fmt"
 	"log"
 
 	"go.opentelemetry.io/otel"
+	"go.opentelemetry.io/otel/exporters/stdout/stdouttrace"
 	"go.opentelemetry.io/otel/sdk/resource"
 	sdktrace "go.opentelemetry.io/otel/sdk/trace"
-	semconv "go.opentelemetry.io/otel/semconv/v1.43.0"
+	semconv "go.opentelemetry.io/otel/semconv/v1.45.0"
 	"go.opentelemetry.io/otel/trace"
 )
 
 var tracer trace.Tracer
-
-func newExporter(ctx context.Context)  /* (someExporter.Exporter, error) */ {
-	// Your preferred exporter: console, jaeger, zipkin, OTLP, etc.
-}
 
 func newTracerProvider(exp sdktrace.SpanExporter) *sdktrace.TracerProvider {
 	// Ensure default SDK resources and the required service name are set.
@@ -72,7 +70,7 @@ func newTracerProvider(exp sdktrace.SpanExporter) *sdktrace.TracerProvider {
 func main() {
 	ctx := context.Background()
 
-	exp, err := newExporter(ctx)
+	exp, err := stdouttrace.New()
 	if err != nil {
 		log.Fatalf("failed to initialize exporter: %v", err)
 	}
@@ -195,7 +193,7 @@ Semantic Attributes are attributes that are defined by the [OpenTelemetry
 Specification][] in order to provide a shared set of attribute keys across
 multiple languages, frameworks, and runtimes for common concepts like HTTP
 methods, status codes, user agents, and more. These attributes are available in
-the `go.opentelemetry.io/otel/semconv/v1.43.0` package.
+the `go.opentelemetry.io/otel/semconv/v1.45.0` package.
 
 For details, see [Trace semantic conventions][].
 
@@ -372,7 +370,7 @@ import (
 	"go.opentelemetry.io/otel/exporters/stdout/stdoutmetric"
 	"go.opentelemetry.io/otel/sdk/metric"
 	"go.opentelemetry.io/otel/sdk/resource"
-	semconv "go.opentelemetry.io/otel/semconv/v1.43.0"
+	semconv "go.opentelemetry.io/otel/semconv/v1.45.0"
 )
 
 func main() {
@@ -577,14 +575,16 @@ For example, here's how you might report the current speed of a CPU fan:
 
 ```go
 import (
-	"net/http"
+	"context"
+	"math/rand/v2"
+	"time"
 
 	"go.opentelemetry.io/otel/metric"
 )
 
 var (
-  fanSpeedSubscription chan int64
-  speedGauge metric.Int64Gauge
+	fanSpeedSubscription chan int64
+	speedGauge           metric.Int64Gauge
 )
 
 func init() {
@@ -601,7 +601,7 @@ func init() {
 	getCPUFanSpeed := func() int64 {
 		// Generates a random fan speed for demonstration purpose.
 		// In real world applications, replace this to get the actual fan speed.
-		return int64(1500 + rand.Intn(1000))
+		return int64(1500 + rand.IntN(1000))
 	}
 
 	fanSpeedSubscription = make(chan int64, 1)
@@ -611,7 +611,7 @@ func init() {
 		for idx := 0; idx < 5; idx++ {
 			// Synchronous gauges are used when the measurement cycle is
 			// synchronous to an external change.
-			time.Sleep(time.Duration(rand.Intn(3)) * time.Second)
+			time.Sleep(time.Duration(rand.IntN(3)) * time.Second)
 			fanSpeed := getCPUFanSpeed()
 			fanSpeedSubscription <- fanSpeed
 		}
@@ -796,11 +796,11 @@ import (
 	"net/http"
 
 	"go.opentelemetry.io/otel/metric"
-	semconv "go.opentelemetry.io/otel/semconv/v1.43.0"
+	semconv "go.opentelemetry.io/otel/semconv/v1.45.0"
 )
 
 func init() {
-	apiCounter, err := meter.Int64UpDownCounter(
+	apiCounter, err := meter.Int64Counter(
 		"api.finished.counter",
 		metric.WithDescription("Number of finished API calls."),
 		metric.WithUnit("{call}"),
@@ -809,8 +809,8 @@ func init() {
 		panic(err)
 	}
 	http.HandleFunc("/", func(w http.ResponseWriter, r *http.Request) {
-		// do some work in an API call and set the response HTTP status code
-
+		statusCode := http.StatusOK
+		w.WriteHeader(statusCode)
 		apiCounter.Add(r.Context(), 1,
 			metric.WithAttributes(semconv.HTTPResponseStatusCode(statusCode)))
 	})
@@ -982,8 +982,6 @@ requirements.
 
 ### Direct-to-Collector
 
-**Status**: [Experimental](/docs/specs/otel/document-status/)
-
 In the direct-to-Collector workflow, logs are emitted directly from an
 application to a collector using a network protocol (e.g. OTLP). This workflow
 is simple to set up as it doesn't require any additional log forwarding
@@ -1006,7 +1004,9 @@ The logs SDK dictates how logs are processed when using the
 using the [log forwarding](#via-file-or-stdout) workflow.
 
 The typical log SDK configuration installs a batching log record processor with
-an OTLP exporter.
+an OTLP exporter. The
+[Go OTLP log exporters](../exporters/#otlp-logs-over-http-experimental) are
+experimental.
 
 To enable [logs](/docs/concepts/signals/logs/) in your app, you'll need to have
 an initialized [`LoggerProvider`](/docs/concepts/signals/logs/#logger-provider)
@@ -1044,7 +1044,7 @@ import (
 	"go.opentelemetry.io/otel/exporters/otlp/otlplog/otlploghttp"
 	"go.opentelemetry.io/otel/sdk/log"
 	"go.opentelemetry.io/otel/sdk/resource"
-	semconv "go.opentelemetry.io/otel/semconv/v1.43.0"
+	semconv "go.opentelemetry.io/otel/semconv/v1.45.0"
 )
 
 func main() {
@@ -1070,10 +1070,8 @@ func main() {
 		}
 	}()
 
-	// Register as global logger provider so that it can be accessed log.LoggerProvider.
-	// Most log bridges use the global logger provider as default.
-	// If the global logger provider is not set then a no-op implementation
-	// is used, which fails to generate data.
+	// Register as the global logger provider used by otel.GetLoggerProvider
+	// and by log bridges that default to the global provider.
 	otel.SetLoggerProvider(loggerProvider)
 }
 
@@ -1110,6 +1108,9 @@ Now that a `LoggerProvider` is configured, you can use it to set up a
 A log bridge is a component that bridges logs from an existing log package into
 the OpenTelemetry [Log SDK](#logs-sdk) using the [Logs Bridge
 API][logs bridge API].
+
+The Go contrib log bridges (`otelslog`, `otellogrus`, `otelzap`, and `otellogr`)
+are experimental.
 
 A full list of log bridges available can be found in the
 [OpenTelemetry registry](/ecosystem/registry/?language=go&component=log-bridge).

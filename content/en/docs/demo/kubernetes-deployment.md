@@ -150,11 +150,11 @@ components:
 
 #### Configure browser telemetry
 
-In order for spans from the browser to be properly collected, you will also need
-to specify the location where the OpenTelemetry Collector is exposed. The
-frontend-proxy defines a route for the collector with a path prefix of
-`/otlp-http`. You can configure the collector endpoint by setting the following
-environment variable on the frontend component:
+In order for spans and logs from the browser to be properly collected, you will
+also need to specify the location where the OpenTelemetry Collector is exposed.
+The frontend-proxy defines a route for the collector with a path prefix of
+`/otlp-http`. You can configure the collector endpoints by setting the following
+environment variables on the frontend component:
 
 ```yaml
 components:
@@ -162,13 +162,17 @@ components:
     envOverrides:
       - name: PUBLIC_OTEL_EXPORTER_OTLP_TRACES_ENDPOINT
         value: http://otel-demo.my-domain.com/otlp-http/v1/traces
+      - name: PUBLIC_OTEL_EXPORTER_OTLP_LOGS_ENDPOINT
+        value: http://otel-demo.my-domain.com/otlp-http/v1/logs
 ```
 
 #### Enable the storefront assistant
 
-The storefront **Ask the assistant** panel is disabled by default. To enable it
-with the Helm chart, override `ASSISTANT_ENABLED` on the frontend component (the
-chart sets `AGENT_ADDR` to `agent:8010` by default):
+Use a Demo image that includes the storefront assistant and a chart that sets
+`AGENT_ADDR` to `agent:8010` on the frontend. Demo 3.2.0 predates the panel. The
+panel is off by default. If you configured browser telemetry above, append the
+`ASSISTANT_ENABLED` entry to the existing `envOverrides` list so that both
+exporter endpoints stay in place. Otherwise, add this block to your values file.
 
 ```yaml
 components:
@@ -177,6 +181,10 @@ components:
       - name: ASSISTANT_ENABLED
         value: 'true'
 ```
+
+Open the chat button in the bottom-right corner of the storefront and choose a
+sample question. To turn the panel off, change the override to `'false'` and
+apply the values again.
 
 ## Bring your own backend
 

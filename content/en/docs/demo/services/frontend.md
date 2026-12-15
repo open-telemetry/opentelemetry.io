@@ -279,14 +279,15 @@ export const sessionManager = createSessionManager({
 
 ### Storefront Assistant
 
-When `ASSISTANT_ENABLED=true` and `AGENT_ADDR` are set at runtime (for example,
-through `make start-agentic`), the storefront renders an opt-in **Ask the
-assistant** panel. Each submitted question starts an `assistant.submit` span on
-the `frontend-web` browser tracer and sends a same-origin `POST /api/assistant`
+With `ASSISTANT_ENABLED=true`, the storefront shows a speech-bubble chat button
+in the bottom-right corner. The frontend needs `AGENT_ADDR` to forward
+questions. If the feature is off or the address is missing, the API returns
+HTTP 404. Each submitted question starts an `assistant.submit` span on the
+`frontend-web` browser tracer and sends a same-origin `POST /api/assistant`
 request. The Next.js API route forwards the request to
-`http://${AGENT_ADDR}/prompt`, so browser, frontend, agent, and downstream tool
-spans stay in the same trace. Prompt text, replies, and conversation history are
-not recorded as span attributes.
+`http://${AGENT_ADDR}/prompt`. In Jaeger, open the `assistant.submit` trace to
+follow the request through the frontend and agent. The panel keeps prompt text,
+replies, and conversation history out of the `assistant.submit` span attributes.
 
 ## Metrics
 

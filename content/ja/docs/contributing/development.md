@@ -7,8 +7,8 @@ what-next: >
   これで、[ビルド](#build)、[サーブ](#serve)、Web サイトファイルの更新を行う準備が整いました。
   変更の提出方法の詳細については、[コンテンツの提出](../pull-requests)を参照してください。
 weight: 60
-default_lang_commit: f73c0ca547d4c6160a6afa492e36992b1876299b
-cSpell:ignore: TOCSS
+default_lang_commit: 9df4b872be7edd982b91ca7bbe46624300a92ab6
+cSpell:ignore: libatomic TOCSS
 ---
 
 > [!WARNING] サポートされているビルド環境
@@ -38,6 +38,9 @@ GitHub [Codespaces][] で作業するには、下記にしたがってくださ�
     ```
 
 3.  `.nvmrc` ファイルで指定された Node.js リリース（[Active LTS][nodejs-rel] バージョン）をインストールします。
+    WSL を含む Linux では、Node.js 25 以降の公式バイナリに [`libatomic` ランタイムが必要です][nodejs-libatomic]。
+    Debian および Ubuntu では、先に `libatomic1` パッケージをインストールしてください。
+
     Node.js のインストール管理には [nvm][] を推奨します。
     Linux では以下を実行してください。
 
@@ -208,6 +211,7 @@ npm run check:code-excerpts
 [fork]: https://docs.github.com/en/get-started/quickstart/fork-a-repo
 [hugo]: https://gohugo.io
 [localhost:1313]: http://localhost:1313
+[nodejs-libatomic]: https://github.com/nodejs/node/blob/main/BUILDING.md#official-binary-platforms-and-toolchains
 [nodejs-rel]: https://nodejs.org/en/about/previous-releases
 [nodejs-win]: https://docs.microsoft.com/windows/dev-environment/javascript/nodejs-on-windows
 [nvm-windows]: https://github.com/coreybutler/nvm-windows

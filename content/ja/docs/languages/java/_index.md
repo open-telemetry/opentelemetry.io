@@ -10,11 +10,11 @@ redirects:
 cascade:
   vers:
     instrumentation: 2.34.0
-    otel: 1.68.0
+    otel: 1.69.0
     contrib: 1.63.0
     semconv: 1.45.0
 weight: 150
-default_lang_commit: 502a015a5c012b6abc6e042d6f3850f47776234d
+default_lang_commit: 69f4a39de9c16ad4baf65459be40f6771896aba1
 ---
 
 {{% docs/languages/index-intro java /%}}

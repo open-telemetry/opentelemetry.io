@@ -3,6 +3,7 @@ title: 선언적 구성
 linkTitle: 선언적 구성
 weight: 30
 default_lang_commit: e3d2729f377c307e9e9517db7316d9ea12e1e879
+drifted_from_default: true
 ---
 
 <!-- markdownlint-disable blanks-around-fences -->
