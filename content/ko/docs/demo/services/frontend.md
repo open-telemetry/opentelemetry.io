@@ -1,6 +1,7 @@
 ---
 title: 프론트엔드
 default_lang_commit: c0af68cd6d2581f6931827e168820e44c42e222e
+drifted_from_default: true
 cSpell:ignore: typeof
 ---
 

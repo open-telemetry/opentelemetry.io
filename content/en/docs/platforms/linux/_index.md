@@ -57,23 +57,12 @@ C++.
 - [Installation](installation/): add the repository and install the package on
   Debian, Ubuntu, Fedora, or RHEL and derivatives.
 - [Configuration](configuration/): point the injector at your Collector or
-  backend and tune what gets instrumented.
+  backend.
 
 ## Status and limitations
 
-> [!WARNING]
->
-> The system packages are early in their journey and are **not yet meant for
-> production workloads**. Expect changes as the packaging story matures.
->
-> Specifically:
->
-> - The APT and YUM repositories are currently hosted on GitHub Pages, which is
->   **not their final home**.
-> - Packages are **not yet signed**, so the installation instructions disable
->   signature verification.
-> - The [OpenTelemetry Collector](/docs/collector/) is not yet part of the base
->   metapackage; you install and run it separately for now.
+> The [OpenTelemetry Collector](/docs/collector/) is not yet part of the base
+> metapackage; you install and run it separately for now.
 >
 > The Packaging SIG is actively looking for end-user feedback. Please try the
 > packages and open issues in the

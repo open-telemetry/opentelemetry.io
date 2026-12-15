@@ -294,8 +294,6 @@ maintainers:
     avatar_url: https://avatars.githubusercontent.com/u/1910782?v=4
   - name: bobstrecansky
     teams:
-      - php-contrib-approvers
-      - php-contrib-maintainers
       - php-distro-approvers
       - php-distro-maintainers
       - php-triagers
@@ -1216,18 +1214,6 @@ maintainers:
       - dart-triagers
     html_url: https://github.com/michaelbushe
     avatar_url: https://avatars.githubusercontent.com/u/168178?v=4
-  - name: MikeGoldsmith
-    teams:
-      - collector-contrib-approvers
-      - collector-contrib-triagers
-      - javascript-contrib-triagers
-      - opentelemetry-python-contrib-approvers
-      - proto-go-approvers
-      - proto-go-maintainers
-      - python-approvers
-      - python-genai-approvers
-    html_url: https://github.com/MikeGoldsmith
-    avatar_url: https://avatars.githubusercontent.com/u/3481731?v=4
   - name: mmanciop
     teams:
       - injector-approvers
@@ -1332,6 +1318,8 @@ maintainers:
   - name: Nevay
     teams:
       - php-approvers
+      - php-contrib-approvers
+      - php-contrib-maintainers
       - php-maintainers
       - php-triagers
     html_url: https://github.com/Nevay
@@ -1539,6 +1527,13 @@ maintainers:
       - operator-triagers
     html_url: https://github.com/swiatekm
     avatar_url: https://avatars.githubusercontent.com/u/93588780?v=4
+  - name: thompson-tomo
+    teams:
+      - lambda-extension-approvers
+      - lambda-extension-maintainers
+      - ruby-contrib-approvers
+    html_url: https://github.com/thompson-tomo
+    avatar_url: https://avatars.githubusercontent.com/u/19771933?v=4
   - name: ThomsonTan
     teams:
       - cpp-approvers
@@ -1777,6 +1772,8 @@ approvers:
   - name: adityareddy-dev
     teams:
       - browser-approvers
+      - ecosystem-explorer-triagers
+      - semconv-genai-approvers
     html_url: https://github.com/adityareddy-dev
     avatar_url: https://avatars.githubusercontent.com/u/82123567?v=4
   - name: ajimenez1503
@@ -1856,6 +1853,12 @@ approvers:
       - docs-fr-approvers
     html_url: https://github.com/bertysentry
     avatar_url: https://avatars.githubusercontent.com/u/32521698?v=4
+  - name: Brilly-Bohyun
+    teams:
+      - docs-ko-approvers
+      - docs-triagers
+    html_url: https://github.com/Brilly-Bohyun
+    avatar_url: https://avatars.githubusercontent.com/u/102973953?v=4
   - name: chluknight1224
     teams:
       - docs-zh-approvers
@@ -1940,12 +1943,14 @@ approvers:
     avatar_url: https://avatars.githubusercontent.com/u/76922290?v=4
   - name: harshitt13
     teams:
+      - collector-contrib-triagers
       - dart-approvers
       - dart-triagers
     html_url: https://github.com/harshitt13
     avatar_url: https://avatars.githubusercontent.com/u/143245429?v=4
   - name: hectorhdzg
     teams:
+      - browser-approvers
       - javascript-approvers
       - javascript-contrib-triagers
       - javascript-triagers
@@ -2032,7 +2037,6 @@ approvers:
   - name: keith-decker
     teams:
       - opentelemetry-python-contrib-approvers
-      - python-genai-approvers
     html_url: https://github.com/keith-decker
     avatar_url: https://avatars.githubusercontent.com/u/47755047?v=4
   - name: kinyoklion
@@ -2106,6 +2110,16 @@ approvers:
       - semconv-rpc-approvers
     html_url: https://github.com/matt-hensley
     avatar_url: https://avatars.githubusercontent.com/u/130569?v=4
+  - name: MikeGoldsmith
+    teams:
+      - collector-contrib-approvers
+      - collector-contrib-triagers
+      - javascript-contrib-triagers
+      - opentelemetry-python-contrib-approvers
+      - python-approvers
+      - python-genai-approvers
+    html_url: https://github.com/MikeGoldsmith
+    avatar_url: https://avatars.githubusercontent.com/u/3481731?v=4
   - name: mjwolf
     teams:
       - semconv-security-approvers
@@ -2362,12 +2376,6 @@ approvers:
       - specs-triagers
     html_url: https://github.com/tedsuo
     avatar_url: https://avatars.githubusercontent.com/u/24074?v=4
-  - name: thompson-tomo
-    teams:
-      - lambda-extension-approvers
-      - ruby-contrib-approvers
-    html_url: https://github.com/thompson-tomo
-    avatar_url: https://avatars.githubusercontent.com/u/19771933?v=4
   - name: trisch-me
     teams:
       - semconv-security-approvers
@@ -2471,11 +2479,6 @@ triagers:
       - sig-contributor-experience-triagers
     html_url: https://github.com/bogdan-st
     avatar_url: https://avatars.githubusercontent.com/u/102800531?v=4
-  - name: Brilly-Bohyun
-    teams:
-      - docs-triagers
-    html_url: https://github.com/Brilly-Bohyun
-    avatar_url: https://avatars.githubusercontent.com/u/102973953?v=4
   - name: d4nyll
     teams:
       - javascript-contrib-triagers
@@ -2759,6 +2762,9 @@ members:
   - name: bg451
     html_url: https://github.com/bg451
     avatar_url: https://avatars.githubusercontent.com/u/1350653?v=4
+  - name: Bharat0522
+    html_url: https://github.com/Bharat0522
+    avatar_url: https://avatars.githubusercontent.com/u/44524457?v=4
   - name: billmeyer
     html_url: https://github.com/billmeyer
     avatar_url: https://avatars.githubusercontent.com/u/5712808?v=4
@@ -2840,6 +2846,9 @@ members:
   - name: djaglowski
     html_url: https://github.com/djaglowski
     avatar_url: https://avatars.githubusercontent.com/u/5255616?v=4
+  - name: Dotify71
+    html_url: https://github.com/Dotify71
+    avatar_url: https://avatars.githubusercontent.com/u/222976357?v=4
   - name: DotSpy
     html_url: https://github.com/DotSpy
     avatar_url: https://avatars.githubusercontent.com/u/11577813?v=4
@@ -2954,12 +2963,18 @@ members:
   - name: IliaBrahinets
     html_url: https://github.com/IliaBrahinets
     avatar_url: https://avatars.githubusercontent.com/u/13045792?v=4
+  - name: IluckySi
+    html_url: https://github.com/IluckySi
+    avatar_url: https://avatars.githubusercontent.com/u/11611061?v=4
   - name: iredelmeier
     html_url: https://github.com/iredelmeier
     avatar_url: https://avatars.githubusercontent.com/u/3298606?v=4
   - name: ishleenk17
     html_url: https://github.com/ishleenk17
     avatar_url: https://avatars.githubusercontent.com/u/102962586?v=4
+  - name: IshwarKanse
+    html_url: https://github.com/IshwarKanse
+    avatar_url: https://avatars.githubusercontent.com/u/10349173?v=4
   - name: itssaharsh
     html_url: https://github.com/itssaharsh
     avatar_url: https://avatars.githubusercontent.com/u/71026625?v=4
@@ -2975,6 +2990,9 @@ members:
   - name: jiekun
     html_url: https://github.com/jiekun
     avatar_url: https://avatars.githubusercontent.com/u/30280396?v=4
+  - name: jijo-OO7
+    html_url: https://github.com/jijo-OO7
+    avatar_url: https://avatars.githubusercontent.com/u/106513760?v=4
   - name: jkoronaAtCisco
     html_url: https://github.com/jkoronaAtCisco
     avatar_url: https://avatars.githubusercontent.com/u/201937218?v=4
@@ -3071,6 +3089,9 @@ members:
   - name: mahendrabishnoi2
     html_url: https://github.com/mahendrabishnoi2
     avatar_url: https://avatars.githubusercontent.com/u/25322000?v=4
+  - name: MariusCiocanel
+    html_url: https://github.com/MariusCiocanel
+    avatar_url: https://avatars.githubusercontent.com/u/62638?v=4
   - name: markwolff
     html_url: https://github.com/markwolff
     avatar_url: https://avatars.githubusercontent.com/u/5515583?v=4
@@ -3239,6 +3260,9 @@ members:
   - name: samimusallam
     html_url: https://github.com/samimusallam
     avatar_url: https://avatars.githubusercontent.com/u/1358230?v=4
+  - name: SAMurai-16
+    html_url: https://github.com/SAMurai-16
+    avatar_url: https://avatars.githubusercontent.com/u/162186916?v=4
   - name: sandy2008
     html_url: https://github.com/sandy2008
     avatar_url: https://avatars.githubusercontent.com/u/18073670?v=4
@@ -3344,6 +3368,9 @@ members:
   - name: VenuEmmadi
     html_url: https://github.com/VenuEmmadi
     avatar_url: https://avatars.githubusercontent.com/u/57027311?v=4
+  - name: vignesh2027
+    html_url: https://github.com/vignesh2027
+    avatar_url: https://avatars.githubusercontent.com/u/207180873?v=4
   - name: vincentfree
     html_url: https://github.com/vincentfree
     avatar_url: https://avatars.githubusercontent.com/u/820860?v=4
@@ -3362,6 +3389,9 @@ members:
   - name: wph95
     html_url: https://github.com/wph95
     avatar_url: https://avatars.githubusercontent.com/u/2732352?v=4
+  - name: yashdotrv
+    html_url: https://github.com/yashdotrv
+    avatar_url: https://avatars.githubusercontent.com/u/289871087?v=4
   - name: yuluo-yx
     html_url: https://github.com/yuluo-yx
     avatar_url: https://avatars.githubusercontent.com/u/77964041?v=4

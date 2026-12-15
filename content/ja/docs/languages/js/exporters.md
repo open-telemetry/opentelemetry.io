@@ -3,6 +3,7 @@ title: エクスポーター
 weight: 50
 description: テレメトリデータの処理とエクスポート
 default_lang_commit: 5dd59654f024bdc3d8ca1cccae5551d6b0f59e35
+drifted_from_default: true
 ---
 
 {{% docs/languages/exporters/intro %}}

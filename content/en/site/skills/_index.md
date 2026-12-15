@@ -83,50 +83,24 @@ checkouts need Git symlink support (`core.symlinks=true`) for Claude Code.
 
 ## Hooks
 
-Alongside the agent skills above, [hooks][] run automatically on certain tool
-events. Configuration lives in [`.claude/hooks/hooks.json`][hooks-json]; hook
-source lives under [`scripts/validate/`][validate].
-
-- **Blog front matter check**: a `PreToolUse` hook on `Write` and `Edit` that
-  blocks changes to `content/en/blog/**/*.md` when the front matter is missing
-  required fields, uses a bad date format, or introduces an H1 heading. It
-  applies the same conventions as [`/review-blog-post`](#agent-skills) at
-  write-time, without waiting for review. Source:
-  [`scripts/validate/front-matter-check/`][frontmatter-check]. Pure logic lives
-  in `index.mjs` and is covered by `index.test.mjs` in the same folder
-  (`npm run test:local-tools` to run it).
+This repository do not currently use [hooks][].
 
 ## Maintainer skills
 
 See the section index below.
 
-[`.agents/skills/`]:
-  https://github.com/open-telemetry/opentelemetry.io/tree/main/.agents/skills
+<!-- prettier-ignore-start -->
+[`.agents/skills/`]: https://github.com/open-telemetry/opentelemetry.io/tree/main/.agents/skills
 [agentskills.io]: https://agentskills.io
-[approve-registry-update]:
-  https://github.com/open-telemetry/opentelemetry.io/blob/main/.agents/skills/approve-registry-update/SKILL.md
-[draft-issue]:
-  https://github.com/open-telemetry/opentelemetry.io/blob/main/.agents/skills/draft-issue/SKILL.md
-[refresh-link-cache-pr-fix]:
-  https://github.com/open-telemetry/opentelemetry.io/blob/main/.agents/skills/refresh-link-cache-pr-fix/SKILL.md
-[resolve-link-cache-conflicts]:
-  https://github.com/open-telemetry/opentelemetry.io/blob/main/.agents/skills/resolve-link-cache-conflicts/SKILL.md
-[review-blog-post]:
-  https://github.com/open-telemetry/opentelemetry.io/blob/main/.agents/skills/review-blog-post/SKILL.md
-[review-pull-request]:
-  https://github.com/open-telemetry/opentelemetry.io/blob/main/.agents/skills/review-pull-request/SKILL.md
-[setup-new-localization]:
-  https://github.com/open-telemetry/opentelemetry.io/blob/main/.agents/skills/setup-new-localization/SKILL.md
-[update-i18n-drift-status]:
-  https://github.com/open-telemetry/opentelemetry.io/blob/main/.agents/skills/update-i18n-drift-status/SKILL.md
-[update-old-blog-ignores]:
-  https://github.com/open-telemetry/opentelemetry.io/blob/main/.agents/skills/update-old-blog-ignores/SKILL.md
-[update-git-submodule]:
-  https://github.com/open-telemetry/opentelemetry.io/blob/main/.agents/skills/update-git-submodule/SKILL.md
+[approve-registry-update]: https://github.com/open-telemetry/opentelemetry.io/blob/main/.agents/skills/approve-registry-update/SKILL.md
+[draft-issue]: https://github.com/open-telemetry/opentelemetry.io/blob/main/.agents/skills/draft-issue/SKILL.md
 [hooks]: https://docs.claude.com/en/docs/claude-code/hooks
-[hooks-json]:
-  https://github.com/open-telemetry/opentelemetry.io/blob/main/.claude/hooks/hooks.json
-[validate]:
-  https://github.com/open-telemetry/opentelemetry.io/tree/main/scripts/validate
-[frontmatter-check]:
-  https://github.com/open-telemetry/opentelemetry.io/tree/main/scripts/validate/front-matter-check
+[refresh-link-cache-pr-fix]: https://github.com/open-telemetry/opentelemetry.io/blob/main/.agents/skills/refresh-link-cache-pr-fix/SKILL.md
+[resolve-link-cache-conflicts]: https://github.com/open-telemetry/opentelemetry.io/blob/main/.agents/skills/resolve-link-cache-conflicts/SKILL.md
+[review-blog-post]: https://github.com/open-telemetry/opentelemetry.io/blob/main/.agents/skills/review-blog-post/SKILL.md
+[review-pull-request]: https://github.com/open-telemetry/opentelemetry.io/blob/main/.agents/skills/review-pull-request/SKILL.md
+[setup-new-localization]: https://github.com/open-telemetry/opentelemetry.io/blob/main/.agents/skills/setup-new-localization/SKILL.md
+[update-git-submodule]: https://github.com/open-telemetry/opentelemetry.io/blob/main/.agents/skills/update-git-submodule/SKILL.md
+[update-i18n-drift-status]: https://github.com/open-telemetry/opentelemetry.io/blob/main/.agents/skills/update-i18n-drift-status/SKILL.md
+[update-old-blog-ignores]: https://github.com/open-telemetry/opentelemetry.io/blob/main/.agents/skills/update-old-blog-ignores/SKILL.md
+<!-- prettier-ignore-end -->
