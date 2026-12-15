@@ -2,7 +2,7 @@
 title: Checkout Service
 linkTitle: Checkout
 aliases: [checkoutservice]
-cSpell:ignore: otelslog
+cSpell:ignore: ofrep otelslog PLAINTEXT SASL SCRAM
 ---
 
 This service is responsible to process a checkout order from the user. The
@@ -191,3 +191,23 @@ logger.LogAttrs(
     slog.String("user.id", req.UserId),
 )
 ```
+
+## Configuration
+
+Besides the addresses of the services it calls, the Checkout service reads the
+following optional environment variables to connect to flagd and Kafka:
+
+| Variable                  | Default     | Description                                                                                                                        |
+| ------------------------- | ----------- | ---------------------------------------------------------------------------------------------------------------------------------- |
+| `FLAGD_PROTOCOL`          | `grpc`      | Protocol used to evaluate feature flags: `grpc` uses the flagd gRPC provider, `ofrep` uses flagd's OFREP endpoint.                 |
+| `FLAGD_OFREP_PORT`        | `8016`      | Port of flagd's OFREP endpoint on `FLAGD_HOST`, used when `FLAGD_PROTOCOL` is `ofrep`.                                             |
+| `KAFKA_ADDR`              |             | Kafka broker address. When unset, orders aren't published to Kafka.                                                                |
+| `KAFKA_TOPIC`             | `orders`    | Topic that order messages are produced to.                                                                                         |
+| `KAFKA_SECURITY_PROTOCOL` | `PLAINTEXT` | `PLAINTEXT`, `SSL`, `SASL_PLAINTEXT`, or `SASL_SSL`. `SSL` and `SASL_SSL` enable TLS, `SASL_PLAINTEXT` and `SASL_SSL` enable SASL. |
+| `KAFKA_SASL_MECHANISM`    | `PLAIN`     | `PLAIN`, `SCRAM-SHA-256`, or `SCRAM-SHA-512`. Used when SASL is enabled.                                                           |
+| `KAFKA_SASL_USERNAME`     |             | SASL username. Required when SASL is enabled.                                                                                      |
+| `KAFKA_SASL_PASSWORD`     |             | SASL password. Required when SASL is enabled.                                                                                      |
+
+An unsupported `FLAGD_PROTOCOL` value makes the service fail at startup. When
+`KAFKA_ADDR` is set, so do unsupported Kafka security values and SASL without a
+username and password.
