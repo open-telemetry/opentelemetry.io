@@ -28,10 +28,11 @@ script, use `npm run` _`SCRIPT_NAME`_.
 | Script            | Description                                                                          |
 | ----------------- | ------------------------------------------------------------------------------------ |
 | `ci:min`          | [Lock-exact inert install][] for CI: no lifecycle scripts.                           |
-| `ci:prepare`      | Post-`ci:min` setup: [fetch the pinned Hugo binary][], then `prepare`.               |
+| `ci:prepare`      | Post-`ci:min` setup: `install:hugo`, then `prepare`.                                 |
+| `install:hugo`    | Get the [pinned Hugo binary][], into `node_modules/.bin`.                            |
 | `install:safe`    | [Lock-exact local setup][]: inert install, then `ci:prepare`.                        |
 | `prepare`         | Install step: `get:submodule`, then Docsy's [lock-exact theme dependency install][]. |
-| `update:hugo`     | Install latest hugo-extended, scripts enabled; the [Hugo bump][] lists the steps.    |
+| `uninstall:hugo`  | Remove the installed Hugo, so that scripts run the `hugo` on your `PATH`.            |
 | `update:packages` | Run npm-check-updates to bump deps, subject to the [release cooldown][].             |
 
 ## Build and serve
@@ -44,6 +45,7 @@ script, use `npm run` _`SCRIPT_NAME`_.
 | `build:production` | Production Hugo build with minification.                       |
 | `build`            | Build the site. Defaults to lean; see [Build kinds][].         |
 | `clean`            | Run `make clean`.                                              |
+| `hugo`             | Run the installed Hugo, as in `npm run hugo -- version`.       |
 | `serve:hugo`       | Start Hugo server with in-memory render.                       |
 | `serve`            | Start Hugo dev server (default; full render).                  |
 
@@ -166,14 +168,13 @@ telemetry differs.
 [`package.json`]: https://github.com/open-telemetry/opentelemetry.io/blob/main/package.json
 [build kinds]: ../#build-kinds
 [dc]: ../link-checking/#double-check
-[fetch the pinned Hugo binary]: ../dependencies/#install-contracts
 [fn]: /docs/contributing/pr-checks/#filename-check
-[Hugo bump]: ../dependencies/#hugo
 [link check]: ../link-checking/
 [locale-auto-merge]: ../ci-workflows/#locale-auto-merge
 [lock-exact inert install]: ../dependencies/#install-contracts
 [lock-exact local setup]: ../dependencies/#install-contracts
 [lock-exact theme dependency install]: ../dependencies/#install-contracts
+[pinned Hugo binary]: ../dependencies/#hugo
 [prod-check]: ../link-checking/#production-internal
 [release cooldown]: ../dependencies/#release-cooldown
 [website telemetry]: ../../features/#website-telemetry

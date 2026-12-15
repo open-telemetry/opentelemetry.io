@@ -20,8 +20,8 @@ info here.
 
 - `npm run install:safe` -- takes ~1 minute. NEVER CANCEL. Set timeout to 3+
   minutes. A lock-exact install with lifecycle scripts suppressed, followed by
-  `ci:prepare` (reviewed Hugo-binary fetch, then `npm run prepare`:
-  `get:submodule` and `_prepare:docsy`); the repo's
+  `ci:prepare` (`install:hugo`, which gets the pinned Hugo, then
+  `npm run prepare`: `get:submodule` and `_prepare:docsy`); the repo's
   [install contract](https://opentelemetry.io/site/build/dependencies/#install-contracts)
 - Submodules are essential - they contain OpenTelemetry specifications,
   community docs, and theme components
@@ -158,7 +158,7 @@ npm run fix:markdown     # Auto-fix markdown issues
 
 ### Hugo-Specific Details
 
-- Uses the `hugo-extended` version pinned in `package.json`
+- Uses the Hugo version pinned as `config.hugo` in `package.json`
 - Theme: Docsy
 - Multilingual support enabled for 8+ languages
 - Content mounting from submodules defined in

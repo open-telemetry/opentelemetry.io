@@ -13,18 +13,14 @@ these controls, see [Supply-chain security][].
 
 ## Install contracts
 
-CI, the devcontainer, and Netlify install lock-exact and script-free, then
-explicitly re-enable the one reviewed hook: the `hugo-extended` rebuild that
-fetches the pinned Hugo binary. The rebuild runs through
-`scripts/rebuild-hugo-extended.mjs`, which retries the fetch with bounded
-backoff and refuses to run while any `HUGO_*` installer override is set.
-Installs keep optional dependencies: npm delivers platform-specific binaries
-(for example, the Dart Sass compiler in `sass-embedded`) as optional
-dependencies selected by `os`/`cpu`, so omitting them breaks the build. Per
-environment:
+Every install is lock-exact and script-free. A separate step, `install:hugo`,
+then gets the [pinned Hugo binary](#hugo). Installs keep optional dependencies:
+npm delivers platform-specific binaries (for example, the Dart Sass compiler in
+`sass-embedded`) as optional dependencies selected by `os`/`cpu`, so omitting
+them breaks the build. Per environment:
 
 - **CI**: `npm run ci:min`; jobs that build the site follow with
-  `npm run ci:prepare`.
+  `npm run ci:prepare`, which gets Hugo.
 - **Devcontainer**: `npm run install:safe`, the same contract.
 - **Netlify**: `npm run install:safe`, run by the [Netlify][] build command
   after the [inert auto-install](#inert-netlify-auto-install), between
@@ -32,10 +28,9 @@ environment:
   - Lock drift or any other Git-visible change fails the build.
   - For failures on paths the install never touched, see
     [Stale Netlify build cache](#netlify-build-cache) below.
-- **Local**: `npm run install:safe`, or a standard `npm install`, which follows
-  the lock while it agrees with `package.json` and gates lifecycle scripts by
-  the [allowlist](#lifecycle-script-allowlist) rather than disabling them; see
-  [local setup][].
+- **Local**: `npm run install:safe`; see [local setup][]. A plain `npm install`
+  runs no lifecycle script either, so it gets neither Hugo nor the submodules:
+  follow it with `npm run ci:prepare`.
 
 The nested [Docsy][] theme setup follows the same contract: the `prepare` step
 invokes Docsy's own lock-exact, script-free theme-dependency install.
@@ -115,9 +110,9 @@ that has an approval, review them under the [script policy][]:
    - Use `"PACKAGE_NAME": false` if no site workflow needs the scripts during
      setup.
    - Use `"PACKAGE_NAME@VERSION": true` only if a site workflow requires them as
-     a setup step and all of them pass review. Approval alone runs nothing on a
-     script-free [install path](#install-contracts): the path must also run
-     them, as `ci:prepare` does for Hugo.
+     a setup step and all of them pass review. Approval alone runs nothing:
+     every [install path](#install-contracts) is script-free, so the path must
+     also run them.
    - For a new entry, add its reason to the
      [current entries](#lifecycle-script-allowlist).
    - For obsolete entries, see [Supply-chain audit](#audit).
@@ -153,7 +148,7 @@ failed lock holds up the minor group's unrelated bumps. The
 
 Two settings name a Hugo version:
 
-- `hugo-extended` in [`package.json`][], an exact pin: the binary every build
+- `config.hugo` in [`package.json`][], an exact pin: the binary every build
   uses, and the only version the site is validated at.
 - `module.hugoVersion.min` in [`module-template.yaml`][], a floor: below it,
   Hugo warns, and the [build-log check][] turns the warning into a CI failure.
@@ -162,16 +157,27 @@ The floor rises when the site comes to depend on a Hugo change. For example, the
 mount `files` patterns assume Hugo 0.166.0's fixed glob engine (`**/` no longer
 matches zero directories).
 
+`npm run install:hugo` gets the pinned version with
+[`@docsy/hugo-gh-installer`][]: the standard edition, from Hugo's GitHub
+releases, checked against the release's checksums, into `node_modules/.bin`,
+where the npm scripts find it. The package isn't on npm yet, so it installs from
+GitHub, pinned to a commit by the lock: the one entry in the [audit](#audit)'s
+allowlist of git dependencies.
+
 To bump Hugo:
 
 1. Work through the [Docsy upgrade guides][] for the Hugo range.
-2. Set the `hugo-extended` version in `package.json` and
-   [reconcile the lock](#manifest-changes). (`npm run update:hugo` installs the
-   latest version instead, with scripts enabled; `strict-allow-scripts` fails it
-   unless the approval already names that version.)
-3. Update the [`allowScripts` approval](#script-bearing-packages), then run
-   `npm run install:safe` to fetch the pinned binary through the reviewed hook.
-4. Raise `hugoVersion.min` if the site now depends on a change in that range.
+2. Set `config.hugo` in `package.json`, then run `npm run install:hugo`.
+3. Raise `hugoVersion.min` if the site now depends on a change in that range.
+
+To build with another Hugo:
+
+- For another version, run `npm run _install:hugo -- VERSION`, replacing
+  _`VERSION`_ with the Hugo version, such as `0.166.0`.
+- For the `hugo` on your `PATH`, run `npm run uninstall:hugo`.
+
+Either way, `npm run install:hugo` restores the pin, and the [built-site
+tests][] report a site that another version built.
 
 ### Transitive refreshes {#transitive-refresh}
 
@@ -212,9 +218,8 @@ permanently waive the cooldown for that name.
 
 ### Unexpected lock changes {#lock-drift}
 
-If the lock changed but you didn't change dependencies (a `postinstall` check
-warns when an install does this), that signals drift: restore the lock and
-investigate rather than committing the rewrite.
+If the lock changed but you didn't change dependencies, that signals drift:
+restore the lock and investigate rather than committing the rewrite.
 
 ### Security updates {#security-updates}
 
@@ -318,32 +323,27 @@ Version resolution ignores releases younger than the configured minimum age.
 
 ### Lifecycle-script allowlist
 
-Installs run a package's lifecycle scripts only when its exact name and version
-are listed in the `allowScripts` allowlist:
+Installs run no lifecycle scripts. An install that turns them back on runs a
+package's scripts only when its exact name and version are listed in the
+`allowScripts` allowlist:
 
-- **Enforcement**: the `allowScripts` map in [`package.json`][], made
-  fail-closed by `strict-allow-scripts` in [`.npmrc`][].
-- **Where it fires**: on script-enabled installs only, which here means the
-  `hugo-extended` rebuild step of the [install contracts](#install-contracts)
-  and a local `npm install` run without `--ignore-scripts`. The rebuild step
-  checks every installed dependency against the allowlist but runs only
-  `hugo-extended`'s script.
+- **Enforcement**: `ignore-scripts` in [`.npmrc`][] turns lifecycle scripts off,
+  the root project's included; the `allowScripts` map in [`package.json`][],
+  made fail-closed by `strict-allow-scripts`, gates an install that overrides
+  the setting.
+- **Where it fires**: on script-enabled installs only, and no
+  [install contract](#install-contracts) is one. The [audit](#audit) holds the
+  allowlist to the lock on every run.
 - **Denials**:
   - An entry set to `false` records a reviewed denial: the package installs, its
     script is skipped.
   - Denials grant nothing, so they cover the package by name, across versions.
 - **Current entries**:
-  - `hugo-extended`, approved: the install contracts fetch the pinned Hugo
-    binary through its script.
   - `puppeteer`, denied: its script downloads browsers, and the [double-check
     probe][] takes Chrome from `CHROME_PATH` or installs it on demand.
   - `@parcel/watcher`, denied: an optional dependency of `sass`, the fallback
     that `sass-embedded` installs only where it has no prebuilt compiler; its
     script builds from source only on request.
-- **Local masking**: `ignore-scripts=true` in your user `.npmrc` makes a plain
-  local `npm install` script-free, so that path skips the allowlist; the rebuild
-  step still evaluates it, so `npm run install:safe` checks the repository's
-  posture regardless of your user config.
 
 ### npm version floor
 
@@ -404,6 +404,7 @@ with this rule through [drift tracking][].
 
 <!-- prettier-ignore-start -->
 [`.github/renovate.jsonc`]: https://github.com/open-telemetry/opentelemetry.io/blob/main/.github/renovate.jsonc
+[`@docsy/hugo-gh-installer`]: https://github.com/docsy/hugo-gh-installer
 [`.npmrc`]: https://github.com/open-telemetry/opentelemetry.io/blob/main/.npmrc
 [`module-template.yaml`]: https://github.com/open-telemetry/opentelemetry.io/blob/main/config/_default/module-template.yaml
 [`netlify.toml`]: https://github.com/open-telemetry/opentelemetry.io/blob/main/netlify.toml
@@ -412,6 +413,7 @@ with this rule through [drift tracking][].
 [`scripts/supply-chain-audit.test.mjs`]: https://github.com/open-telemetry/opentelemetry.io/blob/main/scripts/supply-chain-audit.test.mjs
 [build cache]: https://docs.netlify.com/build/configure-builds/troubleshooting-tips/
 [build-log check]: https://github.com/open-telemetry/opentelemetry.io/blob/main/scripts/check-build-log.sh
+[built-site tests]: ../../testing/#test-categories
 [ci-security]: ../ci-workflows/#security-model
 [deliberate]: ../../design/supply-chain-security/#deliberate
 [Dependabot security updates]: https://docs.github.com/en/code-security/dependabot/dependabot-security-updates/about-dependabot-security-updates
