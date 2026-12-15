@@ -4,6 +4,7 @@ description: >-
   サイトの npm 依存関係に対するインストール時の動作、更新手順、サプライチェーン制御
 weight: 5
 default_lang_commit: f73c0ca547d4c6160a6afa492e36992b1876299b
+drifted_from_default: true
 cSpell:ignore: EBADENGINE ERESOLVE
 ---
 
