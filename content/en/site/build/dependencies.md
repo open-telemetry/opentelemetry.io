@@ -21,7 +21,7 @@ dependencies selected by `os`/`cpu`, so omitting them breaks the build. Per
 environment:
 
 - **CI**: `npm run ci:min`; jobs that build the site follow with
-  `npm run ci:prepare`, which gets Hugo.
+  `npm run ci:prepare`.
 - **Devcontainer**: `npm run install:safe`, the same contract.
 - **Netlify**: `npm run install:safe`, run by the [Netlify][] build command
   after the [inert auto-install](#inert-netlify-auto-install), between
@@ -76,8 +76,8 @@ Routine version bumps arrive as [Renovate][] PRs, gated by the
 merge automatically after the longer cooldown; minor and major updates merge
 after review. The [OpenTelemetry npm packages](#peer-coupled-packages) arrive as
 one PR instead. Known-vulnerability fixes arrive as alert-driven
-([Security updates](#security-updates)). The remaining cases are manual; in
-each, commit the regenerated lock together with any `package.json` change.
+([Security updates](#security-updates)). The remaining cases are manual; commit
+a regenerated lock together with any `package.json` change.
 
 ### Manifest changes {#manifest-changes}
 
@@ -170,14 +170,14 @@ Two settings name a **Hugo version**:
 3. Raise `hugoVersion.min` only if the site now depends on a change in that
    range, and name the change in the list above.
 
-To build with another Hugo:
+**To build with another Hugo:**
 
 - For another version, run `npm run _install:hugo -- VERSION`, replacing
   _`VERSION`_ with the Hugo version, such as `0.166.0`.
 - For the `hugo` on your `PATH`, run `npm run uninstall:hugo`.
 
-Either way, `npm run install:hugo` restores the pin, and the [built-site
-tests][] report a site that another version built.
+Either way, expect the [built-site tests][] to fail on a site that another
+version built. To restore the pin, run `npm run install:hugo`, then rebuild.
 
 ### Transitive refreshes {#transitive-refresh}
 

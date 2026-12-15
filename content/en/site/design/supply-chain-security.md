@@ -110,18 +110,18 @@ closing table maps decisions to their enforcement.
 
 Enforcement at a glance:
 
-| Decision                                | Enforced by                                                                                                                  |
-| --------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------- |
-| [Minimize dependencies][]               | Maintainer judgment in dependency review; no mechanical control                                                              |
-| [Install from the lock][]               | `npm ci` in every [install contract][install contracts]                                                                      |
-| [Resolve deliberately][]                | [Convention][dep-updates] and disabled [`lockFileMaintenance`][] in [`renovate.jsonc`][]                                     |
-| [Resolve only cooled-down releases][]   | [Cooldown][] in npm and [Renovate][`renovate.jsonc`]                                                                         |
-| [Run only reviewed lifecycle scripts][] | The [allowlist][] in strict mode: unreviewed fails the install, or the [supply-chain audit][] where installs are script-free |
-| [Pin and verify the Hugo download][]    | The [Hugo download][] control: the manifest's pin, the installer's checksum check, the audit's hold on the installer         |
-| [Neutralize the auto-install][]         | The [inert auto-install][] control                                                                                           |
-| [Invoke bins, not names][]              | The [no bare npx][] rule; review discipline, no mechanical control                                                           |
-| [Fail closed on old npm][]              | The [npm engines floor][] with strict engine checking                                                                        |
-| [Verify, don't trust][]                 | [Supply-chain audit][], [clean-working-tree checks][install contracts], a `postinstall` warning on lock rewrites             |
+| Decision                                | Enforced by                                                                                                                      |
+| --------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------- |
+| [Minimize dependencies][]               | Maintainer judgment in dependency review; no mechanical control                                                                  |
+| [Install from the lock][]               | `npm ci` in every [install contract][install contracts]                                                                          |
+| [Resolve deliberately][]                | [Convention][dep-updates] and disabled [`lockFileMaintenance`][] in [`renovate.jsonc`][]                                         |
+| [Resolve only cooled-down releases][]   | [Cooldown][] in npm and [Renovate][`renovate.jsonc`]                                                                             |
+| [Run only reviewed lifecycle scripts][] | The [allowlist][] in strict mode: an unreviewed script fails the install or, on script-free installs, the [supply-chain audit][] |
+| [Pin and verify the Hugo download][]    | The [Hugo download][] control: the manifest's pin, the installer's checksum check, the audit's hold on the installer             |
+| [Neutralize the auto-install][]         | The [inert auto-install][] control                                                                                               |
+| [Invoke bins, not names][]              | The [no bare npx][] rule; review discipline, no mechanical control                                                               |
+| [Fail closed on old npm][]              | The [npm engines floor][] with strict engine checking                                                                            |
+| [Verify, don't trust][]                 | [Supply-chain audit][], [clean-working-tree checks][install contracts], a `postinstall` warning on lock rewrites                 |
 
 ## Prior art
 

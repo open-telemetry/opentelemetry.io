@@ -110,7 +110,7 @@ The generated site files are under `public`.
 > [local setup](#local-setup). In particular, (re)run this command:
 >
 > ```sh
-> npm install
+> npm run install:safe
 > ```
 
 ### Serve
