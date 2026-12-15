@@ -29,10 +29,9 @@ const readText = (relPath) =>
 const lock = readJSON('package-lock.json');
 const manifest = readJSON('package.json');
 
-// Dependencies allowed to bypass the npm registry in the lock check; a
-// reviewed exception populates this.
-// FIXME: drop the entry once @docsy/hugo-gh-installer is on npm.
+// Reviewed exceptions to the registry-only lock check: lock key to GitHub repo.
 const gitDependencyRepos = {
+  // FIXME: drop once @docsy/hugo-gh-installer is on npm.
   'node_modules/@docsy/hugo-gh-installer': 'docsy/hugo-gh-installer',
 };
 
