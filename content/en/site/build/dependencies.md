@@ -148,18 +148,19 @@ failed lock holds up the minor group's unrelated bumps. The
 
 ### Hugo
 
-Two settings name a **Hugo version**, both of which are generally the values
-required by the current version of the [Docsy][] theme used by the site:
+Two settings name a **Hugo version**:
 
-- `config.hugo` in [`package.json`][], an exact pin: the binary every build
-  uses, and the only version the site is validated at.
-- `module.hugoVersion.min` in [`module-template.yaml`][], a floor: below it,
-  Hugo warns, and the [build-log check][] turns the warning into a CI failure.
-
-**When to change** these Hugo versions? By manual maintainer review when
-required by Docsy, per the [Docsy upgrade guides][]. In particular, update
-`module.hugoVersion.min` only when the site comes to depend on a Hugo change as
-of a specific version which holds a new feature or bug fix.
+- `config.hugo` in [`package.json`][], an exact pin:
+  - Every build uses this version, the only one the site is validated at.
+  - It follows the Hugo version that the site's [Docsy][] release is tested
+    with.
+- `module.hugoVersion.min` in [`module-template.yaml`][], a floor:
+  - Below it, Hugo warns, and the [build-log check][] turns the warning into a
+    CI failure.
+  - It is above Docsy's own floor only when the site depends on a later Hugo
+    change, and each such change is named here:
+    - **0.166.0**: the mount `files` patterns assume its fixed glob engine
+      (`**/` no longer matches zero directories).
 
 `npm run install:hugo` gets the pinned version with
 [`@docsy/hugo-gh-installer`][]: the standard edition, from Hugo's GitHub
@@ -172,7 +173,8 @@ allowlist of git dependencies.
 
 1. Work through the [Docsy upgrade guides][] for the Hugo range.
 2. Set `config.hugo` in `package.json`, then run `npm run install:hugo`.
-3. Raise `hugoVersion.min` if the site now depends on a change in that range.
+3. Raise `hugoVersion.min` only if the site now depends on a change in that
+   range, and name the change in the list above.
 
 To build with another Hugo:
 
