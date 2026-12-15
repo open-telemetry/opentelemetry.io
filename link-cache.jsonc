@@ -4694,6 +4694,11 @@
     "when": "2026-12-12T05:40:43Z",
     "via": "lychee",
   },
+  "https://github.com/apache/rocketmq-apis/blob/da7c0b23cc43df7947ba9a308c51dd6e73e057fb/apache/rocketmq/v2/definition.proto#L135-L155": {
+    "result": 200,
+    "when": "2026-12-15T10:33:43Z",
+    "via": "lychee",
+  },
   "https://github.com/apache/struts": {
     "result": 200,
     "when": "2026-12-12T05:40:43Z",
@@ -17177,6 +17182,31 @@
   "https://github.com/open-telemetry/semantic-conventions/tree/v1.45.0/policies/README.md": {
     "result": 200,
     "when": "2026-12-10T10:33:37Z",
+    "via": "lychee",
+  },
+  "https://github.com/open-telemetry/semantic-conventions/tree/v1.46.0/CONTRIBUTING.md#3-check-new-convention": {
+    "result": 200,
+    "when": "2026-12-15T10:33:44Z",
+    "via": "lychee",
+  },
+  "https://github.com/open-telemetry/semantic-conventions/tree/v1.46.0/CONTRIBUTING.md#5-changelog": {
+    "result": 200,
+    "when": "2026-12-15T10:33:44Z",
+    "via": "lychee",
+  },
+  "https://github.com/open-telemetry/semantic-conventions/tree/v1.46.0/CONTRIBUTING.md#discuss-the-change": {
+    "result": 200,
+    "when": "2026-12-15T10:33:44Z",
+    "via": "lychee",
+  },
+  "https://github.com/open-telemetry/semantic-conventions/tree/v1.46.0/model/README.md": {
+    "result": 200,
+    "when": "2026-12-15T10:33:44Z",
+    "via": "lychee",
+  },
+  "https://github.com/open-telemetry/semantic-conventions/tree/v1.46.0/policies/README.md": {
+    "result": 200,
+    "when": "2026-12-15T10:33:45Z",
     "via": "lychee",
   },
   "https://github.com/open-telemetry/sig-contributor-experience": {
