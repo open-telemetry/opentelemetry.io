@@ -16375,6 +16375,11 @@
     "when": "2026-11-27T17:20:09Z",
     "via": "lychee",
   },
+  "https://github.com/open-telemetry/opentelemetry-java-instrumentation/blob/main/instrumentation/jmx-metrics/library/weblogic.md": {
+    "result": 200,
+    "when": "2026-12-15T15:19:49Z",
+    "via": "lychee",
+  },
   "https://github.com/open-telemetry/opentelemetry-java-instrumentation/blob/main/instrumentation/jmx-metrics/library/wildfly.md": {
     "result": 200,
     "when": "2026-11-27T17:20:09Z",
