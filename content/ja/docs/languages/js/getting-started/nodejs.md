@@ -3,8 +3,7 @@ title: Node.js
 description: 5分未満でアプリのテレメトリーを取得しましょう！
 aliases: [/docs/js/getting_started/nodejs]
 weight: 10
-default_lang_commit: eab64e41b388032bae1475f226e5e9e437ab314d
-drifted_from_default: true
+default_lang_commit: 9df4b872be7edd982b91ca7bbe46624300a92ab6
 cSpell:ignore: autoinstrumentations rolldice
 ---
 
@@ -175,9 +174,11 @@ import {
 
 const sdk = new NodeSDK({
   traceExporter: new ConsoleSpanExporter(),
-  metricReader: new PeriodicExportingMetricReader({
-    exporter: new ConsoleMetricExporter(),
-  }),
+  metricReaders: [
+    new PeriodicExportingMetricReader({
+      exporter: new ConsoleMetricExporter(),
+    }),
+  ],
   instrumentations: [getNodeAutoInstrumentations()],
 });
 
@@ -198,9 +199,11 @@ import {
 
 const sdk = new NodeSDK({
   traceExporter: new ConsoleSpanExporter(),
-  metricReader: new PeriodicExportingMetricReader({
-    exporter: new ConsoleMetricExporter(),
-  }),
+  metricReaders: [
+    new PeriodicExportingMetricReader({
+      exporter: new ConsoleMetricExporter(),
+    }),
+  ],
   instrumentations: [getNodeAutoInstrumentations()],
 });
 
