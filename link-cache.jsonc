@@ -5449,6 +5449,11 @@
     "when": "2026-12-06T05:38:20Z",
     "via": "lychee",
   },
+  "https://github.com/docsy/hugo-gh-installer": {
+    "result": 200,
+    "when": "2026-12-15T01:28:06Z",
+    "via": "lychee",
+  },
   "https://github.com/dol": {
     "result": 200,
     "when": "2026-12-10T05:41:31Z",
@@ -23070,6 +23075,16 @@
   "https://www.docsy.dev/docs/content/shortcodes/#alert": {
     "result": 200,
     "when": "2026-12-12T05:40:50Z",
+    "via": "lychee",
+  },
+  "https://www.docsy.dev/docs/get-started/docsy-as-module/installation-prerequisites/#install-dart-sass": {
+    "result": 200,
+    "when": "2026-12-15T18:21:29Z",
+    "via": "lychee",
+  },
+  "https://www.docsy.dev/project/about/changelog/#official-support": {
+    "result": 200,
+    "when": "2026-12-15T18:21:29Z",
     "via": "lychee",
   },
   "https://www.docsy.dev/tags/hugo/": {
