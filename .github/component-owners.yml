@@ -50,7 +50,6 @@ components:
     - open-telemetry/erlang-approvers
   content/en/docs/languages/go:
     - open-telemetry/go-approvers
-    - open-telemetry/go-instrumentation-approvers
   content/en/docs/languages/java:
     - open-telemetry/java-approvers
     - open-telemetry/java-instrumentation-approvers
@@ -78,7 +77,10 @@ components:
     - open-telemetry/specs-approvers
   content/en/docs/zero-code/go:
     - open-telemetry/go-approvers
-    - open-telemetry/go-instrumentation-approvers
+    - open-telemetry/go-compile-instrumentation-approvers
+  content/en/docs/zero-code/go/autosdk.md:
+    - open-telemetry/go-approvers
+    - open-telemetry/ebpf-instrumentation-approvers
   content/en/docs/zero-code/go/compile-time:
     - open-telemetry/go-compile-instrumentation-approvers
   content/en/docs/zero-code/java:

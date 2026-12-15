@@ -5,9 +5,9 @@ aliases:
   - manual_instrumentation
 weight: 30
 description: OpenTelemetry Goのマニュアルインストルメンテーション
-default_lang_commit: bae0689d264b08de4272ae5cd76a3ed6121273d0
-drifted_from_default: true
-cSpell:ignore: fatalf logr logrus otlplog otlploghttp sdktrace sighup
+default_lang_commit: 183b94bdc77ff12a9da51b7aeb58eac2492d555c
+# prettier-ignore
+cSpell:ignore: fatalf logr logrus otellogr otellogrus otelslog otelzap otlplog otlploghttp sdktrace sighup stdouttrace
 ---
 
 {{% include instrumentation-intro.md %}}
@@ -24,32 +24,29 @@ cSpell:ignore: fatalf logr logrus otlplog otlploghttp sdktrace sighup
 
 ```sh
 go get go.opentelemetry.io/otel \
-  go.opentelemetry.io/otel/trace \
+  go.opentelemetry.io/otel/exporters/stdout/stdouttrace \
   go.opentelemetry.io/otel/sdk \
+  go.opentelemetry.io/otel/trace
 ```
 
 次に、エクスポーター、リソース、トレーサープロバイダー、最後にトレーサーを初期化します。
 
 ```go
-package app
+package main
 
 import (
 	"context"
-	"fmt"
 	"log"
 
 	"go.opentelemetry.io/otel"
+	"go.opentelemetry.io/otel/exporters/stdout/stdouttrace"
 	"go.opentelemetry.io/otel/sdk/resource"
 	sdktrace "go.opentelemetry.io/otel/sdk/trace"
-	semconv "go.opentelemetry.io/otel/semconv/v1.43.0"
+	semconv "go.opentelemetry.io/otel/semconv/v1.45.0"
 	"go.opentelemetry.io/otel/trace"
 )
 
 var tracer trace.Tracer
-
-func newExporter(ctx context.Context)  /* (someExporter.Exporter, error) */ {
-	// お好みのエクスポーター： console、jaeger、zipkin、OTLPなど
-}
 
 func newTracerProvider(exp sdktrace.SpanExporter) *sdktrace.TracerProvider {
 	// デフォルトのSDKリソースと必要なサービス名が設定されていることを確認します
@@ -74,7 +71,7 @@ func newTracerProvider(exp sdktrace.SpanExporter) *sdktrace.TracerProvider {
 func main() {
 	ctx := context.Background()
 
-	exp, err := newExporter(ctx)
+	exp, err := stdouttrace.New()
 	if err != nil {
 		log.Fatalf("failed to initialize exporter: %v", err)
 	}
@@ -185,7 +182,7 @@ span.SetAttributes(myKey.String("a value"))
 #### セマンティック属性 {#semantic-attributes}
 
 セマンティック属性は、HTTPメソッド、ステータスコード、ユーザーエージェントなどの一般的な概念について、複数の言語、フレームワーク、ランタイム間で共有される属性キーのセットを提供するために[OpenTelemetry仕様][OpenTelemetry Specification]によって定義された属性です。
-これらの属性は`go.opentelemetry.io/otel/semconv/v1.43.0`パッケージで利用できます。
+これらの属性は`go.opentelemetry.io/otel/semconv/v1.45.0`パッケージで利用できます。
 
 詳細については、[トレースセマンティック規約][Trace semantic conventions]を参照してください。
 
@@ -335,7 +332,7 @@ import (
 	"go.opentelemetry.io/otel/exporters/stdout/stdoutmetric"
 	"go.opentelemetry.io/otel/sdk/metric"
 	"go.opentelemetry.io/otel/sdk/resource"
-	semconv "go.opentelemetry.io/otel/semconv/v1.43.0"
+	semconv "go.opentelemetry.io/otel/semconv/v1.45.0"
 )
 
 func main() {
@@ -530,14 +527,16 @@ func removeItem() {
 
 ```go
 import (
-	"net/http"
+	"context"
+	"math/rand/v2"
+	"time"
 
 	"go.opentelemetry.io/otel/metric"
 )
 
 var (
-  fanSpeedSubscription chan int64
-  speedGauge metric.Int64Gauge
+	fanSpeedSubscription chan int64
+	speedGauge           metric.Int64Gauge
 )
 
 func init() {
@@ -554,7 +553,7 @@ func init() {
 	getCPUFanSpeed := func() int64 {
 		// デモンストレーション目的でランダムなファン速度を生成します
 		// 実際のアプリケーションでは、これを実際のファン速度を取得するように置き換えてください
-		return int64(1500 + rand.Intn(1000))
+		return int64(1500 + rand.IntN(1000))
 	}
 
 	fanSpeedSubscription = make(chan int64, 1)
@@ -564,7 +563,7 @@ func init() {
 		for idx := 0; idx < 5; idx++ {
 			// 同期ゲージは、測定サイクルが外部の変更と
 			// 同期している場合に使用されます
-			time.Sleep(time.Duration(rand.Intn(3)) * time.Second)
+			time.Sleep(time.Duration(rand.IntN(3)) * time.Second)
 			fanSpeed := getCPUFanSpeed()
 			fanSpeedSubscription <- fanSpeed
 		}
@@ -741,11 +740,11 @@ import (
 	"net/http"
 
 	"go.opentelemetry.io/otel/metric"
-	semconv "go.opentelemetry.io/otel/semconv/v1.43.0"
+	semconv "go.opentelemetry.io/otel/semconv/v1.45.0"
 )
 
 func init() {
-	apiCounter, err := meter.Int64UpDownCounter(
+	apiCounter, err := meter.Int64Counter(
 		"api.finished.counter",
 		metric.WithDescription("Number of finished API calls."),
 		metric.WithUnit("{call}"),
@@ -754,8 +753,8 @@ func init() {
 		panic(err)
 	}
 	http.HandleFunc("/", func(w http.ResponseWriter, r *http.Request) {
-		// API呼び出しで何らかの作業を行い、応答HTTPステータスコードを設定します
-
+		statusCode := http.StatusOK
+		w.WriteHeader(statusCode)
 		apiCounter.Add(r.Context(), 1,
 			metric.WithAttributes(semconv.HTTPResponseStatusCode(statusCode)))
 	})
@@ -900,8 +899,6 @@ meterProvider := metric.NewMeterProvider(
 
 ### Direct-to-Collector {#direct-to-collector}
 
-**ステータス**：　[Experimental](/docs/specs/otel/document-status/)
-
 Direct-to-Collectorワークフローでは、ログはネットワークプロトコル（OTLPなど）を使用してアプリケーションからコレクターに直接送信されます。
 このワークフローは、追加のログ転送コンポーネントを必要とせず、設定が簡単で、[ログデータモデル][log data model]に準拠した構造化ログをアプリケーションが簡単に送信できます。
 ただし、アプリケーションがネットワークの場所にログをキューイングおよびエクスポートするために必要なオーバーヘッドは、すべてのアプリケーションに適しているとは限りません。
@@ -917,6 +914,7 @@ Direct-to-Collectorワークフローでは、ログはネットワークプロ�
 [ログ転送](#via-file-or-stdout)ワークフローを使用する場合、ログSDKは必要ありません。
 
 典型的なログSDK設定では、OTLPエクスポーターを使用してバッチログレコードプロセッサーをインストールします。
+[Go OTLP ログエクスポーター](../exporters/#otlp-logs-over-http-experimental)はExperimentalです。
 
 アプリで[ログ](/docs/concepts/signals/logs/)を有効にするには、[Log Bridge](#log-bridge)を使用できる初期化済みの[`LoggerProvider`](/docs/concepts/signals/logs/#logger-provider)が必要です。
 
@@ -950,7 +948,7 @@ import (
 	"go.opentelemetry.io/otel/exporters/otlp/otlplog/otlploghttp"
 	"go.opentelemetry.io/otel/sdk/log"
 	"go.opentelemetry.io/otel/sdk/resource"
-	semconv "go.opentelemetry.io/otel/semconv/v1.43.0"
+	semconv "go.opentelemetry.io/otel/semconv/v1.45.0"
 )
 
 func main() {
@@ -976,10 +974,8 @@ func main() {
 		}
 	}()
 
-	// log.LoggerProviderにアクセスできるように、グローバルロガープロバイダーとして登録します
-	// ほとんどのログブリッジは、デフォルトとしてグローバルロガープロバイダーを使用します
-	// グローバルロガープロバイダーが設定されていない場合、no-op実装が使用され、
-	// データの生成に失敗します
+	// otel.GetLoggerProviderが使用するグローバルロガープロバイダー、
+	// およびグローバルプロバイダーをデフォルトとするログブリッジとして登録します
 	otel.SetLoggerProvider(loggerProvider)
 }
 
@@ -1013,6 +1009,8 @@ func newLoggerProvider(ctx context.Context, res *resource.Resource) (*log.Logger
 #### ログブリッジ {#log-bridge}
 
 ログブリッジは、[Logs Bridge API][logs bridge API]を使用して、既存のログパッケージからOpenTelemetry [Log SDK](#logs-sdk)にログをブリッジするコンポーネントです。
+
+Go contribのログブリッジ（`otelslog`、`otellogrus`、`otelzap`、`otellogr`）はExperimentalです。
 
 利用可能なログブリッジの完全なリストは、[OpenTelemetryレジストリ](/ecosystem/registry/?language=go&component=log-bridge)で見つけることができます。
 
