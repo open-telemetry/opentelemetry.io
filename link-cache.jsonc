@@ -5439,6 +5439,11 @@
     "when": "2026-12-06T05:38:20Z",
     "via": "lychee",
   },
+  "https://github.com/docsy/hugo-gh-installer": {
+    "result": 200,
+    "when": "2026-12-15T01:28:06Z",
+    "via": "lychee",
+  },
   "https://github.com/dol": {
     "result": 200,
     "when": "2026-12-10T05:41:31Z",
