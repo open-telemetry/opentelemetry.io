@@ -233,7 +233,7 @@ npm run check:code-excerpts
 [devcontainers]: https://containers.dev/
 [fork]: https://docs.github.com/en/get-started/quickstart/fork-a-repo
 [hugo]: https://gohugo.io
-[hugo-versions]: /site/build/dependencies/#hugo
+[hugo-versions]: /site/build/dependencies/#hugo-update
 [localhost:1313]: http://localhost:1313
 [nodejs-libatomic]: https://github.com/nodejs/node/blob/main/BUILDING.md#official-binary-platforms-and-toolchains
 [nodejs-rel]: https://nodejs.org/en/about/previous-releases

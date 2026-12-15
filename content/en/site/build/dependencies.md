@@ -1,15 +1,16 @@
 ---
 title: Dependency management
 description: >-
-  Install contracts, update recipes, and the supply-chain controls on the site's
-  npm dependencies
+  Install contracts, Hugo and Docsy versions, update recipes, and supply-chain
+  controls for the site's dependencies
 weight: 5
 cSpell:ignore: EBADENGINE ERESOLVE
 ---
 
 npm dependencies are pinned by the committed `package-lock.json`, and installs
-run only reviewed lifecycle scripts. For the threat model and rationale behind
-these controls, see [Supply-chain security][].
+run only reviewed lifecycle scripts. Hugo comes from outside the npm registry,
+at a [version pinned separately](#hugo-docsy). For the threat model and
+rationale behind these controls, see [Supply-chain security][].
 
 ## Install contracts
 
@@ -77,13 +78,14 @@ compile the site's CSS.
 
 Two Hugo versions are tracked in the repository:
 
-- [Version-pinned Hugo binary](#hugo-download) used to build the site
+- **Pinned version**: `config.hugo` in [`package.json`][], the exact version
+  used to build the site, which [`install:hugo` downloads](#hugo-download)
 - [Minimum Hugo version](#min-hugo-version) required to build the site
 
-Drifting to later patch versions of Dart Sass is acceptable (for now until we
-get proof to the contrary).
+Dart Sass, the `sass-embedded` package, can run ahead of the version that the
+site's Docsy release pins (for now, until we get proof to the contrary).
 
-### Minium Hugo version, and rationale {#min-hugo-version}
+### Minimum Hugo version {#min-hugo-version}
 
 The minimum Hugo version this site can be built with (Hugo floor version):
 
@@ -102,18 +104,16 @@ feature or fix named here:
 
 ### Overview
 
-While [Hugo and Docsy](#hugo-and-docsy) are updated manually by maintainers
-driven by Docsy updates, all other dependencies are updated automatically by
-[Renovate][].
-
-Routine version bumps arrive as [Renovate][] PRs, gated by the
+Maintainers update [Hugo and Docsy](#hugo-docsy) by hand, driven by Docsy
+releases; for Hugo, see [Hugo update](#hugo-update). All other routine version
+bumps arrive as [Renovate][] PRs, gated by the
 [release cooldown](#release-cooldown) and grouped by update type:
 
 - Patch groups merge automatically after the longer cooldown.
 - Minor and major updates merge after review.
 - The [OpenTelemetry npm packages](#peer-coupled-packages) arrive as one PR
   instead.
-- Known-vulnerability fixes arrive as alert-driven
+- Known-vulnerability fixes arrive alert-driven
   ([Security updates](#security-updates)).
 - The remaining cases are manual; commit a regenerated lock together with any
   `package.json` change.
@@ -189,7 +189,7 @@ failed lock holds up the minor group's unrelated bumps. The
 ### Hugo update
 
 Hugo is updated in tandem with Docsy's [official
-support][docsy-official-support] requirements, based on the currently use Docsy
+support][docsy-official-support] requirements, based on the currently used Docsy
 version.
 
 To update the Hugo version:
@@ -198,9 +198,8 @@ To update the Hugo version:
    guide][].
 2. Set `config.hugo` in `package.json` to the required Hugo version.
 3. Run `npm run install:hugo`.
-4. Follow the instructions in
-   [Minium Hugo version, and rationale](#min-hugo-version) to raise the minimum
-   Hugo version if necessary.
+4. Raise the [minimum Hugo version](#min-hugo-version) only if the site now
+   depends on a feature or fix in the new Hugo range, and name it there.
 
 To build with another Hugo version _`TEST_VERSION`_ for testing purposes:
 
@@ -208,8 +207,8 @@ To build with another Hugo version _`TEST_VERSION`_ for testing purposes:
 - To use `hugo` on your `PATH`, run `npm run uninstall:hugo`.
 
 Either way, as a safeguard, at least one test of [built-site tests][] will fail
-to alert you that a test version of hugo was used to build the site. To restore
-the official site version of hugo, run `npm run install:hugo`, then rebuild.
+to alert you that a test version of Hugo was used to build the site. To restore
+the official site version of Hugo, run `npm run install:hugo`, then rebuild.
 
 ### Transitive refreshes {#transitive-refresh}
 
@@ -409,7 +408,7 @@ version of Hugo required by the current Docsy version.
 
 Details:
 
-- `config.hugo` in [`package.json`][] names the required Hugo version.
+- The required version is the [pinned Hugo version](#hugo-docsy).
 - The installer package [`@docsy/hugo-gh-installer`][] is used to download the
   Hugo standard edition at the required version.
 - The [audit](#audit) pins the scripts that pass the version to the installer.

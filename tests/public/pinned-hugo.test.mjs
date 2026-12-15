@@ -1,5 +1,6 @@
 // Fails when the built site's generator isn't the Hugo version that
-// `config.hugo` pins: https://opentelemetry.io/site/build/dependencies/#hugo
+// `config.hugo` pins:
+// https://opentelemetry.io/site/build/dependencies/#hugo-update
 // Without a root `index.html`, the check skips.
 
 import { test } from 'node:test';

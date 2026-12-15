@@ -168,7 +168,7 @@ telemetry differs.
 [`link-cache.jsonc`]: ../link-checking/#link-cache
 [`package.json`]: https://github.com/open-telemetry/opentelemetry.io/blob/main/package.json
 [build kinds]: ../#build-kinds
-[building with another Hugo version]: ../dependencies/#hugo
+[building with another Hugo version]: ../dependencies/#hugo-update
 [dc]: ../link-checking/#double-check
 [fn]: /docs/contributing/pr-checks/#filename-check
 [link check]: ../link-checking/
