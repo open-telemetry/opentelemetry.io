@@ -3,6 +3,7 @@ title: 사기 탐지 서비스
 linkTitle: 사기 탐지
 aliases: [frauddetectionservice]
 default_lang_commit: 90cfef1d5f0f28c5b11c06a14dc0f7842c8dab2b
+drifted_from_default: true
 ---
 
 이 서비스는 들어오는 주문을 분석하고 악의적인 고객을 탐지한다. 이 기능은 모의

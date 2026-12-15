@@ -4,6 +4,7 @@ description: >-
   コミット済みのサプライチェーン監査テストの背後にある検証の原則
 weight: 21
 default_lang_commit: bf53e16042a4ec7ae37779f944c49d1cde3719d3
+drifted_from_default: true
 ---
 
 [サプライチェーン監査][supply-chain audit]は、コミット済みファイルだけからリポジトリの[依存関係制御][controls]を証明します。

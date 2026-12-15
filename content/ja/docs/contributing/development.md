@@ -8,6 +8,7 @@ what-next: >
   変更の提出方法の詳細については、[コンテンツの提出](../pull-requests)を参照してください。
 weight: 60
 default_lang_commit: 9df4b872be7edd982b91ca7bbe46624300a92ab6
+drifted_from_default: true
 cSpell:ignore: libatomic TOCSS
 ---
 
