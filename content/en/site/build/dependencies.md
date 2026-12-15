@@ -14,10 +14,11 @@ these controls, see [Supply-chain security][].
 ## Install contracts
 
 CI, the devcontainer, and Netlify install lock-exact and script-free. A separate
-step, `install:hugo`, then gets the [pinned Hugo binary](#hugo). Installs keep
-optional dependencies: npm delivers platform-specific binaries (for example, the
-Dart Sass compiler in `sass-embedded`) as optional dependencies selected by
-`os`/`cpu`, so omitting them breaks the build. Per environment:
+step, `install:hugo`, then gets the [pinned Hugo binary](#hugo-download).
+Installs keep optional dependencies: npm delivers platform-specific binaries
+(for example, the Dart Sass compiler in `sass-embedded`) as optional
+dependencies selected by `os`/`cpu`, so omitting them breaks the build. Per
+environment:
 
 - **CI**: `npm run ci:min`; jobs that build the site follow with
   `npm run ci:prepare`, which gets Hugo.
@@ -161,13 +162,6 @@ Two settings name a **Hugo version**:
     change, and each such change is named here:
     - **0.166.0**: the mount `files` patterns assume its fixed glob engine
       (`**/` no longer matches zero directories).
-
-`npm run install:hugo` gets the pinned version with
-[`@docsy/hugo-gh-installer`][]: the standard edition, from Hugo's GitHub
-releases, checked against the release's checksums, into `node_modules/.bin`,
-where the npm scripts find it. The package isn't on npm yet, so it installs from
-GitHub, pinned to a commit by the lock: the one entry in the [audit](#audit)'s
-allowlist of git dependencies.
 
 **To bump Hugo:**
 
@@ -375,6 +369,22 @@ version that supports the controls above.
     construction; [Renovate][] keeps the pin updated. (A floating `.nvmrc` such
     as `lts/*` can't promise this: CI runners resolve it from possibly stale
     caches.)
+
+### Hugo download
+
+Hugo comes from its GitHub releases rather than the npm registry, so the lock
+neither pins nor verifies the binary. `install:hugo` gets the standard edition
+at the [pinned version](#hugo).
+
+- **Enforcement**:
+  - `config.hugo` in [`package.json`][] names the exact version.
+  - The installer, [`@docsy/hugo-gh-installer`][], rejects an archive that
+    doesn't match its SHA-256 in the release's checksums file.
+  - The [audit](#audit) pins the scripts that pass the version to the installer.
+- **The installer's provenance**: it also comes from GitHub rather than the
+  registry, so it has no [cooldown](#release-cooldown) and no integrity hash in
+  the lock. Instead, the audit accepts a non-registry lock entry only when it is
+  pinned to a commit of an allowlisted repository.
 
 ### Inert Netlify auto-install
 

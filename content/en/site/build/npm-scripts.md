@@ -174,7 +174,7 @@ telemetry differs.
 [lock-exact inert install]: ../dependencies/#install-contracts
 [lock-exact local setup]: ../dependencies/#install-contracts
 [lock-exact theme dependency install]: ../dependencies/#install-contracts
-[pinned Hugo binary]: ../dependencies/#hugo
+[pinned Hugo binary]: ../dependencies/#hugo-download
 [prod-check]: ../link-checking/#production-internal
 [release cooldown]: ../dependencies/#release-cooldown
 [website telemetry]: ../../features/#website-telemetry

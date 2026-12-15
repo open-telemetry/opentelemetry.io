@@ -68,9 +68,6 @@ closing table maps decisions to their enforcement.
     - The cooldown covers registry-resolved packages; the Node toolchain pin
       follows the [floor policy][npm engines floor] instead, since signed
       project builds don't share the registry's takedown-lag risk.
-    - A dependency from outside the registry has no cooldown and no integrity
-      hash in the lock: the [audit][supply-chain audit] admits one only by
-      allowlist, pinned to a commit.
 - _A package's install-time scripts run attacker code on contributor hosts and
   build machines: the worm's payload path._
   - **Run only reviewed lifecycle scripts**: <a id="scripts"></a> [lifecycle
@@ -83,8 +80,12 @@ closing table maps decisions to their enforcement.
 - _The Hugo binary is a download from outside the registry, which the lock
   neither pins nor verifies._
   - **Pin and verify the Hugo download**: <a id="hugo"></a> the [install
-    step][hugo install] gets the version that the manifest pins, and keeps the
+    step][Hugo download] gets the version that the manifest pins, and keeps the
     archive only if it matches the release's checksums.
+    - The installer is itself a dependency from outside the registry, with no
+      cooldown and no integrity hash in the lock: the
+      [audit][supply-chain audit] admits one only by allowlist, pinned to a
+      commit.
 - _Netlify's [own npm install][netlify-deps] runs unattended, outside the
   scripts this repository controls, and can't be disabled._
   - **Neutralize the auto-install**: <a id="auto-install"></a> the configuration
@@ -116,7 +117,7 @@ Enforcement at a glance:
 | [Resolve deliberately][]                | [Convention][dep-updates] and disabled [`lockFileMaintenance`][] in [`renovate.jsonc`][]                                     |
 | [Resolve only cooled-down releases][]   | [Cooldown][] in npm and [Renovate][`renovate.jsonc`]                                                                         |
 | [Run only reviewed lifecycle scripts][] | The [allowlist][] in strict mode: unreviewed fails the install, or the [supply-chain audit][] where installs are script-free |
-| [Pin and verify the Hugo download][]    | The [install step][hugo install]: the manifest's pin and the installer's checksum check                                      |
+| [Pin and verify the Hugo download][]    | The [Hugo download][] control: the manifest's pin, the installer's checksum check, the audit's hold on the installer         |
 | [Neutralize the auto-install][]         | The [inert auto-install][] control                                                                                           |
 | [Invoke bins, not names][]              | The [no bare npx][] rule; review discipline, no mechanical control                                                           |
 | [Fail closed on old npm][]              | The [npm engines floor][] with strict engine checking                                                                        |
@@ -147,7 +148,7 @@ Enforcement at a glance:
 [cooldown]: ../../build/dependencies/#release-cooldown
 [dep-updates]: ../../build/dependencies/#updating
 [Fail closed on old npm]: #old-npm
-[hugo install]: ../../build/dependencies/#hugo
+[Hugo download]: ../../build/dependencies/#hugo-download
 [inert auto-install]: ../../build/dependencies/#inert-netlify-auto-install
 [install contracts]: ../../build/dependencies/#install-contracts
 [Install from the lock]: #lock
