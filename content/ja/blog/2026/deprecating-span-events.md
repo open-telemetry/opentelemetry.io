@@ -7,8 +7,7 @@ author: >-
   Pająk](https://github.com/pellared) (Splunk), [Trask
   Stalnaker](https://github.com/trask) (Microsoft)
 sig: Specification, Logs
-default_lang_commit: 794bd41bda00265d8aa5e9c49bf82b1196839f88
-drifted_from_default: true
+default_lang_commit: 78b2d6f976e0458ec4aa5fcdbd3ed9b205152be6
 cSpell:ignore: Liudmila Molkova Pająk
 ---
 
