@@ -146,18 +146,20 @@ failed lock holds up the minor group's unrelated bumps. The
   patch members' longer cooldown); check its package list against the release,
   and let Renovate add the rest as they age in.
 
-### Hugo {#hugo}
+### Hugo
 
-Two settings name a Hugo version:
+Two settings name a **Hugo version**, both of which are generally the values
+required by the current version of the [Docsy][] theme used by the site:
 
 - `config.hugo` in [`package.json`][], an exact pin: the binary every build
   uses, and the only version the site is validated at.
 - `module.hugoVersion.min` in [`module-template.yaml`][], a floor: below it,
   Hugo warns, and the [build-log check][] turns the warning into a CI failure.
 
-The floor rises when the site comes to depend on a Hugo change. For example, the
-mount `files` patterns assume Hugo 0.166.0's fixed glob engine (`**/` no longer
-matches zero directories).
+**When to change** these Hugo versions? By manual maintainer review when
+required by Docsy, per the [Docsy upgrade guides][]. In particular, update
+`module.hugoVersion.min` only when the site comes to depend on a Hugo change as
+of a specific version which holds a new feature or bug fix.
 
 `npm run install:hugo` gets the pinned version with
 [`@docsy/hugo-gh-installer`][]: the standard edition, from Hugo's GitHub
@@ -166,7 +168,7 @@ where the npm scripts find it. The package isn't on npm yet, so it installs from
 GitHub, pinned to a commit by the lock: the one entry in the [audit](#audit)'s
 allowlist of git dependencies.
 
-To bump Hugo:
+**To bump Hugo:**
 
 1. Work through the [Docsy upgrade guides][] for the Hugo range.
 2. Set `config.hugo` in `package.json`, then run `npm run install:hugo`.
