@@ -114,10 +114,10 @@ bumps arrive as [Renovate][] PRs, gated by the
 - Minor and major updates merge after review.
 - The [OpenTelemetry npm packages](#peer-coupled-packages) arrive as one PR
   instead.
-- Known-vulnerability fixes arrive alert-driven
-  ([Security updates](#security-updates)).
-- The remaining cases are manual; commit a dependency change in `package.json`
-  together with its regenerated lock.
+
+Known-vulnerability fixes arrive alert-driven
+([Security updates](#security-updates)). The remaining cases are manual; commit
+a dependency change in `package.json` together with its regenerated lock.
 
 ### Manifest changes {#manifest-changes}
 
