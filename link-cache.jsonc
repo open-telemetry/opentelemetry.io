@@ -22897,6 +22897,16 @@
     "when": "2026-12-12T05:40:50Z",
     "via": "lychee",
   },
+  "https://www.docsy.dev/docs/get-started/docsy-as-module/installation-prerequisites/#install-dart-sass": {
+    "result": 200,
+    "when": "2026-12-15T18:21:29Z",
+    "via": "lychee",
+  },
+  "https://www.docsy.dev/project/about/changelog/#official-support": {
+    "result": 200,
+    "when": "2026-12-15T18:21:29Z",
+    "via": "lychee",
+  },
   "https://www.docsy.dev/tags/hugo/": {
     "result": 200,
     "when": "2026-12-06T05:38:15Z",
