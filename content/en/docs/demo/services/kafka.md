@@ -1,6 +1,6 @@
 ---
 title: Kafka
-cSpell:ignore: Dotel
+cSpell:ignore: Dotel PLAINTEXT SASL SCRAM
 ---
 
 This is used as a message queue service to connect the checkout service with the
@@ -10,13 +10,21 @@ accounting and fraud detection services.
 
 ## Configuration
 
-| Variable      | Default  | Description                                                                                           |
-| ------------- | -------- | ----------------------------------------------------------------------------------------------------- |
-| `KAFKA_TOPIC` | `orders` | Topic that checkout produces order messages to, and that accounting and fraud detection consume from. |
+| Variable                  | Default     | Description                                                                                           |
+| ------------------------- | ----------- | ----------------------------------------------------------------------------------------------------- |
+| `KAFKA_TOPIC`             | `orders`    | Topic that checkout produces order messages to, and that accounting and fraud detection consume from. |
+| `KAFKA_SECURITY_PROTOCOL` | `PLAINTEXT` | `PLAINTEXT`, `SSL`, `SASL_PLAINTEXT`, or `SASL_SSL`.                                                  |
+| `KAFKA_SASL_MECHANISM`    | `PLAIN`     | `PLAIN`, `SCRAM-SHA-256`, or `SCRAM-SHA-512`. Used when SASL is enabled.                              |
+| `KAFKA_SASL_USERNAME`     |             | Required when SASL is enabled.                                                                        |
+| `KAFKA_SASL_PASSWORD`     |             | Required when SASL is enabled.                                                                        |
 
-All three services read the same variable, so change it in `.env` (or
-`.env.override`) rather than on an individual service, otherwise the producer
-and consumers end up on different topics.
+All three services read the same `KAFKA_TOPIC` variable, so change it in `.env`
+(or `.env.override`) rather than on an individual service, otherwise the
+producer and consumers end up on different topics.
+
+The `KAFKA_SECURITY_PROTOCOL` and `KAFKA_SASL_*` variables let the checkout,
+accounting, and fraud detection services connect to a Kafka cluster that
+requires TLS or SASL authentication. See each service's page for details.
 
 ## Auto-instrumentation
 
