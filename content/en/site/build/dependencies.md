@@ -69,15 +69,54 @@ Clear the affected [build cache][] rather than adding the path to `.gitignore`:
 > the removal, before the residue seeds per-branch caches. Also clear the
 > lineage of any recycled bot-branch name; a production clear never reaches it.
 
+## Hugo, Docsy, and Dart Sass {#hugo-docsy}
+
+This site is built using the [Hugo][] static site generator and the [Docsy][]
+theme for technical documentation. [Dart Sass][docsy-install-sass] is used to
+compile the site's CSS.
+
+Two Hugo versions are tracked in the repository:
+
+- [Version-pinned Hugo binary](#hugo-download) used to build the site
+- [Minimum Hugo version](#min-hugo-version) required to build the site
+
+Drifting to later patch versions of Dart Sass is acceptable (for now until we
+get proof to the contrary).
+
+### Minium Hugo version, and rationale {#min-hugo-version}
+
+The minimum Hugo version this site can be built with (Hugo floor version):
+
+- It is declared as `module.hugoVersion.min` in [`module-template.yaml`][].
+- Below it, Hugo warns at build time, and the [build-log check][] turns the
+  warning into a CI failure.
+
+This Hugo floor version matches the minimum Hugo version required by [Docsy][],
+except when this site depends on a later Hugo feature or fix, with each such
+feature or fix named here:
+
+- **0.166.0**. The mount `files` patterns use the fixed glob engine semantics of
+  `**/`, which no longer matches zero directories.
+
 ## Updating dependencies {#updating}
 
+### Overview
+
+While [Hugo and Docsy](#hugo-and-docsy) are updated manually by maintainers
+driven by Docsy updates, all other dependencies are updated automatically by
+[Renovate][].
+
 Routine version bumps arrive as [Renovate][] PRs, gated by the
-[release cooldown](#release-cooldown) and grouped by update type: patch groups
-merge automatically after the longer cooldown; minor and major updates merge
-after review. The [OpenTelemetry npm packages](#peer-coupled-packages) arrive as
-one PR instead. Known-vulnerability fixes arrive as alert-driven
-([Security updates](#security-updates)). The remaining cases are manual; commit
-a regenerated lock together with any `package.json` change.
+[release cooldown](#release-cooldown) and grouped by update type:
+
+- Patch groups merge automatically after the longer cooldown.
+- Minor and major updates merge after review.
+- The [OpenTelemetry npm packages](#peer-coupled-packages) arrive as one PR
+  instead.
+- Known-vulnerability fixes arrive as alert-driven
+  ([Security updates](#security-updates)).
+- The remaining cases are manual; commit a regenerated lock together with any
+  `package.json` change.
 
 ### Manifest changes {#manifest-changes}
 
@@ -147,37 +186,30 @@ failed lock holds up the minor group's unrelated bumps. The
   patch members' longer cooldown); check its package list against the release,
   and let Renovate add the rest as they age in.
 
-### Hugo
+### Hugo update
 
-Two settings name a **Hugo version**:
+Hugo is updated in tandem with Docsy's [official
+support][docsy-official-support] requirements, based on the currently use Docsy
+version.
 
-- `config.hugo` in [`package.json`][], an exact pin:
-  - Every build uses this version, the only one the site is validated at.
-  - It follows the Hugo version that the site's [Docsy][] release is tested
-    with.
-- `module.hugoVersion.min` in [`module-template.yaml`][], a floor:
-  - Below it, Hugo warns, and the [build-log check][] turns the warning into a
-    CI failure.
-  - It is above Docsy's own floor only when the site depends on a later Hugo
-    change, and each such change is named here:
-    - **0.166.0**: the mount `files` patterns assume its fixed glob engine
-      (`**/` no longer matches zero directories).
+To update the Hugo version:
 
-**To bump Hugo:**
+1. Determine the required Hugo version from the appropriate [Docsy upgrade
+   guide][].
+2. Set `config.hugo` in `package.json` to the required Hugo version.
+3. Run `npm run install:hugo`.
+4. Follow the instructions in
+   [Minium Hugo version, and rationale](#min-hugo-version) to raise the minimum
+   Hugo version if necessary.
 
-1. Work through the [Docsy upgrade guides][] for the Hugo range.
-2. Set `config.hugo` in `package.json`, then run `npm run install:hugo`.
-3. Raise `hugoVersion.min` only if the site now depends on a change in that
-   range, and name the change in the list above.
+To build with another Hugo version _`TEST_VERSION`_ for testing purposes:
 
-**To build with another Hugo:**
+- Run `npm run _install:hugo -- TEST_VERSION` to install the test version.
+- To use `hugo` on your `PATH`, run `npm run uninstall:hugo`.
 
-- For another version, run `npm run _install:hugo -- VERSION`, replacing
-  _`VERSION`_ with the Hugo version, such as `0.166.0`.
-- For the `hugo` on your `PATH`, run `npm run uninstall:hugo`.
-
-Either way, expect the [built-site tests][] to fail on a site that another
-version built. To restore the pin, run `npm run install:hugo`, then rebuild.
+Either way, as a safeguard, at least one test of [built-site tests][] will fail
+to alert you that a test version of hugo was used to build the site. To restore
+the official site version of hugo, run `npm run install:hugo`, then rebuild.
 
 ### Transitive refreshes {#transitive-refresh}
 
@@ -372,19 +404,15 @@ version that supports the controls above.
 
 ### Hugo download
 
-Hugo comes from its GitHub releases rather than the npm registry, so the lock
-neither pins nor verifies the binary. `install:hugo` gets the standard edition
-at the [pinned version](#hugo).
+The main site build process uses the `install:hugo` script to install the
+version of Hugo required by the current Docsy version.
 
-- **Enforcement**:
-  - `config.hugo` in [`package.json`][] names the exact version.
-  - The installer, [`@docsy/hugo-gh-installer`][], rejects an archive that
-    doesn't match its SHA-256 in the release's checksums file.
-  - The [audit](#audit) pins the scripts that pass the version to the installer.
-- **The installer's provenance**: it also comes from GitHub rather than the
-  registry, so it has no [cooldown](#release-cooldown) and no integrity hash in
-  the lock. Instead, the audit accepts a non-registry lock entry only when it is
-  pinned to a commit of an allowlisted repository.
+Details:
+
+- `config.hugo` in [`package.json`][] names the required Hugo version.
+- The installer package [`@docsy/hugo-gh-installer`][] is used to download the
+  Hugo standard edition at the required version.
+- The [audit](#audit) pins the scripts that pass the version to the installer.
 
 ### Inert Netlify auto-install
 
@@ -423,8 +451,8 @@ with this rule through [drift tracking][].
 
 <!-- prettier-ignore-start -->
 [`.github/renovate.jsonc`]: https://github.com/open-telemetry/opentelemetry.io/blob/main/.github/renovate.jsonc
-[`@docsy/hugo-gh-installer`]: https://github.com/docsy/hugo-gh-installer
 [`.npmrc`]: https://github.com/open-telemetry/opentelemetry.io/blob/main/.npmrc
+[`@docsy/hugo-gh-installer`]: https://github.com/docsy/hugo-gh-installer
 [`module-template.yaml`]: https://github.com/open-telemetry/opentelemetry.io/blob/main/config/_default/module-template.yaml
 [`netlify.toml`]: https://github.com/open-telemetry/opentelemetry.io/blob/main/netlify.toml
 [`overrides`]: https://docs.npmjs.com/cli/v11/configuring-npm/package-json/#overrides
@@ -437,10 +465,13 @@ with this rule through [drift tracking][].
 [deliberate]: ../../design/supply-chain-security/#deliberate
 [Dependabot security updates]: https://docs.github.com/en/code-security/dependabot/dependabot-security-updates/about-dependabot-security-updates
 [deploy context]: https://docs.netlify.com/deploy/deploy-overview/#deploy-contexts
-[Docsy upgrade guides]: https://www.docsy.dev/tags/hugo/
+[Docsy upgrade guide]: https://www.docsy.dev/tags/hugo/
+[docsy-install-sass]: https://www.docsy.dev/docs/get-started/docsy-as-module/installation-prerequisites/#install-dart-sass
+[docsy-official-support]: https://www.docsy.dev/project/about/changelog/#official-support
 [Docsy]: https://www.docsy.dev/
 [double-check probe]: ../link-checking/#double-check
 [drift tracking]: /docs/contributing/localization/#track-changes
+[Hugo]: https://gohugo.io/
 [includes a clone of the repository]: https://answers.netlify.com/t/what-does-clear-cache-and-deploy-site-do-specifically/9419/2
 [install contracts]: #install-contracts
 [local setup]: /docs/contributing/development/#local-setup
