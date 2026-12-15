@@ -19,7 +19,7 @@ loads them from the running commit, no checkout needed.
 
 CI jobs install npm dependencies following the site-wide
 [install contracts](../dependencies/#install-contracts): lock-exact and
-script-free, with build jobs re-enabling only the reviewed Hugo rebuild.
+script-free, with build jobs then getting the pinned Hugo.
 
 ## PR approval labels {#pr-approval-labels}
 
