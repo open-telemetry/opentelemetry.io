@@ -1,6 +1,6 @@
 ---
 title: Kafka
-cSpell:ignore: Dotel
+cSpell:ignore: Dotel PLAINTEXT SASL SCRAM
 ---
 
 This is used as a message queue service to connect the checkout service with the
@@ -10,13 +10,35 @@ accounting and fraud detection services.
 
 ## Configuration
 
-| Variable      | Default  | Description                                                                                           |
-| ------------- | -------- | ----------------------------------------------------------------------------------------------------- |
-| `KAFKA_TOPIC` | `orders` | Topic that checkout produces order messages to, and that accounting and fraud detection consume from. |
+The checkout service produces order messages, and the accounting and fraud
+detection services consume them. All three services read the following
+environment variables to connect to Kafka:
 
-All three services read the same variable, so change it in `.env` (or
-`.env.override`) rather than on an individual service, otherwise the producer
-and consumers end up on different topics.
+| Variable                  | Default      | Description                                                                                                                              |
+| ------------------------- | ------------ | ---------------------------------------------------------------------------------------------------------------------------------------- |
+| `KAFKA_ADDR`              | `kafka:9092` | Address of the Kafka broker. The default, set in `.env`, is the broker bundled with the demo.                                            |
+| `KAFKA_TOPIC`             | `orders`     | Topic that checkout produces order messages to, and that accounting and fraud detection consume from.                                    |
+| `KAFKA_SECURITY_PROTOCOL` | `PLAINTEXT`  | `PLAINTEXT`, `SSL`, `SASL_PLAINTEXT`, or `SASL_SSL`.                                                                                     |
+| `KAFKA_SASL_MECHANISM`    |              | `PLAIN`, `SCRAM-SHA-256`, or `SCRAM-SHA-512`. Used only with `SASL_PLAINTEXT` or `SASL_SSL`, which fall back to `PLAIN` when it's unset. |
+| `KAFKA_SASL_USERNAME`     |              | Required with `SASL_PLAINTEXT` or `SASL_SSL`.                                                                                            |
+| `KAFKA_SASL_PASSWORD`     |              | Required with `SASL_PLAINTEXT` or `SASL_SSL`.                                                                                            |
+
+Set these variables in `.env` (or `.env.override`) rather than on an individual
+service, so that the producer and consumers connect to the same broker and
+topic.
+
+The broker bundled with the demo only accepts plaintext connections on
+`kafka:9092`. To use TLS or SASL, set `KAFKA_ADDR` to a broker listener that
+uses the selected `KAFKA_SECURITY_PROTOCOL`. If the address and the security
+protocol don't match the listener, the services can't connect to Kafka.
+
+Leave the `KAFKA_SASL_*` variables unset for `PLAINTEXT` and `SSL` connections.
+The accounting service fails at startup if any of them is set without a SASL
+security protocol.
+
+For how each service applies these settings, see the
+[Accounting](../accounting/#kafka-connection), [Checkout](../checkout/), and
+[Fraud Detection](../fraud-detection/) service pages.
 
 ## Auto-instrumentation
 
