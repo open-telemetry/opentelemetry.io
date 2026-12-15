@@ -26,15 +26,15 @@ script, use `npm run` _`SCRIPT_NAME`_.
 
 ## Installing and updating dependencies
 
-| Script            | Description                                                                          |
-| ----------------- | ------------------------------------------------------------------------------------ |
-| `ci:min`          | [Lock-exact inert install][] for CI: no lifecycle scripts.                           |
-| `ci:prepare`      | Post-`ci:min` setup: `install:hugo`, then `prepare`.                                 |
-| `install:hugo`    | Get the [pinned Hugo binary][], into `node_modules/.bin`.                            |
-| `install:safe`    | [Lock-exact local setup][]: inert install, then `ci:prepare`.                        |
-| `prepare`         | Install step: `get:submodule`, then Docsy's [lock-exact theme dependency install][]. |
-| `uninstall:hugo`  | Remove the installed Hugo, so that scripts run the `hugo` on your `PATH`.            |
-| `update:packages` | Run npm-check-updates to bump deps, subject to the [release cooldown][].             |
+| Script            | Description                                                                                 |
+| ----------------- | ------------------------------------------------------------------------------------------- |
+| `ci:min`          | [Lock-exact inert install][] for CI: no lifecycle scripts.                                  |
+| `ci:prepare`      | Post-`ci:min` setup: `install:hugo`, then `prepare`.                                        |
+| `install:hugo`    | Get the [pinned Hugo binary][], into `node_modules/.bin`.                                   |
+| `install:safe`    | [Lock-exact local setup][]: inert install, then `ci:prepare`.                               |
+| `prepare`         | Install step: `get:submodule`, then Docsy's [lock-exact theme dependency install][].        |
+| `uninstall:hugo`  | Remove the installed Hugo, so that scripts run the `hugo` on your `PATH`.                   |
+| `update:packages` | Run npm-check-updates to bump deps; the [release cooldown][] covers registry versions only. |
 
 ## Build and serve
 

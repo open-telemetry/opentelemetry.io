@@ -1,7 +1,7 @@
 ---
 title: Dependency management
 description: >-
-  Install contracts, Hugo and Docsy versions, update recipes, and supply-chain
+  Install contracts, Hugo version requirements, update recipes, and supply-chain
   controls for the site's dependencies
 weight: 5
 cSpell:ignore: EBADENGINE ERESOLVE
@@ -116,14 +116,15 @@ bumps arrive as [Renovate][] PRs, gated by the
   instead.
 - Known-vulnerability fixes arrive alert-driven
   ([Security updates](#security-updates)).
-- The remaining cases are manual; commit a regenerated lock together with any
-  `package.json` change.
+- The remaining cases are manual; commit a dependency change in `package.json`
+  together with its regenerated lock.
 
 ### Manifest changes {#manifest-changes}
 
 Whether you edited `package.json` by hand or bumped every version with
 `npm run update:packages` (the [release cooldown](#release-cooldown) applies to
-the versions offered), reconcile the lock with the changed manifest:
+the registry versions offered, not to the [Hugo installer's Git
+tag][installer tag]), reconcile the lock with the changed manifest:
 
 ```sh
 npm install --package-lock-only --ignore-scripts
@@ -199,8 +200,8 @@ To update the Hugo version:
    guide][].
 2. Set `config.hugo` in `package.json` to the required Hugo version.
 3. Run `npm run install:hugo`.
-4. Raise the [minimum Hugo version](#min-hugo-version) only if the site now
-   depends on a feature or fix in the new Hugo range, and name it there.
+4. Follow the instructions in [Minimum Hugo version](#min-hugo-version) to raise
+   the minimum Hugo version if necessary.
 
 To build with another Hugo version _`TEST_VERSION`_ for testing purposes:
 
@@ -473,6 +474,7 @@ with this rule through [drift tracking][].
 [Hugo]: https://gohugo.io/
 [includes a clone of the repository]: https://answers.netlify.com/t/what-does-clear-cache-and-deploy-site-do-specifically/9419/2
 [install contracts]: #install-contracts
+[installer tag]: ../../design/supply-chain-security/#hugo
 [local setup]: /docs/contributing/development/#local-setup
 [netlify-deps]: https://docs.netlify.com/build/configure-builds/manage-dependencies/#npm
 [Netlify]: https://www.netlify.com/

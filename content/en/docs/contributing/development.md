@@ -67,7 +67,8 @@ Your development environment will be initialized via the
     npm run install:safe
     ```
 
-    Or, use a standard install:
+    Or, unless your npm config disables lifecycle scripts, use a standard
+    install:
 
     ```sh
     npm install
