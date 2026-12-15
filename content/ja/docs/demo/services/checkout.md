@@ -3,6 +3,7 @@ title: チェックアウトサービス
 linkTitle: チェックアウト
 aliases: [checkoutservice]
 default_lang_commit: ee4432b2616388953be73097ca6742e339ba817a
+drifted_from_default: true
 cSpell:ignore: otelslog
 ---
 

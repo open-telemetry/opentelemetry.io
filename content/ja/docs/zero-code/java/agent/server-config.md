@@ -4,6 +4,7 @@ linkTitle: アプリケーションサーバーの設定
 description: Java アプリケーションサーバーのエージェントパスの定義方法を学ぶ
 weight: 215
 default_lang_commit: 669d1a40e56ed2dd914d48340b31e16a83610d40
+drifted_from_default: true
 cSpell:ignore: asadmin Glassfish Payara setenv wildfly
 ---
 
