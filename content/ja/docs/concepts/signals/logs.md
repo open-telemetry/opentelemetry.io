@@ -3,6 +3,7 @@ title: ログ
 description: イベントの記録
 weight: 3
 default_lang_commit: 74d8cb2aaefe493295c6c49e2e8ef39801847880
+drifted_from_default: true
 cSpell:ignore: filelogreceiver semistructured transformprocessor
 ---
 
