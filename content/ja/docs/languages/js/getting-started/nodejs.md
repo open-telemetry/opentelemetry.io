@@ -4,6 +4,7 @@ description: 5分未満でアプリのテレメトリーを取得しましょう
 aliases: [/docs/js/getting_started/nodejs]
 weight: 10
 default_lang_commit: eab64e41b388032bae1475f226e5e9e437ab314d
+drifted_from_default: true
 cSpell:ignore: autoinstrumentations rolldice
 ---
 
