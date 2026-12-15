@@ -318,12 +318,11 @@ function getChromePath() {
     'puppeteer',
     'browsers',
     'install',
-    'chrome',
+    'chrome@stable',
   ];
 
   try {
-    // Install Chrome if not present, or just return the path if already
-    // installed.
+    // Which build this installs, and when it goes online: ./README.md#chrome.
     const output = execFileSync('npm', puppeteerChromeInstallArgs, {
       encoding: 'utf-8',
       stdio: ['pipe', 'pipe', 'ignore'],

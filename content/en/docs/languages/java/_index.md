@@ -11,8 +11,8 @@ redirects:
 cascade:
   vers:
     instrumentation: 2.34.0
-    otel: 1.68.0
-    contrib: 1.62.1
+    otel: 1.69.0
+    contrib: 1.63.0
     semconv: 1.45.0
 weight: 150
 ---

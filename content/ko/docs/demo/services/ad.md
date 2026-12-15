@@ -3,6 +3,7 @@ title: 광고 서비스
 linkTitle: 광고
 aliases: [adservice]
 default_lang_commit: 1af9529134b418c716977d11d6e04644dfb55ac9
+drifted_from_default: true
 ---
 
 이 서비스는 컨텍스트 키를 기반으로 사용자에게 제공할 적절한 광고를 결정한다.
