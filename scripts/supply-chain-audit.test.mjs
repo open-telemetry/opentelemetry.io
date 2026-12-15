@@ -224,11 +224,17 @@ test('lock: no package provides a bin that shadows a trusted command', () => {
   // and npm-run scripts put that directory first on PATH. A bin named
   // after a command the install and build chain trusts (node, npm, git,
   // a shell) would hijack every later script step, so reserve those
-  // names outright. npm normalizes bin on lock write (object form,
-  // basenamed keys) and its linker basenames whatever it finds, so a
-  // non-canonical spelling (a string or array bin, a key carrying a
+  // names outright. So is hugo: install:hugo puts the binary in that
+  // directory, and scripts call it by name. hugo-gh-installer, which
+  // _install:hugo calls by name, is reserved for the package that
+  // supplies it (soleSupplier). npm normalizes bin on lock write (object
+  // form, basenamed keys) and its linker basenames whatever it finds, so
+  // a non-canonical spelling (a string or array bin, a key carrying a
   // path separator) is a hand-edited entry hiding the linked name
   // from this check: reject the spelling itself.
+  const soleSupplier = {
+    'hugo-gh-installer': 'node_modules/@docsy/hugo-gh-installer',
+  };
   const reservedBins = new Set([
     'node',
     'npm',
@@ -241,6 +247,8 @@ test('lock: no package provides a bin that shadows a trusted command', () => {
     'sh',
     'perl',
     'grep',
+    'hugo',
+    ...Object.keys(soleSupplier),
   ]);
   let binNames = 0;
   for (const [key, pkg] of Object.entries(lock.packages)) {
@@ -256,8 +264,11 @@ test('lock: no package provides a bin that shadows a trusted command', () => {
         /[/\\:]/,
         `${key} bin ${name} is a basenamed key, linked as spelled`,
       );
+      // Case-fold: npm keeps a bin key's case, and macOS and Windows
+      // filesystems resolve `node` to a link named `Node`.
+      const folded = name.toLowerCase();
       assert.ok(
-        !reservedBins.has(name),
+        !reservedBins.has(folded) || soleSupplier[folded] === key,
         `${key} bin ${name} leaves trusted command names unshadowed`,
       );
     }
