@@ -84,19 +84,19 @@ Two Hugo versions are tracked in the repository:
 - [Minimum Hugo version](#min-hugo-version) required to build the site
 
 Dart Sass, the `sass-embedded` package, can run ahead of the version that the
-site's Docsy release pins (for now, until we get proof to the contrary).
+site's Docsy release pins.
 
 ### Minimum Hugo version {#min-hugo-version}
 
-The minimum Hugo version this site can be built with (Hugo floor version):
+The minimum Hugo version this site can be built with:
 
 - It is declared as `module.hugoVersion.min` in [`module-template.yaml`][].
 - Below it, Hugo warns at build time, and the [build-log check][] turns the
   warning into a CI failure.
 
-This Hugo floor version matches the minimum Hugo version required by [Docsy][],
-except when this site depends on a later Hugo feature or fix, with each such
-feature or fix named here:
+It matches the minimum Hugo version required by [Docsy][], except when this site
+depends on a later Hugo feature or fix, with each such feature or fix named
+here:
 
 - **0.166.0**. The mount `files` patterns use the fixed glob engine semantics of
   `**/`, which no longer matches zero directories.
@@ -208,9 +208,9 @@ To build with another Hugo version _`TEST_VERSION`_ for testing purposes:
 - Run `npm run _install:hugo -- TEST_VERSION` to install the test version.
 - To use `hugo` on your `PATH`, run `npm run uninstall:hugo`.
 
-Either way, as a safeguard, at least one test of [built-site tests][] will fail
-to alert you that a test version of Hugo was used to build the site. To restore
-the official site version of Hugo, run `npm run install:hugo`, then rebuild.
+Either way, as a safeguard, the [built-site tests][] (`npm run test:public`)
+fail when a test version of Hugo was used to build the site. To restore the
+official site version of Hugo, run `npm run install:hugo`, then rebuild.
 
 ### Transitive refreshes {#transitive-refresh}
 
@@ -405,14 +405,10 @@ version that supports the controls above.
 
 ### Hugo download
 
-`install:hugo` downloads the [pinned Hugo version](#hugo-docsy) from Hugo's
-GitHub releases, outside the npm lock.
-
-Details:
-
-- The installer package [`@docsy/hugo-gh-installer`][] is used to download the
-  Hugo standard edition at that version.
-- The [audit](#audit) pins the scripts that pass the version to the installer.
+`install:hugo` uses the installer package [`@docsy/hugo-gh-installer`][] to
+download the Hugo standard edition at the [pinned version](#hugo-docsy) from
+Hugo's GitHub releases, outside the npm lock. The [audit](#audit) pins the
+scripts that pass the version to the installer.
 
 ### Inert Netlify auto-install
 
