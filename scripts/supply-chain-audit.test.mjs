@@ -386,7 +386,8 @@ test('manifest: the install path keeps its locked, script-free form', () => {
       'npm run -s _git:submodule-status && echo && scripts/update-semconv-mounts.pl',
     '_git:submodule-status': 'git submodule',
     '_prepare:docsy': 'cd themes/docsy && npm run install:theme-deps',
-    postinstall:
+    postinstall: 'npm run -s _postinstall:check && npm run install:hugo',
+    '_postinstall:check':
       "git diff --quiet -- package-lock.json || echo '⚠️ package-lock.json differs after this install. If you changed dependencies, commit the lock together with package.json; otherwise restore the lock and investigate before committing.'",
   };
   for (const [name, pin] of Object.entries(pins)) {

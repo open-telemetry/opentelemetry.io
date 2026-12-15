@@ -67,11 +67,10 @@ Your development environment will be initialized via the
     npm run install:safe
     ```
 
-    Or, use a standard install, then get Hugo:
+    Or, use a standard install:
 
     ```sh
     npm install
-    npm run install:hugo
     ```
 
     Both installs use the dependency versions pinned in the committed

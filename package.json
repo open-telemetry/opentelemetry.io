@@ -134,7 +134,7 @@
     "netlify-build:preview": "npm run seq -- _netlify:prepare build:preview diff:check",
     "netlify-build:production": "npm run seq -- _netlify:prepare build:production diff:check",
     "pin:submodule": "npm run _pin:submodule -- $PIN_SKIP",
-    "postinstall": "npm run _postinstall:check && npm run install:hugo",
+    "postinstall": "npm run -s _postinstall:check && npm run install:hugo",
     "prepare": "npm run seq -- get:submodule _prepare:docsy",
     "schemas:update": "npm run update:submodule -- content-modules/opentelemetry-specification",
     "seq": "bash -c 'for cmd in \"$@\"; do npm run $cmd || exit 1; done' - ",

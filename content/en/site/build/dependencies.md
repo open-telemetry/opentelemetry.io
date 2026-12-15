@@ -33,8 +33,9 @@ environment:
 - **Local**: `npm run install:safe`, or a standard `npm install`, which follows
   the lock while it agrees with `package.json` and gates lifecycle scripts by
   the [allowlist](#lifecycle-script-allowlist) rather than disabling them; see
-  [local setup][]. A standard install doesn't get Hugo: follow it with
-  `npm run install:hugo`.
+  [local setup][]. A standard install gets Hugo through the root `postinstall`
+  script; where your npm config disables scripts, use `npm run install:safe`
+  instead.
 
 The nested [Docsy][] theme setup follows the same contract: the `prepare` step
 invokes Docsy's own lock-exact, script-free theme-dependency install.
@@ -403,14 +404,13 @@ version that supports the controls above.
 
 ### Hugo download
 
-The main site build process uses the `install:hugo` script to install the
-version of Hugo required by the current Docsy version.
+`install:hugo` downloads the [pinned Hugo version](#hugo-docsy) from Hugo's
+GitHub releases, outside the npm lock.
 
 Details:
 
-- The required version is the [pinned Hugo version](#hugo-docsy).
 - The installer package [`@docsy/hugo-gh-installer`][] is used to download the
-  Hugo standard edition at the required version.
+  Hugo standard edition at that version.
 - The [audit](#audit) pins the scripts that pass the version to the installer.
 
 ### Inert Netlify auto-install
