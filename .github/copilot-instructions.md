@@ -13,8 +13,6 @@ info here.
 - Install the Node.js version pinned in `.nvmrc`: `nvm install` (for Windows,
   see
   [Development setup](https://opentelemetry.io/docs/contributing/development/))
-- If Puppeteer download fails due to network issues: Set
-  `export PUPPETEER_SKIP_DOWNLOAD=true`
 - Clone repository:
   `git clone https://github.com/open-telemetry/opentelemetry.io.git && cd opentelemetry.io`
 
@@ -22,8 +20,8 @@ info here.
 
 - `npm run install:safe` -- takes ~1 minute. NEVER CANCEL. Set timeout to 3+
   minutes. A lock-exact install with lifecycle scripts suppressed, followed by
-  `ci:prepare` (reviewed Hugo-binary fetch, then `npm run prepare`:
-  `get:submodule` and `_prepare:docsy`); the repo's
+  `ci:prepare` (`install:hugo`, then `npm run prepare`: `get:submodule` and
+  `_prepare:docsy`); the repo's
   [install contract](https://opentelemetry.io/site/build/dependencies/#install-contracts)
 - Submodules are essential - they contain OpenTelemetry specifications,
   community docs, and theme components
@@ -93,8 +91,6 @@ info here.
 
 **Environment Variables for Development:**
 
-- `PUPPETEER_SKIP_DOWNLOAD=true` - Skip Puppeteer download in restricted
-  networks
 - `GET=no` - Skip submodule updates when working directly in submodules
 - `PIN_SKIP=content-modules` - Skip pinning specific submodules during
   development
@@ -162,7 +158,7 @@ npm run fix:markdown     # Auto-fix markdown issues
 
 ### Hugo-Specific Details
 
-- Uses the `hugo-extended` version pinned in `package.json`
+- Uses the Hugo version pinned as `config.hugo` in `package.json`
 - Theme: Docsy
 - Multilingual support enabled for 8+ languages
 - Content mounting from submodules defined in

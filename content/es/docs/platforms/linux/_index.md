@@ -6,6 +6,7 @@ description:
   automáticamente las aplicaciones que se ejecutan en un host Linux.
 weight: 250
 default_lang_commit: edb244ceebdcbbb33c640eaac8d218dbc480e4c0
+drifted_from_default: true
 cSpell:ignore: instálalo metapackage
 ---
 

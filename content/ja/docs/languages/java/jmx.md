@@ -3,6 +3,7 @@ title: JMX メトリクス
 weight: 14
 description: OpenTelemetry を使用して JMX MBean からメトリクスを収集します
 default_lang_commit: 74fa543b9ca16f44324ed611f0bed4ebef7899ad
+drifted_from_default: true
 cSpell:ignore: jconsole jmxremote mbean visualvm wildfly
 ---
 

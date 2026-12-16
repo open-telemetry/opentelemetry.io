@@ -4,7 +4,8 @@ description: O padrão aberto para telemetria
 developer_note:
   O shortcode blocks/cover (usado abaixo) vai servir como imagem de background
   para qualquer arquivo de imagem que contenha "background" no nome.
-default_lang_commit: 3aa0f7a25cd2f7878cad1665e67937c5e9c70694
+default_lang_commit: 3aa0f7a25cd2f7878cad1665e67937c5e9c70694 # patched
+drifted_from_default: true
 params:
   btn-lg: class="btn btn-lg btn-{1}" role="button"
   show_banner: true
@@ -136,8 +137,7 @@ garante estabilidade a longo prazo e evolução orientada pela comunidade.
 {{< homepage/ecosystem-stats title="O Ecossistema OpenTelemetry" >}}
 {{< homepage/stat type="languages" label="Linguagens de programação" url="/docs/languages/" >}}
 {{< homepage/stat type="collector" label="Componentes do Collector" url="/docs/collector/" >}}
-{{< homepage/stat type="registry" label="Integrações" url="/ecosystem/registry/" >}}
-{{< homepage/stat type="vendors" label="Fornecedores" url="/ecosystem/vendors/" >}}
+{{< homepage/stat type="integrations" label="Integrações" url="/ecosystem/registry/" >}}
 {{< /homepage/ecosystem-stats >}}
 
 {{< homepage/adopters-showcase
