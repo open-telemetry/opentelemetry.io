@@ -60,11 +60,11 @@ OTTL 自体の構文と標準関数は [OTTL v1 の保証](/blog/2026/ottl-v1/)�
 
 関数の凍結は、新しい関数の追加にはるかに慎重にならなければならないことを意味します。
 そのため、新しいプロセッサー関数は新しい OTTL 関数と同じプロセスに従います。
-実験的として開始され、それらを使用するステートメントは [`processor.transform.enableExperimentalFunctions`](https://github.com/open-telemetry/opentelemetry-collector-contrib/blob/67129c049a4dd07ad76349a669b5a85783ad3b2e/processor/transformprocessor/README.md#processortransformenableexperimentalfunctions) feature gate を有効にした場合にのみパースされます。
-実験的な関数はどのリリースでも変更や削除される可能性があります。
-昇格する前に、少なくとも2回のマイナーリリースの間は実験的である必要があり、完全なテストとドキュメントが必要です。
-また、ユーザーからの実際の需要、変更のオープンな提案がないこと、コードオーナーの承認も必要です。
-現在、実験的なプロセッサー関数はないため、今日この gate は何もアンロックしません。
+新しい関数は実験的な関数として導入され、それらを使用するステートメントは [`processor.transform.enableExperimentalFunctions`](https://github.com/open-telemetry/opentelemetry-collector-contrib/blob/67129c049a4dd07ad76349a669b5a85783ad3b2e/processor/transformprocessor/README.md#processortransformenableexperimentalfunctions) フィーチャーゲートを有効にした場合にのみパースされます。
+実験的な関数はどのリリースでも変更または削除される可能性があります。
+昇格には、少なくとも2回のマイナーリリースにわたって実験的な段階にあることと、完全なテストとドキュメントが必要です。
+また、ユーザーからの実際の需要があり、その関数に対する未決の変更提案がなく、コードオーナーの承認を得ていることも必要です。
+現在は実験的なプロセッサー関数がないため、このフィーチャーゲートを有効にしても新たに使える関数はありません。
 
 Go API の保証は、カスタム Transform プロセッサーを構築する場合に重要です。
 `NewFactoryWithOptions` と `With*Functions` オプションを使用すると、独自の OTTL 関数を持つ Transform プロセッサーを作成でき、`Default*Functions` ヘルパーはプロセッサーに同梱されている関数を返します。
@@ -73,10 +73,10 @@ Go API の保証は、カスタム Transform プロセッサーを構築する�
 保証の対象外の項目は以下のとおりです。
 
 - プロファイルのサポートは開発中です。
-  設定内の `profile_statements` オプションは凍結されていますが、プロファイルシグナルとその背後にある `profile` コンテキストは [`processor.transform.enableProfiles`](https://github.com/open-telemetry/opentelemetry-collector-contrib/blob/67129c049a4dd07ad76349a669b5a85783ad3b2e/processor/transformprocessor/README.md#processortransformenableprofiles) feature gate によって制御されており、デフォルトで有効です。
-- [`flatten.log`](https://github.com/open-telemetry/opentelemetry-collector-contrib/blob/67129c049a4dd07ad76349a669b5a85783ad3b2e/processor/transformprocessor/README.md#transformflattenlogs) 設定オプションは凍結されていますが、フラット化にはまだアルファの `transform.flatten.logs` feature gate が必要です。
+  設定内の `profile_statements` オプションは凍結されていますが、プロファイルシグナルとその背後にある `profile` コンテキストは [`processor.transform.enableProfiles`](https://github.com/open-telemetry/opentelemetry-collector-contrib/blob/67129c049a4dd07ad76349a669b5a85783ad3b2e/processor/transformprocessor/README.md#processortransformenableprofiles) フィーチャーゲートによって制御されており、デフォルトで有効です。
+- [`flatten.log`](https://github.com/open-telemetry/opentelemetry-collector-contrib/blob/67129c049a4dd07ad76349a669b5a85783ad3b2e/processor/transformprocessor/README.md#transformflattenlogs) 設定オプションは凍結されていますが、フラット化にはまだアルファの `transform.flatten.logs` フィーチャーゲートが必要です。
 - `WithProfileFunctions`、`WithResourceFunctions`、`WithScopeFunctions` などの実験的な Go API は [`xtransformprocessor` モジュール](https://github.com/open-telemetry/opentelemetry-collector-contrib/tree/67129c049a4dd07ad76349a669b5a85783ad3b2e/processor/transformprocessor/xtransformprocessor)にあり、0.x で個別にバージョン管理されています。
-- OTTL の実験的な関数（[ラムダを活用した関数](/blog/2026/lambda-powered-function-land-in-ottl/)を含む）は OTTL のルールに従い、引き続き OTTL の feature gate が必要です。
+- OTTLの実験的な関数（[ラムダを活用した関数](/blog/2026/lambda-powered-function-land-in-ottl/)を含む）はOTTLのルールに従い、引き続きOTTLのフィーチャーゲートが必要です。
 
 ## アップグレード時の変更点 {#what-changes-when-you-upgrade}
 
@@ -84,7 +84,7 @@ v1 に至るまでのリリースで、1.x の間ずっと維持したくない�
 ほとんどのユーザーが気づく変更は、デフォルトの `error_mode` が `propagate` ではなく `ignore` になったことです。
 `propagate` では、1つのステートメントが失敗するとペイロード全体（有効なデータを含む）がドロップされていました。
 `propagate` に依存している場合は、明示的に設定してください。
-また、`flatten_data` オプションを `flatten.log` に置き換え、すでに安定版に達していた `processor.transform.defaultErrorModeIgnore` と `processor.transform.ConvertBetweenSumAndGaugeMetricContext` feature gate を削除しました。
+また、`flatten_data` オプションを `flatten.log` に置き換え、すでに安定版に達していた `processor.transform.defaultErrorModeIgnore` と `processor.transform.ConvertBetweenSumAndGaugeMetricContext` のフィーチャーゲートを削除しました。
 これらのゲートをまだコレクターに渡している場合は、アップグレード前に削除してください。
 
 複数のリリースを一度にアップグレードする場合は、お使いのバージョンと v1.6.0 の間の `processor/transform` に関する [contrib の変更ログ](https://github.com/open-telemetry/opentelemetry-collector-contrib/blob/67129c049a4dd07ad76349a669b5a85783ad3b2e/CHANGELOG.md)エントリを確認してください。
@@ -105,8 +105,8 @@ OTTL は各ステートメントグループに対して推論したコンテキ
 
 ## ここまでの道のり {#how-we-got-here}
 
-Transform プロセッサーは 2022年1月に[「クエリ言語 transform processor」](https://github.com/open-telemetry/opentelemetry-collector-contrib/pull/7047)として始まりました。
-そのクエリ言語は OTTL となり、Transform プロセッサーはその最初のホームとなりました。
+Transformプロセッサーは2022年1月に[「クエリ言語を使ったTransformプロセッサー」](https://github.com/open-telemetry/opentelemetry-collector-contrib/pull/7047)として始まりました。
+そのクエリ言語はOTTLとなり、OTTLが最初に使われたのがTransformプロセッサーでした。
 プロセッサーは v0.126.0 でベータに達し、現在は `otelcol`、`otelcol-contrib`、`otelcol-k8s` ディストリビューションに同梱されています。
 [2026年の Collector 調査](/blog/2026/otel-collector-follow-up-survey-analysis/)では、2025年と比較して使用率が増加しました。
 
@@ -114,10 +114,10 @@ Transform プロセッサーは 2022年1月に[「クエリ言語 transform proc
 2026年4月に[安定性トラッキングイシュー](https://github.com/open-telemetry/opentelemetry-collector-contrib/issues/47306)をオープンし、[テスト](https://github.com/open-telemetry/opentelemetry-collector-contrib/issues/51243)、[ドキュメント](https://github.com/open-telemetry/opentelemetry-collector-contrib/issues/51252)、[オブザーバビリティ](https://github.com/open-telemetry/opentelemetry-collector-contrib/issues/51253)、[設定](https://github.com/open-telemetry/opentelemetry-collector-contrib/issues/51251)のレビューを進めました。
 Transform プロセッサーの v1 は [OTTL の v1 到達](/blog/2026/ottl-v1/)にも依存していました。
 
-[卒業リクエスト](https://github.com/open-telemetry/opentelemetry-collector-contrib/issues/53322)は [Braydon Kains](https://github.com/braydonk)（Google）によってレビューされ、New Relic と Google から本番環境での推薦を集めました。
-New Relic はプロセッサーを `nrdot-collector` ディストリビューションに同梱しており、数百の顧客アカウントが本番環境で稼働しています。
+[安定版への昇格申請](https://github.com/open-telemetry/opentelemetry-collector-contrib/issues/53322)は [Braydon Kains](https://github.com/braydonk)（Google）によってレビューされ、New RelicとGoogleから本番環境での使用実績に基づく推薦を得ました。
+New Relicはプロセッサーを `nrdot-collector` ディストリビューションに同梱しており、数百の顧客アカウントでこのディストリビューションが本番環境で使用されています。
 属性をプラットフォームの制限に合わせて切り詰めたり、Kubernetes で Prometheus 属性を OpenTelemetry セマンティック規約に正規化したり、コンテナランタイム、クラウド ID、クラスター ID などの詳細を抽出するために使用しています。
-Google は Google-Built OpenTelemetry Collector の公開ドキュメントでプロセッサーを推奨しており、Ops Agent は内部で OTTL を使用しているため、外部顧客と内部チームの両方が大規模に稼働しています。
+GoogleはGoogle-Built OpenTelemetry Collectorの公開ドキュメントでプロセッサーを推奨しており、Ops Agentは内部でOTTLを使用しているため、外部顧客と内部チームの両方が大規模に利用しています。
 これらの推薦を得た上で、[#53387](https://github.com/open-telemetry/opentelemetry-collector-contrib/pull/53387) でトレース、メトリクス、ログを安定版に昇格させました。
 
 ## 今後の展望 {#what-comes-next}
