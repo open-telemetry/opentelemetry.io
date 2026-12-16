@@ -280,10 +280,11 @@ meaningful, singular point in time.
 Span events can have their own attributes. To choose between a span event and a
 span attribute, consider what you want to record:
 
-- Use a span event when the time of an occurrence matters. For example, add an
-  event when a page becomes interactive.
-- Use a span attribute to describe the operation. For example, set an attribute
-  to the number of rows a query returned.
+- Use a span event when you need a separate timestamp. For example, add an event
+  when a page becomes interactive.
+- Use a span attribute to describe the operation. For example, if a span ends
+  when a query finishes, use an attribute for the number of rows returned. The
+  span's end time already records when the query finished.
 
 Set span attributes and add span events before ending the span.
 
