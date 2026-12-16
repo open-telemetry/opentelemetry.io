@@ -17309,6 +17309,11 @@
     "when": "2026-12-15T10:33:44Z",
     "via": "lychee",
   },
+  "https://github.com/open-telemetry/semantic-conventions/tree/v1.46.0/model/README.md#annotations": {
+    "result": "error",
+    "when": "2026-12-16T10:29:16Z",
+    "via": "lychee",
+  },
   "https://github.com/open-telemetry/semantic-conventions/tree/v1.46.0/policies/README.md": {
     "result": 200,
     "when": "2026-12-15T10:33:45Z",
@@ -22679,6 +22684,11 @@
   "https://web.dev/articles/fcp": {
     "result": 200,
     "when": "2026-12-10T05:41:59Z",
+    "via": "lychee",
+  },
+  "https://web.dev/articles/fid": {
+    "result": 200,
+    "when": "2026-12-16T10:29:24Z",
     "via": "lychee",
   },
   "https://web.dev/articles/inp": {
