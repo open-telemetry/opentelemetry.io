@@ -3,8 +3,7 @@ title: サプライチェーン監査の設計
 description: >-
   コミット済みのサプライチェーン監査テストの背後にある検証の原則
 weight: 21
-default_lang_commit: bf53e16042a4ec7ae37779f944c49d1cde3719d3
-drifted_from_default: true
+default_lang_commit: 7bb729bfb7f1171aff59e8d4f707af1ceb7e491f
 ---
 
 [サプライチェーン監査][supply-chain audit]は、コミット済みファイルだけからリポジトリの[依存関係制御][controls]を証明します。
@@ -38,7 +37,7 @@ drifted_from_default: true
    npm が信用しないフィールドだけをチェックすると、npm が作用するミスマッチを見逃してしまいます。
 7. **1つの不変条件に1つのホーム。**
    2 つのファイルでアサートされたリストはドリフトします。
-   監査は共有値をその所有モジュールからインポートし、そのモジュールのユニットテストが内容を固定します。
+   監査は各期待値をその値の唯一のホームから導出します。
 8. **レッドファースト。**
    新しいチェックは、意図的に壊された入力がそれを失敗させた後にのみ信頼されます。
    偽のグリーンはレッドよりも悪いのです。
@@ -67,9 +66,9 @@ drifted_from_default: true
 | 正確な固定                     | インストールクロージャスクリプトは `assert.equal` で比較され、`match` は使われません                             |
 | 不在時にはクローズドで失敗     | `registryPackages > 0`                                                                                           |
 | npm が信頼するアイデンティティ | 各レジストリエントリの `resolved` URL は自身のパッケージとバージョンを命名する必要があります                     |
-| 1つの不変条件に1つのホーム     | `UNSAFE_HUGO_ENV` は `rebuild-hugo-extended.mjs` からインポートされます                                          |
+| 1つの不変条件に1つのホーム     | 期待される `overrides` は `REVIEWED_OVERRIDES` レジスターから導出されます                                        |
 | レッドファースト               | 各ハードニングコミットの PR は、最初に失敗させた壊れた入力を記録しています                                       |
-| アサーションは修正方法を命名   | `allowScripts covers hugo-extended at its locked version X`                                                      |
+| アサーションは修正方法を命名   | `allowScripts covers PACKAGE at its locked version X`                                                            |
 | スコープ境界の明示             | 監査のヘッダーコメントに除外対象の領域が明記されています                                                         |
 | チェックの存在価値             | engines フロアの形状がアサートされ、値はアサートされません。`engine-strict` がインストール時にそれらを強制します |
 
