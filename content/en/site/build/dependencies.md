@@ -312,6 +312,10 @@ condition; the common cases:
   `parentRange`.
 - **A bot bumped a security override**. Update the row's `spec`, and its
   `firstFixed` and advisory IDs when the bump answers a new advisory.
+- **A dependency resolves from outside the npm registry**, from a Git or tarball
+  URL for example. Take it from the registry: every locked dependency, direct or
+  transitive, must be the registry tarball of its own name and version, with a
+  SHA-512 integrity hash.
 - **You changed an install-path script, `.npmrc`, or `netlify.toml`**. That
   failure is the point. The audit pins the install surface so that every change
   to it gets a deliberate review. Update the corresponding assertion together

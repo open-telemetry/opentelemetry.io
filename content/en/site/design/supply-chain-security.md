@@ -63,8 +63,11 @@ closing table maps decisions to their enforcement.
     deliberate resolution ignores releases younger than a [cooldown
     period][cooldown]; registry-side takedowns of malicious releases need a few
     days to land.
-    - One designed exception: [Dependabot security updates][security updates]
-      ship known-vulnerability fixes immediately.
+    - Designed exceptions:
+      - [Dependabot security updates][security updates] ship known-vulnerability
+        fixes immediately.
+      - A deliberate update can [exempt a reviewed young release][exemption] by
+        name, for that command only.
     - The cooldown covers registry-resolved packages; the Node toolchain pin
       follows the [floor policy][npm engines floor] instead, since signed
       project builds don't share the registry's takedown-lag risk.
@@ -143,6 +146,7 @@ Enforcement at a glance:
 [control]: ../../build/dependencies/#controls
 [cooldown]: ../../build/dependencies/#release-cooldown
 [dep-updates]: ../../build/dependencies/#updating
+[exemption]: ../../build/dependencies/#transitive-refresh
 [Fail closed on old npm]: #old-npm
 [Hugo download]: ../../build/dependencies/#hugo-download
 [inert auto-install]: ../../build/dependencies/#inert-netlify-auto-install

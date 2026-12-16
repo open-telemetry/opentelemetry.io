@@ -59,17 +59,6 @@ const envLeavesInstallConfigUntouched = (key) => {
   return !normalized.startsWith('NPM_CONFIG_') && normalized !== 'NODE_OPTIONS';
 };
 
-test('lock: a git dependency fails, direct or nested', () => {
-  assert.ok(lockEntries.length > 0, 'lock entries were audited');
-  for (const [key, pkg] of lockEntries) {
-    assert.doesNotMatch(
-      pkg.resolved ?? '',
-      /^git\+/,
-      `${key} resolves from the npm registry`,
-    );
-  }
-});
-
 test('lock: every package is registry+integrity', () => {
   let registryPackages = 0;
   for (const [key, pkg] of lockEntries) {
