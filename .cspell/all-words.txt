@@ -91,6 +91,7 @@ OTTL
 packagist
 Paixão
 Pavol
+pipefail
 postgresql
 Powerjob
 Pranay
