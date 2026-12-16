@@ -1769,10 +1769,18 @@ approvers:
       - docs-ko-approvers
     html_url: https://github.com/abel9851
     avatar_url: https://avatars.githubusercontent.com/u/66953834?v=4
+  - name: Adii-45
+    teams:
+      - ecosystem-explorer-approvers
+      - ecosystem-explorer-triagers
+    html_url: https://github.com/Adii-45
+    avatar_url: https://avatars.githubusercontent.com/u/90207171?v=4
   - name: adityareddy-dev
     teams:
       - browser-approvers
+      - ecosystem-explorer-approvers
       - ecosystem-explorer-triagers
+      - semconv-conformance-approvers
       - semconv-genai-approvers
     html_url: https://github.com/adityareddy-dev
     avatar_url: https://avatars.githubusercontent.com/u/82123567?v=4
@@ -2448,11 +2456,6 @@ triagers:
       - javascript-contrib-triagers
     html_url: https://github.com/abhee11
     avatar_url: https://avatars.githubusercontent.com/u/6670495?v=4
-  - name: Adii-45
-    teams:
-      - ecosystem-explorer-triagers
-    html_url: https://github.com/Adii-45
-    avatar_url: https://avatars.githubusercontent.com/u/90207171?v=4
   - name: anarwal
     teams:
       - sig-contributor-experience-triagers
@@ -3395,6 +3398,9 @@ members:
   - name: yuluo-yx
     html_url: https://github.com/yuluo-yx
     avatar_url: https://avatars.githubusercontent.com/u/77964041?v=4
+  - name: yuminn-k
+    html_url: https://github.com/yuminn-k
+    avatar_url: https://avatars.githubusercontent.com/u/55650732?v=4
   - name: yumosx
     html_url: https://github.com/yumosx
     avatar_url: https://avatars.githubusercontent.com/u/141902143?v=4
