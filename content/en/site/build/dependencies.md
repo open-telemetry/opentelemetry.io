@@ -123,8 +123,7 @@ a dependency change in `package.json` together with its regenerated lock.
 
 Whether you edited `package.json` by hand or bumped every version with
 `npm run update:packages` (the [release cooldown](#release-cooldown) applies to
-the registry versions offered, not to the [Hugo installer's Git
-tag][installer tag]), reconcile the lock with the changed manifest:
+the registry versions offered), reconcile the lock with the changed manifest:
 
 ```sh
 npm install --package-lock-only --ignore-scripts
@@ -470,7 +469,6 @@ with this rule through [drift tracking][].
 [Hugo]: https://gohugo.io/
 [includes a clone of the repository]: https://answers.netlify.com/t/what-does-clear-cache-and-deploy-site-do-specifically/9419/2
 [install contracts]: #install-contracts
-[installer tag]: ../../design/supply-chain-security/#hugo
 [local setup]: /docs/contributing/development/#local-setup
 [netlify-deps]: https://docs.netlify.com/build/configure-builds/manage-dependencies/#npm
 [Netlify]: https://www.netlify.com/

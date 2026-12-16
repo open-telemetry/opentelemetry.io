@@ -82,10 +82,6 @@ closing table maps decisions to their enforcement.
   - **Pin and verify the Hugo download**: <a id="hugo"></a> the [install
     step][Hugo download] gets the version that the manifest pins, and keeps the
     archive only if it matches the release's checksums.
-    - The installer is itself a dependency from outside the registry, with no
-      cooldown and no integrity hash in the lock: the
-      [audit][supply-chain audit] admits one only by allowlist, pinned to a
-      commit.
 - _Netlify's [own npm install][netlify-deps] runs unattended, outside the
   scripts this repository controls, and can't be disabled._
   - **Neutralize the auto-install**: <a id="auto-install"></a> the configuration

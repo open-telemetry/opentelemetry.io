@@ -29,12 +29,6 @@ const readText = (relPath) =>
 const lock = readJSON('package-lock.json');
 const manifest = readJSON('package.json');
 
-// Reviewed exceptions to the registry-only lock check: lock key to GitHub repo.
-const gitDependencyRepos = {
-  // FIXME: drop once @docsy/hugo-gh-installer is on npm.
-  'node_modules/@docsy/hugo-gh-installer': 'docsy/hugo-gh-installer',
-};
-
 // A workspace member appears in the lock as a directory entry plus a
 // node_modules/ symlink, neither a registry artifact. Excluded from the
 // per-package checks: the directory entries of declared members, and
@@ -65,39 +59,40 @@ const envLeavesInstallConfigUntouched = (key) => {
   return !normalized.startsWith('NPM_CONFIG_') && normalized !== 'NODE_OPTIONS';
 };
 
-test('lock: every package is registry+integrity or an allowlisted git pin', () => {
+test('lock: a git dependency fails, direct or nested', () => {
+  assert.ok(lockEntries.length > 0, 'lock entries were audited');
+  for (const [key, pkg] of lockEntries) {
+    assert.doesNotMatch(
+      pkg.resolved ?? '',
+      /^git\+/,
+      `${key} resolves from the npm registry`,
+    );
+  }
+});
+
+test('lock: every package is registry+integrity', () => {
   let registryPackages = 0;
   for (const [key, pkg] of lockEntries) {
-    if (key in gitDependencyRepos) {
-      assert.match(
-        pkg.resolved ?? '',
-        new RegExp(
-          `^git\\+ssh://git@github\\.com/${gitDependencyRepos[key]}\\.git#[0-9a-f]{40}$`,
-        ),
-        `${key} is commit-pinned to its reviewed repo`,
-      );
-    } else {
-      const keyName = key.slice(
-        key.lastIndexOf('node_modules/') + 'node_modules/'.length,
-      );
-      // Identity per @npmcli/arborist script-allowed.js; adding an alias is
-      // a deliberate review event.
-      assert.ok(
-        pkg.name === undefined || pkg.name === keyName,
-        `${key} is not an alias`,
-      );
-      assert.equal(
-        pkg.resolved,
-        `https://registry.npmjs.org/${keyName}/-/${keyName.split('/').pop()}-${pkg.version}.tgz`,
-        `${key} resolves to its own name and version on the npm registry`,
-      );
-      assert.match(
-        pkg.integrity ?? '',
-        /^sha512-[A-Za-z0-9+/]{86}==$/,
-        `${key} carries a full sha512 integrity hash`,
-      );
-      registryPackages += 1;
-    }
+    const keyName = key.slice(
+      key.lastIndexOf('node_modules/') + 'node_modules/'.length,
+    );
+    // Identity per @npmcli/arborist script-allowed.js; adding an alias is
+    // a deliberate review event.
+    assert.ok(
+      pkg.name === undefined || pkg.name === keyName,
+      `${key} is not an alias`,
+    );
+    assert.equal(
+      pkg.resolved,
+      `https://registry.npmjs.org/${keyName}/-/${keyName.split('/').pop()}-${pkg.version}.tgz`,
+      `${key} resolves to its own name and version on the npm registry`,
+    );
+    assert.match(
+      pkg.integrity ?? '',
+      /^sha512-[A-Za-z0-9+/]{86}==$/,
+      `${key} carries a full sha512 integrity hash`,
+    );
+    registryPackages += 1;
   }
   assert.ok(registryPackages > 0, 'registry packages were audited');
 });
