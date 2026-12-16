@@ -5,8 +5,7 @@ aliases:
   - manual
 weight: 30
 description: OpenTelemetry JavaScript の計装
-default_lang_commit: 41477529b5ad5d600c36c57803b3df9cda150941
-drifted_from_default: true
+default_lang_commit: 7bb729bfb7f1171aff59e8d4f707af1ceb7e491f
 cSpell:ignore: dicelib Millis rolldice
 ---
 
@@ -219,9 +218,11 @@ const sdk = new NodeSDK({
     [ATTR_SERVICE_VERSION]: '0.1.0',
   }),
   traceExporter: new ConsoleSpanExporter(),
-  metricReader: new PeriodicExportingMetricReader({
-    exporter: new ConsoleMetricExporter(),
-  }),
+  metricReaders: [
+    new PeriodicExportingMetricReader({
+      exporter: new ConsoleMetricExporter(),
+    }),
+  ],
 });
 
 sdk.start();
@@ -249,9 +250,11 @@ const sdk = new NodeSDK({
     [ATTR_SERVICE_VERSION]: '0.1.0',
   }),
   traceExporter: new ConsoleSpanExporter(),
-  metricReader: new PeriodicExportingMetricReader({
-    exporter: new ConsoleMetricExporter(),
-  }),
+  metricReaders: [
+    new PeriodicExportingMetricReader({
+      exporter: new ConsoleMetricExporter(),
+    }),
+  ],
 });
 
 sdk.start();
