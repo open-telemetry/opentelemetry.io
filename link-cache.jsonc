@@ -20373,8 +20373,8 @@
     "via": "lychee",
   },
   "https://man7.org/linux/man-pages/man3/getaddrinfo.3.html": {
-    "result": "timeout",
-    "when": "2026-12-15T05:42:10Z",
+    "result": 200,
+    "when": "2026-12-16T01:52:11Z",
     "via": "lychee",
   },
   "https://man7.org/linux/man-pages/man5/filesystems.5.html": {
@@ -20453,8 +20453,8 @@
     "via": "lychee",
   },
   "https://medium.com/@cijo.thomas/dont-wrap-opentelemetry-you-re-probably-hurting-more-than-helping-96795803abeb": {
-    "result": "error",
-    "when": "2026-12-15T05:42:10Z",
+    "result": 200,
+    "when": "2026-12-16T01:52:11Z",
     "via": "lychee",
   },
   "https://medium.com/@horovits/fcc6c10c4987": {
