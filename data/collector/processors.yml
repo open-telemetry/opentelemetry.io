@@ -38,9 +38,9 @@
     - core
     - k8s
   stability:
-    logs: beta
-    metrics: beta
-    traces: beta
+    logs: deprecated
+    metrics: deprecated
+    traces: deprecated
 - name: cardinalityguardianprocessor
   display_name: Cardinality Guardian Processor
   repo: contrib
@@ -294,7 +294,7 @@
     traces: beta
     profiles: development
 - name: rollingspanlatencyprocessor
-  display_name: rollingspanlatencyprocessor
+  display_name: Rolling Span Latency Processor
   repo: contrib
   distributions:
     - contrib
@@ -316,6 +316,7 @@
     - contrib
   stability:
     logs: development
+    traces: development
 - name: spanprocessor
   display_name: Span Processor
   repo: contrib
@@ -365,19 +366,19 @@
     - core
     - k8s
   stability:
-    logs: beta
-    metrics: beta
-    traces: beta
     profiles: development
+    logs: stable
+    metrics: stable
+    traces: stable
 - name: unrollprocessor
   display_name: Unroll Processor
   repo: contrib
   distributions:
     - contrib
   stability:
-    logs: alpha
+    logs: beta
 - name: verifyprocessor
-  display_name: verifyprocessor
+  display_name: Verify Processor
   repo: contrib
   distributions:
     - contrib

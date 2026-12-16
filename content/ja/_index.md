@@ -6,7 +6,7 @@ developer_note: blocks/coverコラム（以下で使用）は、ファイル名�
 params:
   btn-lg: class="btn btn-lg btn-{1}" role="button"
   show_banner: true
-default_lang_commit: 5104763b7206dc4feff8e3c995d5b4f09066a36c
+default_lang_commit: 502a015a5c012b6abc6e042d6f3850f47776234d
 ---
 
 {{% blocks/cover image_anchor="top" height="max td-below-navbar" %}}
@@ -15,11 +15,9 @@ default_lang_commit: 5104763b7206dc4feff8e3c995d5b4f09066a36c
 ![OpenTelemetry](/img/logos/opentelemetry-horizontal-color.svg)
 {.otel-logo}
 
-<!-- prettier-ignore -->
 {{% param description %}}
 {.display-6}
 
-<!-- prettier-ignore -->
 <div class="td-cta-buttons my-5">
   <a {{% _param btn-lg primary %}} href="docs/what-is-opentelemetry/">
     より詳しく学ぶ
@@ -118,17 +116,15 @@ CNCF による透明性の高いガバナンスにより、長期的な安定性
 {{< /homepage/otel-features >}}
 
 {{< homepage/ecosystem-stats title="OpenTelemetry エコシステム" >}}
-{{< homepage/stat type="languages" label="言語" url="/docs/languages/" >}}
-{{< homepage/stat type="collector" label="コレクターコンポーネント" url="/docs/collector/" >}}
-{{< homepage/stat type="registry" label="統合" url="/ecosystem/registry/" >}}
-{{< homepage/stat type="vendors" label="ベンダー" url="/ecosystem/vendors/" >}}
+{{< homepage/stat type="languages" label="言語" >}}
+{{< homepage/stat type="collector" label="コレクターコンポーネント" >}}
+{{< homepage/stat type="integrations" label="コンポーネントと統合" >}}
 {{< /homepage/ecosystem-stats >}}
 
 {{< homepage/adopters-showcase
     title="業界リーダーによって信頼されています"
     limit="10"
-    ctaText="すべての採用者を見る"
-    ctaUrl="/ecosystem/adopters/" >}}
+    showCta=false >}}
 
 {{% blocks/section color="secondary" type="cncf" %}}
 

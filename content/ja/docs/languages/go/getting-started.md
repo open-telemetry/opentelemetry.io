@@ -2,7 +2,8 @@
 title: Getting Started by Example（実例で学ぶ入門）
 description: 5分以内でアプリケーションのテレメトリーを取得しましょう！
 weight: 10
-default_lang_commit: 67a2f014da28cd56bcadc56c94d7037398547329
+default_lang_commit: 2c8f7381c7157bdad346a11baf16499812bd833c
+drifted_from_default: true
 # prettier-ignore
 cSpell:ignore: autoexport chan fatalln funcs intn itoa otelhttp rolldice stdouttrace strconv
 ---
@@ -14,16 +15,11 @@ cSpell:ignore: autoexport chan fatalln funcs intn itoa otelhttp rolldice stdoutt
 
 シンプルなアプリケーションに対して手動で計装を行い、[トレース][traces]、[メトリクス][metrics]、[ログ][logs]をコンソールに出力する方法を学ぶことができます。
 
-> [!NOTE]
->
-> ログシグナルは現在も実験的な段階にあります。
-> 将来のバージョンで破壊的変更が加えられる可能性があります。
-
 ## 前提条件 {#prerequisites}
 
 以下がローカルにインストールされていることを確認してください。
 
-- [Go](https://go.dev/)1.23以上
+- [Go](https://go.dev/)1.26以上
 
 ## アプリケーション例 {#example-application}
 
@@ -175,7 +171,6 @@ import (
 	"go.opentelemetry.io/otel/exporters/stdout/stdoutlog"
 	"go.opentelemetry.io/otel/exporters/stdout/stdoutmetric"
 	"go.opentelemetry.io/otel/exporters/stdout/stdouttrace"
-	"go.opentelemetry.io/otel/log/global"
 	"go.opentelemetry.io/otel/propagation"
 	"go.opentelemetry.io/otel/sdk/log"
 	"go.opentelemetry.io/otel/sdk/metric"
@@ -234,7 +229,7 @@ func setupOTelSDK(ctx context.Context) (func(context.Context) error, error) {
 		return shutdown, err
 	}
 	shutdownFuncs = append(shutdownFuncs, loggerProvider.Shutdown)
-	global.SetLoggerProvider(loggerProvider)
+	otel.SetLoggerProvider(loggerProvider)
 
 	return shutdown, err
 }
@@ -1244,7 +1239,7 @@ go run .
 1つ以上のテレメトリーバックエンドに[テレメトリーデータをエクスポートする](/docs/languages/go/exporters/)ために、適切なエクスポーターを設定することも必要です。
 
 より複雑な例を試してみたい場合は、[OpenTelemetryデモ](/docs/demo/)をご覧ください。
-このデモには、Goで実装された[Checkout Service](/docs/demo/services/checkout/)、[Product Catalog Service](/docs/demo/services/product-catalog/)、[Accounting Service](/docs/demo/services/accounting/)が含まれています。
+このデモには、Goで実装された[チェックアウトサービス](/docs/demo/services/checkout/)と[商品カタログサービス](/docs/demo/services/product-catalog/)が含まれています。
 
 [traces]: /docs/concepts/signals/traces/
 [metrics]: /docs/concepts/signals/metrics/

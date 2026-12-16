@@ -7,7 +7,8 @@ developer_note:
 params:
   btn-lg: class="btn btn-lg btn-{1}" role="button"
   show_banner: true
-default_lang_commit: 3aa0f7a25cd2f7878cad1665e67937c5e9c70694
+default_lang_commit: 3aa0f7a25cd2f7878cad1665e67937c5e9c70694 # patched
+drifted_from_default: true
 ---
 
 {{% blocks/cover image_anchor="top" height="max td-below-navbar" %}}
@@ -120,8 +121,7 @@ OpenTelemetry є на 100% відкритим та незалежним від �
 {{< homepage/ecosystem-stats title="Екосистема OpenTelemetry" >}}
 {{< homepage/stat type="languages" label="Мови" url="/docs/languages/" >}}
 {{< homepage/stat type="collector" label="Компоненти колектора" url="/docs/collector/" >}}
-{{< homepage/stat type="registry" label="Інтеграції" url="/ecosystem/registry/" >}}
-{{< homepage/stat type="vendors" label="Постачальники" url="/ecosystem/vendors/" >}}
+{{< homepage/stat type="integrations" label="Інтеграції" url="/ecosystem/registry/" >}}
 {{< /homepage/ecosystem-stats >}}
 
 {{< homepage/adopters-showcase
