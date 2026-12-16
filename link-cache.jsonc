@@ -17939,6 +17939,11 @@
     "when": "2026-12-12T05:41:38Z",
     "via": "lychee",
   },
+  "https://github.com/prometheus/OpenMetrics/blob/v1.0.0/specification/OpenMetrics.md#considerations-canonical-numbers": {
+    "result": 200,
+    "when": "2026-12-16T10:29:07Z",
+    "via": "lychee",
+  },
   "https://github.com/prometheus/OpenMetrics/blob/v1.0.0/specification/OpenMetrics.md#exemplars": {
     "result": 200,
     "when": "2026-12-12T05:41:38Z",
