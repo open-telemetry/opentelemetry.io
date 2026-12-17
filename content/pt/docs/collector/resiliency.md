@@ -16,9 +16,9 @@ processamento mesmo diante de condições adversas, garantindo que a pipeline de
 observabilidade como um todo permaneça funcional.
 
 A resiliência do Collector concentra-se principalmente na forma como ele lida
-com os dados quando a rota configurada (o destino dos rastros, das
-métricas ou dos logs) fica indisponível ou quando a própria instância do
-Collector apresenta problemas.
+com os dados quando a rota configurada (o destino dos rastros, das métricas ou
+dos logs) fica indisponível ou quando a própria instância do Collector apresenta
+problemas.
 
 ## Fila de envio (buffer em memória) {#sending-queue-in-memory-buffering}
 
@@ -29,24 +29,24 @@ de envio.
   fila de envio que mantém os dados em um buffer na memória antes de enviá-los
   para a rota downstream. Se a rota estiver disponível, os dados passam
   rapidamente pela fila.
-- Tratando indisponibilidade da rota: se a rota ficar indisponível, por
-  exemplo, devido a problemas de rede ou à reinicialização de um backend, o
-  Exporter não poderá enviar os dados imediatamente. Em vez de descartar os
-  dados, ele os adicionará à fila de envio em memória.
+- Tratando indisponibilidade da rota: se a rota ficar indisponível, por exemplo,
+  devido a problemas de rede ou à reinicialização de um backend, o Exporter não
+  poderá enviar os dados imediatamente. Em vez de descartar os dados, ele os
+  adicionará à fila de envio em memória.
 - Mecanismo de novas tentativas: o Collector utiliza um mecanismo de novas
   tentativas com backoff exponencial e jitter. Ele tenta reenviar repetidamente
   os dados armazenados no buffer após intervalos de espera. Por padrão, essas
   tentativas continuam por até cinco minutos.
 - Cenário de perda de dados:
-  - Fila cheia: a fila em memória tem um tamanho configurável (padrão
-    geralmente é de 1.000 lotes/requisições). Se a rota permanecer
-    indisponível e novos dados continuarem chegando, a fila poderá ficar cheia.
-    Quando isso acontecer, os dados recebidos serão descartados para evitar que
-    o Collector fique sem memória.
+  - Fila cheia: a fila em memória tem um tamanho configurável (padrão geralmente
+    é de 1.000 lotes/requisições). Se a rota permanecer indisponível e novos
+    dados continuarem chegando, a fila poderá ficar cheia. Quando isso
+    acontecer, os dados recebidos serão descartados para evitar que o Collector
+    fique sem memória.
   - Tempo limite das novas tentativas: se a rota permanecer indisponível por
-    mais tempo que a duração máxima configurada para novas tentativas (padrão
-    de cinco minutos) o Collector interromperá as tentativas de envio
-    dos dados mais antigos da fila e os descartará.
+    mais tempo que a duração máxima configurada para novas tentativas (padrão de
+    cinco minutos) o Collector interromperá as tentativas de envio dos dados
+    mais antigos da fila e os descartará.
 - Configuração: você pode configurar o tamanho da fila e o comportamento das
   novas tentativas nas configurações do Exporter:
 
@@ -66,9 +66,10 @@ exporters:
 > [!TIP] Use filas de envio para Exporters remotos
 >
 > Habilite filas de envio para qualquer Exporter que envie dados por uma rede.
-> Ajuste `queue_size` (tamanho da fila) e `max_elapsed_time` (tempo máximo decorrido) com base no volume esperado de dados,
-> na memória disponível do Collector e no tempo de indisponibilidade aceitável
-> da rota. Monitore as métricas da fila (`otelcol_exporter_queue_size`,
+> Ajuste `queue_size` (tamanho da fila) e `max_elapsed_time` (tempo máximo
+> decorrido) com base no volume esperado de dados, na memória disponível do
+> Collector e no tempo de indisponibilidade aceitável da rota. Monitore as
+> métricas da fila (`otelcol_exporter_queue_size`,
 > `otelcol_exporter_queue_capacity`).
 
 ## Armazenamento persistente (Write-Ahead Log - WAL) {#persistent-storage-write-ahead-log-wal}
@@ -80,15 +81,14 @@ extensão `file_storage`.
 - Como funciona: em vez de manter os dados apenas em um buffer na memória, a
   fila de envio os grava em um Write-Ahead Log (WAL) no disco antes de tentar
   exportá-los.
-- Tratando falhas do Collector: se o Collector falhar enquanto houver
-  dados na fila, esses dados serão mantidos no disco. Quando o Collector for
-  reiniciado, ele lerá os dados do WAL e retomará as tentativas de enviá-los
-  para a rota.
-- Cenário de perda de dados: ainda pode ocorrer perda de dados se o disco
-  falhar ou ficar sem espaço, ou se a rota permanecer indisponível além dos
-  limites de novas tentativas, mesmo após a reinicialização do Collector. As
-  garantias de entrega podem não ser tão robustas quanto as oferecidas por filas
-  de mensagens dedicadas.
+- Tratando falhas do Collector: se o Collector falhar enquanto houver dados na
+  fila, esses dados serão mantidos no disco. Quando o Collector for reiniciado,
+  ele lerá os dados do WAL e retomará as tentativas de enviá-los para a rota.
+- Cenário de perda de dados: ainda pode ocorrer perda de dados se o disco falhar
+  ou ficar sem espaço, ou se a rota permanecer indisponível além dos limites de
+  novas tentativas, mesmo após a reinicialização do Collector. As garantias de
+  entrega podem não ser tão robustas quanto as oferecidas por filas de mensagens
+  dedicadas.
 - Configuração:
   - Defina a Extension `file_storage`.
   - Referencie o ID do armazenamento na configuração `sending_queue` do
@@ -141,10 +141,10 @@ como o Kafka.
   - Se o próprio Kafka estiver indisponível, o Collector produtor precisará de
     seu próprio mecanismo de resiliência, como uma fila de envio, possivelmente
     com WAL, para manter em buffer os dados destinados ao Kafka.
-- Cenário de perda de dados: a perda de dados está relacionada
-  principalmente ao próprio Kafka, como em casos de falha do cluster,
-  configuração incorreta do tópico ou expiração dos dados, ou à falha do
-  produtor ao enviar dados para o Kafka sem um buffer local adequado.
+- Cenário de perda de dados: a perda de dados está relacionada principalmente ao
+  próprio Kafka, como em casos de falha do cluster, configuração incorreta do
+  tópico ou expiração dos dados, ou à falha do produtor ao enviar dados para o
+  Kafka sem um buffer local adequado.
 - Configuração:
 
 Configuração do Collector Agent (produtor):
@@ -201,56 +201,57 @@ service:
 
 A perda de dados pode ocorrer nas seguintes circunstâncias:
 
-- Indisponibilidade da rede e tempo limite: a rota downstream permanece
-  indisponível por mais tempo que o `max_elapsed_time` configurado em
-  `retry_on_failure`.
-- Indisponibilidade da rede e estouro da fila: a rota downstream está
-  indisponível, e a fila de envio, em memória ou persistente, atinge sua
-  capacidade máxima antes que a rota se recupere. Os novos dados são
-  descartados.
-- Falha do Collector, sem persistência: a instância do Collector falha ou é
-  encerrada enquanto utiliza apenas uma fila de envio em memória. Os dados
-  mantidos na memória são perdidos.
-- Falha no armazenamento persistente: o disco usado pela Extension
-  `file_storage` falha ou fica sem espaço.
-- Falha na fila de mensagens: a fila de mensagens externa, como o Kafka,
-  sofre uma indisponibilidade ou um evento de perda de dados, e o Collector
-  produtor não possui um buffer local adequado.
-- Configuração incorreta: Exporters ou Receivers estão configurados
-  incorretamente, impedindo o fluxo dos dados.
-- Resiliência desabilitada: filas de envio ou mecanismos de novas tentativas
-  estão explicitamente desabilitados na configuração.
+1. Indisponibilidade da rede e tempo limite: a rota downstream permanece
+   indisponível por mais tempo que o `max_elapsed_time` configurado em
+   `retry_on_failure`.
+2. Indisponibilidade da rede e estouro da fila: a rota downstream está
+   indisponível, e a fila de envio, em memória ou persistente, atinge sua
+   capacidade máxima antes que a rota se recupere. Os novos dados são
+   descartados.
+3. Falha do Collector, sem persistência: a instância do Collector falha ou é
+   encerrada enquanto utiliza apenas uma fila de envio em memória. Os dados
+   mantidos na memória são perdidos.
+4. Falha no armazenamento persistente: o disco usado pela Extension
+   `file_storage` falha ou fica sem espaço.
+5. Falha na fila de mensagens: a fila de mensagens externa, como o Kafka, sofre
+   uma indisponibilidade ou um evento de perda de dados, e o Collector produtor
+   não possui um buffer local adequado.
+6. Configuração incorreta: Exporters ou Receivers estão configurados
+   incorretamente, impedindo o fluxo dos dados.
+7. Resiliência desabilitada: filas de envio ou mecanismos de novas tentativas
+   estão explicitamente desabilitados na configuração.
 
 ## Recomendações para evitar a perda de dados {#recommendations-for-preventing-data-loss}
 
 Siga estas recomendações para minimizar a perda de dados e garantir uma coleta
 confiável de telemetria:
 
-- Sempre use filas de envio: habilite `sending_queue` para Exporters que
-  enviam dados pela rede.
-- Monitore as métricas do Collector: monitore ativamente
-  `otelcol_exporter_queue_size`, `otelcol_exporter_queue_capacity` e
-  `otelcol_exporter_send_failed_spans`, assim como as métricas equivalentes para
-  métricas e logs, a fim de detectar possíveis problemas antecipadamente.
-- Ajuste o tamanho da fila e as novas tentativas: ajuste os parâmetros
-  `queue_size` e `retry_on_failure` com base na carga esperada, nos recursos de
-  memória e disco e no tempo aceitável de indisponibilidade da rota.
-- Use armazenamento persistente (WAL): para Agents ou Gateways nos quais a
-  perda de dados durante a reinicialização de um Collector seja inaceitável,
-  configure a Extension `file_storage` para a fila de envio.
-- Considere usar filas de mensagens: para obter a máxima durabilidade entre
-  segmentos de rede ou desacoplar as camadas de Collectors, use uma fila de
-  mensagens gerenciada, como o Kafka, se a sobrecarga operacional for aceitável.
-- Use padrões de implantação apropriados:
-  - Adote uma arquitetura Agent + Gateway. Os Agents realizam a coleta local,
-    enquanto os Gateways realizam o processamento, o agrupamento em lotes e a
-    exportação resiliente.
-  - Concentre os esforços de resiliência, como filas, WAL e Kafka, nos saltos de
-    rede: Agent -> Gateway e Gateway -> Backend.
-  - A resiliência entre a aplicação, o SDK e um Agent local, como Sidecar ou
-    DaemonSet, geralmente é menos crítica devido à confiabilidade da rede local.
-    Adicionar filas nesse ponto pode, em alguns casos, afetar negativamente a
-    aplicação se o Agent estiver indisponível.
+1. Sempre use filas de envio: habilite `sending_queue` para Exporters que enviam
+   dados pela rede.
+2. Monitore as métricas do Collector: monitore ativamente
+   `otelcol_exporter_queue_size`, `otelcol_exporter_queue_capacity` e
+   `otelcol_exporter_send_failed_spans`, assim como as métricas equivalentes
+   para métricas e logs, a fim de detectar possíveis problemas antecipadamente.
+3. Ajuste o tamanho da fila e as novas tentativas: ajuste os parâmetros
+   `queue_size` e `retry_on_failure` com base na carga esperada, nos recursos de
+   memória e disco e no tempo aceitável de indisponibilidade da rota.
+4. Use armazenamento persistente (WAL): para Agents ou Gateways nos quais a
+   perda de dados durante a reinicialização de um Collector seja inaceitável,
+   configure a Extension `file_storage` para a fila de envio.
+5. Considere usar filas de mensagens: para obter a máxima durabilidade entre
+   segmentos de rede ou desacoplar as camadas de Collectors, use uma fila de
+   mensagens gerenciada, como o Kafka, se a sobrecarga operacional for
+   aceitável.
+6. Use padrões de implantação apropriados:
+   - Adote uma arquitetura Agent + Gateway. Os Agents realizam a coleta local,
+     enquanto os Gateways realizam o processamento, o agrupamento em lotes e a
+     exportação resiliente.
+   - Concentre os esforços de resiliência, como filas, WAL e Kafka, nos saltos
+     de rede: Agent -> Gateway e Gateway -> Backend.
+   - A resiliência entre a aplicação, o SDK e um Agent local, como Sidecar ou
+     DaemonSet, geralmente é menos crítica devido à confiabilidade da rede
+     local. Adicionar filas nesse ponto pode, em alguns casos, afetar
+     negativamente a aplicação se o Agent estiver indisponível.
 
 Ao compreender esses mecanismos e aplicar as configurações apropriadas, você
 pode aumentar significativamente a resiliência da sua implantação do
