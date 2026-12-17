@@ -74,8 +74,7 @@ can help manage sensitive data:
 
 The following configuration for the `attribute` processor is hashing the
 `user.email` and deleting `user.full_name` from sensitive
-[`user`](</docs/specs/semconv/registry/{{% semconv-registry "user/" %}}>)
-information:
+[`user`](/docs/specs/semconv/registry/user/) information:
 
 ```yaml
 processors:

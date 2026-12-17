@@ -117,8 +117,8 @@ to watch Pod, Node, and Service metadata, not only from its local node, but from
 the entire K8s cluster. This is done in order to enrich not only the source of
 the request, but the destination info (for example, getting the service name for
 an outbound HTTP request to add
-[peer](</docs/specs/semconv/registry/{{% semconv-registry "service/#service.peer.name" %}}>)
-attributes, or for
+[peer](/docs/specs/semconv/registry/service/#service.peer.name) attributes, or
+for
 [service graph](https://github.com/open-telemetry/opentelemetry-collector-contrib/tree/main/connector/servicegraphconnector)
 metric destination). Querying the full K8s cluster metadata on large clusters
 from each OBI pod can overload the API server and affect the whole cluster.
