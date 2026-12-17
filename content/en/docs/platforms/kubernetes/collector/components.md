@@ -75,7 +75,7 @@ traces, metrics, and logs using the Kubernetes labels and Kubernetes annotations
 you've added to your pods and namespaces.
 
 ```yaml
-k8sattributes:
+k8s_attributes:
   auth_type: 'serviceAccount'
   extract:
     metadata: # extracted from the pod
@@ -206,7 +206,7 @@ allows configuring how often the metrics are collected:
 
 ```yaml
 receivers:
-  kubeletstats:
+  kubelet_stats:
     collection_interval: 10s
     auth_type: 'serviceAccount'
     endpoint: '${env:K8S_NODE_NAME}:10250'

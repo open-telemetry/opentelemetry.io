@@ -207,7 +207,7 @@ and `merge_maps`. For more examples, see the
 **Processor**:
 [resource detection processor](https://github.com/open-telemetry/opentelemetry-collector-contrib/tree/main/processor/resourcedetectionprocessor)
 and
-[k8sattributes processor](https://github.com/open-telemetry/opentelemetry-collector-contrib/tree/main/processor/k8sattributesprocessor)
+[`k8s_attributes` processor](https://github.com/open-telemetry/opentelemetry-collector-contrib/tree/main/processor/k8sattributesprocessor)
 
 These processors add infrastructure metadata to telemetry, so you can tell when
 a problem comes from the host, cloud, or cluster rather than the service itself.
@@ -217,21 +217,21 @@ cloud provider, region, and host name:
 
 ```yaml
 processors:
-  resourcedetection/system:
+  resource_detection/system:
     # Modify the list of detectors to match the cloud environment
     detectors: [env, system, gcp, ec2, azure]
     timeout: 2s
     override: false
 ```
 
-The k8sattributes processor adds Kubernetes metadata such as the pod, node, and
-workload name. The Collector's pod needs
+The `k8s_attributes` processor adds Kubernetes metadata such as the pod, node,
+and workload name. The Collector's pod needs
 [read access to certain Kubernetes RBAC APIs](https://pkg.go.dev/github.com/open-telemetry/opentelemetry-collector-contrib/processor/k8sattributesprocessor#readme-role-based-access-control).
 To use the default options, configure it with an empty block:
 
 ```yaml
 processors:
-  k8sattributes/default:
+  k8s_attributes/default:
 ```
 
 ## Learn more

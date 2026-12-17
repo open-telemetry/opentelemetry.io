@@ -226,7 +226,7 @@ exporters:
     verbosity: detailed
 
   # Export to generic OTLP backend
-  otlp:
+  otlp_grpc:
     endpoint: https://backend.example.com:4317
     headers:
       api-key: ${env:OTLP_API_KEY}
@@ -237,13 +237,13 @@ service:
     traces:
       receivers: [obi]
       processors: [batch]
-      exporters: [debug, otlp]
+      exporters: [debug, otlp_grpc]
 
     # Metrics pipeline
     metrics:
       receivers: [obi]
       processors: [batch]
-      exporters: [debug, otlp]
+      exporters: [debug, otlp_grpc]
 ```
 
 ### Run the Collector
@@ -429,7 +429,7 @@ exporters:
     verbosity: detailed
 
   # Export to OTLP backend
-  otlp:
+  otlp_grpc:
     endpoint: backend.example.com:4317
 
 service:
@@ -437,7 +437,7 @@ service:
     traces:
       receivers: [obi]
       processors: [attributes, filter, batch]
-      exporters: [debug, otlp]
+      exporters: [debug, otlp_grpc]
 ```
 
 ### Tail-based sampling
@@ -487,7 +487,7 @@ exporters:
   debug:
     verbosity: detailed
 
-  otlp:
+  otlp_grpc:
     endpoint: backend.example.com:4317
 
 service:
@@ -495,7 +495,7 @@ service:
     traces:
       receivers: [obi]
       processors: [tail_sampling, batch]
-      exporters: [debug, otlp]
+      exporters: [debug, otlp_grpc]
 ```
 
 ## Performance considerations
@@ -536,7 +536,7 @@ configuration.
 
    ```yaml
    exporters:
-     otlp:
+     otlp_grpc:
        sending_queue:
          enabled: true
          num_consumers: 10
@@ -734,7 +734,7 @@ receivers:
       - open_port: 8080
 
 exporters:
-  otlp:
+  otlp_grpc:
     endpoint: backend:4317
 
 service:
@@ -742,7 +742,7 @@ service:
     traces:
       receivers: [obi]
       processors: [batch]
-      exporters: [otlp]
+      exporters: [otlp_grpc]
 ```
 
 ### Step 3: Deploy and verify

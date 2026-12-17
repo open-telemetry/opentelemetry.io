@@ -288,11 +288,11 @@ prevent out-of-memory errors and usage spikes. You can also handle traffic
 spikes by adjusting queue sizes to manage memory usage while avoiding data loss.
 For example, use the
 [`exporterhelper`](https://github.com/open-telemetry/opentelemetry-collector/blob/main/exporter/exporterhelper/README.md)
-to manage queue size for your `otlp` exporter:
+to manage queue size for your `otlp_grpc` exporter:
 
 ```yaml
 exporters:
-  otlp:
+  otlp_grpc:
     endpoint: <ENDPOINT>
     sending_queue:
       queue_size: 800
@@ -322,5 +322,5 @@ for more information.
 
 Finally, consider using compression with your exporters to reduce the send size
 of your data and conserve network and CPU resources. By default, the
-[`otlp` exporter](https://github.com/open-telemetry/opentelemetry-collector/tree/main/exporter/otlpexporter)
+[`otlp_grpc` exporter](https://github.com/open-telemetry/opentelemetry-collector/tree/main/exporter/otlpexporter)
 uses `gzip` compression.

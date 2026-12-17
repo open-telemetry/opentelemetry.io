@@ -104,7 +104,7 @@ but for this tutorial we'll assume the telemetry is formatted in OTLP.
 Although not a requirement, it is a common practice for applications running on
 a node to emit their traces, metrics, and logs to a collector running on the
 same node. This keeps network interactions simple and allows easy correlation of
-Kubernetes metadata using the `k8sattributes` processor.
+Kubernetes metadata using the `k8s_attributes` processor.
 
 ### Kubernetes Attributes Processor
 
@@ -175,19 +175,19 @@ presets:
     enabled: true
 ## The chart only includes the debugexporter by default
 ## If you want to send your data somewhere you need to
-## configure an exporter, such as the otlp exporter
+## configure an exporter, such as the otlp_grpc exporter
 # config:
 #   exporters:
-#     otlp:
+#     otlp_grpc:
 #       endpoint: "<SOME BACKEND>"
 #   service:
 #     pipelines:
 #       traces:
-#         exporters: [ otlp ]
+#         exporters: [ otlp_grpc ]
 #       metrics:
-#         exporters: [ otlp ]
+#         exporters: [ otlp_grpc ]
 #       logs:
-#         exporters: [ otlp ]
+#         exporters: [ otlp_grpc ]
 ```
 
 To use this `values.yaml` with the chart, save it to your preferred file
@@ -262,19 +262,19 @@ presets:
     enabled: true
 ## The chart only includes the debugexporter by default
 ## If you want to send your data somewhere you need to
-## configure an exporter, such as the otlp exporter
+## configure an exporter, such as the otlp_grpc exporter
 # config:
 # exporters:
-#   otlp:
+#   otlp_grpc:
 #     endpoint: "<SOME BACKEND>"
 # service:
 #   pipelines:
 #     traces:
-#       exporters: [ otlp ]
+#       exporters: [ otlp_grpc ]
 #     metrics:
-#       exporters: [ otlp ]
+#       exporters: [ otlp_grpc ]
 #     logs:
-#       exporters: [ otlp ]
+#       exporters: [ otlp_grpc ]
 ```
 
 To use this `values.yaml` with the chart, save it to your preferred file

@@ -3,7 +3,7 @@ title: Configuration
 weight: 20
 description: Learn how to configure the Collector to suit your needs
 # prettier-ignore
-cSpell:ignore: cfssl cfssljson configtls fluentforward gencert genkey initca oidc pprof prodevent spanevents unredacted upsert zpages
+cSpell:ignore: cfssl cfssljson configtls fluent_forward gencert genkey initca oidc pprof prodevent spanevents unredacted upsert zpages
 ---
 
 <!-- markdownlint-disable link-fragments -->
@@ -274,7 +274,7 @@ various receivers in the same configuration file:
 ```yaml
 receivers:
   # Data sources: logs
-  fluentforward:
+  fluent_forward:
     endpoint: 0.0.0.0:8006
 
   # Data sources: metrics

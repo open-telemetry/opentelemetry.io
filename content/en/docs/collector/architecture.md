@@ -76,7 +76,7 @@ service:
     traces: # type of the pipeline
       receivers: [otlp, zipkin]
       processors: [memory_limiter]
-      exporters: [otlp, zipkin]
+      exporters: [otlp_grpc, zipkin]
 ```
 
 The previous example defines a pipeline for the traces type of telemetry data,
@@ -103,11 +103,11 @@ service:
     traces: # a pipeline of “traces” type
       receivers: [otlp]
       processors: [memory_limiter]
-      exporters: [otlp]
+      exporters: [otlp_grpc]
     traces/2: # another pipeline of “traces” type
       receivers: [otlp]
       processors: [transform]
-      exporters: [otlp]
+      exporters: [otlp_grpc]
 ```
 
 In the above example, `otlp` receiver will send the same data to pipeline
@@ -145,14 +145,14 @@ they can also send the data elsewhere. For example, `debug` exporter writes the
 telemetry data to the logging destination.
 
 The configuration allows for multiple exporters of the same type, even in the
-same pipeline. For example, you can have two `otlp` exporters defined, each one
-sending to a different OTLP endpoint:
+same pipeline. For example, you can have two `otlp_grpc` exporters defined, each
+one sending to a different OTLP endpoint:
 
 ```yaml
 exporters:
-  otlp/1:
+  otlp_grpc/1:
     endpoint: example.com:4317
-  otlp/2:
+  otlp_grpc/2:
     endpoint: localhost:14317
 ```
 
@@ -161,7 +161,7 @@ multiple pipelines to send data to the same exporter:
 
 ```yaml
 exporters:
-  otlp:
+  otlp_grpc:
     protocols:
       grpc:
         endpoint: localhost:14250
@@ -171,22 +171,22 @@ service:
     traces: # a pipeline of “traces” type
       receivers: [zipkin]
       processors: [memory_limiter]
-      exporters: [otlp]
+      exporters: [otlp_grpc]
     traces/2: # another pipeline of “traces” type
       receivers: [otlp]
       processors: [transform]
-      exporters: [otlp]
+      exporters: [otlp_grpc]
 ```
 
-In the above example, `otlp` exporter gets data from pipeline `traces` and from
-pipeline `traces/2`. When the Collector loads this config, the result looks like
-this diagram (part of processors and receivers are omitted for brevity):
+In the above example, `otlp_grpc` exporter gets data from pipeline `traces` and
+from pipeline `traces/2`. When the Collector loads this config, the result looks
+like this diagram (part of processors and receivers are omitted for brevity):
 
 ```mermaid
 flowchart LR
   M1[...] ~~~ P1["`#quot;memory_limiter#quot; Processor`"]
   M2[...] ~~~ P2["`#quot;transform#quot; Processor`"]
-  P1 -->|Pipeline 'traces'|E1[["`#quot;otlp#quot; Exporter`"]]
+  P1 -->|Pipeline 'traces'|E1[["`#quot;otlp_grpc#quot; Exporter`"]]
   P2 -->|Pipeline 'traces/2'|E1
 ```
 
@@ -227,11 +227,11 @@ service:
     traces: # a pipeline of “traces” type
       receivers: [zipkin]
       processors: [transform]
-      exporters: [otlp]
+      exporters: [otlp_grpc]
     traces/2: # another pipeline of “traces” type
       receivers: [otlp]
       processors: [transform]
-      exporters: [otlp]
+      exporters: [otlp_grpc]
 ```
 
 When the Collector loads this config, the result looks like this diagram:
@@ -242,7 +242,7 @@ title: Pipeline "traces"
 ---
 flowchart LR
   R1("`zipkin Receiver`") --> P1["`#quot;transform#quot; Processor`"]
-  P1 --> E1[["`#quot;otlp#quot; Exporter`"]]
+  P1 --> E1[["`#quot;otlp_grpc#quot; Exporter`"]]
 ```
 
 ```mermaid
@@ -251,7 +251,7 @@ title: Pipeline "traces/2"
 ---
 flowchart LR
   R1("`otlp Receiver`") --> P1["`#quot;transform#quot; Processor`"]
-  P1 --> E1[["`#quot;otlp#quot; Exporter`"]]
+  P1 --> E1[["`#quot;otlp_grpc#quot; Exporter`"]]
 ```
 
 Note that each `transform` processor is an independent instance, although they

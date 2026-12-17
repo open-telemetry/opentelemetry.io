@@ -174,12 +174,12 @@ processors:
       metrics: Undefined
       traces: Beta
 exporters:
-  - name: otlp
+  - name: otlp_grpc
     stability:
       logs: Beta
       metrics: Stable
       traces: Stable
-  - name: otlphttp
+  - name: otlp_http
     stability:
       logs: Beta
       metrics: Stable

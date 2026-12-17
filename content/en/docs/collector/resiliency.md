@@ -47,7 +47,7 @@ sending queue.
 
   ```yaml
   exporters:
-    otlp:
+    otlp_grpc:
       endpoint: otlp.example.com:4317
       sending_queue:
         storage: file_storage
@@ -90,7 +90,7 @@ restarts, you can enable persistent storage for the sending queue using the
       directory: /var/lib/otelcol/storage # Choose a persistent directory
 
   exporters:
-    otlp:
+    otlp_grpc:
       endpoint: otlp.example.com:4317
       sending_queue:
         storage: file_storage # Reference the storage extension instance
@@ -100,7 +100,7 @@ restarts, you can enable persistent storage for the sending queue using the
     pipelines:
       traces:
         receivers: [otlp]
-        exporters: [otlp]
+        exporters: [otlp_grpc]
   ```
 
 > [!TIP] Tip: Use WALs for selected Collectors
@@ -162,7 +162,7 @@ backend, you can introduce a dedicated message queue like Kafka.
         initial_offset: earliest # Process backlog
 
     exporters:
-      otlp:
+      otlp_grpc:
         endpoint: otlp.example.com:4317
         # Consider queue/retry for exporting *from* Gateway to Backend
 
@@ -170,7 +170,7 @@ backend, you can introduce a dedicated message queue like Kafka.
       pipelines:
         traces:
           receivers: [kafka]
-          exporters: [otlp]
+          exporters: [otlp_grpc]
     ```
 
 > [!TIP] Tip: Use message queues for critical hops

@@ -154,7 +154,7 @@ receivers:
 
 processors:
   # Detect and add resource attributes about the host
-  resourcedetection:
+  resource_detection:
     detectors: [env, system, docker]
     timeout: 5s
 
@@ -165,7 +165,7 @@ processors:
 
 exporters:
   # Send to gateway
-  otlp:
+  otlp_grpc:
     endpoint: otel-gateway:4317
     # Absorb short gateway outages
     sending_queue:
@@ -177,16 +177,16 @@ service:
   pipelines:
     traces:
       receivers: [otlp]
-      processors: [memory_limiter, resourcedetection]
-      exporters: [otlp]
+      processors: [memory_limiter, resource_detection]
+      exporters: [otlp_grpc]
     metrics:
       receivers: [otlp, host_metrics]
-      processors: [memory_limiter, resourcedetection]
-      exporters: [otlp]
+      processors: [memory_limiter, resource_detection]
+      exporters: [otlp_grpc]
     logs:
       receivers: [otlp]
-      processors: [memory_limiter, resourcedetection]
-      exporters: [otlp]
+      processors: [memory_limiter, resource_detection]
+      exporters: [otlp_grpc]
 ```
 
 ### Example agent configuration with load balancing
@@ -262,7 +262,7 @@ processors:
 
 exporters:
   # Export to your observability backend
-  otlp:
+  otlp_grpc:
     endpoint: your-backend:4317
     headers:
       api-key: ${env:BACKEND_API_KEY}
@@ -277,15 +277,15 @@ service:
     traces:
       receivers: [otlp]
       processors: [memory_limiter, tail_sampling]
-      exporters: [otlp]
+      exporters: [otlp_grpc]
     metrics:
       receivers: [otlp]
       processors: [memory_limiter]
-      exporters: [otlp]
+      exporters: [otlp_grpc]
     logs:
       receivers: [otlp]
       processors: [memory_limiter]
-      exporters: [otlp]
+      exporters: [otlp_grpc]
 ```
 
 ## Processors in agents and gateways
@@ -396,7 +396,7 @@ graph LR
   requires data-aware load balancing because the calculation is only accurate if
   all points of a given metric series reach the same gateway Collector. When
   using the
-  [`cumulativetodelta` processor](https://github.com/open-telemetry/opentelemetry-collector-contrib/tree/main/processor/cumulativetodeltaprocessor)
+  [`cumulative_to_delta` processor](https://github.com/open-telemetry/opentelemetry-collector-contrib/tree/main/processor/cumulativetodeltaprocessor)
   in an agent-to-gateway deployment, make sure to send each metric stream to a
   single Collector.
 

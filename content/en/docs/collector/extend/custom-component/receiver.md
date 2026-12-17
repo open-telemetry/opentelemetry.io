@@ -94,8 +94,8 @@ touch config.yaml
 ```
 
 For now, you just need a basic traces pipeline with the `otlp` receiver and the
-`otlp` and `debug` exporters. Here is what your `config.yaml` file should look
-like:
+`otlp_grpc` and `debug` exporters. Here is what your `config.yaml` file should
+look like:
 
 > config.yaml
 
@@ -109,7 +109,7 @@ receivers:
 exporters:
   debug:
     verbosity: detailed
-  otlp/jaeger:
+  otlp_grpc/jaeger:
     endpoint: localhost:14317
     tls:
       insecure: true
@@ -120,7 +120,7 @@ service:
   pipelines:
     traces:
       receivers: [otlp]
-      exporters: [otlp/jaeger, debug]
+      exporters: [otlp_grpc/jaeger, debug]
   telemetry:
     logs:
       level: debug
@@ -128,9 +128,10 @@ service:
 
 > [!NOTE]
 >
-> Here, we use the `insecure` flag in the `otlp` exporter config for simplicity;
-> you should use TLS certificates for secure communication or mTLS for mutual
-> authentication when running the Collector in production, by following this
+> Here, we use the `insecure` flag in the `otlp_grpc` exporter config for
+> simplicity; you should use TLS certificates for secure communication or mTLS
+> for mutual authentication when running the Collector in production, by
+> following this
 > [guide](/docs/collector/configuration/#setting-up-certificates).
 
 To verify that the Collector is properly set up, run this command:
@@ -1019,7 +1020,7 @@ receivers:
 exporters:
   debug:
     verbosity: detailed
-  otlp/jaeger:
+  otlp_grpc/jaeger:
     endpoint: localhost:14317
     tls:
       insecure: true
@@ -1030,7 +1031,7 @@ service:
   pipelines:
     traces:
       receivers: [otlp, tailtracer]
-      exporters: [otlp/jaeger, debug]
+      exporters: [otlp_grpc/jaeger, debug]
   telemetry:
     logs:
       level: debug

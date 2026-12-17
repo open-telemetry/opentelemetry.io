@@ -34,7 +34,7 @@ receivers:
         endpoint: '0.0.0.0:4318'
 exporters:
   debug:
-  otlp/jaeger:
+  otlp_grpc/jaeger:
     endpoint: jaeger-all-in-one:4317
     tls:
       insecure: true
@@ -44,7 +44,7 @@ service:
   pipelines:
     traces:
       receivers: [otlp]
-      exporters: [debug, otlp/jaeger]
+      exporters: [debug, otlp_grpc/jaeger]
 ```
 
 For a more detailed example, you can view the

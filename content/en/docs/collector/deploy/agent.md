@@ -48,7 +48,7 @@ receivers:
         endpoint: 0.0.0.0:4318
 
 exporters:
-  otlp/jaeger: # Jaeger supports OTLP directly
+  otlp_grpc/jaeger: # Jaeger supports OTLP directly
     endpoint: https://jaeger.example.com:4317
     sending_queue:
       batch:
@@ -57,7 +57,7 @@ service:
   pipelines:
     traces/dev:
       receivers: [otlp]
-      exporters: [otlp/jaeger]
+      exporters: [otlp_grpc/jaeger]
 ```
 
 {{% /tab %}} {{% tab Metrics %}}
