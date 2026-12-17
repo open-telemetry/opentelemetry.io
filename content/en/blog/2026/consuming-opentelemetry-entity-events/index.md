@@ -103,8 +103,8 @@ correctly a _new_ entity rather than a silent merge of two different things.
 
 When a single value is reused over time, the fix isn't to drop it but to pair it
 with a discriminator. OpenTelemetry's
-[`process` entity](/docs/specs/semconv/registry/entities/process/#process) is a
-good model: a PID can be recycled, so a process is identified by `process.pid`
+[`process` entity](/docs/specs/semconv/resource/process/#process) is a good
+model: a PID can be recycled, so a process is identified by `process.pid`
 **and** `process.creation.time` together — stable for that process's lifetime —
 while its changing facts stay descriptive.
 

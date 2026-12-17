@@ -18,7 +18,7 @@ this language entering the “dictionary” of observability—the
 [OpenTelemetry open specification](/docs/specs/otel/). With the recent release
 of OpenTelemetry’s [Semantic Conventions](/docs/specs/semconv/), v1.27.0, you
 can find
-[designated attributes for reporting CI/CD pipelines](/docs/specs/semconv/registry/attributes/cicd/).
+[designated attributes for reporting CI/CD pipelines](/docs/specs/semconv/resource/cicd/).
 
 This is the result of the hard work of the
 [CI/CD Observability Special Interest Group (SIG) within OpenTelemetry](https://github.com/open-telemetry/community/blob/514a684953f114217c7b673471969b3ddec5f3a2/projects/completed-projects/ci-cd.md?from_branch=main).
@@ -141,7 +141,7 @@ real world examples for two of the namespaces.
 
 ### Tracking release revisions from Version Control Systems (VCS)
 
-[Version Control System (VCS) attributes](/docs/specs/semconv/registry/attributes/vcs/)
+[Version Control System (VCS) attributes](/docs/specs/semconv/resource/cicd/#version-control-system-vcs)
 cover multiple areas common in a VCS like refs and changes (pull/merge
 requests). The `vcs.repository.ref.revision` attribute is a key piece of
 metadata. As Version Control Systems like GitHub and GitLab emit events, they
