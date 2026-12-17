@@ -15264,6 +15264,11 @@
     "when": "2026-12-12T05:41:35Z",
     "via": "lychee",
   },
+  "https://github.com/open-telemetry/semantic-conventions/blob/46de20fa5ee8413b55c0675a2799d7464b7eb4d5/model/README.md#annotations": {
+    "result": 200,
+    "when": "2026-12-17T14:16:03Z",
+    "via": "lychee",
+  },
   "https://github.com/open-telemetry/semantic-conventions/blob/v1.21.0/docs/general/general-attributes.md#server-and-client-attributes": {
     "result": 200,
     "when": "2026-12-15T05:43:04Z",
@@ -21284,6 +21289,11 @@
   "https://web.dev/articles/fcp": {
     "result": 200,
     "when": "2026-12-17T05:38:08Z",
+    "via": "lychee",
+  },
+  "https://web.dev/articles/fid": {
+    "result": 200,
+    "when": "2026-12-17T14:16:03Z",
     "via": "lychee",
   },
   "https://web.dev/articles/inp": {
