@@ -22,7 +22,7 @@ OpenTelemetry APIを使ってアプリケーションからテレメトリーを
 
 両方のソリューションを同時に使うこともできます。
 
-期待するアプリケーションの動作が観測されているかどうかを確認するには、[不足しているテレメトリーを検出するための計装設計](telemetry-completeness/)を参照してください。
+期待するアプリケーションの動作が観測されているかどうかを確認するには、[テレメトリーの欠落を検出するための計装設計](telemetry-completeness/)を参照してください。
 
 ## OpenTelemetryのその他の利点 {#additional-opentelemetry-benefits}
 
