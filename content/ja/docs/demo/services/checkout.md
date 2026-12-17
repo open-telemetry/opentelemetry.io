@@ -2,9 +2,8 @@
 title: チェックアウトサービス
 linkTitle: チェックアウト
 aliases: [checkoutservice]
-default_lang_commit: ee4432b2616388953be73097ca6742e339ba817a
-drifted_from_default: true
-cSpell:ignore: otelslog
+default_lang_commit: 118de82be468713e2bdbb037fa16d97957387d02
+cSpell:ignore: ofrep otelslog PLAINTEXT SASL SCRAM
 ---
 
 このサービスはユーザーからのチェックアウト注文を処理する役割を担います。
@@ -173,3 +172,41 @@ logger.LogAttrs(
     slog.String("user.id", req.UserId),
 )
 ```
+
+## 設定 {#configuration}
+
+チェックアウトサービスは、呼び出す各サービスのアドレスのほかに、flagd および Kafka への接続のために以下の環境変数を読み取ります。
+
+### flagd {#flagd}
+
+| 変数               | デフォルト  | 説明                                                                                                                                         |
+| ------------------ | ----------- | -------------------------------------------------------------------------------------------------------------------------------------------- |
+| `FLAGD_PROTOCOL`   | `grpc`      | フィーチャーフラグの評価に使用するプロトコル。`grpc` は flagd の gRPC プロバイダーを、`ofrep` は flagd の OFREP エンドポイントを使用します。 |
+| `FLAGD_HOST`       | `localhost` | flagd のホスト名。両方のプロトコルで使用されます。Docker Compose では `flagd` に設定されます。                                               |
+| `FLAGD_PORT`       | `8013`      | `FLAGD_HOST` 上の flagd の gRPC エンドポイントのポート。`FLAGD_PROTOCOL` が `grpc` の場合に使用されます。                                    |
+| `FLAGD_OFREP_PORT` | `8016`      | `FLAGD_HOST` 上の flagd の OFREP エンドポイントのポート。`FLAGD_PROTOCOL` が `ofrep` の場合に使用されます。                                  |
+
+サポートされていない `FLAGD_PROTOCOL` の値を指定すると、サービスは起動時に失敗します。
+
+### Kafka {#kafka}
+
+| 変数                      | デフォルト  | 説明                                                                                                                                                        |
+| ------------------------- | ----------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `KAFKA_ADDR`              |             | Kafka ブローカーのアドレス。未設定の場合、注文は Kafka に公開されません。                                                                                   |
+| `KAFKA_TOPIC`             | `orders`    | 注文メッセージが送信されるトピック。                                                                                                                        |
+| `KAFKA_SECURITY_PROTOCOL` | `PLAINTEXT` | `PLAINTEXT`、`SSL`、`SASL_PLAINTEXT`、`SASL_SSL` のいずれか。`SSL` と `SASL_SSL` は TLS を有効にし、`SASL_PLAINTEXT` と `SASL_SSL` は SASL を有効にします。 |
+| `KAFKA_SASL_MECHANISM`    | `PLAIN`     | `PLAIN`、`SCRAM-SHA-256`、`SCRAM-SHA-512` のいずれか。`SASL_PLAINTEXT` または `SASL_SSL` の場合のみ使用されます。                                           |
+| `KAFKA_SASL_USERNAME`     |             | SASL ユーザー名。`SASL_PLAINTEXT` または `SASL_SSL` の場合に必須です。                                                                                      |
+| `KAFKA_SASL_PASSWORD`     |             | SASL パスワード。`SASL_PLAINTEXT` または `SASL_SSL` の場合に必須です。                                                                                      |
+
+Docker Compose は、`compose.full.yaml` ファイルを通じて、フルデプロイメントでのみこれらの変数をチェックアウトサービスに渡します。
+最小デプロイメントでは `KAFKA_ADDR` が未設定のため、サービスは注文を Kafka に公開しません。
+
+Kafka の設定は、`KAFKA_ADDR` が設定されていてサービスが起動時に Kafka プロデューサーを作成する場合にのみ検証されます。
+
+- サポートされていない `KAFKA_SECURITY_PROTOCOL` の値を指定すると、サービスは起動時に失敗します。
+- `SASL_PLAINTEXT` または `SASL_SSL` を使用する場合、`KAFKA_SASL_MECHANISM` にサポートされていない値を指定したときや、ユーザー名またはパスワードが未設定のときも、サービスは起動時に失敗します。
+- `PLAINTEXT` または `SSL` の場合、`KAFKA_SASL_*` 変数は無視されます。
+
+`SSL` および `SASL_SSL` の場合、サービスはシステムのトラストストアに対してブローカー証明書を検証します。
+プライベート認証局（CA）が発行した証明書を持つブローカーに接続するには、その CA をチェックアウトサービスのコンテナのトラストストアに追加してください。
