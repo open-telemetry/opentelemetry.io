@@ -18,7 +18,7 @@ line arguments are added through the `JAVA_TOOL_OPTIONS` in the `Dockerfile`,
 and leveraged during the automatically generated Gradle startup script.
 
 ```dockerfile
-ENV JAVA_TOOL_OPTIONS="-javaagent:/usr/src/app/opentelemetry-javaagent.jar -Xmx200m"
+ENV JAVA_TOOL_OPTIONS="-javaagent:/usr/src/app/opentelemetry-javaagent.jar -Xmx128m -Xss512k -XX:TieredStopAtLevel=1"
 ```
 
 ### Declarative configuration
@@ -183,6 +183,24 @@ receivers:
           scrape_interval: 10s
           static_configs:
             - targets: ['ad:${env:AD_PROMETHEUS_PORT}']
+```
+
+Metrics scraped by the Prometheus receiver carry the `service.name` from the
+scrape job, `ad`, but no `service.namespace`. The Collector's
+`transform/scraped_metrics_resource` processor sets `service.namespace` on them,
+so they share the `opentelemetry-demo/ad` Prometheus job with the metrics the
+service sends over OTLP:
+
+```yaml
+transform/scraped_metrics_resource:
+  error_mode: ignore
+  metric_statements:
+    - context: resource
+      conditions:
+        - (attributes["service.name"] == "ad" or attributes["service.name"] ==
+          "flagd") and attributes["service.namespace"] == nil
+      statements:
+        - set(attributes["service.namespace"], "${env:OTEL_SERVICE_NAMESPACE}")
 ```
 
 > [!TIP]
