@@ -5,6 +5,6 @@
   "dependencies": {
     "@octokit/rest": "22.0.1",
     "dotenv": "18.0.10",
-    "js-yaml": "5.5.0"
+    "js-yaml": "5.6.0"
   }
 }
