@@ -1,6 +1,7 @@
 ---
 title: 카프카
 default_lang_commit: 10fe33751d6b62406aa77cf2c21fbb6b08a4cc12
+drifted_from_default: true
 cSpell:ignore: Dotel
 ---
 

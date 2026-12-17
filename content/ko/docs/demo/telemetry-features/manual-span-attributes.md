@@ -2,6 +2,7 @@
 title: 수동 스팬 속성
 aliases: [manual_span_attributes, ../manual-span-attributes]
 default_lang_commit: 3735e2ce87957c968083ea53aa8eb0d50f4c3fbe
+drifted_from_default: true
 cSpell:ignore: enduser
 ---
 

@@ -7,7 +7,8 @@ developer_note:
 params:
   btn-lg: class="btn btn-lg btn-{1}" role="button"
   show_banner: true
-default_lang_commit: b97d606fe6299329b8731687dc235963bf100799
+default_lang_commit: b97d606fe6299329b8731687dc235963bf100799 # patched
+drifted_from_default: true
 ---
 
 {{% blocks/cover image_anchor="top" height="max td-below-navbar" %}}
@@ -131,8 +132,7 @@ CNCF의 투명한 거버넌스가 장기적인 안정성과 커뮤니티 주도�
 {{< homepage/ecosystem-stats title="오픈텔레메트리 생태계" >}}
 {{< homepage/stat type="languages" label="언어" url="/docs/languages/" >}}
 {{< homepage/stat type="collector" label="컬렉터 컴포넌트" url="/docs/collector/" >}}
-{{< homepage/stat type="registry" label="통합" url="/ecosystem/registry/" >}}
-{{< homepage/stat type="vendors" label="벤더" url="/ecosystem/vendors/" >}}
+{{< homepage/stat type="integrations" label="통합" url="/ecosystem/registry/" >}}
 {{< /homepage/ecosystem-stats >}}
 
 {{< homepage/adopters-showcase

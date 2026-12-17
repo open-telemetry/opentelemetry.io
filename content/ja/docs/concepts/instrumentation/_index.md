@@ -2,7 +2,7 @@
 title: 計装
 description: OpenTelemetryはどのように計装を促進するか
 weight: 15
-default_lang_commit: 68c29178b21e7ace970d27c5817a4edcff3ea9fb
+default_lang_commit: 07e60842c73bbbb1a17274beb2d2345e2518be82
 ---
 
 システムを[観測可能][observable]にするため、システムが **計装** されなければなりません。
@@ -21,6 +21,8 @@ OpenTelemetry APIを使ってアプリケーションからテレメトリーを
 別の考え方をすれば、アプリケーションの _エッジで_ 何が起こっているかについての情報を提供する、ということです。
 
 両方のソリューションを同時に使うこともできます。
+
+期待するアプリケーションの動作が観測されているかどうかを確認するには、[テレメトリーの欠落を検出するための計装設計](telemetry-completeness/)を参照してください。
 
 ## OpenTelemetryのその他の利点 {#additional-opentelemetry-benefits}
 

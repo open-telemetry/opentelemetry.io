@@ -2,7 +2,6 @@
 # automatically used by Hugo. Also see `hugo.yaml` for other Hugo configuration.
 
 hugoVersion:
-  extended: true
   min: 0.166.0
 mounts:
   ## en
