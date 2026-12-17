@@ -169,7 +169,7 @@ tell us. Add your use case to an
 [existing issue](https://github.com/open-telemetry/opentelemetry-ebpf-instrumentation/issues),
 [open a feature request](https://github.com/open-telemetry/opentelemetry-ebpf-instrumentation/issues/new/choose),
 or bring your ideas to a
-[SIG eBPF Instrumentation meeting](https://github.com/open-telemetry/community#sig-ebpf-instrumentation).
+[SIG eBPF Instrumentation meeting](https://github.com/open-telemetry/community#implementation-sigs).
 Tell us what you're trying to accomplish, what gets in your way today, and what
 a successful solution would enable.
 

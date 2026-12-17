@@ -101,7 +101,7 @@ expressions.
 
 Note that `DEPLOYMENT_ENVIRONMENT` gets converted to `deployment.environment` by
 Spring Boot's
-[Relaxed Binding](https://docs.spring.io/spring-boot/docs/current/reference/html/features.html#features.external-config.typesafe-configuration-properties.relaxed-binding.environment-variables).
+[Relaxed Binding](https://docs.spring.io/spring-boot/reference/features/external-config.html#features.external-config.typesafe-configuration-properties.relaxed-binding.environment-variables).
 
 ## Disable the OpenTelemetry Starter
 

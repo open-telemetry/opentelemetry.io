@@ -60,7 +60,7 @@
   commercial: true
 - name: Better Stack
   nativeOTLP: true
-  url: https://betterstack.com/docs/logs/open-telemetry/#2-setup
+  url: https://betterstack.com/docs/logs/open-telemetry/
   contact: hello@betterstack.com
   oss: false
   commercial: true

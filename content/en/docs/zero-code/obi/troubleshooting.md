@@ -170,7 +170,7 @@ explains this behavior:
 **Solution:**
 
 Start ClickHouse with the
-[skip_binary_checksum_checks](https://clickhouse.com/docs/operations/server-configuration-parameters/settings#skip_binary_checksum_checks)
+[skip_binary_checksum_checks](https://clickhouse.com/docs/reference/settings/server-settings/settings/skip#skip_binary_checksum_checks)
 flag
 
 ### Missing telemetry data for Go applications or TLS requests

@@ -150,7 +150,7 @@ Here's how you can get involved:
   [epic issues](https://github.com/open-telemetry/opentelemetry-ebpf-instrumentation/issues?q=is%3Aissue%20is%3Aopen%20label%3A%22goal%3A%202026%22%20label%3Aepic)
   or any 2026 goal with your questions, suggestions, or use cases
 - **Join discussions**: Participate in our
-  [weekly SIG meetings](https://github.com/open-telemetry/community?tab=readme-ov-file#sig-ebpf-instrumentation),
+  [weekly SIG meetings](https://github.com/open-telemetry/community?tab=readme-ov-file#implementation-sigs),
   connect with us on the
   [#otel-ebpf-instrumentation](https://cloud-native.slack.com/archives/C06DQ7S2YEP)
   channel on [CNCF Slack](https://slack.cncf.io), or

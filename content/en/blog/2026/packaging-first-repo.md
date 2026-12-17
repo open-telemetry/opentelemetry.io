@@ -122,7 +122,7 @@ We collaborate in the
 repository, discuss in the
 [#otel-packaging channel](https://cloud-native.slack.com/archives/C0AD17NMBLZ)
 of the CNCF Slack, and meet
-[weekly on Wednesdays at 10:00 AM PT](https://github.com/open-telemetry/community#sig-packaging).
+[weekly on Wednesdays at 10:00 AM PT](https://github.com/open-telemetry/community#implementation-sigs).
 
 Come by and say hi!
 

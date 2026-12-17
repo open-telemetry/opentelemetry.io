@@ -758,6 +758,11 @@
     "when": "2026-12-13T14:14:24Z",
     "via": "double-check",
   },
+  "https://clickhouse.com/docs/reference/settings/server-settings/settings/skip#skip_binary_checksum_checks": {
+    "result": 200,
+    "when": "2026-12-17T09:29:07Z",
+    "via": "lychee",
+  },
   "https://clotributor.dev/": {
     "result": 200,
     "when": "2026-12-14T05:44:38Z",
@@ -2826,6 +2831,11 @@
   "https://docs.spring.io/spring-boot/reference/features/external-config.html#features.external-config.typesafe-configuration-properties": {
     "result": 200,
     "when": "2026-12-14T05:44:38Z",
+    "via": "lychee",
+  },
+  "https://docs.spring.io/spring-boot/reference/features/external-config.html#features.external-config.typesafe-configuration-properties.relaxed-binding.environment-variables": {
+    "result": 200,
+    "when": "2026-12-17T09:29:06Z",
     "via": "lychee",
   },
   "https://docs.spring.io/spring-boot/reference/using/auto-configuration.html": {
@@ -7157,6 +7167,11 @@
   "https://github.com/open-telemetry/community#calendar": {
     "result": 200,
     "when": "2026-12-14T05:44:37Z",
+    "via": "lychee",
+  },
+  "https://github.com/open-telemetry/community#implementation-sigs": {
+    "result": 200,
+    "when": "2026-12-17T08:35:56Z",
     "via": "lychee",
   },
   "https://github.com/open-telemetry/community#mailing-lists": {
@@ -14542,6 +14557,11 @@
   "https://github.com/open-telemetry/opentelemetry-swift": {
     "result": 200,
     "when": "2026-12-14T05:44:28Z",
+    "via": "lychee",
+  },
+  "https://github.com/open-telemetry/opentelemetry-swift#getting-started": {
+    "result": 200,
+    "when": "2026-12-17T08:35:54Z",
     "via": "lychee",
   },
   "https://github.com/open-telemetry/opentelemetry-swift#installation": {

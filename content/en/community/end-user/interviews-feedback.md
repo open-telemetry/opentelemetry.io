@@ -45,7 +45,7 @@ You can view
 on the OpenTelemetry YouTube channel.
 
 To schedule a session, reach out to us via
-[CNCF's Community Slack](https://communityinviter.com/apps/cloud-native/cncf):
+[CNCF's Community Slack](https://slack.cncf.io/):
 
 - In the
   [#otel-sig-end-user](https://cloud-native.slack.com/archives/C01RT3MSWGZ)

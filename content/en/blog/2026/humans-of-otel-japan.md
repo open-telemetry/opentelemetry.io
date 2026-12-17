@@ -147,16 +147,14 @@ organization, we'd love to hear from you! Ways to share:
 
 - Join the
   [#otel-sig-end-user channel](https://cloud-native.slack.com/archives/C01RT3MSWGZ)
-  on the
-  [CNCF Community Slack](https://communityinviter.com/apps/cloud-native/cncf)
+  on the [CNCF Community Slack](https://slack.cncf.io/)
 - Join our [OTel in Practice](/community/end-user/otel-in-practice/) sessions
 - Share your stories on the [OpenTelemetry blog](/docs/contributing/blog/)
 - Propose a
   [blueprint or reference implementation](/docs/guidance/#how-to-contribute)
   based on your experience
-- Contact us on the
-  [CNCF Community Slack](https://communityinviter.com/apps/cloud-native/cncf)
-  for any other types of sessions you'd like to see!
+- Contact us on the [CNCF Community Slack](https://slack.cncf.io/) for any other
+  types of sessions you'd like to see!
 
 Be sure to follow OpenTelemetry on
 [Bluesky](https://bsky.app/profile/opentelemetry.io),

@@ -20,7 +20,7 @@ instrumented using the OpenTelemetry Spring Boot starter.
 ## Dependency management
 
 A Bill of Material
-([BOM](https://maven.apache.org/guides/introduction/introduction-to-dependency-mechanism.html#bill-of-materials-bom-poms))
+([BOM](https://maven.apache.org/guides/introduction/introduction-to-dependency-mechanism.html#Bill_of_Materials_.28BOM.29_POMs))
 ensures that versions of dependencies (including transitive ones) are aligned.
 
 To ensure version alignment across all OpenTelemetry dependencies, you must

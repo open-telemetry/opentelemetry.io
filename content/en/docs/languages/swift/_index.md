@@ -11,4 +11,4 @@ weight: 220
 ## Further Reading
 
 - [OpenTelemetry for Swift on GitHub](https://github.com/open-telemetry/opentelemetry-swift)
-- [Installation](https://github.com/open-telemetry/opentelemetry-swift#installation)
+- [Installation](https://github.com/open-telemetry/opentelemetry-swift#getting-started)
