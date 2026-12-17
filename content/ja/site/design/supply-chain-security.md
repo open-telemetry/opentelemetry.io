@@ -73,18 +73,18 @@ default_lang_commit: 118de82be468713e2bdbb037fa16d97957387d02
 
 適用方法の一覧:
 
-| 決定                                    | 適用方法                                                                                                                                                                  |
-| --------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| [Minimize dependencies][]               | 依存関係レビュー時のメンテナーの判断。機械的な制御はなし                                                                                                                  |
-| [Install from the lock][]               | すべての[インストール契約][install contracts]での `npm ci`                                                                                                                |
-| [Resolve deliberately][]                | [慣例][dep-updates]と [`renovate.jsonc`][] での無効化された [`lockFileMaintenance`][]                                                                                     |
-| [Resolve only cooled-down releases][]   | npm と [Renovate][`renovate.jsonc`] での[クールダウン][cooldown]                                                                                                          |
-| [Run only reviewed lifecycle scripts][] | 厳格モードの[許可リスト][allowlist]。未レビューのスクリプトはインストールを失敗させ、スクリプトなしのインストールでは[サプライチェーン監査][supply-chain audit]が検出する |
-| [Pin and verify the Hugo download][]    | [Hugo ダウンロード][Hugo download]制御：マニフェストのピン留め、インストーラーのチェックサム検証、監査によるインストーラーの保持                                          |
-| [Neutralize the auto-install][]         | [自動インストール無効化][inert auto-install]制御                                                                                                                          |
-| [Invoke bins, not names][]              | [素の npx 禁止][no bare npx]ルール。レビュー規律による制御であり、機械的な制御はなし                                                                                      |
-| [Fail closed on old npm][]              | 厳格なエンジンチェック付きの [npm エンジンフロア][npm engines floor]                                                                                                      |
-| [Verify, don't trust][]                 | [サプライチェーン監査][Supply-chain audit]、[クリーンワーキングツリーチェック][install contracts]、ローカルでのロック書き換え時の `postinstall` 警告                      |
+| 決定                                    | 適用方法                                                                                                                                                                    |
+| --------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| [Minimize dependencies][]               | 依存関係レビュー時のメンテナーの判断。機械的な制御はなし                                                                                                                    |
+| [Install from the lock][]               | すべての[インストール契約][install contracts]での `npm ci`                                                                                                                  |
+| [Resolve deliberately][]                | [慣例][dep-updates]と [`renovate.jsonc`][] での無効化された [`lockFileMaintenance`][]                                                                                       |
+| [Resolve only cooled-down releases][]   | npm と [Renovate][`renovate.jsonc`] での[クールダウン][cooldown]                                                                                                            |
+| [Run only reviewed lifecycle scripts][] | 厳格モードの[許可リスト][allowlist]。未レビューのスクリプトがあると、通常はインストールが、スクリプトを実行しない場合は[サプライチェーン監査][supply-chain audit]が失敗する |
+| [Pin and verify the Hugo download][]    | [Hugo ダウンロード][Hugo download]の制御：マニフェストでのバージョンのピン留め、インストーラーによるチェックサムの検証、監査によるインストーラーの制限                      |
+| [Neutralize the auto-install][]         | [自動インストール無効化][inert auto-install]制御                                                                                                                            |
+| [Invoke bins, not names][]              | [素の npx 禁止][no bare npx]ルール。レビュー規律による制御であり、機械的な制御はなし                                                                                        |
+| [Fail closed on old npm][]              | 厳格なエンジンチェック付きの [npm エンジンフロア][npm engines floor]                                                                                                        |
+| [Verify, don't trust][]                 | [サプライチェーン監査][Supply-chain audit]、[クリーンワーキングツリーチェック][install contracts]、ローカルでのロック書き換え時の `postinstall` 警告                        |
 
 ## 先行事例 {#prior-art}
 
