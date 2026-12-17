@@ -155,7 +155,7 @@
     "test:public": "node --test \"tests/public/**/*.test.mjs\"",
     "test:redirects:live": "npm run _test:redirects:live --",
     "test": "CMD_SKIP=collector-sync npm run test:base",
-    "uninstall:hugo": "rm -f node_modules/.bin/hugo node_modules/.bin/hugo.exe",
+    "uninstall:hugo": "hugo-gh-installer --uninstall",
     "update:packages": "npm exec --no -- npm-check-updates --dep 'prod,dev,optional,peer' -u",
     "update:submodule": "set -x && git submodule update --remote ${DEPTH:- --depth 999} && git submodule foreach 'git fetch $(git remote | tail -1) --tags'",
     "zzz": "echo 'bogus script used to help keep the script collection sorted'"
@@ -168,7 +168,7 @@
     "@cspell/dict-pt-br": "2.4.4",
     "@cspell/dict-ro-ro": "2.0.9",
     "@cspell/dict-uk-ua": "4.0.7",
-    "@docsy/hugo-gh-installer": "github:docsy/hugo-gh-installer#v0.1.0",
+    "@docsy/hugo-gh-installer": "0.2.0",
     "@pchalin/markdownlint-rule-link-pattern": "0.3.0",
     "code-excerpter": "0.2.0",
     "cspell": "10.7.0",
@@ -212,7 +212,7 @@
   "enginesComment": "Ensure that engines.node value stays consistent with the project's .nvmrc",
   "enginesNpmComment": "Floor policy: https://opentelemetry.io/site/build/dependencies/#npm-version-floor (11.18 closes the allowScripts enforcement gaps of npm/cli#9652; min-release-age-exclude arrived in 11.17; Node LTS bundles 11.19+ since 24.20.0)",
   "engines": {
-    "node": ">=24",
+    "node": ">=26",
     "npm": ">=11.18.0"
   },
   "private": true,
