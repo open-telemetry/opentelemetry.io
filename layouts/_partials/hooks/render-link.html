@@ -111,9 +111,11 @@
     external-icon suppression is via "hk-no-external-icon" in .text. */ -}}
 
 {{ $startsWithHttp := hasPrefix $u.Scheme "http" -}}
-{{/* Escape colons in local fragments so the URL filter keeps the link. */ -}}
 {{ if hasPrefix $href "#" -}}
-  {{ $href = replace $href ":" "%3A" -}}
+  {{/* Go's html/template takes the part of `#a:b` before the colon for an unsafe
+    URL scheme, and would replace the link with `#ZgotmplZ`. Details:
+    https://gohugo.io/functions/safe/url/ */ -}}
+  {{ $href = $href | safeURL -}}
 {{ end -}}
 <a href="{{ $href }}"
   {{- with .Title}} title="{{ . }}"{{ end -}}
