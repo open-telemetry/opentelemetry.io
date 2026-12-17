@@ -6,6 +6,7 @@ weight: 10
 vers:
   ot-android: 1.9.0
 default_lang_commit: 8bea7946213ba876732959178e69573e0283d303
+drifted_from_default: true
 cSpell:ignore: inactivity
 ---
 

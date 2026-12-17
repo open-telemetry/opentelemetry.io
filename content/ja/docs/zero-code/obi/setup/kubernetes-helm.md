@@ -4,6 +4,7 @@ linkTitle: Helm チャート
 description: KubernetesにHelmチャートとしてOBIをデプロイする方法を学ぶ
 weight: 2
 default_lang_commit: 5c42532e37db75bdd0ffbf158ff088fb774f4492
+drifted_from_default: true
 ---
 
 > [!NOTE]
