@@ -2,7 +2,7 @@
 title: Email Service
 linkTitle: Email
 aliases: [emailservice]
-cSpell:ignore: sinatra
+cSpell:ignore: ofrep sinatra
 ---
 
 This service will send a confirmation email to the user when an order is placed.
@@ -48,7 +48,7 @@ the span object.
 
 ```ruby
 current_span.add_attributes({
-  "app.order.id" => data.order.order_id,
+  "demo.order.id" => data.order.order_id,
 })
 ```
 
@@ -56,7 +56,7 @@ Adding only a single attribute can be accomplished using `set_attribute` on the
 span object.
 
 ```ruby
-span.set_attribute("app.email.recipient", data.email)
+span.set_attribute("demo.order.id", data.order.order_id)
 ```
 
 ### Create new spans
@@ -100,15 +100,15 @@ With the meter provider you now have access to the meter, which can be used to
 create a global metric (ie: `counter`).
 
 ```ruby
-$confirmation_counter = meter.create_counter("app.confirmation.counter", unit: "1", description: "Counts the number of order confirmation emails sent")
+$confirmation_counter = meter.create_counter("demo.notification.confirmations", unit: "1", description: "Counts the number of order confirmation emails sent")
 ```
 
 ### Custom metrics
 
 The following custom metric is currently available:
 
-- `app.confirmation.counter`: Cumulative count of number of order confirmation
-  emails sent
+- `demo.notification.confirmations`: Cumulative count of number of order
+  confirmation emails sent
 
 ## Logs
 
@@ -129,20 +129,37 @@ the OpenTelemetry Logs SDK, you need a logger provider to create a global
 logger.
 
 ```ruby
-$logger = OpenTelemetry.logger_provider.logger(name: "email")
+$logger = OpenTelemetry.logger_provider.logger(name: 'email')
 ```
 
 ### Emitting structured logs
 
 You can use the logger’s `on_emit` method to write structured logs. Include
-`severity_text` (e.g., `INFO`, `ERROR`), a human-readable `body`, and
-`app.email.recipient` attribute that may help querying the logs later.
+`severity_text` (e.g., `INFO`, `ERROR`), a human-readable `body`, an
+`event_name` that identifies the kind of event, and a `demo.order.id` attribute
+that may help querying the logs later.
 
 ```ruby
 $logger.on_emit(
   timestamp: Time.now,
-  severity_text: "INFO",
-  body: "Order confirmation email sent",
-  attributes: { "app.email.recipient" => data.email }
+  severity_text: 'INFO',
+  body: 'Order confirmation email sent',
+  attributes: { 'demo.order.id' => data.order.order_id },
+  event_name: 'email.confirmation_sent',
 )
+```
+
+## Feature flags
+
+The service reads the `emailMemoryLeak` [feature flag](../../feature-flags/)
+through the OpenFeature SDK. The `FLAGD_PROTOCOL` environment variable selects
+how the service connects to flagd: the flagd gRPC provider (`grpc`, the default)
+or the OFREP provider (`ofrep`), which uses `FLAGD_HOST` and `FLAGD_OFREP_PORT`.
+
+The flag is evaluated inside the `send_email` span. The OFREP provider requires
+a targeting key, so the order ID is passed in the evaluation context:
+
+```ruby
+evaluation_context = OpenFeature::SDK::EvaluationContext.new(targeting_key: data.order.order_id)
+client.fetch_integer_value(flag_key: "emailMemoryLeak", default_value: 0, evaluation_context: evaluation_context)
 ```
