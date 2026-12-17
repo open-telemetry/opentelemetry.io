@@ -15274,6 +15274,11 @@
     "when": "2026-12-12T05:41:35Z",
     "via": "lychee",
   },
+  "https://github.com/open-telemetry/semantic-conventions/blob/46de20fa5ee8413b55c0675a2799d7464b7eb4d5/model/README.md#annotations": {
+    "result": 200,
+    "when": "2026-12-17T00:57:16Z",
+    "via": "lychee",
+  },
   "https://github.com/open-telemetry/semantic-conventions/blob/main/CONTRIBUTING.md#3-check-new-convention": {
     "result": 200,
     "when": "2026-12-10T10:33:36Z",
