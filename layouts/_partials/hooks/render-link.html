@@ -111,6 +111,10 @@
     external-icon suppression is via "hk-no-external-icon" in .text. */ -}}
 
 {{ $startsWithHttp := hasPrefix $u.Scheme "http" -}}
+{{/* Escape colons in local fragments so the URL filter keeps the link. */ -}}
+{{ if hasPrefix $href "#" -}}
+  {{ $href = replace $href ":" "%3A" -}}
+{{ end -}}
 <a href="{{ $href }}"
   {{- with .Title}} title="{{ . }}"{{ end -}}
   {{ if $startsWithHttp }} target="_blank" rel="noopener"
