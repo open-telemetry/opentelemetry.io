@@ -24,7 +24,8 @@ ENV JAVA_TOOL_OPTIONS="-javaagent:/usr/src/app/opentelemetry-javaagent.jar -Xmx1
 
 ## Kafka 接続 {#kafka-connection}
 
-このサービスは `KAFKA_ADDR` に設定された Kafka ブローカーから注文を消費します（必須）。
+このサービスは `KAFKA_ADDR` に設定された Kafka ブローカーから注文を消費します。
+`KAFKA_ADDR` の設定は必須です。
 トピックは `KAFKA_TOPIC`（デフォルトは `orders`）で設定します。
 以下のオプション環境変数は、TLS および SASL 認証を必要とする Kafka クラスター向けに設定できます。
 
