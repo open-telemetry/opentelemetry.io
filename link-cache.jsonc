@@ -13134,6 +13134,11 @@
     "when": "2026-12-15T05:43:06Z",
     "via": "lychee",
   },
+  "https://github.com/open-telemetry/opentelemetry-proto/blob/38b5b9b6e5257c6500a843f7fdacf89dd95833e8/opentelemetry/proto/common/v1/common.proto#L32": {
+    "result": 200,
+    "when": "2026-12-17T14:16:09Z",
+    "via": "lychee",
+  },
   "https://github.com/open-telemetry/opentelemetry-proto/blob/38b5b9b6e5257c6500a843f7fdacf89dd95833e8/opentelemetry/proto/common/v1/common.proto#L33": {
     "result": 200,
     "when": "2026-12-15T05:43:06Z",
@@ -16542,6 +16547,11 @@
   "https://github.com/prometheus/OpenMetrics/blob/main/specification/OpenMetrics.md#metricfamily": {
     "result": 200,
     "when": "2026-12-12T05:41:38Z",
+    "via": "lychee",
+  },
+  "https://github.com/prometheus/OpenMetrics/blob/v1.0.0/specification/OpenMetrics.md#considerations-canonical-numbers": {
+    "result": 200,
+    "when": "2026-12-17T14:16:09Z",
     "via": "lychee",
   },
   "https://github.com/prometheus/OpenMetrics/blob/v1.0.0/specification/OpenMetrics.md#exemplars": {
