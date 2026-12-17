@@ -179,7 +179,7 @@
     "markdownlint-cli2": "0.24.2",
     "markdownlint-rule-helpers": "0.31.0",
     "markdownlint-rule-no-shortcut-ref-link": "0.4.0",
-    "prettier": "3.10.1",
+    "prettier": "3.10.2",
     "puppeteer": "26.1.0",
     "puppeteer-core": "26.1.0",
     "sass-embedded": "1.109.0",
