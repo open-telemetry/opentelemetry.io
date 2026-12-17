@@ -205,7 +205,7 @@ Docker Compose は、`compose.full.yaml` ファイルを通じて、フルデプ
 Kafka の設定は、`KAFKA_ADDR` が設定されていてサービスが起動時に Kafka プロデューサーを作成する場合にのみ検証されます。
 
 - サポートされていない `KAFKA_SECURITY_PROTOCOL` の値を指定すると、サービスは起動時に失敗します。
-- `SASL_PLAINTEXT` または `SASL_SSL` の場合、サポートされていない `KAFKA_SASL_MECHANISM` の値や、ユーザー名またはパスワードが未設定の場合もサービスは起動時に失敗します。
+- `SASL_PLAINTEXT` または `SASL_SSL` を使用する場合、`KAFKA_SASL_MECHANISM` にサポートされていない値を指定したときや、ユーザー名またはパスワードが未設定のときも、サービスは起動時に失敗します。
 - `PLAINTEXT` または `SSL` の場合、`KAFKA_SASL_*` 変数は無視されます。
 
 `SSL` および `SASL_SSL` の場合、サービスはシステムのトラストストアに対してブローカー証明書を検証します。
