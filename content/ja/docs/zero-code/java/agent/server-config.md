@@ -3,9 +3,9 @@ title: アプリケーションサーバーの設定
 linkTitle: アプリケーションサーバーの設定
 description: Java アプリケーションサーバーのエージェントパスの定義方法を学ぶ
 weight: 215
-default_lang_commit: 669d1a40e56ed2dd914d48340b31e16a83610d40
-drifted_from_default: true
-cSpell:ignore: asadmin Glassfish Payara setenv wildfly
+default_lang_commit: 07e60842c73bbbb1a17274beb2d2345e2518be82
+# prettier-ignore
+cSpell:ignore: asadmin Djavax Glassfish jmxremote MBean mbeanserver Payara setenv weblogic wildfly WLSMBeanServerBuilder
 ---
 
 Java エージェントを使用して Java アプリケーションサーバー上で動作するアプリを計装する場合、JVM 引数に `javaagent` パスを追加する必要があります。
@@ -144,6 +144,9 @@ set JAVA_OPTIONS=%JAVA_OPTIONS% -javaagent:"<Drive>:\path\to\opentelemetry-javaa
 
 マネージドサーバーインスタンスの場合は、管理コンソールから `-javaagent` 引数を追加します。
 
+Java エージェントで WebLogic の JMX メトリクスを収集するには、ドメインの `PlatformMBeanServerUsed` JMX 設定が `true` であることを確認してください（WebLogic Server 10.3.3.0 以降のデフォルト値です）。
+`-Dcom.sun.management.jmxremote` も JVM に渡す場合は、WebLogic がプラットフォーム `MBeanServer` を初期化できるよう `-Djavax.management.builder.initial=weblogic.management.jmx.mbeanserver.WLSMBeanServerBuilder` を追加してください。
+
 ## WebSphere Liberty Profile {#websphere-liberty-profile}
 
 `jvm.options` ファイルに Java エージェントのパスを追加します。
@@ -171,21 +174,25 @@ WebSphere 管理コンソールを開き、以下の手順に従います。
 
 ## 事前定義済み JMX メトリクスの有効化 {#enable-predefined-jmx-metrics}
 
-Java エージェントには、いくつかの一般的なアプリケーションサーバー向けに事前定義済みの JMX メトリクス設定が含まれていますが、デフォルトでは有効になっていません。
-事前定義済みメトリクスの収集を有効にするには、`otel.jmx.target.system` システムプロパティの値にターゲットのリストを指定します。
+Java エージェントには、いくつかの一般的なアプリケーションサーバー向けに事前定義済みの JMX メトリクス設定が含まれています。
+JMX メトリクスの収集は `otel.instrumentation.jmx.enabled` 計装セレクター（デフォルトは `true`）で制御されます。
+安定版のバンドル済み JMX メトリクスは自動的に収集されますが、JMX ベースの `jvm` 定義は `runtime-telemetry` と重複するため除外されます。
+
+事前定義済みのアプリケーションサーバーメトリクスは現在不安定（実験的）であり、`otel.jmx.metrics.experimental.included` システムプロパティを使用してメトリクス名のパターンでオプトインする必要があります。
 たとえば、以下のように指定します。
 
 ```bash
 $ java -javaagent:path/to/opentelemetry-javaagent.jar \
-     -Dotel.jmx.target.system=jetty,tomcat \
+     -Dotel.jmx.metrics.experimental.included=jetty.*,tomcat.*,weblogic.* \
      ... \
      -jar myapp.jar
 ```
 
-`otel.jmx.target.system` に指定できるアプリケーションサーバーの値は以下のとおりです。
+事前定義済みの JMX メトリクス定義があるアプリケーションサーバーは以下のとおりです。
 
 - [`jetty`](https://github.com/open-telemetry/opentelemetry-java-instrumentation/blob/main/instrumentation/jmx-metrics/library/jetty.md)
 - [`tomcat`](https://github.com/open-telemetry/opentelemetry-java-instrumentation/blob/main/instrumentation/jmx-metrics/library/tomcat.md)
+- [`weblogic`](https://github.com/open-telemetry/opentelemetry-java-instrumentation/blob/main/instrumentation/jmx-metrics/library/weblogic.md)
 - [`wildfly`](https://github.com/open-telemetry/opentelemetry-java-instrumentation/blob/main/instrumentation/jmx-metrics/library/wildfly.md)
 
 > [!NOTE]

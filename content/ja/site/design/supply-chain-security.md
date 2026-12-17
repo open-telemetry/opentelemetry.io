@@ -3,8 +3,7 @@ title: サプライチェーンセキュリティ
 description: >-
   サイトの npm 依存関係制御の背景にある脅威モデルと根拠
 weight: 20
-default_lang_commit: 9303f8245fc0b7e9f51d9b42696b7144bfef2ae1
-drifted_from_default: true
+default_lang_commit: 118de82be468713e2bdbb037fa16d97957387d02
 ---
 
 制御の詳細と日常の手順については、[Dependency management](../../build/dependencies/) を参照してください。
@@ -56,8 +55,10 @@ drifted_from_default: true
     - レビューは拒否も記録するため、記録がないことは常に未レビューを意味します。
     - 例外は使用箇所でインラインで名前付きで再有効化されます。
       デフォルトの態勢を弱めることはありません。
-- _再有効化された唯一のフックはピン留めされた Hugo バイナリを取得する。インストーラーは、そのフェッチをリポイントまたはアンピンできる環境オーバーライドを尊重する。_
-  - **Hugo インストーラーのオーバーライドを拒否する**: <a id="hugo-env"></a> [リビルドラッパー][install contracts]は、それらのいずれかが設定されている間は実行を拒否します。
+- _Hugo バイナリはレジストリ外からのダウンロードであり、ロックファイルはそのピン留めも検証も行わない。_
+  - **Hugo ダウンロードをピン留めして検証する**: <a id="hugo"></a> [インストールステップ][Hugo download]はマニフェストがピン留めしたバージョンを取得し、リリースのチェックサムと一致する場合にのみアーカイブを保持します。
+    - インストーラー自体もレジストリ外の依存関係であり、クールダウンもロック内の整合性ハッシュもありません。
+      [監査][supply-chain audit]は許可リストによってのみ、コミットにピン留めされたものだけを許可します。
 - _Netlify の[独自の npm install][netlify-deps] は無人で実行され、このリポジトリが制御するスクリプトの範囲外であり、無効化できない。_
   - **自動インストールを無効化する**: <a id="auto-install"></a> 設定により[自動インストールを無効化][inert auto-install]し、ビルドコマンドが[実際のインストール][install contracts]を実行します。
 - _レジストリで解決可能な名前で呼び出された bin は、ローカルのインストールが古い場合にその名前を主張する者を実行する。6月に未登録の bin 名のスクワットがこれを証明した。_
@@ -72,18 +73,18 @@ drifted_from_default: true
 
 適用方法の一覧:
 
-| 決定                                    | 適用方法                                                                                                                                             |
-| --------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------- |
-| [Minimize dependencies][]               | 依存関係レビュー時のメンテナーの判断。機械的な制御はなし                                                                                             |
-| [Install from the lock][]               | すべての[インストール契約][install contracts]での `npm ci`                                                                                           |
-| [Resolve deliberately][]                | [慣例][dep-updates]と [`renovate.jsonc`][] での無効化された [`lockFileMaintenance`][]                                                                |
-| [Resolve only cooled-down releases][]   | npm と [Renovate][`renovate.jsonc`] での[クールダウン][cooldown]                                                                                     |
-| [Run only reviewed lifecycle scripts][] | 厳格モードの[許可リスト][allowlist]。未レビューの場合はインストールが失敗する                                                                        |
-| [Refuse Hugo installer overrides][]     | [リビルドラッパー][install contracts]の環境スクリーン。リビルド試行前に実行                                                                          |
-| [Neutralize the auto-install][]         | [自動インストール無効化][inert auto-install]制御                                                                                                     |
-| [Invoke bins, not names][]              | [素の npx 禁止][no bare npx]ルール。レビュー規律による制御であり、機械的な制御はなし                                                                 |
-| [Fail closed on old npm][]              | 厳格なエンジンチェック付きの [npm エンジンフロア][npm engines floor]                                                                                 |
-| [Verify, don't trust][]                 | [サプライチェーン監査][Supply-chain audit]、[クリーンワーキングツリーチェック][install contracts]、ローカルでのロック書き換え時の `postinstall` 警告 |
+| 決定                                    | 適用方法                                                                                                                                                                    |
+| --------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| [Minimize dependencies][]               | 依存関係レビュー時のメンテナーの判断。機械的な制御はなし                                                                                                                    |
+| [Install from the lock][]               | すべての[インストール契約][install contracts]での `npm ci`                                                                                                                  |
+| [Resolve deliberately][]                | [慣例][dep-updates]と [`renovate.jsonc`][] での無効化された [`lockFileMaintenance`][]                                                                                       |
+| [Resolve only cooled-down releases][]   | npm と [Renovate][`renovate.jsonc`] での[クールダウン][cooldown]                                                                                                            |
+| [Run only reviewed lifecycle scripts][] | 厳格モードの[許可リスト][allowlist]。未レビューのスクリプトがあると、通常はインストールが、スクリプトを実行しない場合は[サプライチェーン監査][supply-chain audit]が失敗する |
+| [Pin and verify the Hugo download][]    | [Hugo ダウンロード][Hugo download]の制御：マニフェストでのバージョンのピン留め、インストーラーによるチェックサムの検証、監査によるインストーラーの制限                      |
+| [Neutralize the auto-install][]         | [自動インストール無効化][inert auto-install]制御                                                                                                                            |
+| [Invoke bins, not names][]              | [素の npx 禁止][no bare npx]ルール。レビュー規律による制御であり、機械的な制御はなし                                                                                        |
+| [Fail closed on old npm][]              | 厳格なエンジンチェック付きの [npm エンジンフロア][npm engines floor]                                                                                                        |
+| [Verify, don't trust][]                 | [サプライチェーン監査][Supply-chain audit]、[クリーンワーキングツリーチェック][install contracts]、ローカルでのロック書き換え時の `postinstall` 警告                        |
 
 ## 先行事例 {#prior-art}
 
@@ -108,6 +109,7 @@ drifted_from_default: true
 [cooldown]: ../../build/dependencies/#release-cooldown
 [dep-updates]: ../../build/dependencies/#updating
 [Fail closed on old npm]: #old-npm
+[Hugo download]: ../../build/dependencies/#hugo-download
 [inert auto-install]: ../../build/dependencies/#inert-netlify-auto-install
 [install contracts]: ../../build/dependencies/#install-contracts
 [Install from the lock]: #lock
@@ -120,9 +122,9 @@ drifted_from_default: true
 [no bare npx]: ../../build/dependencies/#no-bare-npx
 [npm engines floor]: ../../build/dependencies/#npm-version-floor
 [openssf]: https://github.com/ossf/package-manager-best-practices/blob/main/published/npm.md
+[Pin and verify the Hugo download]: #hugo
 [pnpm defers]: https://pnpm.io/settings/dependency-resolution
 [pnpm]: https://pnpm.io/settings/build
-[Refuse Hugo installer overrides]: #hugo-env
 [renovate]: https://docs.renovatebot.com/presets-security/#securityminimumreleaseagenpm
 [Resolve deliberately]: #deliberate
 [Resolve only cooled-down releases]: #cooldown-releases
