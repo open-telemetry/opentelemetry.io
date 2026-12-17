@@ -157,9 +157,4 @@ how the service connects to flagd: the flagd gRPC provider (`grpc`, the default)
 or the OFREP provider (`ofrep`), which uses `FLAGD_HOST` and `FLAGD_OFREP_PORT`.
 
 The flag is evaluated inside the `send_email` span. The OFREP provider requires
-a targeting key, so the order ID is passed in the evaluation context:
-
-```ruby
-evaluation_context = OpenFeature::SDK::EvaluationContext.new(targeting_key: data.order.order_id)
-client.fetch_integer_value(flag_key: "emailMemoryLeak", default_value: 0, evaluation_context: evaluation_context)
-```
+a targeting key, so the order ID is passed in the evaluation context.
