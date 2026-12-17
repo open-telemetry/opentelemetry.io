@@ -259,8 +259,7 @@ ensure that telemetry can be correlated across the following resource domains,
 using automatically detected attributes where supported:
 
 - **[Host](/docs/specs/semconv/resource/host/)**
-- **[Device](/docs/specs/semconv/registry/attributes/device/)** (where
-  applicable)
+- **[Device](/docs/specs/semconv/registry/device/)** (where applicable)
 - **[Process](/docs/specs/semconv/resource/process/)**
 - **[Process runtime](/docs/specs/semconv/resource/process/#process-runtimes)**
 - **[Operating system](/docs/specs/semconv/resource/os/)**
@@ -275,8 +274,8 @@ or bootstrap artifacts to keep that detection enabled consistently.
 The area that usually requires the most deliberate standardization is **service
 identity**. Organizations should ensure that service telemetry uses the
 appropriate
-[service semantic conventions](/docs/specs/semconv/registry/attributes/service/),
-with attributes such as `service.name`, and, where relevant, `service.version`,
+[service semantic conventions](/docs/specs/semconv/resource/service/), with
+attributes such as `service.name`, and, where relevant, `service.version`,
 `service.namespace`, `service.instance.id`, and `deployment.environment`.
 
 Which service attributes should be present depends on how workloads are deployed
