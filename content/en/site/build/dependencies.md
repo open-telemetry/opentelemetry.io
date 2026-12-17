@@ -123,8 +123,7 @@ a dependency change in `package.json` together with its regenerated lock.
 
 Whether you edited `package.json` by hand or bumped every version with
 `npm run update:packages` (the [release cooldown](#release-cooldown) applies to
-the registry versions offered, not to the [Hugo installer's Git
-tag][installer tag]), reconcile the lock with the changed manifest:
+the registry versions offered), reconcile the lock with the changed manifest:
 
 ```sh
 npm install --package-lock-only --ignore-scripts
@@ -313,6 +312,10 @@ condition; the common cases:
   `parentRange`.
 - **A bot bumped a security override**. Update the row's `spec`, and its
   `firstFixed` and advisory IDs when the bump answers a new advisory.
+- **A dependency resolves from outside the npm registry**, from a Git or tarball
+  URL, for example. Take it from the registry: every locked dependency, direct
+  or transitive, must be the registry tarball of its own name and version, with
+  a SHA-512 integrity hash.
 - **You changed an install-path script, `.npmrc`, or `netlify.toml`**. That
   failure is the point. The audit pins the install surface so that every change
   to it gets a deliberate review. Update the corresponding assertion together
@@ -470,7 +473,6 @@ with this rule through [drift tracking][].
 [Hugo]: https://gohugo.io/
 [includes a clone of the repository]: https://answers.netlify.com/t/what-does-clear-cache-and-deploy-site-do-specifically/9419/2
 [install contracts]: #install-contracts
-[installer tag]: ../../design/supply-chain-security/#hugo
 [local setup]: /docs/contributing/development/#local-setup
 [netlify-deps]: https://docs.netlify.com/build/configure-builds/manage-dependencies/#npm
 [Netlify]: https://www.netlify.com/
