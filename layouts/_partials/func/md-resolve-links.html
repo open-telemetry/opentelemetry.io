@@ -1,0 +1,109 @@
+{{/*
+
+  Resolves file-path link destinations in page Markdown output (see
+  layouts/all.md) the same way the HTML render-link hooks do, so that links
+  such as `overview.md`, `README.md#x`, or `/docs/languages/_index.md` don't
+  404 when followed from `index.md` pages.
+
+  Params:
+    .page    - the page whose content is being processed
+    .content - the page content, typically .RenderShortcodes
+
+  Returns the content with those destinations replaced.
+
+  Scope and performance:
+
+  - Only inline links `[text](dest)` or `[text](dest "title")`, and link
+    reference definitions `[label]: dest`, whose destination is a local `.md`
+    file path are processed. Other links are already correct, or are left as
+    written just like in HTML.
+  - Pages without such a link are returned unchanged, without further work.
+  - Links inside fenced code blocks and inline code spans are left as is.
+  - Each distinct destination is resolved once per page.
+
+*/ -}}
+
+{{ $page := .page -}}
+{{ $content := .content -}}
+
+{{/* Destination: no scheme (`:`), no fragment-only (`#`), no `<dest>` */ -}}
+{{ $dest := `([^()\s<>#:]*\.md(?:#[^()\s]*)?)` -}}
+{{ $linkRE := printf `\]\(%s((?:\s+"[^"]*")?)\)` $dest -}}
+{{ $refDefRE := printf `^(\s{0,3}\[[^\]]+\]:\s*)%s(\s.*)?$` $dest -}}
+
+{{ if or (findRE $linkRE $content 1)
+    (findRE (printf "(?m)%s" $refDefRE) $content 1) -}}
+
+  {{ $repoPaths := hasPrefix $page.Path "/docs/specs/" -}}
+  {{ $resolved := dict -}}
+  {{ $fence := "" -}}
+  {{ $lines := slice -}}
+
+  {{ range split $content "\n" -}}
+    {{ $line := . -}}
+    {{ $trimmed := strings.TrimLeft " \t" $line -}}
+    {{ $fenceMatch := "" -}}
+    {{ if or (hasPrefix $trimmed "```") (hasPrefix $trimmed "~~~") -}}
+      {{ $fenceMatch = index (findRE "^(`{3,}|~{3,})" $trimmed 1) 0 -}}
+    {{ end -}}
+
+    {{ if $fence -}}
+      {{ if and $fenceMatch (hasPrefix $fenceMatch $fence) -}}
+        {{ $fence = "" -}}
+      {{ end -}}
+    {{ else if $fenceMatch -}}
+      {{ $fence = $fenceMatch -}}
+    {{ else if in $line ".md" -}}
+      {{/* Collect links as: old text, dest, and text before/after dest */ -}}
+      {{ $links := slice -}}
+      {{ with findRESubmatch $refDefRE $line 1 -}}
+        {{ $m := index . 0 -}}
+        {{ $links = $links | append (dict
+            "old" (index $m 0) "dest" (index $m 2)
+            "pre" (index $m 1) "post" (index $m 3)) -}}
+      {{ else -}}
+        {{/* Ignore links inside inline code spans */ -}}
+        {{ $text := replaceRE "`+[^`]*`+" "" $line -}}
+        {{ range findRESubmatch $linkRE $text -}}
+          {{ $links = $links | append (dict
+              "old" (index . 0) "dest" (index . 1)
+              "pre" "](" "post" (printf "%s)" (index . 2))) -}}
+        {{ end -}}
+      {{ end -}}
+
+      {{ range $links -}}
+        {{ $dest := .dest -}}
+        {{ $href := index $resolved $dest -}}
+        {{ if not $href -}}
+          {{ $href = $dest -}}
+          {{ $ctx := dict
+              "Destination" $dest
+              "Page" $page
+              "PageInner" $page
+              "Title" ""
+              "Text" ""
+          -}}
+          {{/* Leave destinations the hook can't handle as is */ -}}
+          {{ with try (partial "hooks/render-link.html"
+              (dict "ctx" $ctx "repoPaths" $repoPaths)) -}}
+            {{ if not .Err -}}
+              {{ $href = replaceRE `(?s).*href="([^"]*)".*` "$1" .Value
+                | htmlUnescape -}}
+            {{ end -}}
+          {{ end -}}
+          {{ $resolved = merge $resolved (dict $dest $href) -}}
+        {{ end -}}
+        {{ if ne $href $dest -}}
+          {{ $line = replace $line .old
+              (printf "%s%s%s" .pre $href .post) -}}
+        {{ end -}}
+      {{ end -}}
+    {{ end -}}
+    {{ $lines = $lines | append $line -}}
+  {{ end -}}
+
+  {{ $content = delimit $lines "\n" -}}
+
+{{ end -}}
+
+{{ return $content -}}
