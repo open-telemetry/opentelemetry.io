@@ -3,6 +3,7 @@ title: 計装の設定
 linkTitle: 計装の設定
 weight: 100
 default_lang_commit: ed268894012ca95058dedd3214ef9ce3c213cb2e
+drifted_from_default: true
 cSpell:ignore: enduser hset serverlessapis
 ---
 

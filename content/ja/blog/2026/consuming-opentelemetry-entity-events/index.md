@@ -7,6 +7,7 @@ author: >-
 issue: 10115
 sig: 'Specification: Entities' # verified against open-telemetry/community SIG list
 default_lang_commit: 2338f4f019a9234494c99ce8c7f1af1a4ee6fcc7
+drifted_from_default: true
 # cSpell:ignore Noirbusson bitemporal semconv kvlist upserts
 ---
 

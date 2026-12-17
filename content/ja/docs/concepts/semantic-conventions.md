@@ -3,6 +3,7 @@ title: セマンティック規約
 description: さまざまな種類の操作やデータの共通の名前
 weight: 30
 default_lang_commit: 09bba5d336b5b8d93e4e94530cbe51cdb83bd7d7
+drifted_from_default: true
 ---
 
 OpenTelemetryは、セマンティック属性とも呼ばれる[セマンティック規約](/docs/specs/semconv/)を定義しています。

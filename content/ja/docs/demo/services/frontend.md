@@ -1,6 +1,7 @@
 ---
 title: フロントエンド
 default_lang_commit: 6a0597f164591750c0fb9bbc100f84054a3f1c47
+drifted_from_default: true
 cSpell:ignore: enduser typeof xhr
 ---
 

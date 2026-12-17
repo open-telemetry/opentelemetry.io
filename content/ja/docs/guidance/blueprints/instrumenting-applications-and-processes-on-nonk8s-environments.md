@@ -1,6 +1,7 @@
 ---
 title: 非 Kubernetes 環境におけるインフラストラクチャとプロセス
 default_lang_commit: 17662c24ee2f9789a70287c4ad02707582e3de98
+drifted_from_default: true
 ---
 
 ## 概要 {#summary}

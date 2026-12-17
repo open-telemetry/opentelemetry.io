@@ -9,6 +9,7 @@ logBridgeWarning: >-
   記録されたログをOpenTelemetryにブリッジするためのログアペンダーを作成するために存在します。
   これらはLog4j / SLF4J / Logback / などの代替として、エンドユーザーが使用することを意図していません。
 default_lang_commit: 5c42532e37db75bdd0ffbf158ff088fb774f4492
+drifted_from_default: true
 cSpell:ignore: kotlint updowncounter
 ---
 
