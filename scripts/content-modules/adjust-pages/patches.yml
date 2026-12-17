@@ -52,10 +52,8 @@
   module: spec
   minVers: 1.63.0
   maxVers: 1.65.0
-  search: '(?<=/docs/specs/semconv/registry/)server/README\.md#server\.(address|port)(?=\))'
-  replace:
-    '{{% semconv-registry-v1 "attributes/server/#server-$1" "server/#server.$1"
-    %}}'
+  search: '(?<=/docs/specs/semconv/registry/)server/README\.md#(server\.(?:address|port))(?=\))'
+  replace: '{{% semconv-registry "server/#$1" %}}'
   flags: g
   notes: >-
     The two draft spec links in #13159 already use v2. Supply the v1
@@ -65,20 +63,18 @@
   module: spec
   minVers: 1.63.0
   maxVers: 1.65.0
-  search: '(\[`([a-z]+(?:\.[a-z]+)+)`\]\(/docs/specs/semconv/registry/)attributes/(error|exception|server|service|telemetry|url)\.md#([a-z-]+)(?=\))'
-  replace: '$1{{% semconv-registry-v1 "attributes/$3/#$4" "$3/#$2" %}}'
+  search: '(\[`([a-z]+(?:\.[a-z]+)+)`\]\(/docs/specs/semconv/registry/)attributes/(error|exception|server|service|telemetry|url)\.md#[a-z-]+(?=\))'
+  replace: '$1{{% semconv-registry "$3/#$2" %}}'
   flags: g
   notes: >-
-    The inline code label gives the dotted attribute key. Capture the original
-    ID separately for the old registry.
+    The inline code label gives the dotted attribute key.
 
 - id: 2026-12-16-registry-sections
   module: spec
   minVers: 1.63.0
   maxVers: 1.65.0
   search: '(?<=/docs/specs/semconv/registry/)attributes/(process|service)(?:\.md|/)#\1-attributes(?=\))'
-  replace:
-    '{{% semconv-registry-v1 "attributes/$1/#$1-attributes" "$1/#attributes" %}}'
+  replace: '{{% semconv-registry "$1/#attributes" %}}'
   flags: g
   notes: >-
     The two namespace-specific section headings both became Attributes.
@@ -88,9 +84,7 @@
   minVers: 1.63.0
   maxVers: 1.65.0
   search: '(?<=/docs/specs/semconv/registry/)attributes/otel/#otel-(component|event)-name(?=[\s)]|$)'
-  replace:
-    '{{% semconv-registry-v1 "attributes/otel/#otel-$1-name"
-    "otel/#otel.$1.name" %}}'
+  replace: '{{% semconv-registry "otel/#otel.$1.name" %}}'
   flags: g
   notes: >-
     The OTel component and event links include both a reference definition and
@@ -101,7 +95,7 @@
   minVers: 1.63.0
   maxVers: 1.65.0
   search: '(?<=/docs/specs/semconv/registry/)attributes/otel/(?=\))'
-  replace: '{{% semconv-registry-v1 "attributes/" %}}otel/'
+  replace: '{{% semconv-registry "otel/" %}}'
   flags: g
   notes: >-
     The draft spec also links to the OTel namespace as a whole.
@@ -111,7 +105,7 @@
   minVers: 1.63.0
   maxVers: 1.65.0
   search: '(?<=/docs/specs/semconv/registry/)entities/(container|host|os|process|service)/(?=\))'
-  replace: '{{% semconv-registry-v1 "entities/$1/" "$1/entities/" %}}'
+  replace: '{{% semconv-registry "$1/entities/" %}}'
   flags: g
   notes: >-
     Each entity list moved below its namespace. The cross-namespace entity index
