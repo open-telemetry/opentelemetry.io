@@ -39,7 +39,26 @@
 
   */ -}}
 
-{{ $u := urls.Parse .Destination -}}
+{{ $dest := .Destination -}}
+
+{{/* #13157. Links to semconv registry pages use v2 paths. Map each to its v1
+    equivalent while v1 is mounted. Remove this once the website uses v2. */ -}}
+{{ $registry := "/docs/specs/semconv/registry/" -}}
+{{ if and
+  (hasPrefix $dest $registry)
+  (hugo.Sites.Default.GetPage (add $registry "attributes/"))
+-}}
+  {{ $path := replace (strings.TrimPrefix $registry $dest) "README.md" "" -}}
+  {{ if not (findRE `^($|#|(attributes|entities)/)` $path) -}}
+    {{ $path = add "attributes/" $path -}}
+    {{ $path = replaceRE `^attributes/([^/]+)/entities/` "entities/$1/" $path -}}
+    {{ $path = replaceRE `([^/]+)/#attributes$` "$1/#$1-attributes" $path -}}
+    {{ $path = replaceRE `[._]` "-" $path -}}
+    {{ $dest = add $registry $path -}}
+  {{ end -}}
+{{ end -}}
+
+{{ $u := urls.Parse $dest -}}
 {{ $href := $u.String -}}
 
 {{ $path := "" -}}
@@ -57,7 +76,7 @@
   {{/* Why test the truthiness of `$href` in the if condition below? Because
     `$u.String` can be empty when .Destination is just "#". */ -}}
 
-  {{ if not (hasPrefix .Destination "/") -}}
+  {{ if not (hasPrefix $dest "/") -}}
     {{/* Relative path: leave as is */ -}}
   {{ else if and $href (not $u.IsAbs) -}}
     {{ $resolve = true -}}
