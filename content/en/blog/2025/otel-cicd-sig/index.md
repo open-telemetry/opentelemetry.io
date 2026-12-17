@@ -156,7 +156,7 @@ calculate Change lead time and Failed deployment recovery time.
 ### Artifacts for supply chain security, aligned with the SLSA specification
 
 The
-[artifact attribute namespace](</docs/specs/semconv/registry/{{% semconv-registry-v1 "attributes/" %}}artifact/>)
+[artifact attribute namespace](</docs/specs/semconv/registry/{{% semconv-registry "artifact/" %}}>)
 had multiple attributes for its first implementation. One key set of attributes
 within this namespace cover [attestations](https://slsa.dev/attestation-model)
 that closely align with the [SLSA](https://slsa.dev/spec/v1.0/about) model. This
