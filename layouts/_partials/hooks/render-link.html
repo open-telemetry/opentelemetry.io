@@ -43,7 +43,8 @@
 
 {{/* #13157. Links to semconv registry pages use v2 paths. Map them to v1 while v1
     is mounted. Renamed pages (`hw`, `oracle`) and some section anchors aren't
-    mapped; link checks flag them. Remove this once the website uses v2. */ -}}
+    handled because no links target them; link checks will catch any that do.
+    Remove this once the website uses v2. */ -}}
 {{ $registry := "/docs/specs/semconv/registry/" -}}
 {{ if and
   (hasPrefix $dest $registry)
