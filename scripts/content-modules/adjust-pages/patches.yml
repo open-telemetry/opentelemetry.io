@@ -32,3 +32,52 @@
     open-telemetry/opamp-spec#393, merged after v0.20.0 and awaiting a release,
     so the patch stays live through 0.20.x (opamp-spec releases by minor
     version).
+
+- id: 2026-12-16-registry-annotations
+  module: semconv
+  minVers: 1.46.0
+  maxVers: 1.47.0
+  search: 'semantic-conventions/tree/v1\.46\.0/model/README\.md#annotations'
+  replace: 'semantic-conventions/blob/46de20fa5ee8413b55c0675a2799d7464b7eb4d5/model/README.md#annotations'
+  flags: g
+  notes: >-
+    The heading landed after v1.46.0 in semantic-conventions#4468. Keep this
+    GitHub file link on the introducing commit until the published tag includes
+    it.
+
+# #13157 and #13159. The spec can move independently of semconv. Rewrite its
+# registry links to v2 paths, which the render-link hook maps to v1 while v1 is
+# mounted. The 1.65.0 cutoff is provisional. Recheck it against the first spec
+# release with fixed links.
+- id: 2026-12-16-registry-attribute-pages
+  module: spec
+  minVers: 1.63.0
+  maxVers: 1.65.0
+  search: '(?<=/docs/specs/semconv/registry/)attributes/([a-z0-9-]+)(?:\.md|/)(?:(#)\1-(?=attributes(?![a-z-])))?'
+  replace: '$1/$2'
+  flags: g
+  notes: >-
+    Attribute pages moved up one level, and each "X Attributes" section became
+    "Attributes".
+
+- id: 2026-12-16-registry-attribute-ids
+  module: spec
+  minVers: 1.63.0
+  maxVers: 1.65.0
+  search: '(?<=/docs/specs/semconv/registry/[a-z0-9-]+/#[a-z0-9-]*)-'
+  replace: '.'
+  flags: g
+  notes: >-
+    Attribute IDs are now the attribute names. No attribute that the spec links
+    to has an underscore in its name.
+
+- id: 2026-12-16-registry-entities
+  module: spec
+  minVers: 1.63.0
+  maxVers: 1.65.0
+  search: '(?<=/docs/specs/semconv/registry/)entities/([a-z0-9-]+)/'
+  replace: '$1/entities/'
+  flags: g
+  notes: >-
+    Each entity list moved below its namespace. The cross-namespace entity index
+    keeps its own URL.
