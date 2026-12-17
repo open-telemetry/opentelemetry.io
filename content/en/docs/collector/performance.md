@@ -282,6 +282,45 @@ After completing the experiment, stop the Collector:
 docker stop otel-collector
 ```
 
+## Understand configuration overhead
+
+Once you have established a performance baseline, you can evaluate how
+individual configuration choices affect the Collector's resource consumption,
+throughput, and telemetry delivery.
+
+The following sections describe common sources of configuration overhead and the
+performance indicators to consider when evaluating changes.
+
+### Exporter queuing and batching
+
+Batching combines telemetry into larger export requests, reducing the frequency
+of network requests and associated processing overhead. However, batching can
+also increase memory consumption and telemetry delivery latency.
+
+For exporters that support a sending queue, batching can be configured directly
+within the exporter. This integrates queuing and batching behavior, allowing you
+to control queue capacity, batch size, export concurrency, and backpressure.
+
+When evaluating exporter queuing and batching, consider the following:
+
+- Queue capacity and sizing units affect the amount of telemetry that can be
+  buffered.
+- Batch size and flush timeout affect export request frequency and telemetry
+  delivery latency.
+- Export concurrency affects resource consumption and throughput.
+- Measuring queue and batch sizes in items or bytes introduces additional
+  processing overhead compared to counting requests.
+
+When modifying these settings, monitor CPU usage, memory consumption, telemetry
+throughput, queue utilization, and export failures.
+
+The `batch` processor is deprecated. Prefer exporter-level batching where
+supported. If batching is required within a processing pipeline, consider the
+`queue_batch` processor.
+
+For migration guidance and additional configuration considerations, see
+[Deprecating the Collector Batch Processor](/blog/2026/collector-batching-migration/).
+
 ## Related resources
 
 - [Collector internal telemetry](../internal-telemetry/)
