@@ -321,6 +321,70 @@ supported. If batching is required within a processing pipeline, consider the
 For migration guidance and additional configuration considerations, see
 [Deprecating the Collector Batch Processor](/blog/2026/collector-batching-migration/).
 
+
+### Resource detection and attribute processing
+
+Resource detection and attribute processing enrich telemetry with
+additional contextual information. Depending on the configuration,
+these operations can affect initialization time, CPU usage, memory
+consumption, and telemetry payload size.
+
+Resource detection can involve accessing system information or external
+metadata services. Consider the initialization overhead and dependencies
+introduced by the configured resource detectors.
+
+Attribute processing can introduce additional overhead during telemetry
+processing. The impact depends on the volume of telemetry, the number
+of attributes, and the complexity of the configured operations.
+
+When evaluating resource detection and attribute processing, consider
+the following:
+
+- The number and type of configured resource detectors.
+- Dependencies on external metadata services.
+- The number and complexity of attribute processing operations.
+- The use of regular expressions and conditional transformations.
+- The impact of additional attributes on telemetry payload size.
+
+When modifying these settings, monitor Collector initialization time,
+CPU usage, memory consumption, and telemetry throughput. Where relevant,
+also evaluate changes in exported data volume.
+
+For component-specific configuration guidance, see the
+[resource detection processor](https://github.com/open-telemetry/opentelemetry-collector-contrib/tree/main/processor/resourcedetectionprocessor),
+[attributes processor](https://github.com/open-telemetry/opentelemetry-collector-contrib/tree/main/processor/attributesprocessor),
+and
+[transform processor](https://github.com/open-telemetry/opentelemetry-collector-contrib/tree/main/processor/transformprocessor).
+
+### Receiver collection intervals
+
+Receivers that collect telemetry periodically can introduce different
+levels of resource consumption depending on their collection intervals
+and the amount of data collected.
+
+Shorter collection intervals can provide higher temporal resolution
+but can also increase collection overhead and the volume of telemetry
+processed by subsequent pipeline components.
+
+Longer collection intervals can reduce resource consumption and
+telemetry volume but might reduce visibility into short-lived changes.
+
+When evaluating receiver collection intervals, consider the following:
+
+- The frequency and cost of collecting telemetry.
+- The number of monitored resources and collected metrics.
+- The impact of telemetry volume on subsequent pipeline components.
+- The temporal resolution required by the monitoring use case.
+
+When modifying collection intervals, monitor CPU usage, memory
+consumption, the volume of collected telemetry, and telemetry throughput.
+
+Collection interval settings are receiver-specific. For configuration
+examples, see the
+[host metrics receiver](https://github.com/open-telemetry/opentelemetry-collector-contrib/tree/main/receiver/hostmetricsreceiver)
+and the
+[Prometheus receiver](https://github.com/open-telemetry/opentelemetry-collector-contrib/tree/main/receiver/prometheusreceiver).
+
 ## Related resources
 
 - [Collector internal telemetry](../internal-telemetry/)
