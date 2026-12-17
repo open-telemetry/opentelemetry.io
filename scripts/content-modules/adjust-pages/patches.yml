@@ -44,3 +44,75 @@
     The heading landed after v1.46.0 in semantic-conventions#4468. Keep this
     GitHub file link on the introducing commit until the published tag includes
     it.
+
+# #13157 and #13159. The spec can move independently of semconv.
+# Let the shortcode select the mounted tree. The 1.65.0 cutoff is
+# provisional. Recheck it against the first spec release with fixed links.
+- id: 2026-12-16-registry-server
+  module: spec
+  minVers: 1.63.0
+  maxVers: 1.65.0
+  search: '/docs/specs/semconv/registry/server/README\.md#server\.(address|port)(?=\))'
+  replace:
+    '<{{% semconv-registry "server/#server.$1" "attributes/server/#server-$1"
+    %}}>'
+  flags: g
+  notes: >-
+    The two draft spec links in #13159 already use v2. Supply the v1
+    destinations while the site still publishes v1.
+
+- id: 2026-12-16-registry-attributes
+  module: spec
+  minVers: 1.63.0
+  maxVers: 1.65.0
+  search: '(\[`([a-z]+(?:\.[a-z]+)+)`\]\()/docs/specs/semconv/registry/attributes/(error|exception|server|service|telemetry|url)\.md#([a-z-]+)(?=\))'
+  replace: '$1<{{% semconv-registry "$3/#$2" "attributes/$3/#$4" %}}>'
+  flags: g
+  notes: >-
+    The inline code label gives the dotted attribute key. Capture the original
+    ID separately for the old registry.
+
+- id: 2026-12-16-registry-sections
+  module: spec
+  minVers: 1.63.0
+  maxVers: 1.65.0
+  search: '(?:https://opentelemetry\.io)?/docs/specs/semconv/registry/attributes/(process|service)(?:\.md|/)#\1-attributes(?=\))'
+  replace:
+    '<{{% semconv-registry "$1/#attributes" "attributes/$1/#$1-attributes" %}}>'
+  flags: g
+  notes: >-
+    The two namespace-specific section headings both became Attributes.
+
+- id: 2026-12-16-registry-otel
+  module: spec
+  minVers: 1.63.0
+  maxVers: 1.65.0
+  search: 'https://opentelemetry\.io/docs/specs/semconv/registry/attributes/otel/#otel-(component|event)-name(?=[\s)]|$)'
+  replace:
+    '<{{% semconv-registry "otel/#otel.$1.name" "attributes/otel/#otel-$1-name"
+    %}}>'
+  flags: g
+  notes: >-
+    The OTel component and event links include both a reference definition and
+    an inline link.
+
+- id: 2026-12-16-registry-otel-root
+  module: spec
+  minVers: 1.63.0
+  maxVers: 1.65.0
+  search: 'https://opentelemetry\.io/docs/specs/semconv/registry/attributes/otel/(?=\))'
+  replace: '<{{% semconv-registry "otel/" %}}>'
+  flags: g
+  notes: >-
+    The draft spec also links to the OTel namespace as a whole.
+
+- id: 2026-12-16-registry-entities
+  module: spec
+  minVers: 1.63.0
+  maxVers: 1.65.0
+  search: 'https://opentelemetry\.io/docs/specs/semconv/registry/entities/(container|host|os|process|service)/(?=\))'
+  replace: '<{{% semconv-registry "$1/entities/" "entities/$1/" %}}>'
+  flags: g
+  notes: >-
+    Each entity list moved below its namespace. The cross-namespace entity index
+    keeps its own URL.
