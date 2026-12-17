@@ -49,53 +49,33 @@
 # registry links to v2 paths, which the render-link hook maps to v1 while v1 is
 # mounted. The 1.65.0 cutoff is provisional. Recheck it against the first spec
 # release with fixed links.
-
-- id: 2026-12-16-registry-attributes
+- id: 2026-12-16-registry-attribute-pages
   module: spec
   minVers: 1.63.0
   maxVers: 1.65.0
-  search: '(\[`([a-z]+(?:\.[a-z]+)+)`\]\(/docs/specs/semconv/registry/)attributes/(error|exception|server|service|telemetry|url)\.md#[a-z-]+(?=\))'
-  replace: '$1$3/#$2'
+  search: '(?<=/docs/specs/semconv/registry/)attributes/([a-z0-9-]+)(?:\.md|/)(?:(#)\1-(?=attributes(?![a-z-])))?'
+  replace: '$1/$2'
   flags: g
   notes: >-
-    The inline code label gives the dotted attribute key.
+    Attribute pages moved up one level, and each "X Attributes" section became
+    "Attributes".
 
-- id: 2026-12-16-registry-sections
+- id: 2026-12-16-registry-attribute-ids
   module: spec
   minVers: 1.63.0
   maxVers: 1.65.0
-  search: '(?<=/docs/specs/semconv/registry/)attributes/(process|service)(?:\.md|/)#\1-attributes(?=\))'
-  replace: '$1/#attributes'
+  search: '(?<=/docs/specs/semconv/registry/[a-z0-9-]+/#[a-z0-9-]*)-'
+  replace: '.'
   flags: g
   notes: >-
-    The two namespace-specific section headings both became Attributes.
-
-- id: 2026-12-16-registry-otel
-  module: spec
-  minVers: 1.63.0
-  maxVers: 1.65.0
-  search: '(?<=/docs/specs/semconv/registry/)attributes/otel/#otel-(component|event)-name(?=[\s)]|$)'
-  replace: 'otel/#otel.$1.name'
-  flags: g
-  notes: >-
-    The OTel component and event links include both a reference definition and
-    an inline link.
-
-- id: 2026-12-16-registry-otel-root
-  module: spec
-  minVers: 1.63.0
-  maxVers: 1.65.0
-  search: '(?<=/docs/specs/semconv/registry/)attributes/otel/(?=\))'
-  replace: 'otel/'
-  flags: g
-  notes: >-
-    The draft spec also links to the OTel namespace as a whole.
+    Attribute IDs are now the attribute names. No attribute that the spec links
+    to has an underscore in its name.
 
 - id: 2026-12-16-registry-entities
   module: spec
   minVers: 1.63.0
   maxVers: 1.65.0
-  search: '(?<=/docs/specs/semconv/registry/)entities/(container|host|os|process|service)/(?=\))'
+  search: '(?<=/docs/specs/semconv/registry/)entities/([a-z0-9-]+)/'
   replace: '$1/entities/'
   flags: g
   notes: >-
