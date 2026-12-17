@@ -274,7 +274,7 @@ or bootstrap artifacts to keep that detection enabled consistently.
 The area that usually requires the most deliberate standardization is **service
 identity**. Organizations should ensure that service telemetry uses the
 appropriate
-[service semantic conventions](/docs/specs/semconv/resource/service/), with
+[service semantic conventions](/docs/specs/semconv/registry/service/), with
 attributes such as `service.name`, and, where relevant, `service.version`,
 `service.namespace`, `service.instance.id`, and `deployment.environment`.
 
