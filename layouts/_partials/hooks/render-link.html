@@ -41,14 +41,16 @@
 
 {{ $dest := .Destination -}}
 
-{{/* #13157. Links to semconv registry pages use v2 paths. Map each to its v1
-    equivalent while v1 is mounted. Remove this once the website uses v2. */ -}}
+{{/* #13157. Links to semconv registry pages use v2 paths. Map them to v1 while v1
+    is mounted. Renamed pages (`hw`, `oracle`) and some section anchors aren't
+    mapped; link checks flag them. Remove this once the website uses v2. */ -}}
 {{ $registry := "/docs/specs/semconv/registry/" -}}
 {{ if and
   (hasPrefix $dest $registry)
   (hugo.Sites.Default.GetPage (add $registry "attributes/"))
 -}}
   {{ $path := replace (strings.TrimPrefix $registry $dest) "README.md" "" -}}
+  {{ $path = replace $path "entities.md" "entities/" -}}
   {{ if not (findRE `^($|#|(attributes|entities)/)` $path) -}}
     {{ $path = add "attributes/" $path -}}
     {{ $path = replaceRE `^attributes/([^/]+)/entities/` "entities/$1/" $path -}}
