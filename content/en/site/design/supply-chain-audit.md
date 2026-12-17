@@ -40,8 +40,7 @@ dependency docs.
    audit binds all three together; checking only the fields npm distrusts
    green-lights a mismatch npm would act on.
 7. **One home per invariant.** A list asserted in two files drifts; the audit
-   imports shared values from their owning module, and that module's unit test
-   pins the content.
+   derives each expectation from the value's one home.
 8. **Red-first.** A new check is trusted only after a deliberately broken input
    has made it fail. A false green is worse than red.
 9. **Assertions name the expected condition** and, for routine fires, the fix:
@@ -72,9 +71,9 @@ inventory of assertions.
 | Exact pins              | The install-closure scripts are compared with `assert.equal`, never `match`                           |
 | Fail closed on absence  | `registryPackages > 0`                                                                                |
 | Identity npm trusts     | Each registry entry's `resolved` URL must name its own package and version                            |
-| One home per invariant  | `UNSAFE_HUGO_ENV` is imported from `rebuild-hugo-extended.mjs`                                        |
+| One home per invariant  | The expected `overrides` are derived from the `REVIEWED_OVERRIDES` register                           |
 | Red-first               | Each hardening commit's PR notes the broken input that first made it fail                             |
-| Assertions name the fix | `allowScripts covers hugo-extended at its locked version X`                                           |
+| Assertions name the fix | `allowScripts covers PACKAGE at its locked version X`                                                 |
 | Stated scope boundary   | The audit's header comment names the excluded surfaces                                                |
 | Checks earn their keep  | The engines floor's shape is asserted, not its values; `engine-strict` enforces those at install time |
 

@@ -440,10 +440,10 @@ connections against the Kubernetes API server to fetch the metadata it needs to
 decorate metrics and traces, not only the local node metadata, but metadata from
 the entire cluster. This is done to enrich information outside of the local
 node, for example to add
-[peer](/docs/specs/semconv/registry/attributes/service/#service-attributes-for-peer-services)
-attributes to spans making requests between nodes on the cluster. On large
-clusters this fan-out can put significant load on the API server, to the point
-where it can affect the whole cluster.
+[peer](/docs/specs/semconv/registry/service/#service.peer.name) attributes to
+spans making requests between nodes on the cluster. On large clusters this
+fan-out can put significant load on the API server, to the point where it can
+affect the whole cluster.
 
 To avoid that, OBI ships an optional companion service called `k8s-cache`. It
 runs as a small Deployment, watches the Kubernetes API once on behalf of every

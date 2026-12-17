@@ -3,7 +3,7 @@ title: CI ワークフロー
 description: >-
   PR のチェック、ラベル管理、その他の CI/CD プロセスを自動化する GitHub Actions ワークフロー。
 weight: 10
-default_lang_commit: ead94c1362193347d11dbadf1d6a5bb570b7618a
+default_lang_commit: 83d764be00a1fc6553902c0da0059b32c7eb92ee
 ---
 
 ワークフローと（ほとんどの）ヘルパースクリプトについては、[.github][] 配下の `workflow` フォルダと `scripts` フォルダを参照してください。
@@ -16,7 +16,7 @@ default_lang_commit: ead94c1362193347d11dbadf1d6a5bb570b7618a
 ## 依存関係のインストール {#dependency-installation}
 
 CI ジョブはサイト全体の[インストール規約](../dependencies/#install-contracts)に従って npm の依存関係をインストールします。
-ロック固定かつスクリプト無効で、ビルドジョブはレビュー済みの Hugo リビルドのみを再有効化します。
+ロック固定かつスクリプト無効で、ビルドジョブはその後ピン留めされた Hugo を取得します。
 
 ## PR 承認ラベル {#pr-approval-labels}
 

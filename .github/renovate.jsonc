@@ -27,11 +27,6 @@
       "matchUpdateTypes": ["minor"],
     },
     {
-      // Bumped by hand: https://opentelemetry.io/site/build/dependencies/#hugo
-      "matchPackageNames": ["hugo-extended"],
-      "enabled": false,
-    },
-    {
       // Overrides the shared group rules above; keep this rule below them.
       // Rationale:
       // https://opentelemetry.io/site/build/dependencies/#peer-coupled-packages

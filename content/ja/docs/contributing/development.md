@@ -7,9 +7,8 @@ what-next: >
   これで、[ビルド](#build)、[サーブ](#serve)、Web サイトファイルの更新を行う準備が整いました。
   変更の提出方法の詳細については、[コンテンツの提出](../pull-requests)を参照してください。
 weight: 60
-default_lang_commit: f73c0ca547d4c6160a6afa492e36992b1876299b
-drifted_from_default: true
-cSpell:ignore: TOCSS
+default_lang_commit: 7bb729bfb7f1171aff59e8d4f707af1ceb7e491f
+cSpell:ignore: libatomic TOCSS
 ---
 
 > [!WARNING] サポートされているビルド環境
@@ -39,6 +38,9 @@ GitHub [Codespaces][] で作業するには、下記にしたがってくださ�
     ```
 
 3.  `.nvmrc` ファイルで指定された Node.js リリース（[Active LTS][nodejs-rel] バージョン）をインストールします。
+    WSL を含む Linux では、Node.js 25 以降の公式バイナリに [`libatomic` ランタイムが必要です][nodejs-libatomic]。
+    Debian および Ubuntu では、先に `libatomic1` パッケージをインストールしてください。
+
     Node.js のインストール管理には [nvm][] を推奨します。
     Linux では以下を実行してください。
 
@@ -60,14 +62,14 @@ GitHub [Codespaces][] で作業するには、下記にしたがってくださ�
     npm run install:safe
     ```
 
-    または、標準のインストールを使用します。
+    または、npm の設定でライフサイクルスクリプトを無効にしていない場合は、標準のインストールを使用します。
 
     ```sh
     npm install
     ```
 
     どちらのインストールでも、コミットされた `package-lock.json` に固定された依存関係のバージョンを使用し、実行される依存関係のライフサイクルスクリプトはレビュー済みの許可リストに従います。
-    関連情報: [依存関係の更新][dep-updates]
+    関連情報: [依存関係の更新][dep-updates]および[別の Hugo バージョンでのビルド][hugo-versions]
 
 お好みの IDE を起動してください。{{% param what-next %}}
 
@@ -99,7 +101,7 @@ npm run build
 > 特に、次のコマンドを実行してください。
 >
 > ```sh
-> npm install
+> npm run install:safe
 > ```
 
 ### サーブ {#serve}
@@ -208,7 +210,9 @@ npm run check:code-excerpts
 [devcontainers]: https://containers.dev/
 [fork]: https://docs.github.com/en/get-started/quickstart/fork-a-repo
 [hugo]: https://gohugo.io
+[hugo-versions]: /site/build/dependencies/#hugo-update
 [localhost:1313]: http://localhost:1313
+[nodejs-libatomic]: https://github.com/nodejs/node/blob/main/BUILDING.md#official-binary-platforms-and-toolchains
 [nodejs-rel]: https://nodejs.org/en/about/previous-releases
 [nodejs-win]: https://docs.microsoft.com/windows/dev-environment/javascript/nodejs-on-windows
 [nvm-windows]: https://github.com/coreybutler/nvm-windows

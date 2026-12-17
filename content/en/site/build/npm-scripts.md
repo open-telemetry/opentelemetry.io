@@ -13,10 +13,11 @@ script, use `npm run` _`SCRIPT_NAME`_.
 ## Nomenclature
 
 - **Internal scripts**
-  - Names starting with `_` are internal helpers and are not intended to be run
-    directly.
-  - So are `NAME::pre` and `NAME::post` scripts, the explicitly called pre and
-    post steps of `NAME`.
+  - Names starting with `_` are internal helpers. Maintainers and experienced
+    contributors run one directly where a task needs it, such as [building with
+    another Hugo version][]; other contributors should generally avoid them.
+  - `NAME::pre` and `NAME::post` scripts are internal too: the explicitly called
+    pre and post steps of `NAME`.
 - **Default vs `:all` script variants**
   - The **`check`**, **`fix`**, and **`test`** scripts run the most commonly
     needed subscripts for each action.
@@ -25,14 +26,15 @@ script, use `npm run` _`SCRIPT_NAME`_.
 
 ## Installing and updating dependencies
 
-| Script            | Description                                                                          |
-| ----------------- | ------------------------------------------------------------------------------------ |
-| `ci:min`          | [Lock-exact inert install][] for CI: no lifecycle scripts.                           |
-| `ci:prepare`      | Post-`ci:min` setup: [fetch the pinned Hugo binary][], then `prepare`.               |
-| `install:safe`    | [Lock-exact local setup][]: inert install, then `ci:prepare`.                        |
-| `prepare`         | Install step: `get:submodule`, then Docsy's [lock-exact theme dependency install][]. |
-| `update:hugo`     | Install latest hugo-extended, scripts enabled; the [Hugo bump][] lists the steps.    |
-| `update:packages` | Run npm-check-updates to bump deps, subject to the [release cooldown][].             |
+| Script            | Description                                                                                 |
+| ----------------- | ------------------------------------------------------------------------------------------- |
+| `ci:min`          | [Lock-exact inert install][] for CI: no lifecycle scripts.                                  |
+| `ci:prepare`      | Post-`ci:min` setup: `install:hugo`, then `prepare`.                                        |
+| `install:hugo`    | Get the [pinned Hugo binary][], into `node_modules/.bin`.                                   |
+| `install:safe`    | [Lock-exact local setup][]: inert install, then `ci:prepare`.                               |
+| `prepare`         | Install step: `get:submodule`, then Docsy's [lock-exact theme dependency install][].        |
+| `uninstall:hugo`  | Remove the installed Hugo, so that scripts run the `hugo` on your `PATH`.                   |
+| `update:packages` | Run npm-check-updates to bump deps; the [release cooldown][] covers registry versions only. |
 
 ## Build and serve
 
@@ -44,6 +46,7 @@ script, use `npm run` _`SCRIPT_NAME`_.
 | `build:production` | Production Hugo build with minification.                       |
 | `build`            | Build the site. Defaults to lean; see [Build kinds][].         |
 | `clean`            | Run `make clean`.                                              |
+| `hugo`             | Run the installed Hugo, as in `npm run hugo -- version`.       |
 | `serve:hugo`       | Start Hugo server with in-memory render.                       |
 | `serve`            | Start Hugo dev server (default; full render).                  |
 
@@ -165,15 +168,15 @@ telemetry differs.
 [`link-cache.jsonc`]: ../link-checking/#link-cache
 [`package.json`]: https://github.com/open-telemetry/opentelemetry.io/blob/main/package.json
 [build kinds]: ../#build-kinds
+[building with another Hugo version]: ../dependencies/#hugo-update
 [dc]: ../link-checking/#double-check
-[fetch the pinned Hugo binary]: ../dependencies/#install-contracts
 [fn]: /docs/contributing/pr-checks/#filename-check
-[Hugo bump]: ../dependencies/#hugo
 [link check]: ../link-checking/
 [locale-auto-merge]: ../ci-workflows/#locale-auto-merge
 [lock-exact inert install]: ../dependencies/#install-contracts
 [lock-exact local setup]: ../dependencies/#install-contracts
 [lock-exact theme dependency install]: ../dependencies/#install-contracts
+[pinned Hugo binary]: ../dependencies/#hugo-download
 [prod-check]: ../link-checking/#production-internal
 [release cooldown]: ../dependencies/#release-cooldown
 [website telemetry]: ../../features/#website-telemetry
