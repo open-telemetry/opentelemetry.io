@@ -2,7 +2,7 @@
 title: Checkout Service
 linkTitle: Checkout
 aliases: [checkoutservice]
-cSpell:ignore: otelslog
+cSpell:ignore: ofrep otelslog PLAINTEXT SASL SCRAM
 ---
 
 This service is responsible to process a checkout order from the user. The
@@ -191,3 +191,49 @@ logger.LogAttrs(
     slog.String("user.id", req.UserId),
 )
 ```
+
+## Configuration
+
+Besides the addresses of the services it calls, the Checkout service reads the
+following environment variables to connect to flagd and Kafka.
+
+### flagd
+
+| Variable           | Default     | Description                                                                                                        |
+| ------------------ | ----------- | ------------------------------------------------------------------------------------------------------------------ |
+| `FLAGD_PROTOCOL`   | `grpc`      | Protocol used to evaluate feature flags: `grpc` uses the flagd gRPC provider, `ofrep` uses flagd's OFREP endpoint. |
+| `FLAGD_HOST`       | `localhost` | Host name of flagd, used by both protocols. Docker Compose sets it to `flagd`.                                     |
+| `FLAGD_PORT`       | `8013`      | Port of flagd's gRPC endpoint on `FLAGD_HOST`, used when `FLAGD_PROTOCOL` is `grpc`.                               |
+| `FLAGD_OFREP_PORT` | `8016`      | Port of flagd's OFREP endpoint on `FLAGD_HOST`, used when `FLAGD_PROTOCOL` is `ofrep`.                             |
+
+An unsupported `FLAGD_PROTOCOL` value makes the service fail at startup.
+
+### Kafka
+
+| Variable                  | Default     | Description                                                                                                                        |
+| ------------------------- | ----------- | ---------------------------------------------------------------------------------------------------------------------------------- |
+| `KAFKA_ADDR`              |             | Kafka broker address. When unset, orders aren't published to Kafka.                                                                |
+| `KAFKA_TOPIC`             | `orders`    | Topic that order messages are produced to.                                                                                         |
+| `KAFKA_SECURITY_PROTOCOL` | `PLAINTEXT` | `PLAINTEXT`, `SSL`, `SASL_PLAINTEXT`, or `SASL_SSL`. `SSL` and `SASL_SSL` enable TLS, `SASL_PLAINTEXT` and `SASL_SSL` enable SASL. |
+| `KAFKA_SASL_MECHANISM`    | `PLAIN`     | `PLAIN`, `SCRAM-SHA-256`, or `SCRAM-SHA-512`. Used only with `SASL_PLAINTEXT` or `SASL_SSL`.                                       |
+| `KAFKA_SASL_USERNAME`     |             | SASL username. Required with `SASL_PLAINTEXT` or `SASL_SSL`.                                                                       |
+| `KAFKA_SASL_PASSWORD`     |             | SASL password. Required with `SASL_PLAINTEXT` or `SASL_SSL`.                                                                       |
+
+Docker Compose passes these variables to the Checkout service only in the full
+deployment, through the `compose.full.yaml` file. In the minimal deployment,
+`KAFKA_ADDR` is unset, so the service doesn't publish orders to Kafka.
+
+The Kafka settings are validated only when `KAFKA_ADDR` is set and the service
+creates the Kafka producer at startup:
+
+- An unsupported `KAFKA_SECURITY_PROTOCOL` value makes the service fail at
+  startup.
+- With `SASL_PLAINTEXT` or `SASL_SSL`, an unsupported `KAFKA_SASL_MECHANISM`
+  value or a missing username or password also makes the service fail at
+  startup.
+- With `PLAINTEXT` or `SSL`, the `KAFKA_SASL_*` variables are ignored.
+
+With `SSL` and `SASL_SSL`, the service validates the broker certificate against
+the system trust store. To connect to a broker whose certificate was issued by a
+private certificate authority (CA), add that CA to the trust store of the
+Checkout service's container.

@@ -6,6 +6,7 @@ author: >-
   [Juraci Paixão Kröhling](https://github.com/jpkrohling) (OllyGarden)
 canonical_url: https://blog.olly.garden/how-to-name-your-span-attributes
 default_lang_commit: 5e10a38c4879c9c45a4063b04834755bdffeb4cb
+drifted_from_default: true
 cSpell:ignore: jpkrohling OllyGarden shopify
 ---
 

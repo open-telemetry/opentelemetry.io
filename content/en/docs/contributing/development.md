@@ -9,7 +9,7 @@ what-next: >
   website files. For details on how to submit changes, see [Submitting
   content](../pull-requests).
 weight: 60
-cSpell:ignore: TOCSS
+cSpell:ignore: libatomic TOCSS
 ---
 
 > [!WARNING] Supported build environments
@@ -42,8 +42,11 @@ Your development environment will be initialized via the
     ```
 
 3.  Install the Node.js release pinned in the `.nvmrc` file (an [active
-    LTS][nodejs-rel] version). We recommend [nvm][] to manage your Node
-    installation; under Linux, run:
+    LTS][nodejs-rel] version). Under Linux, including WSL, the official binaries
+    of Node.js 25 and later [need the `libatomic` runtime][nodejs-libatomic]: on
+    Debian and Ubuntu, install the `libatomic1` package first.
+
+    We recommend [nvm][] to manage your Node installation; under Linux, run:
 
     ```sh
     nvm install
@@ -64,7 +67,8 @@ Your development environment will be initialized via the
     npm run install:safe
     ```
 
-    Or, use a standard install:
+    Or, unless your npm config disables lifecycle scripts, use a standard
+    install:
 
     ```sh
     npm install
@@ -73,7 +77,8 @@ Your development environment will be initialized via the
     Both installs use the dependency versions pinned in the committed
     `package-lock.json`, and any dependency lifecycle script that runs is
     subject to the reviewed allowlist. Related: [updating
-    dependencies][dep-updates].
+    dependencies][dep-updates] and [building with another Hugo
+    version][hugo-versions].
 
 Launch your favorite IDE. {{% param what-next %}}
 
@@ -105,7 +110,7 @@ The generated site files are under `public`.
 > [local setup](#local-setup). In particular, (re)run this command:
 >
 > ```sh
-> npm install
+> npm run install:safe
 > ```
 
 ### Serve
@@ -228,7 +233,9 @@ npm run check:code-excerpts
 [devcontainers]: https://containers.dev/
 [fork]: https://docs.github.com/en/get-started/quickstart/fork-a-repo
 [hugo]: https://gohugo.io
+[hugo-versions]: /site/build/dependencies/#hugo-update
 [localhost:1313]: http://localhost:1313
+[nodejs-libatomic]: https://github.com/nodejs/node/blob/main/BUILDING.md#official-binary-platforms-and-toolchains
 [nodejs-rel]: https://nodejs.org/en/about/previous-releases
 [nodejs-win]: https://docs.microsoft.com/windows/dev-environment/javascript/nodejs-on-windows
 [nvm-windows]: https://github.com/coreybutler/nvm-windows
