@@ -101,6 +101,21 @@ This produces a span named `astronomy_shop_agent_workflow`. Because a single
 prompt can trigger several reasoning and tool-calling turns, this span is what
 groups one end-to-end agent run together.
 
+The agent itself is created with an explicit name:
+
+```python
+agent = create_agent(
+    model,
+    tools=tools,
+    system_prompt=system_prompt,
+    name="astronomy_shop_agent",
+)
+```
+
+As a result, the LangGraph `invoke_agent` span reports
+`gen_ai.agent.name=astronomy_shop_agent` instead of the LangGraph framework's
+default agent name.
+
 Beyond this decorator, the service does not use the OpenTelemetry tracing API
 directly: it does not create spans with `start_as_current_span`, and it does not
 enrich spans using `set_attribute`.
