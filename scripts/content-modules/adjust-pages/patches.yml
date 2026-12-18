@@ -17,22 +17,6 @@
 #     RocketMQ docs renumbered the consumer group page from 07 to 08.
 #     Upstreamed fix: open-telemetry/semantic-conventions#3771
 #
-- id: 2026-08-04-superuser-answer-bot-wall
-  module: semconv
-  minVers: 1.43.0
-  maxVers: 1.46.0
-  file: ^tmp/semconv/docs/system/system-metrics\.md$
-  search: 'https://superuser\.com/a/980821(?![?&])'
-  replace: 'https://superuser.com/a/980821?link-check=no&last-validated=2026-11-04'
-  flags: g
-  notes: >-
-    superuser.com serves a bot wall (403) to link checkers; the answer was
-    verified manually. The lookahead keeps the patch a no-op once the text
-    already carries the query string, as the semconv integration branch will
-    before the range closes. Upstreamed fix:
-    open-telemetry/semantic-conventions#4309; v1.45.0 shipped without it, so the
-    patch stays live through 1.45.x.
-
 - id: 2026-08-18-opamp-gnupg-manual-anchor
   module: opamp
   minVers: 0.17.0
@@ -49,32 +33,51 @@
     so the patch stays live through 0.20.x (opamp-spec releases by minor
     version).
 
-- id: 2026-11-23-semconv-policies-repo-path
+- id: 2026-12-16-registry-annotations
   module: semconv
-  minVers: 1.45.0
-  maxVers: 1.46.0
-  file: ^tmp/semconv/docs/general/naming\.md$
-  search: '\]\(\.\./\.\./policies/README\.md\)'
-  replace: '](https://github.com/open-telemetry/semantic-conventions/tree/main/policies/README.md)'
+  minVers: 1.46.0
+  maxVers: 1.47.0
+  search: 'semantic-conventions/tree/v1\.46\.0/model/README\.md#annotations'
+  replace: 'semantic-conventions/blob/46de20fa5ee8413b55c0675a2799d7464b7eb4d5/model/README.md#annotations'
   flags: g
   notes: >-
-    The relative link added by open-telemetry/semantic-conventions#4332 leaves
-    the published docs/ tree, so it resolves nowhere on the site. Body patches
-    run after the repo-root path rule of index.mjs, hence the full URL here. The
-    cutoff assumes that open-telemetry/semantic-conventions#4374 (pending) ships
-    in that release; the rule handles its repo-absolute path.
+    The heading landed after v1.46.0 in semantic-conventions#4468. Keep this
+    GitHub file link on the introducing commit until the published tag includes
+    it.
 
-# cSpell:ignore observabilitly
-- id: 2026-11-27-oracle-observability-url
-  module: semconv
-  minVers: 1.45.0
-  maxVers: 1.46.0
-  file: ^tmp/semconv/docs/db/oracledb\.md$
-  search: '(?<pre>/tgsql/)observabilitly(?<post>-open-telemetry\.html)'
-  replace: '$<pre>observability$<post>'
+# #13157 and #13159. The spec can move independently of semconv. Rewrite its
+# registry links to v2 paths, which the render-link hook maps to v1 while v1 is
+# mounted. The 1.65.0 cutoff is provisional. Recheck it against the first spec
+# release with fixed links.
+- id: 2026-12-16-registry-attribute-pages
+  module: spec
+  minVers: 1.63.0
+  maxVers: 1.65.0
+  search: '(?<=/docs/specs/semconv/registry/)attributes/([a-z0-9-]+)(?:\.md|/)(?:(#)\1-(?=attributes(?![a-z-])))?'
+  replace: '$1/$2'
   flags: g
   notes: >-
-    Oracle renamed the page, fixing the misspelled "observabilitly" slug, so the
-    old URL now 404s. Upstreamed fix: open-telemetry/semantic-conventions#4318,
-    merged after v1.45.0 and awaiting a release, so the patch stays live through
-    1.45.x.
+    Attribute pages moved up one level, and each "X Attributes" section became
+    "Attributes".
+
+- id: 2026-12-16-registry-attribute-ids
+  module: spec
+  minVers: 1.63.0
+  maxVers: 1.65.0
+  search: '(?<=/docs/specs/semconv/registry/[a-z0-9-]+/#[a-z0-9-]*)-'
+  replace: '.'
+  flags: g
+  notes: >-
+    Attribute IDs are now the attribute names. No attribute that the spec links
+    to has an underscore in its name.
+
+- id: 2026-12-16-registry-entities
+  module: spec
+  minVers: 1.63.0
+  maxVers: 1.65.0
+  search: '(?<=/docs/specs/semconv/registry/)entities/([a-z0-9-]+)/'
+  replace: '$1/entities/'
+  flags: g
+  notes: >-
+    Each entity list moved below its namespace. The cross-namespace entity index
+    keeps its own URL.

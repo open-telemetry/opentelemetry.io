@@ -11,3 +11,9 @@ authors:
 urls:
   repo: https://github.com/open-telemetry/opentelemetry-go-instrumentation/
 createdAt: 2022-04-28
+deprecated:
+  reason:
+    This project was merged into [OpenTelemetry eBPF Instrumentation
+    (OBI)](/docs/zero-code/obi/) and its repository is archived. See the
+    [migration
+    guide](https://github.com/open-telemetry/opentelemetry-go-instrumentation/blob/main/MIGRATION.md).

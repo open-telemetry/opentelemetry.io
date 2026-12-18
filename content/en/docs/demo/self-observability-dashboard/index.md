@@ -13,10 +13,10 @@ span, log, and metric pipelines.
 ## Enabling SDK self-observability
 
 SDK self-observability is opt-in and still experimental, and is enabled through
-SDK configuration on a per-service basis. In the demo, the `ad`,
-`fraud-detection`, `kafka`, and `recommendation` services opt in. The dashboard
-is driven by a `Service` template variable, so any additional service that opts
-in appears automatically.
+SDK configuration on a per-service basis. In the demo, the `ad`, `agent`,
+`chatbot`, `fraud-detection`, `kafka`, `load-generator`, `mcp`, and
+`recommendation` services opt in. The dashboard is driven by a `Service`
+template variable, so any additional service that opts in appears automatically.
 
 ## Accessing the dashboard
 

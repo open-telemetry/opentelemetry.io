@@ -2,7 +2,7 @@
 title: ログ
 description: イベントの記録
 weight: 3
-default_lang_commit: 74d8cb2aaefe493295c6c49e2e8ef39801847880
+default_lang_commit: 78b2d6f976e0458ec4aa5fcdbd3ed9b205152be6
 cSpell:ignore: filelogreceiver semistructured transformprocessor
 ---
 
@@ -152,7 +152,7 @@ if (logger.Enabled(...)) {
 
 ほとんどの場合、このチェックは不要であり推奨されません。
 OpenTelemetry SDK は効率的に設計されており、ロガーが有効でない場合のロギング API の呼び出しオーバーヘッドは最小限です。
-`logger.Enabled` を追加で呼び出すと、パフォーマンスが低下し、コードが複雑になります。
+`logger.Enabled` を追加で呼び出すと、パフォーマンスが低下し、コードが読みにくくなります。
 
 `Enabled` API が有用なのは、ロギング呼び出しに渡す*引数の評価*自体にコストがかかり、ロガーが有効でないときにそのコストを避けたい場合だけです。
 たとえば、本文や属性をデータベースから取得したり、高コストな操作で計算したりする必要がある場合です。

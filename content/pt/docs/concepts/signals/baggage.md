@@ -3,6 +3,7 @@ title: Bagagem
 weight: 4
 description: Informações contextuais que são propagadas entre sinais
 default_lang_commit: 6ce0f45ce4b7bbb4e85bef99709711edccec8a21
+drifted_from_default: true
 ---
 
 No OpenTelemetry, Bagagem é uma informação contextual que acompanha o contexto.

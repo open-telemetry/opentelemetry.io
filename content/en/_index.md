@@ -15,11 +15,9 @@ params:
 ![OpenTelemetry](/img/logos/opentelemetry-horizontal-color.svg)
 {.otel-logo}
 
-<!-- prettier-ignore -->
 {{% param description %}}
 {.display-6}
 
-<!-- prettier-ignore -->
 <div class="td-cta-buttons my-5">
   <a {{% _param btn-lg primary %}} href="docs/what-is-opentelemetry/">
     Learn More
@@ -127,17 +125,15 @@ stability and community-driven evolution. {{< /homepage/otel-feature >}}
 {{< /homepage/otel-features >}}
 
 {{< homepage/ecosystem-stats title="The OpenTelemetry Ecosystem" >}}
-{{< homepage/stat type="languages" label="Languages" url="/docs/languages/" >}}
-{{< homepage/stat type="collector" label="Collector Components" url="/docs/collector/" >}}
-{{< homepage/stat type="registry" label="Integrations" url="/ecosystem/registry/" >}}
-{{< homepage/stat type="vendors" label="Vendors" url="/ecosystem/vendors/" >}}
+{{< homepage/stat type="languages" label="Languages" >}}
+{{< homepage/stat type="collector" label="Collector Components" >}}
+{{< homepage/stat type="integrations" label="Components and Integrations" >}}
 {{< /homepage/ecosystem-stats >}}
 
 {{< homepage/adopters-showcase
     title="Trusted by Industry Leaders"
     limit="10"
-    ctaText="View all adopters"
-    ctaUrl="/ecosystem/adopters/" >}}
+    showCta=false >}}
 
 {{% blocks/section color="secondary" type="cncf" %}}
 

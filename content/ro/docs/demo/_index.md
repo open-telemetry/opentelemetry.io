@@ -5,6 +5,7 @@ cascade:
   repo: https://github.com/open-telemetry/opentelemetry-demo
 weight: 180
 default_lang_commit: a459c277ddca991f34713849f13328de01222930
+drifted_from_default: true
 ---
 
 Bun venit la documentația demo-ului [OpenTelemetry](/ecosystem/demo/), care
