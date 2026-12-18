@@ -324,37 +324,72 @@ For migration guidance and additional configuration considerations, see
 
 ### Resource detection and attribute processing
 
-Resource detection and attribute processing enrich telemetry with
-additional contextual information. Depending on the configuration,
-these operations can affect initialization time, CPU usage, memory
-consumption, and telemetry payload size.
+Resource detection and metadata enrichment add infrastructure context to
+telemetry, such as host, cloud, Kubernetes, and workload information.
+The performance impact depends on how this information is discovered,
+cached, and attached to incoming telemetry.
 
-Resource detection can involve accessing system information or external
-metadata services. Consider the initialization overhead and dependencies
-introduced by the configured resource detectors.
+Several Collector components can perform this enrichment, including the
+[resource detection processor](https://github.com/open-telemetry/opentelemetry-collector-contrib/tree/main/processor/resourcedetectionprocessor)
+and the
+[Kubernetes attributes processor](https://github.com/open-telemetry/opentelemetry-collector-contrib/tree/main/processor/k8sattributesprocessor).
 
-Attribute processing can introduce additional overhead during telemetry
-processing. The impact depends on the volume of telemetry, the number
-of attributes, and the complexity of the configured operations.
+Consider the following performance characteristics:
 
-When evaluating resource detection and attribute processing, consider
-the following:
+- **Resource detection:** Detectors can query host or cloud metadata sources.
+  External lookups introduce initialization overhead and may require
+  additional network requests. When periodic detection is configured using
+  `refresh_interval`, these operations can also occur during runtime.
+- **Kubernetes metadata caching:** The Kubernetes attributes processor
+  maintains an in-memory cache of Kubernetes resources to associate incoming
+  telemetry with pod metadata. Memory consumption depends on the number of
+  monitored resources and the metadata being retained.
+- **Metadata extraction:** Extracting additional Kubernetes labels,
+  annotations, and workload metadata increases the amount of information
+  maintained and attached to telemetry. Extract only the attributes needed
+  by downstream consumers.
+- **Pod association:** The processor evaluates association rules to match
+  incoming telemetry with Kubernetes resources. The configured association
+  sources and the availability of matching resource attributes influence
+  this processing.
 
-- The number and type of configured resource detectors.
-- Dependencies on external metadata services.
-- The number and complexity of attribute processing operations.
-- The use of regular expressions and conditional transformations.
-- The impact of additional attributes on telemetry payload size.
+For Kubernetes deployments, consider filtering monitored pods by node or
+namespace where appropriate. For example, an agent deployed as a DaemonSet
+can use node filtering to limit the Kubernetes resources it monitors.
 
-When modifying these settings, monitor Collector initialization time,
-CPU usage, memory consumption, and telemetry throughput. Where relevant,
-also evaluate changes in exported data volume.
+Monitor Collector memory consumption, CPU usage, and telemetry throughput
+when changing resource detection or metadata extraction settings. For
+Kubernetes deployments, also consider the size of the metadata cache and
+the volume of Kubernetes resource updates.
 
-For component-specific configuration guidance, see the
-[resource detection processor](https://github.com/open-telemetry/opentelemetry-collector-contrib/tree/main/processor/resourcedetectionprocessor),
-[attributes processor](https://github.com/open-telemetry/opentelemetry-collector-contrib/tree/main/processor/attributesprocessor),
-and
-[transform processor](https://github.com/open-telemetry/opentelemetry-collector-contrib/tree/main/processor/transformprocessor).
+### Transforming telemetry attributes
+
+The
+[transform processor](https://github.com/open-telemetry/opentelemetry-collector-contrib/tree/main/processor/transformprocessor)
+uses the OpenTelemetry Transformation Language (OTTL) to modify telemetry
+through configured statements.
+
+Transformations can introduce processing overhead depending on the volume
+of telemetry and the complexity of the operations being performed.
+
+Consider the following:
+
+- The number of transformation statements executed for each telemetry item.
+- The complexity of conditions and expressions used to select telemetry.
+- Operations that parse, convert, or manipulate attribute values.
+- The number of attributes added, modified, or removed.
+
+For example, applying a transformation to every incoming span has a
+different processing cost from applying it only to spans matching a
+specific condition.
+
+When evaluating transformations, monitor CPU usage, memory consumption,
+telemetry throughput, and changes in telemetry payload size.
+
+For additional guidance, see the
+[Transform processor documentation](https://github.com/open-telemetry/opentelemetry-collector-contrib/tree/main/processor/transformprocessor)
+and the
+[OTTL documentation](https://github.com/open-telemetry/opentelemetry-collector-contrib/tree/main/pkg/ottl).
 
 ### Receiver collection intervals
 
