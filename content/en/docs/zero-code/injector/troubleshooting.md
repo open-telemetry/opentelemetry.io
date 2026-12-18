@@ -72,9 +72,9 @@ package installation, file permissions, and the application's final
 configuration.
 
 Remember that drop-ins override the main configuration file, and process
-environment overrides take precedence over both. In v0.12.1, symbolic links in
-`conf.d` are ignored; use regular `.conf` files. A custom
-`OTEL_INJECTOR_CONFIG_FILE` does not disable the default drop-in directory.
+environment overrides take precedence over both. Use regular `.conf` files in
+`conf.d` rather than symbolic links. A custom `OTEL_INJECTOR_CONFIG_FILE` does
+not disable the default drop-in directory.
 
 Check the runtime-specific conditions:
 
@@ -84,8 +84,7 @@ Check the runtime-specific conditions:
   incompatible Java agent to load.
 - **Node.js:** The configured path must exist and its dependencies must be
   resolvable. If another runtime fails after `NODE_OPTIONS` is added, restrict
-  or disable Node.js injection for that process. v0.12.1 does not perform
-  Node.js runtime detection.
+  or disable Node.js injection for that process.
 - **.NET:** Existing `CORECLR_ENABLE_PROFILING`, `CORECLR_PROFILER`,
   `CORECLR_PROFILER_PATH`, `DOTNET_ADDITIONAL_DEPS`, `DOTNET_SHARED_STORE`, or
   `DOTNET_STARTUP_HOOKS` causes the injector to skip .NET injection. This
@@ -127,10 +126,10 @@ and [Collector troubleshooting](/docs/collector/troubleshooting/).
 ## Configuration or resource attributes have unexpected values
 
 Check `/etc/opentelemetry/injector/default_env.conf`, or the file selected by
-`all_auto_instrumentation_agents_env_path`. In v0.12.1, its values **overwrite**
-existing environment variables, despite its name. An `OTEL_RESOURCE_ATTRIBUTES`
-entry in this file also replaces the injector's enriched value rather than
-merging with it.
+`all_auto_instrumentation_agents_env_path`. Its values **overwrite** existing
+environment variables, despite its name. An `OTEL_RESOURCE_ATTRIBUTES` entry in
+this file also replaces the injector's enriched value rather than merging with
+it.
 
 Without that overwrite, existing `OTEL_RESOURCE_ATTRIBUTES` keys take precedence
 over injector-provided attributes. At the SDK level, `OTEL_SERVICE_NAME` takes

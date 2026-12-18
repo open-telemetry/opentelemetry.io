@@ -2,17 +2,24 @@
 title: Getting started with the OpenTelemetry Injector
 linkTitle: Getting started
 description:
-  Try the injector with a Java application, then plan a host-wide deployment.
+  Choose system packages for a host-wide deployment or try the injector manually
+  with a Java application.
 weight: 10
 cSpell:ignore: amd64 glibc libotelinject Sigstore uname
 ---
 
-Download the injector and Java agent, configure an OTLP receiver, and start your
-application with the injector loaded. Then generate traffic and check that the
-receiver gets telemetry.
+For a host-wide deployment, use the [OpenTelemetry Packaging][] project's
+packages for the injector and language instrumentation. See
+[System-wide installation](#system-wide-installation) for package names,
+configuration locations, and deployment considerations.
 
-This walkthrough affects only that application and its child processes. It does
-not modify `/etc/ld.so.preload` or install system packages.
+To try the injector manually with one Java application, follow the walkthrough
+below. Download the injector and Java agent, configure an OTLP receiver, and
+start your application with the injector loaded. Then generate traffic and check
+that the receiver gets telemetry.
+
+The manual walkthrough affects only that application and its child processes. It
+does not modify `/etc/ld.so.preload` or install system packages.
 
 ## Prerequisites
 
@@ -29,8 +36,8 @@ Run these steps on a test host before using the injector in production.
 
 ## Download the injector and instrumentation
 
-Download the injector v0.12.1 library for your CPU architecture into a directory
-that you control:
+Download the latest released injector library for your CPU architecture into a
+directory that you control:
 
 ```sh
 mkdir -p "$HOME/otel-injector-demo"
@@ -43,7 +50,7 @@ case "$(uname -m)" in
 esac
 
 curl --fail --location --output libotelinject.so \
-  "https://github.com/open-telemetry/opentelemetry-injector/releases/download/v0.12.1/libotelinject_${arch}.so"
+  "https://github.com/open-telemetry/opentelemetry-injector/releases/latest/download/libotelinject_${arch}.so"
 ```
 
 The [release assets][] also include a Sigstore bundle for each library. Apply
@@ -81,10 +88,10 @@ EOF
 ```
 
 These are standard [SDK environment variables][] and [OTLP exporter settings][].
-The injector sets these variables; the Java agent interprets them. In v0.12.1,
-values in this file overwrite existing variables with the same names in the
-application's environment. For per-application settings, leave them out of a
-shared defaults file and set them in each application's launch environment.
+The injector sets these variables; the Java agent interprets them. Values in
+this file overwrite existing variables with the same names in the application's
+environment. For per-application settings, leave them out of a shared defaults
+file and set them in each application's launch environment.
 
 The example uses an unencrypted loopback endpoint for local testing. In
 production, configure the endpoint, TLS, and authentication for your receiver.
@@ -182,7 +189,7 @@ loaded into memory. An empty `LD_PRELOAD` does not override
 
 [java requirements]: /docs/zero-code/java/agent/supported-libraries/
 [release assets]:
-  https://github.com/open-telemetry/opentelemetry-injector/releases/tag/v0.12.1
+  https://github.com/open-telemetry/opentelemetry-injector/releases/latest
 [SDK environment variables]:
   /docs/specs/otel/configuration/sdk-environment-variables/
 [OTLP exporter settings]: /docs/languages/sdk-configuration/otlp-exporter/

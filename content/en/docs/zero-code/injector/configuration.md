@@ -8,12 +8,11 @@ weight: 20
 cSpell:ignore: glibc musl PYTHONPATH sitecustomize
 ---
 
-The injector can be configured to choose which applications to instrument and
-where to find their agents. Configure the agents to choose what telemetry to
-collect and where to send it. These pages describe
-[injector v0.12.1](../#version-scope).
+The injector accepts configuration to target instrumentation for applications.
+This configuration points to specific agents which are then configured to
+determine what telemetry will be collected and where it is exported to.
 
-The files serve different purposes:
+The configuration files serve multiple purposes:
 
 | Location                                       | What to put there                                                                          |
 | ---------------------------------------------- | ------------------------------------------------------------------------------------------ |
@@ -38,11 +37,11 @@ priority:
    alphabetical order. Later files override earlier scalar values;
    process-filter lists accumulate across files. Set `OTEL_INJECTOR_CONFIG_DIR`
    to use another directory.
-4. Process environment overrides for settings that have a corresponding
-   environment variable.
+4. Process environment overrides for settings with a corresponding environment
+   variable.
 
-Selecting a different main file does not disable drop-ins. In v0.12.1, drop-ins
-must be regular files: symbolic links are ignored.
+Selecting a different main file does not disable drop-ins. Use regular `.conf`
+files for drop-ins rather than symbolic links.
 
 Files contain one `key=value` assignment per line. Blank lines and comments
 beginning with `#` are ignored. Whitespace around keys and values is trimmed.
@@ -81,9 +80,6 @@ requirements described below:
   existing instrumentation. Check other agent paths, Java option variables, and
   the application's command line yourself to avoid loading multiple agents.
 - **Node.js:** The configured path must be accessible and resolvable by Node.js.
-  In v0.12.1, the injector adds the require option without first verifying that
-  the executable is Node.js. Scope the configuration carefully when other
-  runtimes, such as Deno, also read `NODE_OPTIONS`.
 - **.NET:** The injector selects `glibc` or `musl` under the configured root,
   then a runtime identifier such as `linux-x64` or `linux-musl-arm64` for the
   native profiler. It requires the native profiler, instrumentation home, and
@@ -98,7 +94,7 @@ requirements described below:
   `glibc` or `musl` directory under the configured root. It points
   `OTEL_RUBY_ADDITIONAL_GEM_PATH` to that same directory. Injection is skipped
   if the bootstrap is inaccessible or `OTEL_RUBY_ADDITIONAL_GEM_PATH` is already
-  set. See the [release configuration reference][] for the expected layout.
+  set.
 
 ### Minimum runtime versions
 
@@ -150,8 +146,7 @@ auto_instrumentation_disabled=dotnet,python
 The corresponding environment override is
 `OTEL_INJECTOR_AUTO_INSTRUMENTATION_DISABLED`. Values are comma-separated
 runtime names: `dotnet`, `jvm`, `nodejs`, `python`, and `ruby`. Use `*` by
-itself to disable all language integrations. For v0.12.1, do not combine `*`
-with runtime names (this is fixed in later versions.)
+itself to disable all language integrations.
 
 `OTEL_SDK_DISABLED` is a separate, standard SDK setting. It is interpreted by
 the instrumentation and does not stop the injector from changing the
@@ -210,13 +205,13 @@ OTEL_EXPORTER_OTLP_PROTOCOL=http/protobuf
 ```
 
 To use another file, set `all_auto_instrumentation_agents_env_path` in the
-injector configuration. An empty path disables the file. In v0.12.1, this
-setting has no environment override.
+injector configuration. An empty path disables the file. This setting has no
+environment override.
 
-The upstream injector accepts only names starting with `OTEL_` in this file.
-Custom builds can change the allowed prefixes. Despite the file's name, its
-values **overwrite existing process environment variables** in v0.12.1. This is
-different from the precedence of injector configuration keys. Do not put
+Official injector builds accept only environment variable names starting with
+`OTEL_` in this file. Custom builds can change the allowed prefixes. Despite the
+file's name, its values **overwrite existing process environment variables**.
+This is different from the precedence of injector configuration keys. Do not put
 settings in this shared file if individual applications must control them
 through their launch environment.
 
@@ -249,7 +244,7 @@ environment variables:
 | `OTEL_INJECTOR_K8S_POD_UID`        | `k8s.pod.uid`        |
 | `OTEL_INJECTOR_K8S_CONTAINER_NAME` | `k8s.container.name` |
 
-The `k8s.container.name` key above is the injector's v0.12.1 mapping, not the
+The `k8s.container.name` key above is an injector-specific mapping, not the
 semantic convention's `container.name`. For the standard container name
 attribute, set `container.name` through `OTEL_RESOURCE_ATTRIBUTES` or
 `OTEL_INJECTOR_RESOURCE_ATTRIBUTES` instead.
@@ -286,8 +281,6 @@ Your deployment tooling must supply those values, for example through the
 [Kubernetes Downward API][]. Choose attribute names from the
 [OpenTelemetry semantic conventions](/docs/specs/semconv/resource/).
 
-[release configuration reference]:
-  https://github.com/open-telemetry/opentelemetry-injector/blob/v0.12.1/README.md
 [SDK environment variables]:
   /docs/specs/otel/configuration/sdk-environment-variables/
 [OTLP exporter settings]: /docs/languages/sdk-configuration/otlp-exporter/
