@@ -14,7 +14,7 @@ info here.
 
 ### Environment Setup
 
-- Follow the main development setup in `.github/copilot-instructions.md`
+- Follow the development setup linked from [AGENTS.md](../AGENTS.md).
 
 ### Translation Guidelines
 
