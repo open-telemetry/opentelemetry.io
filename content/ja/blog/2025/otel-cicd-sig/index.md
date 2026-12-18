@@ -9,6 +9,7 @@ canonical_url: https://www.cncf.io/blog/2024/11/04/opentelemetry-is-expanding-in
 issue: 5546
 sig: CI/CD Observability
 default_lang_commit: ded1c6de0f5ac0393d3aa6da1a7c030045d4a8ae
+drifted_from_default: true
 # prettier-ignore
 cSpell:ignore: andrzej bäck bäckmark chacin cicd frittoli grassi helmuth horovits jemmic joao kamphaus keptn kowalski liatrio molkova robb ruech safyan sarahan shkuro skyscanner slsa stencel suereth tekton voss
 ---

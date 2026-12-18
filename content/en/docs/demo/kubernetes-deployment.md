@@ -150,11 +150,11 @@ components:
 
 #### Configure browser telemetry
 
-In order for spans from the browser to be properly collected, you will also need
-to specify the location where the OpenTelemetry Collector is exposed. The
-frontend-proxy defines a route for the collector with a path prefix of
-`/otlp-http`. You can configure the collector endpoint by setting the following
-environment variable on the frontend component:
+In order for spans and logs from the browser to be properly collected, you will
+also need to specify the location where the OpenTelemetry Collector is exposed.
+The frontend-proxy defines a route for the collector with a path prefix of
+`/otlp-http`. You can configure the collector endpoints by setting the following
+environment variables on the frontend component:
 
 ```yaml
 components:
@@ -162,6 +162,8 @@ components:
     envOverrides:
       - name: PUBLIC_OTEL_EXPORTER_OTLP_TRACES_ENDPOINT
         value: http://otel-demo.my-domain.com/otlp-http/v1/traces
+      - name: PUBLIC_OTEL_EXPORTER_OTLP_LOGS_ENDPOINT
+        value: http://otel-demo.my-domain.com/otlp-http/v1/logs
 ```
 
 ## Bring your own backend

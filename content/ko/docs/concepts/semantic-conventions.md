@@ -3,6 +3,7 @@ title: 시맨틱 컨벤션
 description: 다양한 종류의 연산과 데이터에 사용하는 공통 이름
 weight: 30
 default_lang_commit: 6b6b228a2ffd83425c86971dee8cbc14c83ee21b
+drifted_from_default: true
 ---
 
 오픈텔레메트리(OpenTelemetry)는 다양한 종류의 연산과 데이터에 사용하는 공통

@@ -5,6 +5,7 @@ cascade:
   repo: https://github.com/open-telemetry/opentelemetry-demo
 weight: 180
 default_lang_commit: ffef14de849130bdf9ecd9d4912e75f5a8afdbfd
+drifted_from_default: true
 ---
 
 이 문서는 [오픈텔레메트리(OpenTelemetry) 데모](/ecosystem/demo/)를 설치하고
