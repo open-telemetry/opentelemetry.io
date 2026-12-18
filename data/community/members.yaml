@@ -2027,6 +2027,12 @@ approvers:
       - semconv-k8s-approvers
     html_url: https://github.com/jinja2
     avatar_url: https://avatars.githubusercontent.com/u/22205748?v=4
+  - name: jkoronaAtCisco
+    teams:
+      - collector-approvers
+      - collector-triagers
+    html_url: https://github.com/jkoronaAtCisco
+    avatar_url: https://avatars.githubusercontent.com/u/201937218?v=4
   - name: JonasKunz
     teams:
       - semconv-sdk-health-approvers
@@ -2996,9 +3002,6 @@ members:
   - name: jijo-OO7
     html_url: https://github.com/jijo-OO7
     avatar_url: https://avatars.githubusercontent.com/u/106513760?v=4
-  - name: jkoronaAtCisco
-    html_url: https://github.com/jkoronaAtCisco
-    avatar_url: https://avatars.githubusercontent.com/u/201937218?v=4
   - name: johnbley
     html_url: https://github.com/johnbley
     avatar_url: https://avatars.githubusercontent.com/u/5139839?v=4
@@ -3338,6 +3341,9 @@ members:
   - name: thc1006
     html_url: https://github.com/thc1006
     avatar_url: https://avatars.githubusercontent.com/u/84045975?v=4
+  - name: The-AnkitPatel
+    html_url: https://github.com/The-AnkitPatel
+    avatar_url: https://avatars.githubusercontent.com/u/191548515?v=4
   - name: theletterf
     html_url: https://github.com/theletterf
     avatar_url: https://avatars.githubusercontent.com/u/1773616?v=4
