@@ -18374,6 +18374,11 @@
     "when": "2026-12-17T05:38:08Z",
     "via": "lychee",
   },
+  "https://kubernetes.io/docs/reference/generated/kubernetes-api/v1.34/#objectmeta-v1-meta": {
+    "result": 200,
+    "when": "2026-12-18T10:29:11Z",
+    "via": "lychee",
+  },
   "https://kubernetes.io/docs/reference/generated/kubernetes-api/v1.34/#podspec-v1-core": {
     "result": 200,
     "when": "2026-12-15T05:43:03Z",
