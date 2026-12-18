@@ -6,8 +6,7 @@ author: >-
   [Matthieu Noirbusson](https://github.com/MatthieuNoirbusson) (Sensor Factory)
 issue: 10115
 sig: 'Specification: Entities' # verified against open-telemetry/community SIG list
-default_lang_commit: 2338f4f019a9234494c99ce8c7f1af1a4ee6fcc7
-drifted_from_default: true
+default_lang_commit: 06adb6aa6721aac6637aa090957c0be3103256ac
 # cSpell:ignore Noirbusson bitemporal semconv kvlist upserts
 ---
 
@@ -96,7 +95,7 @@ OpenTelemetry はエンティティの **ID を不変** として扱い、信頼
 2つの異なるものがサイレントにマージされることはありません。
 
 単一の値が時間の経過とともに再利用される場合、修正方法はそれを削除することではなく、識別子と組み合わせることです。
-OpenTelemetry の [`process` エンティティ](/docs/specs/semconv/registry/entities/process/#process)は良いモデルです。
+OpenTelemetry の [`process` エンティティ](/docs/specs/semconv/registry/process/entities/#process)は良いモデルです。
 PID はリサイクルされる可能性があるため、プロセスは `process.pid` **と** `process.creation.time` の組み合わせで識別されます。
 これはそのプロセスの生存期間中は安定しており、変化する事実は説明属性のままです。
 
