@@ -4,6 +4,7 @@ linkTitle: Kubernetes
 description: KubernetesにOBIをデプロイする方法を学びます。
 weight: 4
 default_lang_commit: 56822f6fceee3f9a58cfbac337869438994f1437
+drifted_from_default: true
 # prettier-ignore
 cSpell:ignore: containerd goblog kubeadm microk8s replicaset statefulset tracefs
 ---
