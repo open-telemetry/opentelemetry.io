@@ -3759,6 +3759,11 @@
     "when": "2026-12-13T05:39:34Z",
     "via": "lychee",
   },
+  "https://getpino.io/": {
+    "result": 200,
+    "when": "2026-12-17T14:18:44Z",
+    "via": "lychee",
+  },
   "https://gist.github.com/braydonk/b2381da98dc3c4fd5ac064045d556634": {
     "result": 200,
     "when": "2026-12-12T05:41:37Z",
@@ -20841,6 +20846,11 @@
     "when": "2026-12-17T05:37:35Z",
     "via": "lychee",
   },
+  "https://repo1.maven.org/maven2/io/opentelemetry/opentelemetry-bom-alpha/1.69.1-alpha/opentelemetry-bom-alpha-1.69.1-alpha.pom": {
+    "result": 200,
+    "when": "2026-12-17T21:06:15Z",
+    "via": "lychee",
+  },
   "https://repo1.maven.org/maven2/io/opentelemetry/opentelemetry-bom/1.68.0/opentelemetry-bom-1.68.0.pom": {
     "result": 200,
     "when": "2026-12-12T05:40:52Z",
@@ -20849,6 +20859,11 @@
   "https://repo1.maven.org/maven2/io/opentelemetry/opentelemetry-bom/1.69.0/opentelemetry-bom-1.69.0.pom": {
     "result": 200,
     "when": "2026-12-17T05:37:35Z",
+    "via": "lychee",
+  },
+  "https://repo1.maven.org/maven2/io/opentelemetry/opentelemetry-bom/1.69.1/opentelemetry-bom-1.69.1.pom": {
+    "result": 200,
+    "when": "2026-12-17T21:06:15Z",
     "via": "lychee",
   },
   "https://research.facebook.com/file/877841159827226/holistic-configuration-management-at-facebook.pdf": {
