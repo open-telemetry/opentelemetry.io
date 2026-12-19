@@ -39,8 +39,40 @@ Other samplers include:
 By default, the tracer provider uses a `ParentBased` sampler with the
 `AlwaysSample` sampler.
 
-When in a production environment, consider using the `ParentBased` sampler with
-the `TraceIDRatioBased` sampler.
+## Examples
+
+The following examples show how to configure a built-in sampler.
+
+### Sample a ratio of traces
+
+To sample 1% of traces, wrap `TraceIDRatioBased` in `ParentBased`:
+
+```go
+provider := trace.NewTracerProvider(
+    trace.WithSampler(trace.ParentBased(trace.TraceIDRatioBased(0.01))),
+)
+```
+
+`TraceIDRatioBased` decides whether to sample each new trace. `ParentBased`
+makes each child span follow its parent's decision, so the SDK samples or drops
+the whole trace.
+
+To make consistent sampling decisions across services, use this configuration in
+every service in the trace.
+
+### Set the sampler with environment variables
+
+You can also set the sampler with
+[environment variables](/docs/languages/sdk-configuration/general/#otel_traces_sampler).
+These variables set the same sampler as the previous example:
+
+```sh
+export OTEL_TRACES_SAMPLER=parentbased_traceidratio
+export OTEL_TRACES_SAMPLER_ARG=0.01
+```
+
+If you also pass `WithSampler` to `NewTracerProvider`, the SDK ignores these
+variables.
 
 ## Custom samplers
 
