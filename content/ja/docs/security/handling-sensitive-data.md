@@ -2,8 +2,7 @@
 title: 機微データの取り扱い
 description: OpenTelemetryにおける機微データの取り扱いに関するベストプラクティスとガイダンス
 weight: 100
-default_lang_commit: 1f686d5f7b6bbdfaa30dafdc6ca0214c6f2308db
-drifted_from_default: true
+default_lang_commit: 13cf8792d303ab921aca5630fd5cd5038449b2bd
 ---
 
 OpenTelemetryを計装する際には、機密データの取り扱いに注意することが重要です。
@@ -62,7 +61,7 @@ OpenTelemetryはテレメトリーデータを収集しますが、あなたの�
 
 ### ユーザー情報の削除とハッシュ化 {#deleting-and-hashing-user-information}
 
-`attribute` プロセッサーの次の構成は、機密な[`user`](/docs/specs/semconv/registry/attributes/user/#user-hash)情報から`user.email`をハッシュ化し、`user.full_name`を削除しています。
+`attribute` プロセッサーの次の構成は、機密な[`user`](/docs/specs/semconv/registry/user/)情報から`user.email`をハッシュ化し、`user.full_name`を削除しています。
 
 ```yaml
 processors:
