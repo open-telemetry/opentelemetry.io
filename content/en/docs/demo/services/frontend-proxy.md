@@ -120,3 +120,9 @@ The browser exporter endpoints are set with the
 service. In the Docker Compose deployment, they are set to
 `http://localhost:8080/otlp-http/v1/traces` and
 `http://localhost:8080/otlp-http/v1/logs`.
+
+## Storefront Assistant Route
+
+Requests to `/api/assistant` are routed to the `frontend` cluster with
+`timeout: 0s` to disable Envoy's default 15s route timeout so the frontend can
+enforce its own two-minute deadline on buffered agent responses.

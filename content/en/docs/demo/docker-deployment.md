@@ -112,10 +112,13 @@ docker compose --env-file .env --env-file .env.override \
 
     {{% /tab %}} {{< /tabpane >}}
 
-    This adds the Chatbot UI at <http://localhost:8080/chatbot/>. By default the
-    agent replays recorded LLM responses (`USE_VCR=True`), so no API key is
-    required. To talk to a real LLM, set `LLM_BASE_URL`, `LLM_MODEL`, and
-    `API_KEY` in `.env.override`.
+    This adds the Chatbot UI at <http://localhost:8080/chatbot/>. On builds
+    that include the storefront assistant, it also sets `ASSISTANT_ENABLED=true`.
+    Open the chat button in the bottom-right corner of <http://localhost:8080/>
+    and choose a sample question. By default the agent replays recorded LLM
+    responses (`USE_VCR=True`), so no API key is required.
+    If no recording matches, the agent returns HTTP 422. To talk to a real
+    LLM, set `LLM_BASE_URL`, `LLM_MODEL`, and `API_KEY` in `.env.override`.
 
     ### Run with continuous profiling
 
