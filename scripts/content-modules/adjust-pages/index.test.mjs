@@ -24,7 +24,7 @@ const versions = {
   spec: '1.58.0',
   otlp: '1.10.0',
   semconv: '1.42.0',
-  opamp: '0.17.0',
+  opamp: '0.21.0',
 };
 
 /** A Log that captures messages instead of printing them. */
@@ -501,8 +501,8 @@ describe('transform: link rewriting', () => {
       '[p](https://github.com/open-telemetry/opentelemetry-proto/tree/v1.10.0/opentelemetry/proto/trace.proto)\n',
     );
     assert.equal(
-      body('tmp/opamp/index.md', '[p](proto/opamp.proto)\n'),
-      '[p](https://github.com/open-telemetry/opamp-spec/blob/v0.17.0/proto/opamp.proto)\n',
+      body('tmp/opamp/index.md', '[p](proto/opamp/v1/opamp.proto)\n'),
+      '[p](https://github.com/open-telemetry/opamp-spec/blob/v0.21.0/proto/opamp/v1/opamp.proto)\n',
     );
   });
 });
