@@ -13814,6 +13814,16 @@
     "when": "2026-12-17T05:38:10Z",
     "via": "lychee",
   },
+  "https://github.com/open-telemetry/opentelemetry-specification/blob/v1.64.0/oteps/0232-maturity-of-otel.md": {
+    "result": 200,
+    "when": "2026-12-19T10:28:51Z",
+    "via": "lychee",
+  },
+  "https://github.com/open-telemetry/opentelemetry-specification/blob/v1.64.0/spec-compliance-matrix.md#logs": {
+    "result": 200,
+    "when": "2026-12-19T10:28:51Z",
+    "via": "lychee",
+  },
   "https://github.com/open-telemetry/opentelemetry-specification/issues/1413": {
     "result": 200,
     "when": "2026-12-15T05:42:23Z",
