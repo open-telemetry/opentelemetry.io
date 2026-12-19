@@ -7419,6 +7419,11 @@
     "when": "2026-12-16T05:37:59Z",
     "via": "lychee",
   },
+  "https://github.com/open-telemetry/community/blob/main/README.md#localization-teams-part-of-sig-communications": {
+    "result": 200,
+    "when": "2026-10-27T17:31:27Z",
+    "via": "lychee",
+  },
   "https://github.com/open-telemetry/community/blob/main/code-of-conduct.md": {
     "result": 200,
     "when": "2026-12-15T05:42:17Z",
@@ -15157,6 +15162,11 @@
   "https://github.com/open-telemetry/opentelemetry.io/issues/12266": {
     "result": 200,
     "when": "2026-12-15T05:42:38Z",
+    "via": "lychee",
+  },
+  "https://github.com/open-telemetry/opentelemetry.io/issues/12285": {
+    "result": 200,
+    "when": "2026-10-27T15:06:00Z",
     "via": "lychee",
   },
   "https://github.com/open-telemetry/opentelemetry.io/issues/6592": {
