@@ -435,7 +435,7 @@ export function buildBodyPipeline(v) {
 
     // OpAMP
     {
-      search: /\]\((proto\/opamp.proto)\)/,
+      search: /\]\((proto\/opamp\/v1\/opamp\.proto)\)/,
       replace: `](${opAmpSpecRepoUrl}/blob/v${v.opamp}/$1)`,
     },
   ];
