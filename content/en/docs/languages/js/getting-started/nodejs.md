@@ -187,9 +187,11 @@ import {
 
 const sdk = new NodeSDK({
   traceExporter: new ConsoleSpanExporter(),
-  metricReader: new PeriodicExportingMetricReader({
-    exporter: new ConsoleMetricExporter(),
-  }),
+  metricReaders: [
+    new PeriodicExportingMetricReader({
+      exporter: new ConsoleMetricExporter(),
+    }),
+  ],
   instrumentations: [getNodeAutoInstrumentations()],
 });
 
@@ -210,9 +212,11 @@ import {
 
 const sdk = new NodeSDK({
   traceExporter: new ConsoleSpanExporter(),
-  metricReader: new PeriodicExportingMetricReader({
-    exporter: new ConsoleMetricExporter(),
-  }),
+  metricReaders: [
+    new PeriodicExportingMetricReader({
+      exporter: new ConsoleMetricExporter(),
+    }),
+  ],
   instrumentations: [getNodeAutoInstrumentations()],
 });
 

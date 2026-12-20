@@ -3,6 +3,7 @@ title: Servicio de Correo
 linkTitle: Correo
 aliases: [emailservice]
 default_lang_commit: b48363c14a5a607749d12ca9ffe6d79739a3d3cc
+drifted_from_default: true
 cSpell:ignore: autoinstrumentado autoinstrumentados sinatra
 ---
 

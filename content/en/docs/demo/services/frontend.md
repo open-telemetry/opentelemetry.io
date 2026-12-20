@@ -1,6 +1,6 @@
 ---
 title: Frontend
-cSpell:ignore: enduser typeof xhr
+cSpell:ignore: enduser pino typeof xhr
 ---
 
 The frontend is responsible to provide a UI for users, as well as an API
@@ -19,7 +19,10 @@ function which includes most popular frameworks. The
 `utils/telemetry/Instrumentation.js` file contains all code required to
 initialize the SDK and auto-instrumentation based on standard
 [OpenTelemetry environment variables](/docs/specs/otel/configuration/sdk-environment-variables/)
-for OTLP export, resource attributes, and service name.
+for OTLP export, resource attributes, and service name. Traces, metrics, and
+logs are exported using OTLP/HTTP with protobuf encoding to
+`OTEL_EXPORTER_OTLP_ENDPOINT`, which defaults to the OpenTelemetry Collector's
+OTLP/HTTP port (`4318`).
 
 ```javascript
 const { NodeSDK } = require('@opentelemetry/sdk-node');
@@ -80,40 +83,14 @@ You can use the span object's `recordException` function to create a span event
 with the full stack trace of a handled error. When recording an exception also
 be sure to set the span's status accordingly. You can see this in the catch
 block of the `NextApiHandler` function in the
-`utils/telemetry/InstrumentationMiddleware.ts` file.
+`utils/telemetry/InstrumentationMiddleware.ts` file, which gets the active span
+created by the HTTP auto-instrumentation.
 
 ```typescript
+const span = trace.getSpan(context.active()) as Span;
+// ...
 span.recordException(error as Exception);
 span.setStatus({ code: SpanStatusCode.ERROR });
-```
-
-### Create new spans
-
-New spans can be created and started using
-`Tracer.startSpan("spanName", options)`. Several options can be used to specify
-how the span can be created.
-
-- `root: true` will create a new trace, setting this span as the root.
-- `links` are used to specify links to other spans (even within another trace)
-  that should be referenced.
-- `attributes` are key/value pairs added to a span, typically used for
-  application context.
-
-```typescript
-span = tracer.startSpan(`${method}`, {
-  root: true,
-  kind: SpanKind.SERVER,
-  links: [{ context: syntheticSpan.spanContext() }],
-  attributes: {
-    'demo.synthetic_request': true,
-    [ATTR_HTTP_RESPONSE_STATUS_CODE]: response.statusCode,
-    [ATTR_HTTP_REQUEST_METHOD]: method,
-    [ATTR_USER_AGENT_ORIGINAL]: headers['user-agent'] || '',
-    [ATTR_URL_PATH]: target,
-    [ATTR_URL_FULL]: `${headers.host}${url}`,
-    [ATTR_NETWORK_PROTOCOL_VERSION]: httpVersion,
-  },
-});
 ```
 
 ## Browser Instrumentation
@@ -125,7 +102,10 @@ component in `pages/_app.tsx`. Here instrumentation is imported and initialized.
 ```typescript
 import FrontendTracer from '../utils/telemetry/FrontendTracer';
 
-if (typeof window !== 'undefined') FrontendTracer();
+if (typeof window !== 'undefined') {
+  FrontendTracer();
+  // ... OpenFeature setup elided for brevity.
+}
 ```
 
 The `utils/telemetry/FrontendTracer.ts` file initializes the
@@ -147,8 +127,10 @@ events to `NEXT_PUBLIC_OTEL_EXPORTER_OTLP_LOGS_ENDPOINT`. Both are populated
 from the `PUBLIC_OTEL_EXPORTER_OTLP_TRACES_ENDPOINT` and
 `PUBLIC_OTEL_EXPORTER_OTLP_LOGS_ENDPOINT` environment variables, which point to
 the `/otlp-http` route of the frontend-proxy that forwards to the OpenTelemetry
-Collector. Both export URLs are ignored by the fetch, XHR, and resource timing
-instrumentations, so the SDK doesn't trace its own exports.
+Collector. For synthetic requests, both point directly to the Collector instead,
+as described in [Baggage](#baggage). Both export URLs are ignored by the fetch,
+XHR, and resource timing instrumentations, so the SDK doesn't trace its own
+exports.
 
 Each span and log record is enriched by processors that add:
 
@@ -157,9 +139,11 @@ Each span and log record is enriched by processors that add:
 - `enduser.id`, the demo session user ID, through the `EnduserIdProcessor` and
   `EnduserIdLogRecordProcessor`.
 
-To carry over the `synthetic_request` attribute flag for the backend services,
-the `applyCustomAttributesOnSpan` configuration function is set on the fetch and
-XHR instrumentations, so that every browser-side request span includes it.
+To mark browser requests made by the load generator, the
+`applyCustomAttributesOnSpan` configuration function is set on the fetch and XHR
+instrumentations. It sets the `demo.synthetic_request` attribute from the
+`IS_SYNTHETIC_REQUEST` value, so that every browser-side request span includes
+it.
 
 ```typescript
 import { ConsoleInstrumentation } from '@opentelemetry/browser-instrumentation/experimental/console';
@@ -227,8 +211,8 @@ const FrontendTracer = async () => {
     },
     instrumentations: [
       new ConsoleInstrumentation(),
-      new DocumentLoadInstrumentation(),
       // ... other event instrumentations elided for brevity.
+      new DocumentLoadInstrumentation(),
       new FetchInstrumentation({
         propagateTraceHeaderCorsUrls: [/.*/],
         ignoreUrls: exportUrls,
@@ -283,6 +267,25 @@ TBD
 
 ## Logs
 
+On the server, the frontend uses [Pino](https://getpino.io/) for logging. The
+logger is created in `utils/telemetry/logger.ts`, and the Pino instrumentation
+included in `getNodeAutoInstrumentations()` sends its log records through the
+Node.js SDK's `BatchLogRecordProcessor` and OTLP log exporter, correlated with
+the active trace. The `NextApiHandler` function in
+`utils/telemetry/InstrumentationMiddleware.ts` logs every API request, and the
+checkout API route logs placed orders and failures.
+
+```typescript
+logger.info(
+  {
+    [ATTR_HTTP_REQUEST_METHOD]: request.method,
+    [ATTR_URL_PATH]: urlPath,
+    [ATTR_HTTP_RESPONSE_STATUS_CODE]: httpStatus,
+  },
+  'API request completed',
+);
+```
+
 The browser events emitted by the browser SDK carry an event name and attributes
 only, without a body or severity text. To keep them readable in the logs UI, the
 OpenTelemetry Collector uses a `transform/browser_events` processor in the logs
@@ -292,16 +295,24 @@ from the severity number.
 ## Baggage
 
 OpenTelemetry Baggage is leveraged in the frontend to check if the request is
-synthetic (from the load generator). Synthetic requests will force the creation
-of a new trace. The root span from the new trace will contain many of the same
-attributes as an HTTP request instrumented span.
+synthetic (from the load generator). When the page is rendered on the server,
+`pages/_document.tsx` reads the `synthetic_request` baggage entry. For synthetic
+requests, the browser export endpoints point directly to the Collector's
+OTLP/HTTP port instead of the frontend-proxy, and `IS_SYNTHETIC_REQUEST` is set
+to `true` so that the browser SDK adds the `demo.synthetic_request` attribute to
+request spans.
 
 To determine if a Baggage item is set, you can leverage the `propagation` API to
 parse the Baggage header, and leverage the `baggage` API to get or set entries.
 
 ```typescript
 const baggage = propagation.getBaggage(context.active());
-if (baggage?.getEntry("synthetic_request")?.value == "true") {...}
+const isSyntheticRequest =
+  baggage?.getEntry('synthetic_request')?.value === 'true';
+
+const otlpTracesEndpoint = isSyntheticRequest
+  ? `http://${OTEL_COLLECTOR_HOST}:4318/v1/traces`
+  : PUBLIC_OTEL_EXPORTER_OTLP_TRACES_ENDPOINT;
 ```
 
 Baggage is also used to propagate the browser session to the backend. Before

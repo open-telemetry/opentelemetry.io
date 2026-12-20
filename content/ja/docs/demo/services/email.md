@@ -3,6 +3,7 @@ title: メールサービス
 linkTitle: メール
 aliases: [emailservice]
 default_lang_commit: cf9f44c2aaeb97ab9cd891f3de7d27a9f47ac8c9
+drifted_from_default: true
 cSpell:ignore: sinatra
 ---
 
