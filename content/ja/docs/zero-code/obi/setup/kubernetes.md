@@ -3,8 +3,7 @@ title: KubernetesにOBIをデプロイする
 linkTitle: Kubernetes
 description: KubernetesにOBIをデプロイする方法を学びます。
 weight: 4
-default_lang_commit: 56822f6fceee3f9a58cfbac337869438994f1437
-drifted_from_default: true
+default_lang_commit: 2ddea0da1cd546373ec1328ee757f7acc6733d6b
 # prettier-ignore
 cSpell:ignore: containerd goblog kubeadm microk8s replicaset statefulset tracefs
 ---
@@ -399,7 +398,7 @@ metadata:
 OBI を DaemonSet として実行する場合、各 OBI Pod はメトリクスとトレースのデコレートに必要なメタデータを取得するために、Kubernetes API サーバーに対して独自の `list` と `watch` 接続を開きます。
 これはローカルノードのメタデータだけでなく、クラスタ全体のメタデータを取得します。
 これは、ローカルノード外の情報を補完するために行われます。
-たとえば、クラスタ内のノード間でリクエストを行うスパンに[ピア](/docs/specs/semconv/registry/attributes/service/#service-attributes-for-peer-services)属性を追加する場合などです。
+たとえば、クラスタ内のノード間でリクエストを行うスパンに[ピア](/docs/specs/semconv/registry/service/#service.peer.name)属性を追加する場合などです。
 大規模なクラスタでは、このファンアウトが API サーバーに大きな負荷をかけ、クラスタ全体に影響を与える可能性があります。
 
 これを避けるために、OBI は `k8s-cache` というオプションのコンパニオンサービスを提供しています。
