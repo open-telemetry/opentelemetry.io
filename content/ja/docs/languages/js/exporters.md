@@ -2,8 +2,7 @@
 title: エクスポーター
 weight: 50
 description: テレメトリデータの処理とエクスポート
-default_lang_commit: 5dd59654f024bdc3d8ca1cccae5551d6b0f59e35
-drifted_from_default: true
+default_lang_commit: 2ddea0da1cd546373ec1328ee757f7acc6733d6b
 ---
 
 {{% docs/languages/exporters/intro %}}
@@ -63,12 +62,14 @@ const sdk = new opentelemetry.NodeSDK({
     // オプション - 各リクエストで送信されるカスタムヘッダーのコレクション、デフォルトは空
     headers: {},
   }),
-  metricReader: new PeriodicExportingMetricReader({
-    exporter: new OTLPMetricExporter({
-      url: '<your-otlp-endpoint>/v1/metrics', // urlはオプションで省略可能 - デフォルトはhttp://localhost:4318/v1/metrics
-      headers: {}, // 各リクエストで送信されるカスタムヘッダーを含むオプションのオブジェクト
+  metricReaders: [
+    new PeriodicExportingMetricReader({
+      exporter: new OTLPMetricExporter({
+        url: '<your-otlp-endpoint>/v1/metrics', // urlはオプションで省略可能 - デフォルトはhttp://localhost:4318/v1/metrics
+        headers: {}, // 各リクエストで送信されるカスタムヘッダーを含むオプションのオブジェクト
+      }),
     }),
-  }),
+  ],
   instrumentations: [getNodeAutoInstrumentations()],
 });
 sdk.start();
@@ -97,13 +98,15 @@ const sdk = new opentelemetry.NodeSDK({
     // オプション - 各リクエストで送信されるカスタムヘッダーのコレクション、デフォルトは空
     headers: {},
   }),
-  metricReader: new PeriodicExportingMetricReader({
-    exporter: new OTLPMetricExporter({
-      url: '<your-otlp-endpoint>/v1/metrics', // urlはオプションで省略可能 - デフォルトはhttp://localhost:4318/v1/metrics
-      headers: {}, // 各リクエストで送信されるカスタムヘッダーを含むオプションのオブジェクト
-      concurrencyLimit: 1, // 保留中のリクエストのオプション制限
+  metricReaders: [
+    new PeriodicExportingMetricReader({
+      exporter: new OTLPMetricExporter({
+        url: '<your-otlp-endpoint>/v1/metrics', // urlはオプションで省略可能 - デフォルトはhttp://localhost:4318/v1/metrics
+        headers: {}, // 各リクエストで送信されるカスタムヘッダーを含むオプションのオブジェクト
+        concurrencyLimit: 1, // 保留中のリクエストのオプション制限
+      }),
     }),
-  }),
+  ],
   instrumentations: [getNodeAutoInstrumentations()],
 });
 sdk.start();
@@ -229,9 +232,11 @@ import { getNodeAutoInstrumentations } from '@opentelemetry/auto-instrumentation
 import { PrometheusExporter } from '@opentelemetry/exporter-prometheus';
 
 const sdk = new opentelemetry.NodeSDK({
-  metricReader: new PrometheusExporter({
-    port: 9464, // オプション - デフォルトは9464
-  }),
+  metricReaders: [
+    new PrometheusExporter({
+      port: 9464, // オプション - デフォルトは9464
+    }),
+  ],
   instrumentations: [getNodeAutoInstrumentations()],
 });
 sdk.start();
@@ -247,9 +252,11 @@ const {
 const { PrometheusExporter } = require('@opentelemetry/exporter-prometheus');
 const { PeriodicExportingMetricReader } = require('@opentelemetry/sdk-metrics');
 const sdk = new opentelemetry.NodeSDK({
-  metricReader: new PrometheusExporter({
-    port: 9464, // オプション - デフォルトは9464
-  }),
+  metricReaders: [
+    new PrometheusExporter({
+      port: 9464, // オプション - デフォルトは9464
+    }),
+  ],
   instrumentations: [getNodeAutoInstrumentations()],
 });
 sdk.start();
@@ -313,9 +320,10 @@ const sdk = new opentelemetry.NodeSDK({
 /*instrumentation.ts*/
 import * as opentelemetry from '@opentelemetry/sdk-node';
 import { getNodeAutoInstrumentations } from '@opentelemetry/auto-instrumentations-node';
+import { SimpleSpanProcessor } from '@opentelemetry/sdk-trace';
 
-const sdk = new NodeSDK({
-  spanProcessors: [new SimpleSpanProcessor(exporter)],
+const sdk = new opentelemetry.NodeSDK({
+  spanProcessors: [new SimpleSpanProcessor({ exporter })],
   instrumentations: [getNodeAutoInstrumentations()],
 });
 sdk.start();
@@ -329,9 +337,10 @@ const opentelemetry = require('@opentelemetry/sdk-node');
 const {
   getNodeAutoInstrumentations,
 } = require('@opentelemetry/auto-instrumentations-node');
+const { SimpleSpanProcessor } = require('@opentelemetry/sdk-trace');
 
 const sdk = new opentelemetry.NodeSDK({
-  spanProcessors: [new SimpleSpanProcessor(exporter)],
+  spanProcessors: [new SimpleSpanProcessor({ exporter })],
   instrumentations: [getNodeAutoInstrumentations()],
 });
 sdk.start();
