@@ -5,7 +5,7 @@ date: 2025-08-27
 author: >-
   [Juraci Paixão Kröhling](https://github.com/jpkrohling) (OllyGarden)
 canonical_url: https://blog.olly.garden/how-to-name-your-span-attributes
-default_lang_commit: 5e10a38c4879c9c45a4063b04834755bdffeb4cb
+default_lang_commit: 8b4fc4b0fbc1d322b668ec065c515299abdd54cd
 cSpell:ignore: jpkrohling OllyGarden shopify
 ---
 
@@ -26,7 +26,7 @@ OpenTelemetry の命名ベストプラクティスシリーズの第2弾へよ�
 ## セマンティック規約から始める {#start-with-semantic-conventions}
 
 時間を節約し、相互運用性を向上させる最も重要なルールを紹介します。
-**OpenTelemetry の[セマンティック規約](/docs/specs/semconv/registry/attributes/)が存在し、そのセマンティクスがユースケースと一致する場合は、それを使ってください**。
+**OpenTelemetry の[セマンティック規約](/docs/specs/semconv/registry/)が存在し、そのセマンティクスがユースケースと一致する場合は、それを使ってください**。
 
 これは単なる利便性の問題ではなく、より広い OpenTelemetry エコシステムとシームレスに統合されるテレメトリーを構築するためです。
 標準化された属性名を使えば、データは既存のダッシュボード、アラートルール、分析ツールと自動的に連携します。

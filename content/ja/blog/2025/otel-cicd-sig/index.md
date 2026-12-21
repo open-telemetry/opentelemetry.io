@@ -8,13 +8,13 @@ author: >-
 canonical_url: https://www.cncf.io/blog/2024/11/04/opentelemetry-is-expanding-into-ci-cd-observability/
 issue: 5546
 sig: CI/CD Observability
-default_lang_commit: ded1c6de0f5ac0393d3aa6da1a7c030045d4a8ae
+default_lang_commit: d397a55ba4ad03138ea7c987d02e6ad46440e161
 # prettier-ignore
 cSpell:ignore: andrzej bäck bäckmark chacin cicd frittoli grassi helmuth horovits jemmic joao kamphaus keptn kowalski liatrio molkova robb ruech safyan sarahan shkuro skyscanner slsa stencel suereth tekton voss
 ---
 
 CI/CD パイプラインの報告とオブザーバビリティのための共通の「言語」の必要性について何年も議論してきましたが、ついにこの言語の最初の「単語」がオブザーバビリティの「辞書」、つまり [OpenTelemetry のオープンな仕様](/docs/specs/otel/)に加わりました。
-OpenTelemetry の[セマンティック規約](/docs/specs/semconv/) v1.27.0 の最新リリースでは、[CI/CD パイプラインの報告のための専用属性](/docs/specs/semconv/registry/attributes/cicd/)が含まれています。
+OpenTelemetry の[セマンティック規約](/docs/specs/semconv/) v1.27.0 の最新リリースでは、[CI/CD パイプラインの報告のための専用属性](/docs/specs/semconv/registry/cicd/)が含まれています。
 
 これは、[OpenTelemetry 内の CI/CD オブザーバビリティ Special Interest Group（SIG）](https://github.com/open-telemetry/community/blob/514a684953f114217c7b673471969b3ddec5f3a2/projects/completed-projects/ci-cd.md?from_branch=main)の尽力の成果です。
 第一フェーズのコアマイルストーンを達成した今、この成果を広く共有するよい機会だと考えました。
@@ -89,7 +89,7 @@ OpenTelemetry セマンティック規約ワーキンググループは、CI/CD 
 
 ### バージョン管理システム（VCS）からのリリースリビジョンの追跡 {#tracking-release-revisions-from-version-control-systems-vcs}
 
-[バージョン管理システム（VCS）属性](/docs/specs/semconv/registry/attributes/vcs/)は、ref やチェンジ（プル/マージリクエスト）など、VCS に共通する複数の領域をカバーしています。
+[バージョン管理システム（VCS）属性](/docs/specs/semconv/registry/vcs/)は、ref やチェンジ（プル/マージリクエスト）など、VCS に共通する複数の領域をカバーしています。
 `vcs.repository.ref.revision` 属性は重要なメタデータです。
 GitHub や GitLab などのバージョン管理システムがイベントを発行する際に、このセマンティクスに準拠した属性を持てるようになります。
 つまり、コードを統合し、リリースし、環境にデプロイする際に、システムがこの属性を含めることで、境界を超えてコードリビジョンをより容易に追跡できます。
@@ -98,7 +98,7 @@ GitHub や GitLab などのバージョン管理システムがイベントを�
 
 ### サプライチェーンセキュリティのためのアーティファクト（SLSA 仕様との整合） {#artifacts-for-supply-chain-security-aligned-with-the-slsa-specification}
 
-[アーティファクト属性の名前空間](/docs/specs/semconv/registry/attributes/artifact/)には、最初の実装で複数の属性が含まれていました。
+[アーティファクト属性の名前空間](/docs/specs/semconv/registry/artifact/)には、最初の実装で複数の属性が含まれていました。
 この名前空間内の重要な属性セットの一つが、[SLSA](https://slsa.dev/spec/v1.0/about) モデルに密接に整合した[アテステーション](https://slsa.dev/attestation-model)をカバーしています。
 これは、オブザーバビリティとソフトウェアサプライチェーンセキュリティの間に直接的な関連が作られる初めてのケースです。
 SLSA が定義する以下の[サプライチェーン脅威モデル](https://slsa.dev/spec/v1.0/threats)について考えてみましょう。

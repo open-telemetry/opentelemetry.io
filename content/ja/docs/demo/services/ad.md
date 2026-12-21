@@ -2,7 +2,7 @@
 title: 広告サービス
 linkTitle: 広告
 aliases: [adservice]
-default_lang_commit: 183b94bdc77ff12a9da51b7aeb58eac2492d555c
+default_lang_commit: d397a55ba4ad03138ea7c987d02e6ad46440e161
 ---
 
 このサービスは、コンテキストキーに基づいてユーザーに表示する適切な広告を決定します。
@@ -17,7 +17,7 @@ default_lang_commit: 183b94bdc77ff12a9da51b7aeb58eac2492d555c
 コマンドライン引数は `Dockerfile` の `JAVA_TOOL_OPTIONS` を通じて追加され、自動生成された Gradle 起動スクリプトで利用されます。
 
 ```dockerfile
-ENV JAVA_TOOL_OPTIONS="-javaagent:/usr/src/app/opentelemetry-javaagent.jar -Xmx200m"
+ENV JAVA_TOOL_OPTIONS="-javaagent:/usr/src/app/opentelemetry-javaagent.jar -Xmx128m -Xss512k -XX:TieredStopAtLevel=1"
 ```
 
 ### 宣言的設定 {#declarative-configuration}
@@ -164,6 +164,21 @@ receivers:
           scrape_interval: 10s
           static_configs:
             - targets: ['ad:${env:AD_PROMETHEUS_PORT}']
+```
+
+Prometheus レシーバーがスクレイプしたメトリクスは、スクレイプジョブの `service.name`（`ad`）を持ちますが、`service.namespace` を持ちません。
+コレクターの `transform/scraped_metrics_resource` プロセッサーがこれらのメトリクスに `service.namespace` を設定し、サービスが OTLP で送信するメトリクスと同じ `opentelemetry-demo/ad` Prometheus ジョブを共有するようにします。
+
+```yaml
+transform/scraped_metrics_resource:
+  error_mode: ignore
+  metric_statements:
+    - context: resource
+      conditions:
+        - (attributes["service.name"] == "ad" or attributes["service.name"] ==
+          "flagd") and attributes["service.namespace"] == nil
+      statements:
+        - set(attributes["service.namespace"], "${env:OTEL_SERVICE_NAMESPACE}")
 ```
 
 > [!TIP]

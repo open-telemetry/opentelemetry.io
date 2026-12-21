@@ -3,7 +3,7 @@ title: サプライチェーンセキュリティ
 description: >-
   サイトの npm 依存関係制御の背景にある脅威モデルと根拠
 weight: 20
-default_lang_commit: 118de82be468713e2bdbb037fa16d97957387d02
+default_lang_commit: d397a55ba4ad03138ea7c987d02e6ad46440e161
 ---
 
 制御の詳細と日常の手順については、[Dependency management](../../build/dependencies/) を参照してください。
@@ -44,8 +44,9 @@ default_lang_commit: 118de82be468713e2bdbb037fa16d97957387d02
       ツリー全体でレジストリから常時取得しても、得られるのは定期的な推移的依存の更新にすぎず、それは[アラート駆動の修正][security updates]がすでにカバーしています。
   - **クールダウン済みのリリースのみを解決する**: <a id="cooldown-releases"></a> 意図的な解決であっても、[クールダウン期間][cooldown]より新しいリリースは無視します。
     悪意あるリリースのレジストリ側での削除には数日かかります。
-    - 設計上の例外が一つあります。
-      [Dependabot セキュリティアップデート][security updates]は、既知の脆弱性修正を即座に配信します。
+    - 設計上の例外:
+      - [Dependabot セキュリティアップデート][security updates]は、既知の脆弱性修正を即座に配信します。
+      - 意図的な更新では、レビュー済みの新しいリリースを名前を指定して、そのコマンドに限り[免除][exemption]できます。
     - クールダウンはレジストリで解決されるパッケージを対象としています。
       Node ツールチェーンのピンはかわりに[フロアポリシー][npm engines floor]に従います。
       署名済みのプロジェクトビルドはレジストリの削除遅延リスクを共有しないためです。
@@ -57,8 +58,6 @@ default_lang_commit: 118de82be468713e2bdbb037fa16d97957387d02
       デフォルトの態勢を弱めることはありません。
 - _Hugo バイナリはレジストリ外からのダウンロードであり、ロックファイルはそのピン留めも検証も行わない。_
   - **Hugo ダウンロードをピン留めして検証する**: <a id="hugo"></a> [インストールステップ][Hugo download]はマニフェストがピン留めしたバージョンを取得し、リリースのチェックサムと一致する場合にのみアーカイブを保持します。
-    - インストーラー自体もレジストリ外の依存関係であり、クールダウンもロック内の整合性ハッシュもありません。
-      [監査][supply-chain audit]は許可リストによってのみ、コミットにピン留めされたものだけを許可します。
 - _Netlify の[独自の npm install][netlify-deps] は無人で実行され、このリポジトリが制御するスクリプトの範囲外であり、無効化できない。_
   - **自動インストールを無効化する**: <a id="auto-install"></a> 設定により[自動インストールを無効化][inert auto-install]し、ビルドコマンドが[実際のインストール][install contracts]を実行します。
 - _レジストリで解決可能な名前で呼び出された bin は、ローカルのインストールが古い場合にその名前を主張する者を実行する。6月に未登録の bin 名のスクワットがこれを証明した。_
@@ -108,6 +107,7 @@ default_lang_commit: 118de82be468713e2bdbb037fa16d97957387d02
 [control]: ../../build/dependencies/#controls
 [cooldown]: ../../build/dependencies/#release-cooldown
 [dep-updates]: ../../build/dependencies/#updating
+[exemption]: ../../build/dependencies/#transitive-refresh
 [Fail closed on old npm]: #old-npm
 [Hugo download]: ../../build/dependencies/#hugo-download
 [inert auto-install]: ../../build/dependencies/#inert-netlify-auto-install
