@@ -1,21 +1,20 @@
 ---
 title: 依存関係の管理
 description: >-
-  サイトの npm 依存関係に対するインストール時の動作、更新手順、サプライチェーン制御
+  サイトの依存関係に対するインストール時の動作、Hugo のバージョン要件、更新手順、サプライチェーン制御
 weight: 5
-default_lang_commit: f73c0ca547d4c6160a6afa492e36992b1876299b
-drifted_from_default: true
+default_lang_commit: 045523136fd9fd60ce912cd917f6e3cdc1576f3f
 cSpell:ignore: EBADENGINE ERESOLVE
 ---
 
 npm 依存関係はコミット済みの `package-lock.json` によって固定され、インストール時にはレビュー済みのライフサイクルスクリプトのみが実行されます。
+Hugo は npm レジストリの外部から、[別途固定されたバージョン](#hugo-docsy)で取得されます。
 これらの制御の背景にある脅威モデルと根拠については、[Supply-chain security][] を参照してください。
 
 ## インストール時の動作 {#install-contracts}
 
-CI、devcontainer、Netlify は、ロック固定かつスクリプト無効でインストールし、その後、レビュー済みのフック1つだけを明示的に再有効化します。
-それは固定された Hugo バイナリを取得する `hugo-extended` のリビルドです。
-リビルドは `scripts/rebuild-hugo-extended.mjs` を通じて実行され、制限付きバックオフでフェッチをリトライし、`HUGO_*` インストーラーオーバーライドが設定されている間は実行を拒否します。
+CI、devcontainer、Netlify は、ロック固定かつスクリプト無効でインストールします。
+別のステップ `install:hugo` が[固定された Hugo バイナリ](#hugo-download)を取得します。
 インストールではオプショナルな依存関係を保持します。npm はプラットフォーム固有のバイナリ（たとえば `sass-embedded` 内の Dart Sass コンパイラー）を `os`/`cpu` で選択されるオプショナルな依存関係として配布するため、省略するとビルドが壊れます。
 環境ごとの詳細は以下のとおりです。
 
@@ -30,6 +29,8 @@ CI、devcontainer、Netlify は、ロック固定かつスクリプト無効で�
 - **ローカル**: `npm run install:safe`、または標準の `npm install` を実行します。
   標準の `npm install` は、`package.json` と一致する間はロックに従い、ライフサイクルスクリプトを無効化するかわりに[許可リスト](#lifecycle-script-allowlist)でゲートします。
   詳細は[ローカルセットアップ][local setup]を参照してください。
+  標準のインストールでは、ルートの `postinstall` スクリプトを通じて Hugo を取得します。
+  npm の設定でスクリプトを無効にしている場合は、かわりに `npm run install:safe` を使用してください。
 
 ネストされた [Docsy][] テーマのセットアップも同じ動作に従います。
 `prepare` ステップが Docsy 自身のロック固定かつスクリプト無効のテーマ依存関係インストールを呼び出します。
@@ -62,18 +63,48 @@ Netlify は[デプロイコンテキスト][deploy context]ごとにビルドキ
 > また、リサイクルされたボットブランチ名の系統もクリアしてください。
 > プロダクションのクリアではそれらに到達しません。
 
+## Hugo、Docsy、Dart Sass {#hugo-docsy}
+
+このサイトは、静的サイトジェネレーターの [Hugo][] と、技術文書向けテーマの [Docsy][] を使用して構築されています。
+サイトの CSS のコンパイルには [Dart Sass][docsy-install-sass] が使用されています。
+
+リポジトリでは2つの Hugo バージョンが追跡されています。
+
+- **固定バージョン**: [`package.json`][] の `config.hugo`。サイトのビルドに使用される正確なバージョンであり、[`install:hugo` がダウンロード](#hugo-download)します。
+- サイトのビルドに必要な [Hugo の最小バージョン](#min-hugo-version)
+
+Dart Sass（`sass-embedded` パッケージ）は、サイトの Docsy リリースが固定しているバージョンよりも先のバージョンで実行できます。
+
+### Hugo の最小バージョン {#min-hugo-version}
+
+このサイトをビルドできる Hugo の最小バージョンは以下のとおりです。
+
+- [`module-template.yaml`][] の `module.hugoVersion.min` として宣言されています。
+- これを下回ると Hugo がビルド時に警告を出し、[ビルドログチェック][build-log check]がその警告を CI の失敗に変えます。
+
+[Docsy][] が要求する Hugo の最小バージョンと一致しますが、このサイトがより新しい Hugo の機能や修正に依存する場合は例外であり、各機能や修正はここに記載されます。
+
+- **0.166.0**。マウントの `files` パターンは、`**/` がゼロ個のディレクトリにマッチしなくなった修正済みの glob エンジンセマンティクスを使用します。
+
 ## 依存関係の更新 {#updating}
 
-通常のバージョンアップは [Renovate][] PR として届き、[リリースクールダウン](#release-cooldown)でゲートされ、更新タイプごとにグループ化されます。
-patch グループはより長いクールダウンの後に自動マージされ、minor および major の更新はレビュー後にマージされます。
-[OpenTelemetry npm パッケージ](#peer-coupled-packages)はかわりに1つの PR としてまとめて届きます。
+### 概要 {#overview}
+
+メンテナーは [Hugo と Docsy](#hugo-docsy) を手動で更新します。Docsy のリリースが契機となります。
+Hugo については [Hugo の更新](#hugo-update)を参照してください。
+その他の通常のバージョンアップはすべて [Renovate][] PR として届き、[リリースクールダウン](#release-cooldown)でゲートされ、更新タイプごとにグループ化されます。
+
+- patch グループはより長いクールダウンの後に自動マージされます。
+- minor および major の更新はレビュー後にマージされます。
+- [OpenTelemetry npm パッケージ](#peer-coupled-packages)はかわりに1つの PR としてまとめて届きます。
+
 既知の脆弱性修正はアラート駆動で届きます（[セキュリティ更新](#security-updates)）。
 残りのケースは手動です。
-いずれの場合も、再生成したロックファイルを `package.json` の変更と一緒にコミットしてください。
+`package.json` での依存関係の変更を、再生成したロックファイルと一緒にコミットしてください。
 
 ### マニフェストの変更 {#manifest-changes}
 
-`package.json` を手動で編集した場合でも、`npm run update:packages` ですべてのバージョンをアップした場合でも（提供されるバージョンには[リリースクールダウン](#release-cooldown)が適用されます）、変更されたマニフェストに合わせてロックファイルを同期します。
+`package.json` を手動で編集した場合でも、`npm run update:packages` ですべてのバージョンをアップした場合でも（[リリースクールダウン](#release-cooldown)が提供されるレジストリのバージョンに適用されます）、変更されたマニフェストに合わせてロックファイルを同期します。
 
 ```sh
 npm install --package-lock-only --ignore-scripts
@@ -98,7 +129,7 @@ npm install --package-lock-only --ignore-scripts
    - サイトのワークフローがセットアップ中にそのスクリプトを必要としない場合は、`"PACKAGE_NAME": false` を使用する。
    - サイトのワークフローがセットアップステップとしてスクリプトを必要とし、かつすべてのスクリプトがレビューに合格した場合のみ、`"PACKAGE_NAME@VERSION": true` を使用する。
      承認しただけでは、スクリプトを無効にした[インストールパス](#install-contracts)でスクリプトは実行されない。
-     `ci:prepare` が Hugo のスクリプトを実行するように、そのインストールパスにもスクリプトを実行する処理が必要になる。
+     そのインストールパスにもスクリプトを実行する処理が必要になる。
    - 新しいエントリの場合、その理由を[現在のエントリ](#lifecycle-script-allowlist)に追加する。
    - 不要になったエントリについては、[サプライチェーン監査](#audit)を参照する。
 3. `npm run test:local-tools` と `npm run install:safe` を実行する。
@@ -118,23 +149,24 @@ OpenTelemetry npm パッケージ（`@opentelemetry/*`）のうち、SDK パッ�
 - **リリースを延期するためにクローズすることはできません**: 異なるターゲットバージョンを持つ更新を含む PR は、次回の実行で再作成されます。
 - **一部だけの状態でグリーンになる場合があります**: 更新が[クールダウン](#release-cooldown)を異なる実行でクリアする可能性があります（段階的なパブリッシュ、または patch メンバーのより長いクールダウン）。パッケージリストをリリースと照合し、残りは経過期間を超えた時点で Renovate が追加するのを待ってください。
 
-### Hugo {#hugo}
+### Hugo の更新 {#hugo-update}
 
-Hugo のバージョンを指定する設定は 2 つあります。
+Hugo は、現在使用されている Docsy のバージョンに基づき、Docsy の[公式サポート][docsy-official-support]の要件と連動して更新されます。
 
-- [`package.json`][] の `hugo-extended`：正確なピン指定です。すべてのビルドが使用するバイナリであり、サイトが検証されている唯一のバージョンです。
-- [`module-template.yaml`][] の `module.hugoVersion.min`：下限です。これを下回ると Hugo が警告を出し、[ビルドログチェック][build-log check]がその警告を CI の失敗に変えます。
+Hugo のバージョンを更新するには、以下の手順を実行します。
 
-サイトが Hugo の変更に依存するようになると、下限が引き上げられます。
-たとえば、マウントの `files` パターンは、Hugo 0.166.0 で修正された glob エンジン（`**/` がゼロ個のディレクトリにマッチしなくなった）を前提としています。
+1. 該当する [Docsy アップグレードガイド][Docsy upgrade guide]から、必要な Hugo のバージョンを確認する。
+2. `package.json` の `config.hugo` を必要な Hugo のバージョンに設定する。
+3. `npm run install:hugo` を実行する。
+4. 必要に応じて、[Hugo の最小バージョン](#min-hugo-version)の手順に従って最小バージョンを引き上げる。
 
-Hugo をバージョンアップするには、以下の手順を実行します。
+テスト目的で別の Hugo バージョン _`TEST_VERSION`_ でビルドするには、以下のようにします。
 
-1. 対象となる Hugo のバージョン範囲について [Docsy のアップグレードガイド][Docsy upgrade guides]に沿って作業する。
-2. `package.json` の `hugo-extended` のバージョンを設定し、[ロックファイルを同期する](#manifest-changes)。
-   （`npm run update:hugo` はかわりに最新バージョンを、スクリプトを有効にした状態でインストールします。承認がすでにそのバージョンを指定していない限り、`strict-allow-scripts` によって失敗します。）
-3. [`allowScripts` の承認](#script-bearing-packages)を更新し、`npm run install:safe` を実行して、レビュー済みのフックを通じてピン指定されたバイナリを取得する。
-4. サイトがその範囲内の変更に依存するようになった場合は、`hugoVersion.min` を引き上げる。
+- テストバージョンをインストールするには `npm run _install:hugo -- TEST_VERSION` を実行する。
+- `PATH` 上の `hugo` を使用するには `npm run uninstall:hugo` を実行する。
+
+いずれの場合も、安全対策として、テストバージョンの Hugo でサイトをビルドした場合は[ビルド済みサイトテスト][built-site tests]（`npm run test:public`）が失敗します。
+公式のサイトバージョンの Hugo に戻すには、`npm run install:hugo` を実行してから再ビルドしてください。
 
 ### 推移的依存関係のリフレッシュ {#transitive-refresh}
 
@@ -219,6 +251,9 @@ PR で監査が失敗した場合、アサーションメッセージに期待�
   新しい範囲が修正バージョンを取り込めるなら、オーバーライドを削除し、[ロックファイルを同期](#manifest-changes)して、その行の `firstFixed` より古いコピーが残っていないことを確認した上で行を削除してください。取り込めなければ、行の `parentRange` を更新してください。
 - **ボットがセキュリティオーバーライドをバンプした場合**。
   行の `spec` を更新し、バンプが新しいアドバイザリーに対応する場合は `firstFixed` とアドバイザリー ID も更新してください。
+- **依存関係が npm レジストリの外部から解決される場合**（Git や tarball の URL など）。
+  レジストリから取得してください。
+  ロックされたすべての依存関係は、直接的か推移的かを問わず、自身の名前とバージョンのレジストリ tarball であり、SHA-512 整合性ハッシュを持つ必要があります。
 - **インストールパスのスクリプト、`.npmrc`、または `netlify.toml` を変更した場合**。
   その失敗こそが目的です。
   監査はインストール面を固定し、変更のたびに意図的なレビューが行われるようにしています。
@@ -261,19 +296,18 @@ PR で監査が失敗した場合、アサーションメッセージに期待�
 - **適用**: [`package.json`][] の `allowScripts` マップ。
   [`.npmrc`][] の `strict-allow-scripts` によりフェイルクローズドとなります。
 - **評価されるタイミング**: スクリプト有効のインストール時のみです。
-  具体的には、[インストール時の動作](#install-contracts)の `hugo-extended` リビルドステップと、`--ignore-scripts` なしで実行されるローカルの `npm install` です。
-  リビルドステップはインストール済みのすべての依存関係を許可リストと照合しますが、実行するのは `hugo-extended` のスクリプトのみです。
+  具体的には、`--ignore-scripts` なしで実行されるローカルの `npm install` です。
+  スクリプト無効の[インストールパス](#install-contracts)では、[監査](#audit)が許可リストをロックに対して保持します。
 - **拒否**:
   - `false` に設定されたエントリは、レビュー済みの拒否を記録します。
     パッケージはインストールされますが、そのスクリプトはスキップされます。
   - 拒否は何も許可しないため、バージョンをまたいで名前単位でパッケージをカバーします。
 - **現在のエントリ**:
-  - `hugo-extended`、承認: インストール手順ではこのパッケージのスクリプトを使って、バージョンを固定した Hugo バイナリを取得します。
   - `puppeteer`、拒否: そのスクリプトはブラウザーをダウンロードしますが、[ダブルチェックプローブ][double-check probe]は `CHROME_PATH` から Chrome を取得するか、オンデマンドでインストールします。
   - `@parcel/watcher`、拒否: `sass` のオプショナルな依存関係であり、`sass-embedded` がプリビルトコンパイラーを持たないプラットフォームでのみインストールするフォールバックです。
     そのスクリプトはリクエストされた場合にのみソースからビルドします。
 - **ローカルでのマスキング**: ユーザーの `.npmrc` で `ignore-scripts=true` を設定すると、通常のローカル `npm install` はスクリプト無効になるため、許可リストの評価をスキップします。
-  ただし、リビルドステップは引き続き許可リストを評価するため、`npm run install:safe` はユーザー設定に関係なくリポジトリの態勢をチェックします。
+  ただし、[監査](#audit)はユーザー設定に関係なくリポジトリの態勢をチェックします。
 
 ### npm バージョンフロア {#npm-version-floor}
 
@@ -291,6 +325,11 @@ engines フロアとは、上記の制御をサポートする最も古いバー
   - コミット済みの `.nvmrc` は、バンドルされている npm がフロアを満たす Node.js リリースを固定しているため、CI、Netlify、`nvm` 管理のローカルセットアップは構造上これを満たします。
     [Renovate][] がこの固定値を最新に保ちます。
     （`lts/*` のようなフローティングな `.nvmrc` ではこれを保証できません。CI ランナーは古い可能性のあるキャッシュから解決します。）
+
+### Hugo のダウンロード {#hugo-download}
+
+`install:hugo` は、インストーラーパッケージ [`@docsy/hugo-gh-installer`][] を使用して、Hugo の GitHub リリースから[固定バージョン](#hugo-docsy)の Hugo スタンダードエディションを npm ロックの外部でダウンロードします。
+[監査](#audit)は、バージョンをインストーラーに渡すスクリプトを固定します。
 
 ### 不活性な Netlify 自動インストール {#inert-netlify-auto-install}
 
@@ -324,6 +363,7 @@ engines フロアとは、上記の制御をサポートする最も古いバー
 <!-- prettier-ignore-start -->
 [`.github/renovate.jsonc`]: https://github.com/open-telemetry/opentelemetry.io/blob/main/.github/renovate.jsonc
 [`.npmrc`]: https://github.com/open-telemetry/opentelemetry.io/blob/main/.npmrc
+[`@docsy/hugo-gh-installer`]: https://github.com/docsy/hugo-gh-installer
 [`module-template.yaml`]: https://github.com/open-telemetry/opentelemetry.io/blob/main/config/_default/module-template.yaml
 [`netlify.toml`]: https://github.com/open-telemetry/opentelemetry.io/blob/main/netlify.toml
 [`overrides`]: https://docs.npmjs.com/cli/v11/configuring-npm/package-json/#overrides
@@ -331,14 +371,18 @@ engines フロアとは、上記の制御をサポートする最も古いバー
 [`scripts/supply-chain-audit.test.mjs`]: https://github.com/open-telemetry/opentelemetry.io/blob/main/scripts/supply-chain-audit.test.mjs
 [build cache]: https://docs.netlify.com/build/configure-builds/troubleshooting-tips/
 [build-log check]: https://github.com/open-telemetry/opentelemetry.io/blob/main/scripts/check-build-log.sh
+[built-site tests]: ../../testing/#test-categories
 [ci-security]: ../ci-workflows/#security-model
 [deliberate]: ../../design/supply-chain-security/#deliberate
 [Dependabot security updates]: https://docs.github.com/en/code-security/dependabot/dependabot-security-updates/about-dependabot-security-updates
 [deploy context]: https://docs.netlify.com/deploy/deploy-overview/#deploy-contexts
-[Docsy upgrade guides]: https://www.docsy.dev/tags/hugo/
+[Docsy upgrade guide]: https://www.docsy.dev/tags/hugo/
+[docsy-install-sass]: https://www.docsy.dev/docs/get-started/docsy-as-module/installation-prerequisites/#install-dart-sass
+[docsy-official-support]: https://www.docsy.dev/project/about/changelog/#official-support
 [Docsy]: https://www.docsy.dev/
 [double-check probe]: ../link-checking/#double-check
 [drift tracking]: /docs/contributing/localization/#track-changes
+[Hugo]: https://gohugo.io/
 [includes a clone of the repository]: https://answers.netlify.com/t/what-does-clear-cache-and-deploy-site-do-specifically/9419/2
 [install contracts]: #install-contracts
 [local setup]: /docs/contributing/development/#local-setup
