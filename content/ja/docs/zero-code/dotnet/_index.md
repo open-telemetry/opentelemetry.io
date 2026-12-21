@@ -6,6 +6,7 @@ aliases: [net]
 redirects: [{ from: /docs/languages/net/automatic/*, to: ':splat' }]
 weight: 30
 default_lang_commit: 36998835eb3fb63365f9551b7407409efbbf17d9
+drifted_from_default: true
 cSpell:ignore: coreutils HKLM iisreset LASTEXITCODE Sequoia
 ---
 
