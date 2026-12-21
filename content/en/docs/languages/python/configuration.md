@@ -40,12 +40,9 @@ from random import randint
 from flask import Flask, request
 import logging
 
-# Acquire a tracer
 tracer = trace.get_tracer("diceroller.tracer")
-# Acquire a meter.
 meter = metrics.get_meter("diceroller.meter")
 
-# Now create a counter instrument to make measurements with
 roll_counter = meter.create_counter(
     "dice.rolls",
     description="The number of rolls by roll value",
