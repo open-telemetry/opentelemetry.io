@@ -2,9 +2,8 @@
 title: JMX メトリクス
 weight: 14
 description: OpenTelemetry を使用して JMX MBean からメトリクスを収集します
-default_lang_commit: 74fa543b9ca16f44324ed611f0bed4ebef7899ad
-drifted_from_default: true
-cSpell:ignore: jconsole jmxremote mbean visualvm wildfly
+default_lang_commit: 045523136fd9fd60ce912cd917f6e3cdc1576f3f
+cSpell:ignore: jconsole jmxremote mbean visualvm weblogic wildfly
 ---
 
 このページでは、[JMX](https://docs.oracle.com/javase/8/docs/technotes/guides/management/agent.html) (Java Management Extensions) MBean からメトリクスを収集し、OpenTelemetry にエクスポートする方法を説明します。
@@ -19,7 +18,7 @@ OpenTelemetry の JMX Metric Insight モジュールを使うと、JMX メトリ
 - JVM メトリクス（メモリ、ガベージコレクション、スレッドなど）の監視
 - アプリケーション固有の MBean からのメトリクス収集
 - JMX データを他の OpenTelemetry テレメトリーシグナルと並べてエクスポート
-- 人気のあるターゲットシステム（Tomcat、Jetty、Wildfly など）向けの定義済みメトリクスマッピングの利用
+- 人気のあるターゲットシステム（Tomcat、Jetty、WebLogic、Wildfly など）向けの定義済みメトリクスマッピングの利用
 
 ## インストール {#installation}
 
@@ -37,14 +36,15 @@ JMX メトリクスを収集する最も簡単な方法は、JMX メトリクス
 
    ```sh
    java -javaagent:opentelemetry-javaagent.jar \
-     -Dotel.jmx.target.system=tomcat \
+     -Dotel.jmx.metrics.experimental.included=tomcat.* \
      -Dotel.jmx.config=/path/to/custom-metrics.yaml \
      -jar myapp.jar
    ```
 
-JMX メトリクス収集は、次の設定オプションのいずれか（または両方）を設定することで有効になります。
+安定版のバンドル済み JMX メトリクスはデフォルトで有効です（JMX ベースの `jvm` 定義は `runtime-telemetry` モジュールを通じて取得されるため除外されます）。
+次の設定オプションのいずれか（または両方）を設定することで、JMX メトリクス収集をカスタマイズできます。
 
-- `otel.jmx.target.system` で有効化する定義済みメトリクスセットを選択する
+- `otel.jmx.metrics.experimental.included` でメトリクス名パターンにより不安定な定義済みメトリクスをオプトインする
 - `otel.jmx.config` でカスタム JMX ルールへのパスを指定する
 
 Java エージェントを使用する場合、JVM ランタイムメトリクス（CPU、メモリなど）は `runtime-telemetry` モジュールを通じて取得され、追加の設定なしでデフォルトで有効になっています。
@@ -60,21 +60,25 @@ JMX メトリクスは 2 つの方法で収集できます。
 
 OpenTelemetry Java エージェントを使用する場合、次のプロパティで JMX メトリクスを設定します。
 
-| システムプロパティ       | 環境変数                 | 説明                                                 | デフォルト |
-| ------------------------ | ------------------------ | ---------------------------------------------------- | ---------- |
-| `otel.jmx.enabled`       | `OTEL_JMX_ENABLED`       | JMX メトリクス収集を有効化                           | `true`     |
-| `otel.jmx.target.system` | `OTEL_JMX_TARGET_SYSTEM` | 使用する定義済みメトリクスセットのカンマ区切りリスト | なし       |
-| `otel.jmx.config`        | `OTEL_JMX_CONFIG`        | メトリクスマッピング用のカスタム YAML へのパス       | なし       |
+| システムプロパティ                       | 環境変数                                 | 説明                                                               | デフォルト |
+| ---------------------------------------- | ---------------------------------------- | ------------------------------------------------------------------ | ---------- |
+| `otel.instrumentation.jmx.enabled`       | `OTEL_INSTRUMENTATION_JMX_ENABLED`       | JMX メトリクス収集を有効化                                         | `true`     |
+| `otel.jmx.metrics.experimental.included` | `OTEL_JMX_METRICS_EXPERIMENTAL_INCLUDED` | 出力する不安定なバンドル済みメトリクスのカンマ区切り glob パターン | なし       |
+| `otel.jmx.metrics.included`              | `OTEL_JMX_METRICS_INCLUDED`              | 収集するメトリクス名のカンマ区切り glob パターン                   | すべて     |
+| `otel.jmx.metrics.excluded`              | `OTEL_JMX_METRICS_EXCLUDED`              | 収集しないメトリクス名のカンマ区切り glob パターン                 | なし       |
+| `otel.jmx.config`                        | `OTEL_JMX_CONFIG`                        | メトリクスマッピング用のカスタム YAML へのパス                     | なし       |
 
 ### JMX Scraper の設定 {#jmx-scraper-configuration}
 
-スタンドアロンの JMX Scraper を使用してリモート JVM からメトリクスを収集する場合、次のプロパティで設定します（注: `otel.jmx.enabled` は不要です）。
+スタンドアロンの JMX Scraper を使用してリモート JVM からメトリクスを収集する場合、次のプロパティで設定します。
 
 | システムプロパティ       | 環境変数                 | 説明                                                 | デフォルト |
 | ------------------------ | ------------------------ | ---------------------------------------------------- | ---------- |
 | `otel.jmx.service.url`   | `OTEL_JMX_SERVICE_URL`   | リモート JVM 接続用の JMX サービス URL               | （必須）   |
 | `otel.jmx.target.system` | `OTEL_JMX_TARGET_SYSTEM` | 使用する定義済みメトリクスセットのカンマ区切りリスト | なし       |
 | `otel.jmx.config`        | `OTEL_JMX_CONFIG`        | メトリクスマッピング用のカスタム YAML へのパス       | なし       |
+
+`otel.jmx.target.system` または `otel.jmx.config` のいずれかを少なくとも 1 つ設定してください。
 
 完全な設定リファレンスは [JMX Scraper ドキュメント](https://github.com/open-telemetry/opentelemetry-java-contrib/tree/main/jmx-scraper#configuration-reference) を参照してください。
 
@@ -84,13 +88,19 @@ OpenTelemetry Java エージェントを使用する場合、次のプロパテ�
 ### 定義済みターゲットシステム {#predefined-target-systems}
 
 OpenTelemetry は、人気のある Java フレームワークおよびアプリケーションサーバー向けの定義済みメトリクスマッピングを提供します。
-`otel.jmx.target.system` プロパティを使用してそれらを有効化します（Java エージェントと JMX Scraper の両方で利用可能）。
+Java エージェントと JMX Scraper では有効化方法が異なります。
+
+- **Java エージェント:** 安定版のバンドル済み JMX メトリクスはデフォルトで有効です（`runtime-telemetry` でカバーされる JMX ベースの `jvm` 定義は除く）。
+  不安定なバンドル済みメトリクスをオプトインするには、`otel.jmx.metrics.experimental.included` にメトリクス名パターンのカンマ区切りリストを設定します。
+- **JMX Scraper:** 定義済みメトリクスはデフォルトでは有効ではありません。
+  有効にするには、`otel.jmx.target.system` にターゲットシステムのカンマ区切りリストを設定します。
+  Scraper は Java エージェントのメトリクス名フィルターをサポートしていません。
 
 **例 - Tomcat の監視（Java エージェント）:**
 
 ```sh
 java -javaagent:opentelemetry-javaagent.jar \
-  -Dotel.jmx.target.system=tomcat \
+  -Dotel.jmx.metrics.experimental.included=tomcat.* \
   -jar myapp.jar
 ```
 
@@ -98,8 +108,6 @@ java -javaagent:opentelemetry-javaagent.jar \
 
 - [Java エージェントの定義済みターゲットシステム](https://github.com/open-telemetry/opentelemetry-java-instrumentation/blob/main/instrumentation/jmx-metrics/README.md#predefined-metrics)
 - [JMX Scraper の定義済みターゲットシステム](https://github.com/open-telemetry/opentelemetry-java-contrib/tree/main/jmx-scraper#configuration-reference)
-
-複数のターゲットシステムをカンマで区切って指定できます。
 
 ### リモート JMX 接続 {#remote-jmx-connections}
 
@@ -136,7 +144,7 @@ java -Dotel.jmx.service.url=service:jmx:rmi:///jndi/rmi://tomcat.example.com:999
   -jar opentelemetry-jmx-scraper.jar
 ```
 
-Java エージェントと同じプロパティ（ターゲットシステム、収集間隔など）を使用してスクレイパーを設定できます。
+Scraper は Java エージェントと共通の JMX プロパティ（`otel.jmx.config` や収集間隔など）を共有しつつ、定義済みメトリクスセットの選択には `otel.jmx.target.system` を使用します。
 
 詳細は [JMX Scraper ドキュメント](https://github.com/open-telemetry/opentelemetry-java-contrib/tree/main/jmx-scraper) を参照してください。
 
