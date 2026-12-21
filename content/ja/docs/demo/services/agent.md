@@ -1,7 +1,7 @@
 ---
 title: エージェントサービス
 linkTitle: エージェント
-default_lang_commit: 79fba643600af42e8a3f68a692b5e7fc382e195a
+default_lang_commit: 4755d446ec64a2c6e525bbd7dd75057ee5d297e7
 cSpell:ignore: fastapi httpx langchain langgraph ofrep openai openfeature
 ---
 
@@ -84,6 +84,19 @@ async def run_agent(self, input_prompt, history: List[Dict] | None = None):
 
 これにより `astronomy_shop_agent_workflow` という名前のスパンが生成されます。
 単一のプロンプトが複数の推論およびツール呼び出しターンをトリガーする可能性があるため、このスパンが1回のエンドツーエンドのエージェント実行をまとめるものとなります。
+
+エージェント自体は明示的な名前を指定して作成されます。
+
+```python
+agent = create_agent(
+    model,
+    tools=tools,
+    system_prompt=system_prompt,
+    name="astronomy_shop_agent",
+)
+```
+
+その結果、LangGraph の `invoke_agent` スパンは、LangGraph フレームワークのデフォルトのエージェント名ではなく `gen_ai.agent.name=astronomy_shop_agent` を報告します。
 
 このデコレーター以外に、このサービスは OpenTelemetry トレーシング API を直接使用しません。
 `start_as_current_span` でスパンを作成することも、`set_attribute` でスパンを拡充することもありません。
