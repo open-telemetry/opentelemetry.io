@@ -32,7 +32,6 @@ the source code that we will be using is:
 <summary>Manually instrumented Flask application</summary>
 
 ```python
-# These are the necessary import declarations
 from opentelemetry import trace
 from opentelemetry import metrics
 
