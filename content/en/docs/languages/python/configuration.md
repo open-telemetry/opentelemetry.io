@@ -25,7 +25,7 @@ We will be reusing the application developed in the
 [Getting Started](/docs/languages/python/getting-started.md) page which uses the
 [Flask](https://flask.palletsprojects.com/) framework and has already been
 manually instrumented. For setup instructions, please refer back to the
-[Getting Started](/docs/languages/python/configuration.md) page. For reference,
+[Getting Started](/docs/languages/python/getting-started.md) page. For reference,
 the source code that we will be using is:
 
 <details>
