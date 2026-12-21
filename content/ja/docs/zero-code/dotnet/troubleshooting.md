@@ -3,6 +3,7 @@ title: .NET 自動計装の問題のトラブルシューティング
 linkTitle: トラブルシューティング
 weight: 50
 default_lang_commit: f4d4541a2ea5a21c67422fc99c4260ae3feb2baa
+drifted_from_default: true
 cSpell:ignore: corehost netfx pjanotti's TRACEFILE
 ---
 
