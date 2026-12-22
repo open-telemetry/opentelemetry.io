@@ -43,7 +43,15 @@ def _is_experimental_component(name: str, component_type: str) -> bool:
 
 def _get_distributions(component: dict[str, Any]) -> list[str]:
     """Extract distributions list from component metadata."""
-    dists: list[str] = component.get("metadata", {}).get("status", {}).get("distributions", [])
+    metadata = component.get("metadata")
+    if not isinstance(metadata, dict):
+        return []
+    status = metadata.get("status")
+    if not isinstance(status, dict):
+        return []
+    dists = status.get("distributions")
+    if not isinstance(dists, list):
+        return []
     return dists
 
 
@@ -58,14 +66,18 @@ def _merge_component_metadata(existing: dict[str, Any], new: dict[str, Any]) -> 
 
     all_dists = sorted(set(existing_dists) | set(new_dists))
 
-    if new.get("metadata") and not existing.get("metadata"):
-        existing["metadata"] = new["metadata"].copy()
+    new_metadata = new.get("metadata")
+    existing_metadata = existing.get("metadata")
+    if isinstance(new_metadata, dict) and not isinstance(existing_metadata, dict):
+        existing["metadata"] = new_metadata.copy()
+        existing_metadata = existing["metadata"]
 
-    if "metadata" not in existing:
+    if not isinstance(existing_metadata, dict):
         existing["metadata"] = {}
-    if "status" not in existing["metadata"]:
-        existing["metadata"]["status"] = {}
-    existing["metadata"]["status"]["distributions"] = all_dists
+        existing_metadata = existing["metadata"]
+    if not isinstance(existing_metadata.get("status"), dict):
+        existing_metadata["status"] = {}
+    existing_metadata["status"]["distributions"] = all_dists
 
 
 def _add_component_to_map(
