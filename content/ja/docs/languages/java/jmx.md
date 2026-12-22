@@ -44,7 +44,7 @@ JMX メトリクスを収集する最も簡単な方法は、JMX メトリクス
 安定版のバンドル済み JMX メトリクスはデフォルトで有効です（JMX ベースの `jvm` 定義は `runtime-telemetry` モジュールを通じて取得されるため除外されます）。
 次の設定オプションのいずれか（または両方）を設定することで、JMX メトリクス収集をカスタマイズできます。
 
-- `otel.jmx.metrics.experimental.included` でメトリクス名パターンにより不安定な定義済みメトリクスをオプトインする
+- `otel.jmx.metrics.experimental.included` でメトリクス名のパターンを指定し、安定版ではない定義済みメトリクスを明示的に有効にする
 - `otel.jmx.config` でカスタム JMX ルールへのパスを指定する
 
 Java エージェントを使用する場合、JVM ランタイムメトリクス（CPU、メモリなど）は `runtime-telemetry` モジュールを通じて取得され、追加の設定なしでデフォルトで有効になっています。
@@ -60,13 +60,13 @@ JMX メトリクスは 2 つの方法で収集できます。
 
 OpenTelemetry Java エージェントを使用する場合、次のプロパティで JMX メトリクスを設定します。
 
-| システムプロパティ                       | 環境変数                                 | 説明                                                               | デフォルト |
-| ---------------------------------------- | ---------------------------------------- | ------------------------------------------------------------------ | ---------- |
-| `otel.instrumentation.jmx.enabled`       | `OTEL_INSTRUMENTATION_JMX_ENABLED`       | JMX メトリクス収集を有効化                                         | `true`     |
-| `otel.jmx.metrics.experimental.included` | `OTEL_JMX_METRICS_EXPERIMENTAL_INCLUDED` | 出力する不安定なバンドル済みメトリクスのカンマ区切り glob パターン | なし       |
-| `otel.jmx.metrics.included`              | `OTEL_JMX_METRICS_INCLUDED`              | 収集するメトリクス名のカンマ区切り glob パターン                   | すべて     |
-| `otel.jmx.metrics.excluded`              | `OTEL_JMX_METRICS_EXCLUDED`              | 収集しないメトリクス名のカンマ区切り glob パターン                 | なし       |
-| `otel.jmx.config`                        | `OTEL_JMX_CONFIG`                        | メトリクスマッピング用のカスタム YAML へのパス                     | なし       |
+| システムプロパティ                       | 環境変数                                 | 説明                                                                                           | デフォルト |
+| ---------------------------------------- | ---------------------------------------- | ---------------------------------------------------------------------------------------------- | ---------- |
+| `otel.instrumentation.jmx.enabled`       | `OTEL_INSTRUMENTATION_JMX_ENABLED`       | JMX メトリクス収集を有効化                                                                     | `true`     |
+| `otel.jmx.metrics.experimental.included` | `OTEL_JMX_METRICS_EXPERIMENTAL_INCLUDED` | 安定版ではないバンドル済みメトリクスのうち、出力するものを指定するカンマ区切りの glob パターン | なし       |
+| `otel.jmx.metrics.included`              | `OTEL_JMX_METRICS_INCLUDED`              | 収集するメトリクス名のカンマ区切り glob パターン                                               | すべて     |
+| `otel.jmx.metrics.excluded`              | `OTEL_JMX_METRICS_EXCLUDED`              | 収集しないメトリクス名のカンマ区切り glob パターン                                             | なし       |
+| `otel.jmx.config`                        | `OTEL_JMX_CONFIG`                        | メトリクスマッピング用のカスタム YAML へのパス                                                 | なし       |
 
 ### JMX Scraper の設定 {#jmx-scraper-configuration}
 
@@ -91,7 +91,7 @@ OpenTelemetry は、人気のある Java フレームワークおよびアプリ
 Java エージェントと JMX Scraper では有効化方法が異なります。
 
 - **Java エージェント:** 安定版のバンドル済み JMX メトリクスはデフォルトで有効です（`runtime-telemetry` でカバーされる JMX ベースの `jvm` 定義は除く）。
-  不安定なバンドル済みメトリクスをオプトインするには、`otel.jmx.metrics.experimental.included` にメトリクス名パターンのカンマ区切りリストを設定します。
+  安定版ではないバンドル済みメトリクスを明示的に有効にするには、`otel.jmx.metrics.experimental.included` にメトリクス名のパターンをカンマ区切りのリストで設定します。
 - **JMX Scraper:** 定義済みメトリクスはデフォルトでは有効ではありません。
   有効にするには、`otel.jmx.target.system` にターゲットシステムのカンマ区切りリストを設定します。
   Scraper は Java エージェントのメトリクス名フィルターをサポートしていません。
