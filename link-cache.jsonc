@@ -23785,7 +23785,12 @@
   },
   "https://yarnpkg.com/advanced/lifecycle-scripts": {
     "result": "error",
-    "when": "2026-12-22T05:37:44Z",
+    "when": "2026-12-22T12:13:56Z",
+    "via": "lychee",
+  },
+  "https://yarnpkg.com/appendix/lifecycle-scripts": {
+    "result": 200,
+    "when": "2026-12-22T13:57:10Z",
     "via": "lychee",
   },
   "https://youtrack.jetbrains.com/issue/KT-76131": {
