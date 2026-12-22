@@ -402,7 +402,8 @@ you need to initialize a
 it as the global default. Then use Python's built-in logging module to create
 log records that OpenTelemetry can process.
 
-Since version 1.46.0 of `opentelemetry-sdk`, `LoggingHandler` is in the
+`LoggingHandler` was deprecated in `opentelemetry-sdk` version 1.40.0 and
+removed in version 1.46.0. It now lives in the
 `opentelemetry-instrumentation-logging` package, so install it with
 `pip install opentelemetry-instrumentation-logging`.
 
