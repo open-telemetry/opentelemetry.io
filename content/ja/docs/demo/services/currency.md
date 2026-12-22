@@ -2,9 +2,8 @@
 title: 通貨サービス
 linkTitle: 通貨
 aliases: [currencyservice]
-default_lang_commit: 123ef3a30290c929afac866dae2f9ab09f3778f1
-drifted_from_default: true
-cSpell:ignore: decltype labelkv noexcept nostd
+default_lang_commit: 045523136fd9fd60ce912cd917f6e3cdc1576f3f
+cSpell:ignore: decltype labelkv noexcept nostd oteldemo
 ---
 
 このサービスは、異なる通貨間で金額を変換する機能を提供します。
@@ -16,54 +15,65 @@ cSpell:ignore: decltype labelkv noexcept nostd
 ### トレースの初期化 {#initializing-tracing}
 
 OpenTelemetry SDK は `main` から、`tracer_common.h` で定義された `initTracer` 関数を使用して初期化されます。
+スパンは OTLP/HTTP エクスポーターを使用し、バッチスパンプロセッサーを経由してエクスポートされます。
+この関数は SDK の `TracerProvider` を返すため、サーバー停止時に `main` がシャットダウンを行い、保留中のスパンをフラッシュできます。
 
 ```cpp
-void initTracer()
+std::shared_ptr<opentelemetry::sdk::trace::TracerProvider> initTracer()
 {
-  auto exporter = opentelemetry::exporter::otlp::OtlpGrpcExporterFactory::Create();
+  auto exporter = opentelemetry::exporter::otlp::OtlpHttpExporterFactory::Create();
   auto processor =
-      opentelemetry::sdk::trace::SimpleSpanProcessorFactory::Create(std::move(exporter));
+      opentelemetry::sdk::trace::BatchSpanProcessorFactory::Create(std::move(exporter), {});
   std::vector<std::unique_ptr<opentelemetry::sdk::trace::SpanProcessor>> processors;
   processors.push_back(std::move(processor));
-  std::shared_ptr<opentelemetry::sdk::trace::TracerContext> context =
-      opentelemetry::sdk::trace::TracerContextFactory::Create(std::move(processors));
-  std::shared_ptr<opentelemetry::trace::TracerProvider> provider =
-      opentelemetry::sdk::trace::TracerProviderFactory::Create(context);
- // グローバルトレースプロバイダーを設定する
-  opentelemetry::trace::Provider::SetTracerProvider(provider);
 
- // グローバルプロパゲーターを設定する
+  auto context =
+      opentelemetry::sdk::trace::TracerContextFactory::Create(std::move(processors));
+  std::shared_ptr<opentelemetry::sdk::trace::TracerProvider> provider =
+      opentelemetry::sdk::trace::TracerProviderFactory::Create(std::move(context));
+  std::shared_ptr<opentelemetry::trace::TracerProvider> api_provider = provider;
+
+  // グローバルトレースプロバイダーを設定する
+  opentelemetry::trace::Provider::SetTracerProvider(api_provider);
+
+  // グローバルプロパゲーターを設定する
   opentelemetry::context::propagation::GlobalTextMapPropagator::SetGlobalPropagator(
       opentelemetry::nostd::shared_ptr<opentelemetry::context::propagation::TextMapPropagator>(
           new opentelemetry::trace::propagation::HttpTraceContext()));
+
+  return provider;
 }
 ```
+
+エクスポーターはデフォルトオプションで作成されるため、エクスポートエンドポイントは `OTEL_EXPORTER_OTLP_ENDPOINT` 環境変数から読み取られ、エクスポーターがシグナルパス（例: `/v1/traces`）を付加します。
 
 ### 新しいスパンの作成 {#create-new-spans}
 
 新しいスパンは `Tracer->StartSpan("spanName", attributes, options)` を使用して作成および開始できます。
 スパンを作成したら、`Tracer->WithActiveSpan(span)` を使用してアクティブなコンテキストに配置する必要があります。
-`Convert` 関数にこの例があります。
+`Convert` 関数にこの例があり、スパンに RPC セマンティック規約の属性を設定しています。
 
 ```cpp
-std::string span_name = "CurrencyService/Convert";
+std::string span_name = "Currency/Convert";
 auto span =
     get_tracer("currency")->StartSpan(span_name,
-                                  {{SemanticConventions::kRpcSystem, "grpc"},
-                                   {SemanticConventions::kRpcService, "oteldemo.CurrencyService"},
-                                   {SemanticConventions::kRpcMethod, "Convert"},
-                                   {SemanticConventions::kRpcGrpcStatusCode, 0}},
+                                  {{semconv::rpc::kRpcSystemName, semconv::rpc::RpcSystemNameValues::kGrpc},
+                                   {semconv::rpc::kRpcMethod, "oteldemo.CurrencyService/Convert"},
+                                   {semconv::rpc::kRpcResponseStatusCode, "OK"}},
                                   options);
 auto scope = get_tracer("currency")->WithActiveSpan(span);
 ```
+
+コレクターの `transform/sanitize_spans` プロセッサーは `set_semconv_span_name` を使用してセマンティック規約に従いスパン名を変更するため、このスパンは Jaeger では `Currency/Convert` ではなく `oteldemo.CurrencyService/Convert` として表示されます。
+元の名前は `original_span_name` 属性に保持されます。
 
 ### スパンへの属性の追加 {#adding-attributes-to-spans}
 
 `Span->SetAttribute(key, value)` を使用して、スパンに属性を追加できます。
 
 ```cpp
-span->SetAttribute("app.currency.conversion.from", from_code);
-span->SetAttribute("app.currency.conversion.to", to_code);
+span->SetAttribute("demo.exchange.from", from_code);
+span->SetAttribute("demo.exchange.to", to_code);
 ```
 
 ### スパンイベントの追加 {#add-span-events}
@@ -136,31 +146,41 @@ options.parent   = GetSpan(new_context)->GetContext();
 ### メトリクスの初期化 {#initializing-metrics}
 
 OpenTelemetry の `MeterProvider` は `main()` から、`meter_common.h` で定義された `initMeter()` 関数を使用して初期化されます。
+メトリクスは OTLP/HTTP エクスポーターを使用し、定期エクスポートメトリクスリーダーを経由してエクスポートされます。
+この関数は SDK の `MeterProvider` を返すため、サーバー停止時に `main` がフラッシュおよびシャットダウンを行えます。
 
 ```cpp
-void initMeter()
+std::shared_ptr<metric_sdk::MeterProvider> initMeter()
 {
   // MetricExporter を構築する
-  otlp_exporter::OtlpGrpcMetricExporterOptions otlpOptions;
-  auto exporter = otlp_exporter::OtlpGrpcMetricExporterFactory::Create(otlpOptions);
+  otlp_exporter::OtlpHttpMetricExporterOptions otlpOptions;
+  auto exporter = otlp_exporter::OtlpHttpMetricExporterFactory::Create(otlpOptions);
 
   // MeterProvider と Reader を構築する
   metric_sdk::PeriodicExportingMetricReaderOptions options;
   std::unique_ptr<metric_sdk::MetricReader> reader{
       new metric_sdk::PeriodicExportingMetricReader(std::move(exporter), options) };
-  auto provider = std::shared_ptr<metrics_api::MeterProvider>(new metric_sdk::MeterProvider());
-  auto p = std::static_pointer_cast<metric_sdk::MeterProvider>(provider);
-  p->AddMetricReader(std::move(reader));
-  metrics_api::Provider::SetMeterProvider(provider);
+  auto provider = std::make_shared<metric_sdk::MeterProvider>();
+  provider->AddMetricReader(std::move(reader));
+  std::shared_ptr<metrics_api::MeterProvider> api_provider = provider;
+  metrics_api::Provider::SetMeterProvider(api_provider);
+  return provider;
 }
 ```
 
 ### IntCounter の開始 {#starting-intcounter}
 
-グローバル変数 `currency_counter` は `main()` で `meter_common.h` に定義された `initIntCounter()` 関数を呼び出して作成されます。
+グローバル変数 `currency_counter` は `main()` で `initIntCounter()` 関数を呼び出して初期化されます。
+この関数は `meter_common.h` で定義されています。
 
 ```cpp
-nostd::unique_ptr<metrics_api::Counter<uint64_t>> initIntCounter()
+currency_counter = initIntCounter("demo.exchange.conversions", version);
+```
+
+この関数は指定された名前に `_counter` を付加するため、カウンターの名前は `demo.exchange.conversions_counter` になります。
+
+```cpp
+nostd::unique_ptr<metrics_api::Counter<uint64_t>> initIntCounter(std::string name, std::string version)
 {
   std::string counter_name = name + "_counter";
   auto provider = metrics_api::Provider::GetMeterProvider();
@@ -175,15 +195,15 @@ nostd::unique_ptr<metrics_api::Counter<uint64_t>> initIntCounter()
 `CurrencyCounter()` メソッドは次のように実装されています。
 
 ```cpp
-void CurrencyCounter(const std::string& currency_code)
+void CurrencyCounter(const std::string& to_code)
 {
-    std::map<std::string, std::string> labels = { {"currency_code", currency_code} };
+    std::map<std::string, std::string> labels = { {"demo.exchange.to", to_code} };
     auto labelkv = common::KeyValueIterableView<decltype(labels)>{ labels };
     currency_counter->Add(1, labelkv);
 }
 ```
 
-`Convert()` 関数が呼び出されるたびに、`to_code` として受信した通貨コードが変換のカウントに使用されます。
+`Convert()` 関数が呼び出されるたびに、`to_code` として受信した通貨コードが変換のカウントに使用され、`demo.exchange.to` 属性として記録されます。
 
 ```cpp
 CurrencyCounter(to_code);
@@ -192,17 +212,22 @@ CurrencyCounter(to_code);
 ## ログ {#logs}
 
 OpenTelemetry の `LoggerProvider` は `main()` から、`logger_common.h` で定義された `initLogger()` 関数を使用して初期化されます。
+ログレコードは OTLP/HTTP エクスポーターを使用し、バッチログレコードプロセッサーを経由してエクスポートされます。
+この関数は SDK の `LoggerProvider` を返すため、サーバー停止時に `main` がシャットダウンを行い、保留中のログレコードをフラッシュできます。
 
 ```cpp
-void initLogger() {
-  otlp::OtlpGrpcLogRecordExporterOptions loggerOptions;
-  auto exporter  = otlp::OtlpGrpcLogRecordExporterFactory::Create(loggerOptions);
-  auto processor = logs_sdk::SimpleLogRecordProcessorFactory::Create(std::move(exporter));
+std::shared_ptr<logs_sdk::LoggerProvider> initLogger() {
+  otlp::OtlpHttpLogRecordExporterOptions loggerOptions;
+  auto exporter  = otlp::OtlpHttpLogRecordExporterFactory::Create(loggerOptions);
+  auto processor = logs_sdk::BatchLogRecordProcessorFactory::Create(std::move(exporter), {});
   std::vector<std::unique_ptr<logs_sdk::LogRecordProcessor>> processors;
   processors.push_back(std::move(processor));
   auto context = logs_sdk::LoggerContextFactory::Create(std::move(processors));
-  std::shared_ptr<logs::LoggerProvider> provider = logs_sdk::LoggerProviderFactory::Create(std::move(context));
-  opentelemetry::logs::Provider::SetLoggerProvider(provider);
+  std::shared_ptr<logs_sdk::LoggerProvider> provider =
+      logs_sdk::LoggerProviderFactory::Create(std::move(context));
+  std::shared_ptr<logs::LoggerProvider> api_provider = provider;
+  opentelemetry::logs::Provider::SetLoggerProvider(api_provider);
+  return provider;
 }
 ```
 
@@ -214,14 +239,38 @@ void initLogger() {
 logger = getLogger(name);
 ```
 
-ローカル変数 `logger` に代入されます。
+取得したロガーはグローバル変数 `logger` に代入されます。
 
 ```cpp
 nostd::shared_ptr<opentelemetry::logs::Logger> logger;
 ```
 
 これはコード内でログ出力が必要なときに使用されます。
+各ログレコードにはイベント名、明示的なタイムスタンプ、メッセージ、および必要に応じて属性が含まれます。
 
 ```cpp
-logger->Info(std::string(__func__) + " conversion successful");
+logger->Info(eventName("currency.conversion"), std::chrono::system_clock::now(),
+             "Conversion successful",
+             opentelemetry::common::MakeAttributes(
+                 {{"demo.exchange.from", from_code.c_str()},
+                  {"demo.exchange.to", to_code.c_str()}}));
 ```
+
+`eventName()` ヘルパーはイベント名を `EventId` でラップします。
+
+```cpp
+EventId eventName(nostd::string_view name) {
+  // OTLP エクスポーターは数値の EventId を無視し、イベント名のみをエクスポートする。
+  // C++ API の要件を満たすために 0 を使用し、C++ SDK がガイダンスを提供した際に再検討する。
+  return EventId{0, name};
+}
+```
+
+このサービスは以下のイベント名でログレコードを出力します。
+
+- `currency.get_supported_currencies`: サポート対象の通貨が取得された。
+- `currency.conversion`: 変換が成功した。
+- `currency.conversion_failed`: 変換が失敗した（`Error` の重大度でログに記録される）。
+- `currency.server.ip_overwrite`: `IPV6_ENABLED` が `true` のため、リスニングアドレスが `[::]` に変更された。
+- `currency.server.started`: gRPC サーバーが起動した。
+- `currency.server.stopping`: サーバーが `SIGINT` または `SIGTERM` を受信し、シャットダウン中である。
