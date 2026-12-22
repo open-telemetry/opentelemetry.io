@@ -269,3 +269,76 @@ class TestMergeInventories:
         receivers = {r["name"]: r for r in result["components"]["receiver"]}
         assert receivers["nullmetareceiver"]["metadata"]["status"]["distributions"] == []
         assert receivers["nullstatusreceiver"]["metadata"]["status"]["distributions"] == []
+
+    def test_merge_null_or_empty_core_metadata_preserves_contrib_metadata(self) -> None:
+        """Test that null/empty core metadata or status falls back to populated contrib."""
+        core_inventory = {
+            "components": {
+                "receiver": [
+                    {"name": "nullmetareceiver", "metadata": None},
+                    {"name": "emptymetareceiver", "metadata": {}},
+                    {
+                        "name": "nullstatusreceiver",
+                        "metadata": {"display_name": "Core Name", "status": None},
+                    },
+                ]
+            }
+        }
+
+        contrib_inventory = {
+            "components": {
+                "receiver": [
+                    {
+                        "name": "nullmetareceiver",
+                        "metadata": {
+                            "display_name": "Null Meta Receiver",
+                            "status": {
+                                "stability": {"alpha": ["traces"]},
+                                "distributions": ["contrib"],
+                            },
+                        },
+                    },
+                    {
+                        "name": "emptymetareceiver",
+                        "metadata": {
+                            "display_name": "Empty Meta Receiver",
+                            "status": {
+                                "stability": {"beta": ["metrics"]},
+                                "distributions": ["contrib"],
+                            },
+                        },
+                    },
+                    {
+                        "name": "nullstatusreceiver",
+                        "metadata": {
+                            "display_name": "Contrib Name",
+                            "status": {
+                                "stability": {"beta": ["logs"]},
+                                "distributions": ["contrib"],
+                            },
+                        },
+                    },
+                ]
+            }
+        }
+
+        result = merge_inventories(core_inventory, contrib_inventory)
+
+        receivers = {r["name"]: r for r in result["components"]["receiver"]}
+        assert receivers["nullmetareceiver"]["metadata"]["display_name"] == "Null Meta Receiver"
+        assert receivers["nullmetareceiver"]["metadata"]["status"]["stability"] == {
+            "alpha": ["traces"]
+        }
+        assert receivers["nullmetareceiver"]["metadata"]["status"]["distributions"] == ["contrib"]
+
+        assert receivers["emptymetareceiver"]["metadata"]["display_name"] == "Empty Meta Receiver"
+        assert receivers["emptymetareceiver"]["metadata"]["status"]["stability"] == {
+            "beta": ["metrics"]
+        }
+        assert receivers["emptymetareceiver"]["metadata"]["status"]["distributions"] == ["contrib"]
+
+        assert receivers["nullstatusreceiver"]["metadata"]["display_name"] == "Core Name"
+        assert receivers["nullstatusreceiver"]["metadata"]["status"]["stability"] == {
+            "beta": ["logs"]
+        }
+        assert receivers["nullstatusreceiver"]["metadata"]["status"]["distributions"] == ["contrib"]

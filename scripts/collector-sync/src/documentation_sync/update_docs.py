@@ -68,15 +68,19 @@ def _merge_component_metadata(existing: dict[str, Any], new: dict[str, Any]) -> 
 
     new_metadata = new.get("metadata")
     existing_metadata = existing.get("metadata")
-    if isinstance(new_metadata, dict) and not isinstance(existing_metadata, dict):
+    if isinstance(new_metadata, dict) and (
+        not isinstance(existing_metadata, dict) or not existing_metadata
+    ):
         existing["metadata"] = new_metadata.copy()
         existing_metadata = existing["metadata"]
 
     if not isinstance(existing_metadata, dict):
         existing["metadata"] = {}
         existing_metadata = existing["metadata"]
-    if not isinstance(existing_metadata.get("status"), dict):
-        existing_metadata["status"] = {}
+    existing_status = existing_metadata.get("status")
+    if not isinstance(existing_status, dict) or not existing_status:
+        new_status = new_metadata.get("status") if isinstance(new_metadata, dict) else None
+        existing_metadata["status"] = new_status.copy() if isinstance(new_status, dict) else {}
     existing_metadata["status"]["distributions"] = all_dists
 
 
