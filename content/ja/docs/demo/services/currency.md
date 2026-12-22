@@ -15,7 +15,7 @@ cSpell:ignore: decltype labelkv noexcept nostd oteldemo
 ### トレースの初期化 {#initializing-tracing}
 
 OpenTelemetry SDK は `main` から、`tracer_common.h` で定義された `initTracer` 関数を使用して初期化されます。
-スパンは OTLP/HTTP エクスポーターを通じてバッチスパンプロセッサーでエクスポートされます。
+スパンは OTLP/HTTP エクスポーターを使用し、バッチスパンプロセッサーを経由してエクスポートされます。
 この関数は SDK の `TracerProvider` を返すため、サーバー停止時に `main` がシャットダウンを行い、保留中のスパンをフラッシュできます。
 
 ```cpp
@@ -146,7 +146,7 @@ options.parent   = GetSpan(new_context)->GetContext();
 ### メトリクスの初期化 {#initializing-metrics}
 
 OpenTelemetry の `MeterProvider` は `main()` から、`meter_common.h` で定義された `initMeter()` 関数を使用して初期化されます。
-メトリクスは OTLP/HTTP エクスポーターを通じて定期エクスポートメトリクスリーダーでエクスポートされます。
+メトリクスは OTLP/HTTP エクスポーターを使用し、定期エクスポートメトリクスリーダーを経由してエクスポートされます。
 この関数は SDK の `MeterProvider` を返すため、サーバー停止時に `main` がフラッシュおよびシャットダウンを行えます。
 
 ```cpp
@@ -212,7 +212,7 @@ CurrencyCounter(to_code);
 ## ログ {#logs}
 
 OpenTelemetry の `LoggerProvider` は `main()` から、`logger_common.h` で定義された `initLogger()` 関数を使用して初期化されます。
-ログレコードは OTLP/HTTP エクスポーターを通じてバッチログレコードプロセッサーでエクスポートされます。
+ログレコードは OTLP/HTTP エクスポーターを使用し、バッチログレコードプロセッサーを経由してエクスポートされます。
 この関数は SDK の `LoggerProvider` を返すため、サーバー停止時に `main` がシャットダウンを行い、保留中のログレコードをフラッシュできます。
 
 ```cpp
@@ -239,7 +239,7 @@ std::shared_ptr<logs_sdk::LoggerProvider> initLogger() {
 logger = getLogger(name);
 ```
 
-グローバル変数 `logger` に代入されます。
+取得したロガーはグローバル変数 `logger` に代入されます。
 
 ```cpp
 nostd::shared_ptr<opentelemetry::logs::Logger> logger;
@@ -261,7 +261,7 @@ logger->Info(eventName("currency.conversion"), std::chrono::system_clock::now(),
 ```cpp
 EventId eventName(nostd::string_view name) {
   // OTLP エクスポーターは数値の EventId を無視し、イベント名のみをエクスポートする。
-  // C++ API を満たすために 0 を使用する。C++ SDK がガイダンスを提供した際に再検討する。
+  // C++ API の要件を満たすために 0 を使用し、C++ SDK がガイダンスを提供した際に再検討する。
   return EventId{0, name};
 }
 ```
