@@ -241,7 +241,7 @@ TBD
 ## ログ {#logs}
 
 サーバー側では、フロントエンドはログ出力に [Pino](https://getpino.io/) を使用しています。
-ロガーは `utils/telemetry/logger.ts` で作成され、`getNodeAutoInstrumentations()` に含まれる Pino 計装がそのログレコードを Node.js SDK の `BatchLogRecordProcessor` と OTLP ログエクスポーターを通じて送信し、アクティブなトレースと関連付けます。
+ロガーは `utils/telemetry/logger.ts` で作成され、`getNodeAutoInstrumentations()` に含まれる Pino 計装が、アクティブなトレースに関連付けられたログレコードを Node.js SDK の `BatchLogRecordProcessor` と OTLP ログエクスポーターを通じて送信します。
 `utils/telemetry/InstrumentationMiddleware.ts` の `NextApiHandler` 関数はすべての API リクエストをログに記録し、チェックアウト API ルートは注文の確定と失敗をログに記録します。
 
 ```typescript
