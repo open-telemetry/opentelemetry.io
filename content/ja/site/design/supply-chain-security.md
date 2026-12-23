@@ -3,8 +3,7 @@ title: サプライチェーンセキュリティ
 description: >-
   サイトの npm 依存関係制御の背景にある脅威モデルと根拠
 weight: 20
-default_lang_commit: d397a55ba4ad03138ea7c987d02e6ad46440e161
-drifted_from_default: true
+default_lang_commit: f12d5c6d1b966713de91ecc3b39a478e6b897481
 ---
 
 制御の詳細と日常の手順については、[Dependency management](../../build/dependencies/) を参照してください。
@@ -137,5 +136,5 @@ drifted_from_default: true
 [Supply-chain audit]: ../../build/dependencies/#audit
 [tuf]: https://theupdateframework.io/docs/security/
 [Verify, don't trust]: #verify
-[Yarn]: https://yarnpkg.com/advanced/lifecycle-scripts
+[Yarn]: https://yarnpkg.com/appendix/lifecycle-scripts
 <!-- prettier-ignore-end -->
