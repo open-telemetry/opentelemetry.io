@@ -16,14 +16,15 @@
   distributions:
     - contrib
   stability:
-    extension: beta
+    extension: deprecated
 - name: avrologencodingextension
   display_name: AVRO Log Encoding Extension
   repo: contrib
   distributions:
     - contrib
   stability:
-    extension: development
+    extension: unmaintained
+  unmaintained: true
   subtype: encoding
 - name: awscloudwatchmetricstreamsencodingextension
   display_name: AWS CloudWatch Metric Streams Encoding Extension
@@ -33,6 +34,14 @@
   stability:
     extension: alpha
   subtype: encoding
+- name: awsiamdbauthextension
+  display_name: AWS IAM Database Authentication Extension
+  repo: contrib
+  distributions:
+    - contrib
+  stability:
+    extension: alpha
+  subtype: dbauth
 - name: awslogsencodingextension
   display_name: AWS Logs Encoding Extension
   repo: contrib
@@ -92,6 +101,7 @@
   repo: contrib
   distributions:
     - contrib
+    - k8s
   stability:
     extension: alpha
 - name: datadogextension
@@ -134,6 +144,13 @@
   stability:
     extension: beta
   subtype: storage
+- name: filetelemetrypolicyextension
+  display_name: File Telemetry Policy Extension
+  repo: contrib
+  distributions:
+    - contrib
+  stability:
+    extension: development
 - name: googleclientauthextension
   display_name: Google Client Auth Extension
   repo: contrib
@@ -276,6 +293,14 @@
   stability:
     extension: beta
   subtype: encoding
+- name: pebbletailstorageextension
+  display_name: Pebble Tail Storage Extension
+  repo: contrib
+  distributions:
+    - contrib
+  stability:
+    extension: alpha
+  subtype: tailstorage
 - name: pprofextension
   display_name: Performance Profiler Extension
   repo: contrib
@@ -306,7 +331,7 @@
   distributions:
     - contrib
   stability:
-    extension: development
+    extension: alpha
 - name: sigv4authextension
   display_name: SigV4 Authenticator Extension
   repo: contrib

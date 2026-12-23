@@ -13,10 +13,11 @@ script, use `npm run` _`SCRIPT_NAME`_.
 ## Nomenclature
 
 - **Internal scripts**
-  - Names starting with `_` are internal helpers and are not intended to be run
-    directly.
-  - So are `NAME::pre` and `NAME::post` scripts, the explicitly called pre and
-    post steps of `NAME`.
+  - Names starting with `_` are internal helpers. Maintainers and experienced
+    contributors run one directly where a task needs it, such as [building with
+    another Hugo version][]; other contributors should generally avoid them.
+  - `NAME::pre` and `NAME::post` scripts are internal too: the explicitly called
+    pre and post steps of `NAME`.
 - **Default vs `:all` script variants**
   - The **`check`**, **`fix`**, and **`test`** scripts run the most commonly
     needed subscripts for each action.
@@ -25,14 +26,15 @@ script, use `npm run` _`SCRIPT_NAME`_.
 
 ## Installing and updating dependencies
 
-| Script            | Description                                                                          |
-| ----------------- | ------------------------------------------------------------------------------------ |
-| `ci:min`          | [Lock-exact inert install][] for CI: no lifecycle scripts.                           |
-| `ci:prepare`      | Post-`ci:min` setup: [fetch the pinned Hugo binary][], then `prepare`.               |
-| `install:safe`    | [Lock-exact local setup][]: inert install, then `ci:prepare`.                        |
-| `prepare`         | Install step: `get:submodule`, then Docsy's [lock-exact theme dependency install][]. |
-| `update:hugo`     | Install latest hugo-extended; update its [`allowScripts` approval][] with the bump.  |
-| `update:packages` | Run npm-check-updates to bump deps, subject to the [release cooldown][].             |
+| Script            | Description                                                                                 |
+| ----------------- | ------------------------------------------------------------------------------------------- |
+| `ci:min`          | [Lock-exact inert install][] for CI: no lifecycle scripts.                                  |
+| `ci:prepare`      | Post-`ci:min` setup: `install:hugo`, then `prepare`.                                        |
+| `install:hugo`    | Get the [pinned Hugo binary][], into `node_modules/.bin`.                                   |
+| `install:safe`    | [Lock-exact local setup][]: inert install, then `ci:prepare`.                               |
+| `prepare`         | Install step: `get:submodule`, then Docsy's [lock-exact theme dependency install][].        |
+| `uninstall:hugo`  | Remove the installed Hugo, so that scripts run the `hugo` on your `PATH`.                   |
+| `update:packages` | Run npm-check-updates to bump deps; the [release cooldown][] covers registry versions only. |
 
 ## Build and serve
 
@@ -44,31 +46,43 @@ script, use `npm run` _`SCRIPT_NAME`_.
 | `build:production` | Production Hugo build with minification.                       |
 | `build`            | Build the site. Defaults to lean; see [Build kinds][].         |
 | `clean`            | Run `make clean`.                                              |
+| `hugo`             | Run the installed Hugo, as in `npm run hugo -- version`.       |
 | `serve:hugo`       | Start Hugo server with in-memory render.                       |
 | `serve`            | Start Hugo dev server (default; full render).                  |
 
+To build or serve the site with [website telemetry][], set the `SITE_NAME`
+environment variable to `opentelemetry`; your local browsing then exports spans
+to the project collector, as production does:
+
+```sh
+SITE_NAME=opentelemetry npm run serve
+```
+
+Prefer a full build over a [lean][build kinds] one when comparing telemetry with
+production's: shared chrome changes what the page fetches, so a lean build's
+telemetry differs.
+
 ## Checking
 
-| Script                 | Description                                                  |
-| ---------------------- | ------------------------------------------------------------ |
-| `check:all`            | Run all check scripts in sequence.                           |
-| `check:code-excerpts`  | Check code excerpts, fail if updates needed.                 |
-| `check:codeowners`     | Verify CODEOWNERS locale section matches the registry.       |
-| `check:collector-sync` | Run collector-sync checks.                                   |
-| `check:expired`        | List expired content (by front matter).                      |
-| `check:filenames`      | [Validate file naming & detect obsolete files/folders][fn].  |
-| `check:format`         | Prettier and prose-wrap checks.                              |
-| `check:i18n`           | Validate localization front matter (`default_lang_commit`).  |
-| `check:l10n`           | Run localization checks.                                     |
-| `check:links:diff`     | Lychee link check of changed files only.                     |
-| `check:links:internal` | Offline link check (internal links only); lean build first.  |
-| `check:links`          | [Link check][] the whole site with Lychee; lean build first. |
-| `check:markdown:specs` | Markdown lint for spec fragments in `tmp/`.                  |
-| `check:markdown`       | Markdown lint (content and projects).                        |
-| `check:registry`       | Validate registry YAML under `data/registry/`.               |
-| `check:spelling`       | cspell over content, data, and layout Markdown.              |
-| `check:text`           | textlint over content and data.                              |
-| `check`                | Run the most commonly needed check scripts in sequence.      |
+| Script                            | Description                                                                 |
+| --------------------------------- | --------------------------------------------------------------------------- |
+| `check:all`                       | Run all check scripts in sequence.                                          |
+| `check:code-excerpts`             | Check code excerpts, fail if updates needed.                                |
+| `check:codeowners`                | Verify CODEOWNERS locale section matches the registry.                      |
+| `check:collector-sync`            | Run collector-sync checks.                                                  |
+| `check:expired`                   | List expired content (by front matter).                                     |
+| `check:filenames`                 | [Validate file naming & detect obsolete files/folders][fn].                 |
+| `check:format`                    | Prettier and prose-wrap checks.                                             |
+| `check:i18n`                      | Validate localization front matter (`default_lang_commit`).                 |
+| `check:l10n`                      | Run localization checks.                                                    |
+| `check:links:internal`            | Offline link check (internal links only); lean build first.                 |
+| `check:links:production-internal` | [Offline check of internal links over a lean production build][prod-check]. |
+| `check:links`                     | [Link check][] with Lychee; lean build first.                               |
+| `check:markdown:specs`            | Markdown lint for spec fragments in `tmp/`.                                 |
+| `check:markdown`                  | Markdown lint (content and projects).                                       |
+| `check:spelling`                  | cspell over content, data, and layout Markdown.                             |
+| `check:text`                      | textlint over content and data.                                             |
+| `check`                           | Run the most commonly needed check scripts in sequence.                     |
 
 ## Fixing
 
@@ -82,7 +96,7 @@ script, use `npm run` _`SCRIPT_NAME`_.
 | `fix:format:staged`           | Format only staged files.                                      |
 | `fix:i18n`                    | Add/fix i18n front matter (`fix:i18n:new`, `fix:i18n:status`). |
 | `fix:l10n`                    | Apply localization fixes.                                      |
-| `fix:link-cache`              | Check links, updating the committed [`.lycheecache`][].        |
+| `fix:link-cache`              | Check links, updating the committed [`link-cache.jsonc`][].    |
 | `fix:link-cache:double-check` | [Re-verify failing links with the browser probe][dc].          |
 | `fix:link-cache:refresh`      | Prune the oldest cache entries, then `fix:link-cache`.         |
 | `fix:markdown`                | Fix Markdown lint issues and trailing spaces.                  |
@@ -145,22 +159,25 @@ script, use `npm run` _`SCRIPT_NAME`_.
 | ------------------------------ | --------------------------------------------------------------------------------- |
 | `all`                          | Run all given scripts, even when some fail; exit non-zero if any failed.          |
 | `generate:config:links`        | Generate git-ignored `lychee.toml` from `lychee.base.toml` + page front matter.   |
+| `link-cache`                   | Inspect or prune the committed [`link-cache.jsonc`][] (`-- --help`).              |
 | `locale-auto-merge`            | [Locale auto-merge helper CLI][locale-auto-merge] (`--help`).                     |
 | `log:build`, `log:check:links` | Run corresponding script, tee output to `tmp/`, propagate the script's exit code. |
 | `seq`                          | Run given script names in sequence; exit on first failure.                        |
 
 <!-- prettier-ignore-start -->
-[`allowScripts` approval]: ../dependencies/#script-bearing-packages
-[`.lycheecache`]: ../link-checking/#link-cache
+[`link-cache.jsonc`]: ../link-checking/#link-cache
 [`package.json`]: https://github.com/open-telemetry/opentelemetry.io/blob/main/package.json
 [build kinds]: ../#build-kinds
+[building with another Hugo version]: ../dependencies/#hugo-update
 [dc]: ../link-checking/#double-check
-[fetch the pinned Hugo binary]: ../dependencies/#install-contracts
 [fn]: /docs/contributing/pr-checks/#filename-check
 [link check]: ../link-checking/
 [locale-auto-merge]: ../ci-workflows/#locale-auto-merge
 [lock-exact inert install]: ../dependencies/#install-contracts
 [lock-exact local setup]: ../dependencies/#install-contracts
 [lock-exact theme dependency install]: ../dependencies/#install-contracts
+[pinned Hugo binary]: ../dependencies/#hugo-download
+[prod-check]: ../link-checking/#production-internal
 [release cooldown]: ../dependencies/#release-cooldown
+[website telemetry]: ../../features/#website-telemetry
 <!-- prettier-ignore-end -->

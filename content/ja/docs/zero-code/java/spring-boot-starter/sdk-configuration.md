@@ -1,12 +1,12 @@
 ---
 title: SDK 設定
 weight: 30
-default_lang_commit: 60d50174e01d221f65af4b69ad1ae946fbc16ec8
-cSpell:ignore: distro
+default_lang_commit: 69f4a39de9c16ad4baf65459be40f6771896aba1
+cSpell:ignore: distro Dotel
 ---
 
 <!-- markdownlint-disable blanks-around-fences -->
-<?code-excerpt path-base="examples/java/spring-starter"?>
+<?code-excerpt path-base="content-modules/opentelemetry-java-examples/doc-snippets/spring-starter"?>
 
 この Spring スターターは[設定メタデータ](https://docs.spring.io/spring-boot/docs/current/reference/html/configuration-metadata.html)をサポートしており、IDE で利用可能なすべてのプロパティを確認・自動補完できます。
 
@@ -222,6 +222,9 @@ otel:
 4. デフォルト値は `unknown_service:java`（最も優先度が低い）
 
 {{% /tab %}} {{< /tabpane >}}
+
+> Java エージェントが複数ドキュメントの `application.properties` ファイルを読み込む場合、アクティブな Spring プロファイルに関係なく、最後の `spring.application.name` の値が使用されます。
+> オーバーライドするには `OTEL_SERVICE_NAME` または `-Dotel.service.name` を設定してください。
 
 `build-info.properties` ファイルを生成するには、pom.xml ファイルで以下のスニペットを使用してください。
 

@@ -15,6 +15,7 @@ desaturate
 docsy
 dotnet
 Dyla
+dyladan
 dynatrace
 ebpf
 eerzho
@@ -86,9 +87,11 @@ otelcol
 otep
 otlp
 Otmar
+OTTL
 packagist
 Paixão
 Pavol
+pipefail
 postgresql
 Powerjob
 Pranay
@@ -124,6 +127,7 @@ traefik
 Trask
 UpDown
 Valkey
+Vasconcellos
 Villela
 vitorvasc
 warnf

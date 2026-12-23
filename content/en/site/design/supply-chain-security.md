@@ -3,15 +3,16 @@ title: Supply-chain security
 description: >-
   Threat model and rationale behind the site's npm dependency controls
 weight: 20
-cSpell:ignore: cooldowns repoint unreviewed
+cSpell:ignore: cooldowns unreviewed
 ---
 
 For the controls themselves and day-to-day procedures, see
 [Dependency management](../../build/dependencies/). Neighboring security topics
 have their own homes: the design of the audit that verifies these controls in
-[Supply-chain audit design](../supply-chain-audit/), workflow trigger and token
-privileges in [CI workflows](../../build/ci-workflows/#security-model), and
-vulnerability reporting in the [security policy][].
+[Supply-chain audit design](../supply-chain-audit/), workflow triggers, token
+privileges, and untrusted inputs in
+[CI workflows](../../build/ci-workflows/#security-model), and vulnerability
+reporting in the [security policy][].
 
 ## Threat model
 
@@ -62,8 +63,11 @@ closing table maps decisions to their enforcement.
     deliberate resolution ignores releases younger than a [cooldown
     period][cooldown]; registry-side takedowns of malicious releases need a few
     days to land.
-    - One designed exception: [Dependabot security updates][security updates]
-      ship known-vulnerability fixes immediately.
+    - Designed exceptions:
+      - [Dependabot security updates][security updates] ship known-vulnerability
+        fixes immediately.
+      - A deliberate update can [exempt a reviewed young release][exemption] by
+        name, for that command only.
     - The cooldown covers registry-resolved packages; the Node toolchain pin
       follows the [floor policy][npm engines floor] instead, since signed
       project builds don't share the registry's takedown-lag risk.
@@ -76,10 +80,11 @@ closing table maps decisions to their enforcement.
     - Reviews record denials too, so silence always means unreviewed.
     - Exceptions are named and re-enabled inline at the point of use, never by
       weakening the default posture.
-- _The one re-enabled hook fetches the pinned Hugo binary; the installer honors
-  environment overrides that can repoint or unpin that fetch._
-  - **Refuse Hugo installer overrides**: <a id="hugo-env"></a> the [rebuild
-    wrapper][install contracts] refuses to run while any of them is set.
+- _The Hugo binary is a download from outside the registry, which the lock
+  neither pins nor verifies._
+  - **Pin and verify the Hugo download**: <a id="hugo"></a> the [install
+    step][Hugo download] gets the version that the manifest pins, and keeps the
+    archive only if it matches the release's checksums.
 - _Netlify's [own npm install][netlify-deps] runs unattended, outside the
   scripts this repository controls, and can't be disabled._
   - **Neutralize the auto-install**: <a id="auto-install"></a> the configuration
@@ -91,26 +96,31 @@ closing table maps decisions to their enforcement.
   - **Invoke bins, not names**: <a id="no-bare-npx"></a> repository wiring
     [never uses bare `npx`][no bare npx]; bins come from the installed
     dependency tree or fail loudly.
-- _A control that silently stops being enforced is worse than none._
+- _A control or fix that silently stops being enforced is worse than none._
   - **Fail closed on old npm**: <a id="old-npm"></a> installs fail rather than
     proceed when the active npm is too old to enforce the `.npmrc` settings.
-  - **Verify, don't trust**: <a id="verify"></a> inert and lock-exact are
-    verified claims, not assumptions.
+  - **Verify, don't trust**: <a id="verify"></a> inert, lock-exact, and each
+    [security override][security updates] are verified claims, not assumptions.
+    - npm checks the lock only for agreement with its own resolution: it knows
+      no fixed version and never reports an override as unnecessary, so the
+      audit verifies each override against every locked copy and the parent
+      range it works around; a fix backported inside that range, a second
+      dependent, or an `acceptDependencies` range stays outside its sight.
 
 Enforcement at a glance:
 
-| Decision                                | Enforced by                                                                                                      |
-| --------------------------------------- | ---------------------------------------------------------------------------------------------------------------- |
-| [Minimize dependencies][]               | Maintainer judgment in dependency review; no mechanical control                                                  |
-| [Install from the lock][]               | `npm ci` in every [install contract][install contracts]                                                          |
-| [Resolve deliberately][]                | [Convention][dep-updates] and disabled [`lockFileMaintenance`][] in [`renovate.json5`][]                         |
-| [Resolve only cooled-down releases][]   | [Cooldown][] in npm and [Renovate][`renovate.json5`]                                                             |
-| [Run only reviewed lifecycle scripts][] | The [allowlist][] in strict mode; unreviewed fails the install                                                   |
-| [Refuse Hugo installer overrides][]     | The [rebuild wrapper][install contracts]'s environment screen, before any rebuild attempt                        |
-| [Neutralize the auto-install][]         | The [inert auto-install][] control                                                                               |
-| [Invoke bins, not names][]              | The [no bare npx][] rule; review discipline, no mechanical control                                               |
-| [Fail closed on old npm][]              | The [npm engines floor][] with strict engine checking                                                            |
-| [Verify, don't trust][]                 | [Supply-chain audit][], [clean-working-tree checks][install contracts], a `postinstall` warning on lock rewrites |
+| Decision                                | Enforced by                                                                                                                      |
+| --------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------- |
+| [Minimize dependencies][]               | Maintainer judgment in dependency review; no mechanical control                                                                  |
+| [Install from the lock][]               | `npm ci` in every [install contract][install contracts]                                                                          |
+| [Resolve deliberately][]                | [Convention][dep-updates] and disabled [`lockFileMaintenance`][] in [`renovate.jsonc`][]                                         |
+| [Resolve only cooled-down releases][]   | [Cooldown][] in npm and [Renovate][`renovate.jsonc`]                                                                             |
+| [Run only reviewed lifecycle scripts][] | The [allowlist][] in strict mode: an unreviewed script fails the install or, on script-free installs, the [supply-chain audit][] |
+| [Pin and verify the Hugo download][]    | The [Hugo download][] control: the manifest's pin, the installer's checksum check, the audit's hold on the installer             |
+| [Neutralize the auto-install][]         | The [inert auto-install][] control                                                                                               |
+| [Invoke bins, not names][]              | The [no bare npx][] rule; review discipline, no mechanical control                                                               |
+| [Fail closed on old npm][]              | The [npm engines floor][] with strict engine checking                                                                            |
+| [Verify, don't trust][]                 | [Supply-chain audit][], [clean-working-tree checks][install contracts], a `postinstall` warning on lock rewrites                 |
 
 ## Prior art
 
@@ -131,12 +141,14 @@ Enforcement at a glance:
 <!-- prettier-ignore-start -->
 [`lockFileMaintenance`]: https://docs.renovatebot.com/configuration-options/#lockfilemaintenance
 [`package-lock.json`]: https://docs.npmjs.com/cli/configuring-npm/package-lock-json
-[`renovate.json5`]: https://github.com/open-telemetry/opentelemetry.io/blob/main/.github/renovate.json5
+[`renovate.jsonc`]: https://github.com/open-telemetry/opentelemetry.io/blob/main/.github/renovate.jsonc
 [allowlist]: ../../build/dependencies/#lifecycle-script-allowlist
 [control]: ../../build/dependencies/#controls
 [cooldown]: ../../build/dependencies/#release-cooldown
 [dep-updates]: ../../build/dependencies/#updating
+[exemption]: ../../build/dependencies/#transitive-refresh
 [Fail closed on old npm]: #old-npm
+[Hugo download]: ../../build/dependencies/#hugo-download
 [inert auto-install]: ../../build/dependencies/#inert-netlify-auto-install
 [install contracts]: ../../build/dependencies/#install-contracts
 [Install from the lock]: #lock
@@ -149,9 +161,9 @@ Enforcement at a glance:
 [no bare npx]: ../../build/dependencies/#no-bare-npx
 [npm engines floor]: ../../build/dependencies/#npm-version-floor
 [openssf]: https://github.com/ossf/package-manager-best-practices/blob/main/published/npm.md
+[Pin and verify the Hugo download]: #hugo
 [pnpm defers]: https://pnpm.io/settings/dependency-resolution
 [pnpm]: https://pnpm.io/settings/build
-[Refuse Hugo installer overrides]: #hugo-env
 [renovate]: https://docs.renovatebot.com/presets-security/#securityminimumreleaseagenpm
 [Resolve deliberately]: #deliberate
 [Resolve only cooled-down releases]: #cooldown-releases
@@ -163,5 +175,5 @@ Enforcement at a glance:
 [Supply-chain audit]: ../../build/dependencies/#audit
 [tuf]: https://theupdateframework.io/docs/security/
 [Verify, don't trust]: #verify
-[Yarn]: https://yarnpkg.com/advanced/lifecycle-scripts
+[Yarn]: https://yarnpkg.com/appendix/lifecycle-scripts
 <!-- prettier-ignore-end -->

@@ -1,0 +1,38 @@
+{
+  "$schema": "https://docs.renovatebot.com/renovate-schema.json",
+  "extends": [
+    "config:best-practices",
+    "docker:pinDigests",
+    "helpers:pinGitHubActionDigestsToSemver",
+  ],
+  // For details about this repo's settings, see
+  // https://opentelemetry.io/site/build/dependencies/
+  "ignorePresets": ["security:minimumReleaseAgeNpm"],
+  "minimumReleaseAge": "7 days",
+  "lockFileMaintenance": { "enabled": false },
+  "labels": ["dependencies"],
+  "schedule": ["* * * * 4"],
+  "timezone": "UTC",
+  "patch": {
+    "automerge": true,
+    "minimumReleaseAge": "14 days",
+  },
+  "packageRules": [
+    {
+      "groupName": "all patch versions",
+      "matchUpdateTypes": ["patch"],
+    },
+    {
+      "groupName": "all minor versions",
+      "matchUpdateTypes": ["minor"],
+    },
+    {
+      // Overrides the shared group rules above; keep this rule below them.
+      // Rationale:
+      // https://opentelemetry.io/site/build/dependencies/#peer-coupled-packages
+      "matchPackageNames": ["@opentelemetry/**"],
+      "groupName": "OpenTelemetry npm packages",
+      "separateMajorMinor": false,
+    },
+  ],
+}

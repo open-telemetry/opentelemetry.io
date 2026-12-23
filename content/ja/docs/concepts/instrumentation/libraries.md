@@ -2,7 +2,7 @@
 title: ライブラリ
 description: ライブラリにネイティブ計装を追加する方法を紹介します。
 weight: 40
-default_lang_commit: 8d115a9df96c52dbbb3f96c05a843390d90a9800
+default_lang_commit: 849387f51615f3f2127385cae60454ced8c4560c
 ---
 
 OpenTelemetryは、多くのライブラリに[計装ライブラリ][instrumentation libraries]を提供していて、これは通常、ライブラリフックやモンキーパッチライブラリコードを通して行われます。
@@ -292,7 +292,7 @@ OpenTelemetry SDK が設定されると、[バインドされたリソースを�
 
 実際のアプリケーション、特に大規模なものでは、ヘッドベースのサンプリングが頻繁に設定されます。
 サンプリングアウトされたスパンは手頃であり、属性の入力中に余分な割り当てや高価な計算を避けるために、スパンが記録されているかどうかをチェックできます。
-次の Java の例はサンプリングのための属性の提供しスパンの記録を確認する方法を示しています。
+次の Java の例はサンプリングのための属性を提供し、スパンの記録を確認する方法を示しています。
 
 ```java
 // サンプリングに重要な属性がある場合は、作成時に提供する必要がある
@@ -321,12 +321,16 @@ OpenTelemetry にはさまざまな自動計装があるので、あなたの計
 計装を試すときは、一般的なフレームワークとライブラリを使い、すべてのトレースを有効にした典型的なアプリケーションを使ってください。
 あなたのライブラリと似たライブラリがどのように表示されるかをチェックしてください。
 
-ユニットテストでは、次の Java の例のように通常、`SpanProcessor`と`SpanExporter`をモックまたはフェイクできます。
+ユニットテストでは、使用している言語の OpenTelemetry SDK が提供するインメモリエクスポーターか、同等のテストユーティリティを使うことをおすすめします。
+インメモリエクスポーターはプロセス内でテレメトリーを収集するため、外部バックエンドを実行せずに、送出されたスパン、メトリクス、ログをテストで検査できます。
+SDK がインメモリエクスポーターを提供していない場合は、モックまたはフェイクのエクスポーターやプロセッサーを使用してください。
+
+次の Java の例は、`opentelemetry-sdk-testing` アーティファクトの [`InMemorySpanExporter`][java-in-memory-span-exporter] を使用しています。
 
 ```java
 @Test
 public void checkInstrumentation() {
-  SpanExporter exporter = new TestExporter();
+  InMemorySpanExporter exporter = InMemorySpanExporter.create();
 
   Tracer tracer = OpenTelemetrySdk.builder()
            .setTracerProvider(SdkTracerProvider.builder()
@@ -334,20 +338,10 @@ public void checkInstrumentation() {
            .getTracer("test");
   // テストを実行...
 
-  validateSpans(exporter.exportedSpans);
-}
-
-class TestExporter implements SpanExporter {
-  public final List<SpanData> exportedSpans = Collections.synchronizedList(new ArrayList<>());
-
-  @Override
-  public CompletableResultCode export(Collection<SpanData> spans) {
-    exportedSpans.addAll(spans);
-    return CompletableResultCode.ofSuccess();
-  }
-  ...
+  validateSpans(exporter.getFinishedSpanItems());
 }
 ```
 
 [instrumentation libraries]: /docs/specs/otel/overview/#instrumentation-libraries
+[java-in-memory-span-exporter]: https://www.javadoc.io/doc/io.opentelemetry/opentelemetry-sdk-testing/latest/io/opentelemetry/sdk/testing/exporter/InMemorySpanExporter.html
 [span events]: /docs/specs/otel/trace/api/#add-events

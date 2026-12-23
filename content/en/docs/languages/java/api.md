@@ -14,7 +14,7 @@ cSpell:ignore: kotlint updowncounter
 ---
 
 <!-- markdownlint-disable blanks-around-fences -->
-<?code-excerpt path-base="examples/java/api"?>
+<?code-excerpt path-base="content-modules/opentelemetry-java-examples/doc-snippets/api"?>
 
 The API is a set of classes and interfaces for recording telemetry across key
 observability signals. The [SDK](../sdk/) is the built-in reference
@@ -712,7 +712,7 @@ As a result:
 
 <!-- prettier-ignore-start -->
 <!-- temporarily change except path to resolve relative to configuration directory, and revert after -->
-<?code-excerpt path-base="examples/java/configuration"?>
+<?code-excerpt path-base="content-modules/opentelemetry-java-examples/doc-snippets/configuration"?>
 <?code-excerpt "src/main/java/otel/GlobalOpenTelemetryManualInstrumentationUsage.java"?>
 ```java
 package otel;
@@ -739,7 +739,7 @@ public class GlobalOpenTelemetryManualInstrumentationUsage {
   }
 }
 ```
-<?code-excerpt path-base="examples/java/api"?>
+<?code-excerpt path-base="content-modules/opentelemetry-java-examples/doc-snippets/api"?>
 <!-- prettier-ignore-end -->
 
 As a result:
@@ -1615,7 +1615,7 @@ public class NoopUsage {
 
 The [semantic conventions](/docs/specs/semconv/) describe how to collect
 telemetry in a standardized way for common operations. This includes an
-[attribute registry](/docs/specs/semconv/registry/attributes/), which enumerates
+[attribute registry](/docs/specs/semconv/registry/), which enumerates
 definitions for all attributes referenced in the conventions, organized by
 domain. The
 [semantic-conventions-java](https://github.com/open-telemetry/semantic-conventions-java)

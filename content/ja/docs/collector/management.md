@@ -2,7 +2,7 @@
 title: 管理
 description: OpenTelemetry Collectorのデプロイメントを大規模に管理する方法
 weight: 23
-default_lang_commit: 453013b113080a48166f412215176d345d2bf958
+default_lang_commit: 83d764be00a1fc6553902c0da0059b32c7eb92ee
 cSpell:ignore: opampsupervisor
 ---
 
@@ -87,7 +87,7 @@ $ go run .
 #### ステップ 2 - OpenTelemetry コレクターのインストール {#step-2---install-the-opentelemetry-collector}
 
 OpAMPスーパーバイザーが管理できるOpenTelemetryコレクターのバイナリが必要です。
-そのために、[OpenTelemetry Collector Contrib][otelcolcontrib]ディストーションをインストールします。
+そのために、[OpenTelemetry Collector Contrib][otelcolcontrib]ディストリビューションをインストールします。
 コレクターバイナリをインストールしたパスは、以下の設定では `$OTEL_COLLECTOR_BINARY` として参照されます。
 
 #### ステップ3 - OpAMPスーパーバイザーのインストール {#step-3---install-the-opamp-supervisor}
@@ -163,7 +163,6 @@ capabilities:
   reports_own_logs: true
   reports_own_traces: false
   reports_health: true
-  reports_remote_config: true
 
 agent:
   executable: $OTEL_COLLECTOR_BINARY

@@ -8,6 +8,8 @@
 /public
 /resources
 
+.hvm
+
 # npm assets
 node_modules/
 pnpm-lock.yaml
@@ -20,6 +22,8 @@ tmp/
 scripts/collector.yaml
 assets/jsconfig.json
 /lychee.toml
+# Derived from link-cache.jsonc by the link check
+/.lycheecache
 /.netlify
 
 # IntelliJ

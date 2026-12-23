@@ -10,10 +10,10 @@ redirects:
   - { from: /docs/java/*, to: ':splat' }
 cascade:
   vers:
-    instrumentation: 2.31.1
-    otel: 1.65.0
-    contrib: 1.60.0
-    semconv: 1.44.0
+    instrumentation: 2.34.0
+    otel: 1.69.1
+    contrib: 1.63.0
+    semconv: 1.45.0
 weight: 150
 ---
 

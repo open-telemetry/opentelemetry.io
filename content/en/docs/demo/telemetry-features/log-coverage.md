@@ -17,7 +17,7 @@ aliases: [log_service_features, logging-features, ../logging-features]
 | Flagd           | Go         | 🚧        |
 | Flagd-ui        | Elixir     | 🚧        |
 | Fraud Detection | Kotlin     | ✅        |
-| Frontend        | TypeScript | 🚧        |
+| Frontend        | TypeScript | ✅        |
 | Frontend Proxy  | Envoy      | ✅        |
 | Image Provider  | NGINX      | 🚧        |
 | Load Generator  | Python     | ✅        |
@@ -25,8 +25,12 @@ aliases: [log_service_features, logging-features, ../logging-features]
 | Payment         | JavaScript | ✅        |
 | Product Catalog | Go         | ✅        |
 | Quote           | PHP        | ✅        |
-| Recommendation  | Python     | ✅        |
+| Recommendation  | Java       | ✅        |
 | Shipping        | Rust       | ✅        |
+
+Frontend log coverage applies to both the server (`frontend`) and the browser
+(`frontend-web`). The browser instrumentation exports its events, such as
+clicks, web vitals, and errors, as OTLP logs.
 
 Emoji Legend:
 

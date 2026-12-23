@@ -1,12 +1,37 @@
 ---
 title: Kafka
-default_lang_commit: 36a8a53c4a20a6d7a706539e9f3b4887327be781
-cSpell:ignore: Dotel
+default_lang_commit: 118de82be468713e2bdbb037fa16d97957387d02
+cSpell:ignore: Dotel PLAINTEXT SASL SCRAM
 ---
 
 これはチェックアウトサービスと会計サービスおよび不正検知サービスを接続するためのメッセージキューサービスとして使用されます。
 
 [Kafka サービスのソースコード](https://github.com/open-telemetry/opentelemetry-demo/blob/main/src/kafka/)
+
+## 設定 {#configuration}
+
+チェックアウトサービスが注文メッセージを生成し、会計サービスと不正検知サービスがそれを消費します。
+3つのサービスはすべて、以下の環境変数を読み取って Kafka に接続します。
+
+| 変数                      | デフォルト   | 説明                                                                                                                                                 |
+| ------------------------- | ------------ | ---------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `KAFKA_ADDR`              | `kafka:9092` | Kafka ブローカーのアドレス。`.env` で設定されるデフォルトは、デモにバンドルされたブローカーです。                                                    |
+| `KAFKA_TOPIC`             | `orders`     | チェックアウトが注文メッセージを送信し、会計サービスと不正検知サービスがメッセージを受信するトピック。                                               |
+| `KAFKA_SECURITY_PROTOCOL` | `PLAINTEXT`  | `PLAINTEXT`、`SSL`、`SASL_PLAINTEXT`、または `SASL_SSL`。                                                                                            |
+| `KAFKA_SASL_MECHANISM`    |              | `PLAIN`、`SCRAM-SHA-256`、または `SCRAM-SHA-512`。`SASL_PLAINTEXT` または `SASL_SSL` でのみ使用され、未設定の場合は `PLAIN` にフォールバックします。 |
+| `KAFKA_SASL_USERNAME`     |              | `SASL_PLAINTEXT` または `SASL_SSL` で必須。                                                                                                          |
+| `KAFKA_SASL_PASSWORD`     |              | `SASL_PLAINTEXT` または `SASL_SSL` で必須。                                                                                                          |
+
+これらの変数は、プロデューサーとコンシューマーが同じブローカーとトピックに接続するよう、個々のサービスではなく `.env`（または `.env.override`）で設定してください。
+
+デモにバンドルされたブローカーは `kafka:9092` でプレーンテキスト接続のみを受け付けます。
+TLS または SASL を使用するには、`KAFKA_SECURITY_PROTOCOL` で選択したプロトコルを使用するブローカーリスナーのアドレスを `KAFKA_ADDR` に設定してください。
+アドレスとセキュリティプロトコルがリスナーと一致しない場合、サービスは Kafka に接続できません。
+
+`PLAINTEXT` および `SSL` 接続では `KAFKA_SASL_*` 変数を未設定のままにしてください。
+SASL セキュリティプロトコルを使用せずにこれらの変数のいずれかを設定すると、会計サービスは起動に失敗します。
+
+各サービスがこれらの設定をどのように適用するかについては、[会計サービス](../accounting/#kafka-connection)、[チェックアウトサービス](../checkout/)、[不正検知サービス](../fraud-detection/)のサービスページを参照してください。
 
 ## 自動計装 {#auto-instrumentation}
 

@@ -2,7 +2,7 @@
 title: 用語集
 description: OpenTelemetry で使用されるテレメトリー用語の定義と規則
 weight: 200
-default_lang_commit: 6ef946a85afe66ba52174df13dad8345a3566d20
+default_lang_commit: ca99c1f23ef7e02acee3389ee766af6dbedb8e64
 ---
 
 この用語集は、OpenTelemetry プロジェクトに対して新しい、用語と[概念](/docs/concepts/)を定義し、オブザーバビリティの分野で一般的に使われている OpenTelemetry 特有の使用法を明確にします。
@@ -260,6 +260,10 @@ OpenTelemetry の前身です。
 ### OTLP {#otlp}
 
 [OpenTelemetryプロトコル](/docs/specs/otlp/)の略称。
+
+### OTTL {#ottl}
+
+[OpenTelemetry Transformation Language](https://github.com/open-telemetry/opentelemetry-collector-contrib/blob/main/pkg/ottl/README.md)の略称。
 
 ### プロパゲーター {#propagators}
 

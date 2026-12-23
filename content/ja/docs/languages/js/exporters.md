@@ -2,7 +2,7 @@
 title: エクスポーター
 weight: 50
 description: テレメトリデータの処理とエクスポート
-default_lang_commit: 68e94a4555606e74c27182b79789d46faf84ec25
+default_lang_commit: 2ddea0da1cd546373ec1328ee757f7acc6733d6b
 ---
 
 {{% docs/languages/exporters/intro %}}
@@ -62,12 +62,14 @@ const sdk = new opentelemetry.NodeSDK({
     // オプション - 各リクエストで送信されるカスタムヘッダーのコレクション、デフォルトは空
     headers: {},
   }),
-  metricReader: new PeriodicExportingMetricReader({
-    exporter: new OTLPMetricExporter({
-      url: '<your-otlp-endpoint>/v1/metrics', // urlはオプションで省略可能 - デフォルトはhttp://localhost:4318/v1/metrics
-      headers: {}, // 各リクエストで送信されるカスタムヘッダーを含むオプションのオブジェクト
+  metricReaders: [
+    new PeriodicExportingMetricReader({
+      exporter: new OTLPMetricExporter({
+        url: '<your-otlp-endpoint>/v1/metrics', // urlはオプションで省略可能 - デフォルトはhttp://localhost:4318/v1/metrics
+        headers: {}, // 各リクエストで送信されるカスタムヘッダーを含むオプションのオブジェクト
+      }),
     }),
-  }),
+  ],
   instrumentations: [getNodeAutoInstrumentations()],
 });
 sdk.start();
@@ -96,13 +98,15 @@ const sdk = new opentelemetry.NodeSDK({
     // オプション - 各リクエストで送信されるカスタムヘッダーのコレクション、デフォルトは空
     headers: {},
   }),
-  metricReader: new PeriodicExportingMetricReader({
-    exporter: new OTLPMetricExporter({
-      url: '<your-otlp-endpoint>/v1/metrics', // urlはオプションで省略可能 - デフォルトはhttp://localhost:4318/v1/metrics
-      headers: {}, // 各リクエストで送信されるカスタムヘッダーを含むオプションのオブジェクト
-      concurrencyLimit: 1, // 保留中のリクエストのオプション制限
+  metricReaders: [
+    new PeriodicExportingMetricReader({
+      exporter: new OTLPMetricExporter({
+        url: '<your-otlp-endpoint>/v1/metrics', // urlはオプションで省略可能 - デフォルトはhttp://localhost:4318/v1/metrics
+        headers: {}, // 各リクエストで送信されるカスタムヘッダーを含むオプションのオブジェクト
+        concurrencyLimit: 1, // 保留中のリクエストのオプション制限
+      }),
     }),
-  }),
+  ],
   instrumentations: [getNodeAutoInstrumentations()],
 });
 sdk.start();
@@ -204,7 +208,7 @@ server {
 
 [Getting Started の Node.js](/docs/languages/js/getting-started/nodejs/)または[手動計装](/docs/languages/js/instrumentation)ガイドに従った場合、コンソールエクスポーターはすでにインストールされています。
 
-`ConsoleSpanExporter`は[`@opentelemetry/sdk-trace-node`](https://www.npmjs.com/package/@opentelemetry/sdk-trace-node)パッケージに含まれており、`ConsoleMetricExporter`は[`@opentelemetry/sdk-metrics`](https://www.npmjs.com/package/@opentelemetry/sdk-metrics)パッケージに含まれています。
+`ConsoleSpanExporter`は[`@opentelemetry/sdk-trace`](https://www.npmjs.com/package/@opentelemetry/sdk-trace)パッケージに含まれており、`ConsoleMetricExporter`は[`@opentelemetry/sdk-metrics`](https://www.npmjs.com/package/@opentelemetry/sdk-metrics)パッケージに含まれています。
 
 {{% include "exporters/jaeger.md" %}}
 
@@ -228,9 +232,11 @@ import { getNodeAutoInstrumentations } from '@opentelemetry/auto-instrumentation
 import { PrometheusExporter } from '@opentelemetry/exporter-prometheus';
 
 const sdk = new opentelemetry.NodeSDK({
-  metricReader: new PrometheusExporter({
-    port: 9464, // オプション - デフォルトは9464
-  }),
+  metricReaders: [
+    new PrometheusExporter({
+      port: 9464, // オプション - デフォルトは9464
+    }),
+  ],
   instrumentations: [getNodeAutoInstrumentations()],
 });
 sdk.start();
@@ -246,9 +252,11 @@ const {
 const { PrometheusExporter } = require('@opentelemetry/exporter-prometheus');
 const { PeriodicExportingMetricReader } = require('@opentelemetry/sdk-metrics');
 const sdk = new opentelemetry.NodeSDK({
-  metricReader: new PrometheusExporter({
-    port: 9464, // オプション - デフォルトは9464
-  }),
+  metricReaders: [
+    new PrometheusExporter({
+      port: 9464, // オプション - デフォルトは9464
+    }),
+  ],
   instrumentations: [getNodeAutoInstrumentations()],
 });
 sdk.start();
@@ -304,7 +312,7 @@ const sdk = new opentelemetry.NodeSDK({
 
 {{% /tab %}} {{< /tabpane >}}
 
-{{% include "exporters/outro.md" `https://open-telemetry.github.io/opentelemetry-js/interfaces/_opentelemetry_sdk-trace-base.SpanExporter.html` %}}
+{{% include "exporters/outro.md" `https://open-telemetry.github.io/opentelemetry-js/interfaces/_opentelemetry_sdk-trace.SpanExporter.html` %}}
 
 {{< tabpane text=true >}} {{% tab TypeScript %}}
 
@@ -312,9 +320,10 @@ const sdk = new opentelemetry.NodeSDK({
 /*instrumentation.ts*/
 import * as opentelemetry from '@opentelemetry/sdk-node';
 import { getNodeAutoInstrumentations } from '@opentelemetry/auto-instrumentations-node';
+import { SimpleSpanProcessor } from '@opentelemetry/sdk-trace';
 
-const sdk = new NodeSDK({
-  spanProcessors: [new SimpleSpanProcessor(exporter)],
+const sdk = new opentelemetry.NodeSDK({
+  spanProcessors: [new SimpleSpanProcessor({ exporter })],
   instrumentations: [getNodeAutoInstrumentations()],
 });
 sdk.start();
@@ -328,9 +337,10 @@ const opentelemetry = require('@opentelemetry/sdk-node');
 const {
   getNodeAutoInstrumentations,
 } = require('@opentelemetry/auto-instrumentations-node');
+const { SimpleSpanProcessor } = require('@opentelemetry/sdk-trace');
 
 const sdk = new opentelemetry.NodeSDK({
-  spanProcessors: [new SimpleSpanProcessor(exporter)],
+  spanProcessors: [new SimpleSpanProcessor({ exporter })],
   instrumentations: [getNodeAutoInstrumentations()],
 });
 sdk.start();

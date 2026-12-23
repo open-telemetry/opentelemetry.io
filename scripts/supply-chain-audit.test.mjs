@@ -1,11 +1,13 @@
 // Committed supply-chain audit: proves, from the committed manifests, lock,
 // .npmrc, and netlify.toml alone, that the install-hardening invariants
 // still hold, so integrity claims regenerate from this test instead of ad
-// hoc audit runs. The audited controls:
+// hoc audit runs. Audited controls: the supply-chain security page,
 // https://opentelemetry.io/site/design/supply-chain-security/
-// Out of scope: the Docsy theme-deps install (themes/docsy runs under its
-// own project config and audits itself upstream), and the build-side
-// scripts past the install boundary (see the pin-boundary comment below).
+//
+// Out of scope: GitHub workflow files, the Renovate configuration, the Docsy
+// theme's own dependency install, and the build-half npm scripts past the
+// install boundary (the install-closure comment below marks it). Why each:
+// https://opentelemetry.io/site/build/dependencies/#audit-out-of-scope
 
 import test from 'node:test';
 import assert from 'node:assert/strict';
@@ -13,8 +15,6 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { parse as parseToml } from 'smol-toml';
-
-import { UNSAFE_HUGO_ENV } from './rebuild-hugo-extended.mjs';
 
 const repoRoot = path.resolve(
   path.dirname(fileURLToPath(import.meta.url)),
@@ -29,33 +29,11 @@ const readText = (relPath) =>
 const lock = readJSON('package-lock.json');
 const manifest = readJSON('package.json');
 
-// Dependencies allowed to bypass the npm registry in the lock check;
-// currently none. A reviewed exception populates this.
-const gitDependencyRepos = {};
-
-// Known-poisoned package@version pairs from the 2026-08 npm-worm campaign
-// (Datadog Security Labs). A denylist only ever samples: the structural
-// checks (registry + integrity, allowlists) are the load-bearing part.
-// Refresh this list when intentionally updating dependencies.
-const packageIocs = new Set([
-  'keyv@6.0.0',
-  '@cacheable/net@2.1.1',
-  '@cacheable/node-cache@3.1.2',
-  'cacheable@2.5.1',
-  'flat-cache@6.1.24',
-  'cacheable-request@13.0.20',
-  '@cacheable/memory@2.2.1',
-  'file-entry-cache@11.1.6',
-  '@cacheable/utils@2.5.1',
-  'cache-manager@7.2.10',
-  'ecto@5.0.1',
-]);
-
 // A workspace member appears in the lock as a directory entry plus a
 // node_modules/ symlink, neither a registry artifact. Excluded from the
 // per-package checks: the directory entries of declared members, and
-// each member's one canonical node_modules/NAME link (any other link --
-// an alias key, a file: dependency -- still fails the registry check).
+// each member's one canonical node_modules/NAME link (any other link, such
+// as an alias key or a file: dependency, still fails the registry check).
 // The workspaces test below pins the member list and binds each
 // directory to its package name.
 const workspaceDirs = manifest.workspaces ?? [];
@@ -76,80 +54,36 @@ const lockEntries = Object.entries(lock.packages).filter(
     ),
 );
 
-// The runtime helper exports the unsafe-installer-control names; its
-// unit test pins the content literally.
-const unsafeHugoEnv = new Set(UNSAFE_HUGO_ENV);
 const envLeavesInstallConfigUntouched = (key) => {
   const normalized = key.toUpperCase();
-  return (
-    !normalized.startsWith('NPM_CONFIG_') &&
-    normalized !== 'HUGO' &&
-    normalized !== 'NODE_OPTIONS' &&
-    !unsafeHugoEnv.has(normalized)
-  );
+  return !normalized.startsWith('NPM_CONFIG_') && normalized !== 'NODE_OPTIONS';
 };
 
-test('lock: every package is registry+integrity or an allowlisted git pin', () => {
+test('lock: every package is registry+integrity', () => {
   let registryPackages = 0;
   for (const [key, pkg] of lockEntries) {
-    if (key in gitDependencyRepos) {
-      assert.match(
-        pkg.resolved ?? '',
-        new RegExp(
-          `^git\\+ssh://git@github\\.com/${gitDependencyRepos[key]}\\.git#[0-9a-f]{40}$`,
-        ),
-        `${key} is commit-pinned to its reviewed repo`,
-      );
-    } else {
-      const keyName = key.slice(
-        key.lastIndexOf('node_modules/') + 'node_modules/'.length,
-      );
-      // npm trusts only the identity baked into the registry URL
-      // (@npmcli/arborist script-allowed.js), so bind key, name field, and
-      // URL to one identity; aliases are not in use, and adding one is a
-      // deliberate review event.
-      assert.ok(
-        pkg.name === undefined || pkg.name === keyName,
-        `${key} is not an alias`,
-      );
-      assert.equal(
-        pkg.resolved,
-        `https://registry.npmjs.org/${keyName}/-/${keyName.split('/').pop()}-${pkg.version}.tgz`,
-        `${key} resolves to its own name and version on the npm registry`,
-      );
-      assert.match(
-        pkg.integrity ?? '',
-        /^sha512-[A-Za-z0-9+/]{86}==$/,
-        `${key} carries a full sha512 integrity hash`,
-      );
-      registryPackages += 1;
-    }
-  }
-  assert.ok(registryPackages > 0, 'registry packages were audited');
-});
-
-test('lock: every package version is absent from the campaign IOC list', () => {
-  assert.ok(packageIocs.size > 0, 'the IOC denylist has entries');
-  let checked = 0;
-  for (const [key, pkg] of lockEntries) {
-    // Fail closed: a version-less entry could carry an IOC-listed tarball
-    // past the denylist under a name the key still spells out.
-    assert.ok(pkg.version, `${key} carries a version for the IOC check`);
-    // Both identities: the lock key names what's installed, pkg.name (npm
-    // aliases) what it really is; a spoofed name field must not clear the
-    // key-derived one.
     const keyName = key.slice(
       key.lastIndexOf('node_modules/') + 'node_modules/'.length,
     );
-    for (const name of new Set([keyName, pkg.name ?? keyName])) {
-      checked += 1;
-      assert.ok(
-        !packageIocs.has(`${name}@${pkg.version}`),
-        `${name}@${pkg.version} is absent from the IOC list`,
-      );
-    }
+    // Identity per @npmcli/arborist script-allowed.js; adding an alias is
+    // a deliberate review event.
+    assert.ok(
+      pkg.name === undefined || pkg.name === keyName,
+      `${key} is not an alias`,
+    );
+    assert.equal(
+      pkg.resolved,
+      `https://registry.npmjs.org/${keyName}/-/${keyName.split('/').pop()}-${pkg.version}.tgz`,
+      `${key} resolves to its own name and version on the npm registry`,
+    );
+    assert.match(
+      pkg.integrity ?? '',
+      /^sha512-[A-Za-z0-9+/]{86}==$/,
+      `${key} carries a full sha512 integrity hash`,
+    );
+    registryPackages += 1;
   }
-  assert.ok(checked > 0, 'locked package versions were audited');
+  assert.ok(registryPackages > 0, 'registry packages were audited');
 });
 
 test('lock and manifest: install scripts stay inventoried in allowScripts', () => {
@@ -162,15 +96,12 @@ test('lock and manifest: install scripts stay inventoried in allowScripts', () =
     const name = key.slice(
       key.lastIndexOf('node_modules/') + 'node_modules/'.length,
     );
-    // Coverage takes one of the two reviewed forms: a name-level denial
-    // (false, version-independent) or an exact-version approval that must
-    // track the locked version -- a stale pin fails npm ci under
-    // strict-allow-scripts, and this assertion names the fix in the bump
-    // PR itself.
     if (allowScripts[name] === false) {
       covered.add(name);
       continue;
     }
+    // A stale approval fails script-enabled installs:
+    // https://opentelemetry.io/site/build/dependencies/#lifecycle-script-allowlist
     assert.equal(
       allowScripts[`${name}@${pkg.version}`],
       true,
@@ -179,8 +110,6 @@ test('lock and manifest: install scripts stay inventoried in allowScripts', () =
     covered.add(`${name}@${pkg.version}`);
   }
   assert.ok(withInstallScript > 0, 'install-script packages were audited');
-  // The reverse direction: no stale or speculative allowScripts entries
-  // beyond what the lock needs.
   assert.deepEqual(
     Object.keys(allowScripts).sort(),
     [...covered].sort(),
@@ -213,14 +142,13 @@ test('.npmrc carries exactly the reviewed npm settings', () => {
 });
 
 test('workspaces: the reviewed member set, no shadow config or scripts', () => {
-  // npm resolves config and the lock at the workspace root for
-  // root-invoked installs (an install run inside the member directory
-  // answers to neither), so a member carrying its own .npmrc or lock
-  // would be dead weight that reads as a control; and a new member
-  // widens the audited install surface, so the list itself is pinned. Names are org-scoped: an unscoped name in a
-  // public manifest is claimable on the registry by anyone (private:true
-  // only stops publishing from here), while @opentelemetry publishes
-  // only for the org.
+  // npm resolves config and the lock at the workspace root, an install run
+  // from inside the member directory included (npm walks up to the root),
+  // so a member carrying its own .npmrc or lock would be dead weight that
+  // reads as a control; and a new member widens the audited install
+  // surface, so the list itself is pinned. Names stay under @opentelemetry:
+  // an unscoped name in a public manifest is claimable on the registry
+  // (private:true only stops publishing from here).
   const reviewedWorkspaces = {
     'scripts/generate-community-data': '@opentelemetry/generate-community-data',
   };
@@ -267,7 +195,6 @@ test('workspaces: the reviewed member set, no shadow config or scripts', () => {
       { resolved: dir, link: true },
       `the lock links node_modules/${member.name} to ${dir} and nothing else`,
     );
-    // The member has no synthesized install step either.
     assert.ok(
       !fs.existsSync(path.join(repoRoot, dir, 'binding.gyp')),
       `${dir} has no binding.gyp (would synthesize node-gyp rebuild)`,
@@ -277,15 +204,21 @@ test('workspaces: the reviewed member set, no shadow config or scripts', () => {
 
 test('lock: no package provides a bin that shadows a trusted command', () => {
   // npm links every package's bin entries into node_modules/.bin from
-  // lock metadata alone -- --ignore-scripts does not suppress linking --
+  // lock metadata alone (--ignore-scripts does not suppress linking),
   // and npm-run scripts put that directory first on PATH. A bin named
   // after a command the install and build chain trusts (node, npm, git,
   // a shell) would hijack every later script step, so reserve those
-  // names outright. npm normalizes bin on lock write (object form,
-  // basenamed keys) and its linker basenames whatever it finds, so a
-  // non-canonical spelling -- a string or array bin, a key carrying a
-  // path separator -- is a hand-edited entry hiding the linked name
+  // names outright. So is hugo: install:hugo puts the binary in that
+  // directory, and scripts call it by name. hugo-gh-installer, which
+  // _install:hugo calls by name, is reserved for the package that
+  // supplies it (soleSupplier). npm normalizes bin on lock write (object
+  // form, basenamed keys) and its linker basenames whatever it finds, so
+  // a non-canonical spelling (a string or array bin, a key carrying a
+  // path separator) is a hand-edited entry hiding the linked name
   // from this check: reject the spelling itself.
+  const soleSupplier = {
+    'hugo-gh-installer': 'node_modules/@docsy/hugo-gh-installer',
+  };
   const reservedBins = new Set([
     'node',
     'npm',
@@ -297,6 +230,9 @@ test('lock: no package provides a bin that shadows a trusted command', () => {
     'bash',
     'sh',
     'perl',
+    'grep',
+    'hugo',
+    ...Object.keys(soleSupplier),
   ]);
   let binNames = 0;
   for (const [key, pkg] of Object.entries(lock.packages)) {
@@ -312,8 +248,11 @@ test('lock: no package provides a bin that shadows a trusted command', () => {
         /[/\\:]/,
         `${key} bin ${name} is a basenamed key, linked as spelled`,
       );
+      // Case-fold: npm keeps a bin key's case, and macOS and Windows
+      // filesystems resolve `node` to a link named `Node`.
+      const folded = name.toLowerCase();
       assert.ok(
-        !reservedBins.has(name),
+        !reservedBins.has(folded) || soleSupplier[folded] === key,
         `${key} bin ${name} leaves trusted command names unshadowed`,
       );
     }
@@ -322,8 +261,7 @@ test('lock: no package provides a bin that shadows a trusted command', () => {
 });
 
 test('manifest: the engines floor keeps its binding shape', () => {
-  // The floor's minimums are review-adjudicated policy; what the audit
-  // guards is the shape that keeps engine-strict binding at runtime:
+  // The floor's values are policy, not audited here:
   // https://opentelemetry.io/site/build/dependencies/#npm-version-floor
   const { engines } = manifest;
   assert.match(engines.npm, /^>=\d+\.\d+\.\d+$/, 'engines.npm is a floor');
@@ -338,29 +276,56 @@ test('manifest: the engines floor keeps its binding shape', () => {
   );
 });
 
-// npm applies overrides only while re-resolving and trusts an in-sync
-// lock as-is, so the adm-zip override (GHSA-xcpc-8h2w-3j85, via
-// hugo-extended) is pinned from the committed manifests: the lock must
-// carry the fixed version, and the override must stay justified by
-// hugo-extended's own declared range. Revisit on a hugo-extended bump;
-// drop the override (and this test) only once that range includes the
-// 0.6.0 fix (jakejarvis/hugo-extended#256).
-test('lock and manifest: the adm-zip override is applied and still needed', () => {
+// Security-override register. Rationale and maintenance:
+// https://opentelemetry.io/site/design/supply-chain-security/#verify
+// https://opentelemetry.io/site/build/dependencies/#security-updates
+const REVIEWED_OVERRIDES = {
+  // GHSA-238p-pmpm-9mq7. markdownlint loads katex but never renders with it.
+  katex: {
+    spec: '^0.19.0',
+    firstFixed: '0.18.2',
+    parent: 'micromark-extension-math',
+    parentRange: '^0.16.0',
+  },
+};
+
+// Release versions only: anything but numeric x.y.z fails closed.
+const versionAtLeast = (version, floor) => {
+  if (!/^\d+\.\d+\.\d+$/.test(version)) return false;
+  const [a, b] = [version, floor].map((v) => v.split('.').map(Number));
+  for (let i = 0; i < 3; i++) if (a[i] !== b[i]) return a[i] > b[i];
+  return true;
+};
+
+test('lock and manifest: security overrides are applied and still needed', () => {
   assert.deepEqual(
-    manifest.overrides,
-    { 'adm-zip': '0.6.0' },
-    'overrides carries exactly the reviewed entries',
+    manifest.overrides ?? {},
+    Object.fromEntries(
+      Object.entries(REVIEWED_OVERRIDES).map(([name, o]) => [name, o.spec]),
+    ),
+    'root overrides carries exactly the REVIEWED_OVERRIDES specs',
   );
-  assert.match(
-    lock.packages['node_modules/adm-zip'].version,
-    /^0\.6\./,
-    'the locked adm-zip carries the GHSA-xcpc-8h2w-3j85 fix',
-  );
-  assert.equal(
-    lock.packages['node_modules/hugo-extended'].dependencies['adm-zip'],
-    '^0.5.17',
-    'hugo-extended declares the adm-zip range that justifies the override',
-  );
+  for (const [name, o] of Object.entries(REVIEWED_OVERRIDES)) {
+    // Every copy, hoisted or nested: npm validates only where its ideal tree
+    // lands.
+    const nodes = Object.keys(lock.packages).filter((k) =>
+      k.endsWith(`node_modules/${name}`),
+    );
+    assert.ok(nodes.length > 0, `${name} is in the lock`);
+    for (const node of nodes) {
+      assert.ok(
+        versionAtLeast(lock.packages[node].version, o.firstFixed),
+        `${node} at ${lock.packages[node].version} carries the ${o.firstFixed} fix`,
+      );
+    }
+    const parent = lock.packages[`node_modules/${o.parent}`];
+    assert.ok(parent, `${o.parent} is hoisted in the lock`);
+    assert.equal(
+      parent.dependencies?.[name],
+      o.parentRange,
+      `${o.parent} still declares ${name} ${o.parentRange}, short of the ${o.firstFixed} fix`,
+    );
+  }
 });
 
 test('manifest and lock: unscoped markdownlint-rule-link-pattern stays absent', () => {
@@ -383,18 +348,17 @@ test('manifest and lock: unscoped markdownlint-rule-link-pattern stays absent', 
   );
 });
 
-// Exact pins: prefix/flag matching would accept an appended `&& npm
-// install ...` rider on a script other checks trust by name. The pinned
-// set is the install closure: every script reachable by fixed name from
-// the Netlify commands and the install contract, up to (not including)
-// the build:* half, whose scripts execute the site build's repo code
-// wholesale and change under normal development.
+// The pinned set is the install closure: every script reachable by fixed
+// name from the Netlify commands and the install contract, up to (not
+// including) the build:* half.
 test('manifest: the install path keeps its locked, script-free form', () => {
   const { scripts } = manifest;
   const pins = {
     'install:safe': 'npm ci --ignore-scripts && npm run ci:prepare',
     'ci:min': 'npm ci --ignore-scripts',
-    'ci:prepare': 'node scripts/rebuild-hugo-extended.mjs && npm run prepare',
+    'ci:prepare': 'npm run install:hugo && npm run prepare',
+    'install:hugo': 'npm run -s _install:hugo -- $npm_package_config_hugo',
+    '_install:hugo': 'hugo-gh-installer',
     '_netlify:prepare':
       'npm run -s is:clean && npm run install:safe && npm run -s is:clean',
     'netlify-build:preview':
@@ -411,13 +375,14 @@ test('manifest: the install path keeps its locked, script-free form', () => {
     'get:submodule':
       'bash -c \'npm run "_get:${GET:-submodule}" -- "$@" && npm run -s _postget:submodule\' -',
     '_get:submodule':
-      'set -x && git submodule update --init ${DEPTH:- --depth 999}',
+      'bash -c \'[ $# -gt 0 ] || git submodule status | grep -q "^[^ ]" || exit 0; set -x && git submodule update --init ${DEPTH:- --depth 999} "$@"\' -',
     '_get:no': 'echo SKIPPING get operation',
     '_postget:submodule':
       'npm run -s _git:submodule-status && echo && scripts/update-semconv-mounts.pl',
     '_git:submodule-status': 'git submodule',
     '_prepare:docsy': 'cd themes/docsy && npm run install:theme-deps',
-    postinstall:
+    postinstall: 'npm run -s _postinstall:check && npm run install:hugo',
+    '_postinstall:check':
       "git diff --quiet -- package-lock.json || echo '⚠️ package-lock.json differs after this install. If you changed dependencies, commit the lock together with package.json; otherwise restore the lock and investigate before committing.'",
   };
   for (const [name, pin] of Object.entries(pins)) {
@@ -426,9 +391,9 @@ test('manifest: the install path keeps its locked, script-free form', () => {
   // Root lifecycle entries run on local `npm install`, a documented
   // install path, and strict-allow-scripts gates dependency scripts
   // only, never the root project's. Enumerate npm's full install-time
-  // root surface explicitly -- including the standalone entries that no
+  // root surface explicitly, including the standalone entries that no
   // pre/post pairing reveals (prepublish runs on install; `dependencies`
-  // runs after node_modules changes) -- and sanction only prepare and
+  // runs after node_modules changes), and sanction only prepare and
   // postinstall, both pinned above.
   for (const lifecycle of [
     'preinstall',
@@ -440,8 +405,6 @@ test('manifest: the install path keeps its locked, script-free form', () => {
   ]) {
     assert.equal(scripts[lifecycle], undefined, `${lifecycle} stays absent`);
   }
-  // With no explicit install script, a root binding.gyp makes npm
-  // synthesize `node-gyp rebuild` as the install script.
   assert.ok(
     !fs.existsSync(path.join(repoRoot, 'binding.gyp')),
     'no root binding.gyp (would synthesize node-gyp rebuild)',
@@ -455,7 +418,7 @@ test('manifest: the install path keeps its locked, script-free form', () => {
   );
   // npm wraps every script in implicit pre<name>/post<name> hooks; a
   // hook on an install-closure name is unreviewed code riding a trusted
-  // name's execution path -- and a new key the body pins above can't
+  // name's execution path, and a new key the body pins above can't
   // catch. Scope: the pinned closure only; hooks elsewhere are the build
   // half's business, adjudicated in review.
   const names = new Set(Object.keys(scripts));
@@ -473,11 +436,7 @@ test('manifest: the install path keeps its locked, script-free form', () => {
 });
 
 test('netlify.toml: auto-install stays inert and build commands stay pinned', () => {
-  // Parsed, not line-scanned: TOML admits too many valid spellings
-  // (quoted, dotted, and inline-table keys, context tables) for a line
-  // regex to screen, so pin the whole build surface as an allowlist.
-  // NPM_FLAGS is what constrains the auto-install to resolution only:
-  // https://opentelemetry.io/site/build/dependencies/#inert-netlify-auto-install
+  // Contract: https://opentelemetry.io/site/build/dependencies/#inert-netlify-auto-install
   const config = parseToml(readText('netlify.toml'));
   assert.deepEqual(
     Object.keys(config).sort(),
@@ -487,8 +446,7 @@ test('netlify.toml: auto-install stays inert and build commands stay pinned', ()
   // The build table is the execution surface: command and any ignore
   // command run in the build container, and [build.environment] feeds
   // every build process (NPM_CONFIG_* outranks .npmrc, NODE_OPTIONS
-  // injects code, HUGO_* steers the installer). Pinning the exact key
-  // sets forbids ignore, plugins, and any env addition wholesale.
+  // injects code).
   const { build, context } = config;
   assert.deepEqual(
     Object.keys(build).sort(),
@@ -503,31 +461,23 @@ test('netlify.toml: auto-install stays inert and build commands stay pinned', ()
   );
   assert.deepEqual(
     context,
-    { production: { command: 'npm run netlify-build:production' } },
+    parseToml('production.command = "npm run netlify-build:production"'),
     'context tables hold exactly the reviewed production command',
   );
   assert.deepEqual(
     Object.keys(build.environment).sort(),
-    ['NPM_FLAGS', 'NPM_VERSION'],
+    ['NPM_FLAGS'],
     'the build environment carries exactly the reviewed keys',
   );
   for (const key of Object.keys(build.environment)) {
     assert.ok(
       envLeavesInstallConfigUntouched(key),
-      `Netlify env ${key} leaves npm, Node, and Hugo config untouched`,
+      `Netlify env ${key} leaves npm and Node config untouched`,
     );
   }
   assert.equal(
     build.environment.NPM_FLAGS,
     '--dry-run --ignore-scripts',
     'NPM_FLAGS constrains the Netlify auto-install to resolution only',
-  );
-  // NPM_VERSION's sufficiency against the engines floor is enforced at
-  // build time by engine-strict (an undersized npm fails the install),
-  // so the pin's value is adjudicated in review, not re-compared here.
-  assert.match(
-    build.environment.NPM_VERSION,
-    /^\d+\.\d+\.\d+$/,
-    'NPM_VERSION is an exact npm version pin',
   );
 });

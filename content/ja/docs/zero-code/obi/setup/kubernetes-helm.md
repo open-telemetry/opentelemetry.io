@@ -3,7 +3,7 @@ title: HelmでKubernetesにOBIをデプロイする
 linkTitle: Helm チャート
 description: KubernetesにHelmチャートとしてOBIをデプロイする方法を学ぶ
 weight: 2
-default_lang_commit: ad6f8d1e5179464d22f7e9cdf9fe86bc53f550e5
+default_lang_commit: 8b4fc4b0fbc1d322b668ec065c515299abdd54cd
 ---
 
 > [!NOTE]
@@ -104,7 +104,7 @@ podAnnotations:
 ## k8s-cache による Kubernetes メタデータの集約 {#centralizing-kubernetes-metadata-with-k8s-cache}
 
 デフォルトでは、各 OBI Pod はローカルノードだけでなくクラスター全体の Pod、Node、Service メタデータを監視するため、Kubernetes API サーバーへの独自の接続を開きます。
-これはリクエストの送信元だけでなく、送信先の情報も充実させるためです（たとえば、送信 HTTP リクエストに対するサービス名を取得して [peer](/docs/specs/semconv/registry/attributes/service/#service-attributes-for-peer-services) 属性を追加したり、[サービスグラフ](https://github.com/open-telemetry/opentelemetry-collector-contrib/tree/main/connector/servicegraphconnector)メトリクスの送信先を取得したりします）。
+これはリクエストの送信元だけでなく、送信先の情報も充実させるためです（たとえば、送信 HTTP リクエストに対するサービス名を取得して [peer](/docs/specs/semconv/registry/service/#service.peer.name) 属性を追加したり、[サービスグラフ](https://github.com/open-telemetry/opentelemetry-collector-contrib/tree/main/connector/servicegraphconnector)メトリクスの送信先を取得したりします）。
 大規模クラスターでは、各 OBI Pod からクラスター全体の Kubernetes メタデータをクエリすると、API サーバーに過負荷がかかり、クラスター全体に影響を与える可能性があります。
 
 これを回避するため、OBI Helm チャートは `k8s-cache` と呼ばれる小規模なコンパニオンサービスをデプロイできます。
@@ -123,6 +123,9 @@ k8sCache:
 OBI Pod はキャッシュ `Service` を通じてレプリカ間でロードバランスし、障害時には正常なレプリカに再接続します。
 
 `k8sCache.replicas` が `0`（デフォルト）の場合、キャッシュはデプロイされず、各 OBI Pod は独自のローカル informer を使用します。
+
+`k8s-cache` の詳細な背景やいつ使用するかについては、[Kubernetes セットアップガイド](../kubernetes/#centralizing-kubernetes-metadata-with-k8s-cache)を参照してください。
+キャッシュの設定オプションについては、[Kubernetes デコレーター](../../configure/metrics-traces-attributes/#kubernetes-decorator)を参照してください。
 
 ## Helm 設定へのシークレットの提供 {#providing-secrets-to-the-helm-configuration}
 

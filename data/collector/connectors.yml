@@ -28,6 +28,8 @@
     - contrib
     - k8s
   stability:
+    logs_to_logs: alpha
+    logs_to_metrics: alpha
     traces_to_logs: alpha
     traces_to_metrics: alpha
 - name: failoverconnector
@@ -65,7 +67,7 @@
   distributions:
     - contrib
   stability:
-    metrics_to_logs: development
+    metrics_to_logs: alpha
 - name: otlpjsonconnector
   display_name: OTLP JSON Connector
   repo: contrib

@@ -4,7 +4,7 @@ description: >-
   OpenTelemetry ウェブサイトのビルド、配信、検証、メンテナンスのための NPM スクリプト。
 weight: 20
 todo: Keep table entries sorted
-default_lang_commit: 55db3f6bcc48358f9de9cd97f9132d1e3322ba48
+default_lang_commit: 07e60842c73bbbb1a17274beb2d2345e2518be82
 ---
 
 スクリプトの定義はリポジトリルートの [`package.json`][] にあります。
@@ -13,9 +13,9 @@ default_lang_commit: 55db3f6bcc48358f9de9cd97f9132d1e3322ba48
 ## 命名規則 {#nomenclature}
 
 - **内部スクリプト**
-  - 名前が `_` で始まるスクリプトは内部ヘルパーであり、直接実行することを想定していません。
-  - `NAME::pre` および `NAME::post` スクリプトも同様です。
-    これらは `NAME` の明示的に呼び出される前処理・後処理ステップです。
+  - 名前が `_` で始まるスクリプトは内部ヘルパーです。
+    メンテナーや経験豊富なコントリビューターは、[別の Hugo バージョンでビルドする][building with another Hugo version]などタスクに応じて直接実行しますが、それ以外のコントリビューターは基本的に避けてください。
+  - `NAME::pre` および `NAME::post` スクリプトも内部的なものであり、`NAME` の明示的に呼び出される前処理・後処理ステップです。
 - **デフォルトと `:all` スクリプトバリアント**
   - **`check`**、**`fix`**、**`test`** スクリプトは、各アクションでもっとも一般的に必要とされるサブスクリプトを実行します。
   - **`*:all`** バリアント `check:all`、`fix:all`、`test:all` は、より広範なサブスクリプトセットを実行します。
@@ -23,74 +23,85 @@ default_lang_commit: 55db3f6bcc48358f9de9cd97f9132d1e3322ba48
 
 ## 依存関係のインストールと更新 {#installing-and-updating-dependencies}
 
-| スクリプト        | 説明                                                                                                              |
-| ----------------- | ----------------------------------------------------------------------------------------------------------------- |
-| `ci:min`          | CI 用の [Lock-exact inert install][]：ライフサイクルスクリプトなし。                                              |
-| `ci:prepare`      | `ci:min` 実行後のセットアップ：[ピンされた Hugo バイナリの取得][fetch the pinned Hugo binary]、そして `prepare`。 |
-| `install:safe`    | [Lock-exact local setup][]：inert インストール、そして `ci:prepare`。                                             |
-| `prepare`         | インストールステップ：`get:submodule` を実行し、Docsy の [lock-exact theme dependency install][]。                |
-| `update:hugo`     | 最新の hugo-extended をインストールし、バンプに伴う [`allowScripts` approval][] を更新します。                    |
-| `update:packages` | npm-check-updates を実行して依存関係を更新します（[release cooldown][] の対象）。                                 |
+| スクリプト        | 説明                                                                                                          |
+| ----------------- | ------------------------------------------------------------------------------------------------------------- |
+| `ci:min`          | CI 用の [Lock-exact inert install][]：ライフサイクルスクリプトなし。                                          |
+| `ci:prepare`      | `ci:min` 実行後のセットアップ：`install:hugo`、そして `prepare`。                                             |
+| `install:hugo`    | [ピンされた Hugo バイナリ][pinned Hugo binary]を `node_modules/.bin` に取得します。                           |
+| `install:safe`    | [Lock-exact local setup][]：inert インストール、そして `ci:prepare`。                                         |
+| `prepare`         | インストールステップ：`get:submodule` を実行し、Docsy の [lock-exact theme dependency install][]。            |
+| `uninstall:hugo`  | インストール済みの Hugo を削除し、`PATH` 上の `hugo` をスクリプトが使用するようにします。                     |
+| `update:packages` | npm-check-updates を実行して依存関係を更新します。[release cooldown][] はレジストリバージョンのみが対象です。 |
 
 ## ビルドと配信 {#build-and-serve}
 
-| スクリプト         | 説明                                                                   |
-| ------------------ | ---------------------------------------------------------------------- |
-| `build:full`       | サイトのフルビルドを実行します。詳細は [Build kinds][] を参照。        |
-| `build:lean`       | サイトのリーンビルドを実行します。詳細は [Build kinds][] を参照。      |
-| `build:preview`    | ミニファイ付きのフルビルド（例: Netlify プレビュー用）。               |
-| `build:production` | ミニファイ付きのプロダクション Hugo ビルド。                           |
-| `build`            | サイトをビルドします。デフォルトはリーンです。[Build kinds][] を参照。 |
-| `clean`            | `make clean` を実行します。                                            |
-| `serve:hugo`       | インメモリレンダリングで Hugo サーバーを起動します。                   |
-| `serve`            | Hugo 開発サーバーを起動します（デフォルト、フルレンダリング）。        |
+| スクリプト         | 説明                                                                    |
+| ------------------ | ----------------------------------------------------------------------- |
+| `build:full`       | サイトのフルビルドを実行します。詳細は [Build kinds][] を参照。         |
+| `build:lean`       | サイトのリーンビルドを実行します。詳細は [Build kinds][] を参照。       |
+| `build:preview`    | ミニファイ付きのフルビルド（例: Netlify プレビュー用）。                |
+| `build:production` | ミニファイ付きのプロダクション Hugo ビルド。                            |
+| `build`            | サイトをビルドします。デフォルトはリーンです。[Build kinds][] を参照。  |
+| `clean`            | `make clean` を実行します。                                             |
+| `hugo`             | インストール済みの Hugo を実行します（例: `npm run hugo -- version`）。 |
+| `serve:hugo`       | インメモリレンダリングで Hugo サーバーを起動します。                    |
+| `serve`            | Hugo 開発サーバーを起動します（デフォルト、フルレンダリング）。         |
+
+[ウェブサイトテレメトリー][website telemetry]を有効にしてサイトをビルドまたは配信するには、環境変数 `SITE_NAME` を `opentelemetry` に設定します。
+これにより、ローカルでのブラウジングがプロダクションと同様にプロジェクトの Collector にスパンをエクスポートします。
+
+```sh
+SITE_NAME=opentelemetry npm run serve
+```
+
+テレメトリーをプロダクションと比較する場合は、[リーン][build kinds]ビルドよりもフルビルドを推奨します。
+共有クロームがページの取得内容を変えるため、リーンビルドのテレメトリーは異なります。
 
 ## チェック {#checking}
 
-| スクリプト             | 説明                                                                          |
-| ---------------------- | ----------------------------------------------------------------------------- |
-| `check:all`            | すべてのチェックスクリプトを順番に実行します。                                |
-| `check:code-excerpts`  | コード抜粋をチェックし、更新が必要な場合は失敗します。                        |
-| `check:codeowners`     | CODEOWNERS のロケールセクションがレジストリと一致することを検証します。       |
-| `check:collector-sync` | collector-sync チェックを実行します。                                         |
-| `check:expired`        | 期限切れのコンテンツ（フロントマターに基づく）をリストします。                |
-| `check:filenames`      | [ファイル名の検証と廃止されたファイル/フォルダの検出][fn]。                   |
-| `check:format`         | Prettier と prose-wrap のチェック。                                           |
-| `check:i18n`           | ローカリゼーションフロントマター（`default_lang_commit`）を検証します。       |
-| `check:l10n`           | ローカリゼーションチェックを実行します。                                      |
-| `check:links:diff`     | 変更されたファイルのみの Lychee リンクチェック。                              |
-| `check:links:internal` | オフラインリンクチェック（内部リンクのみ）。最初にリーンビルドを実行。        |
-| `check:links`          | Lychee でサイト全体を[リンクチェック][link check]。最初にリーンビルドを実行。 |
-| `check:markdown:specs` | `tmp/` 内の仕様フラグメントの Markdown lint。                                 |
-| `check:markdown`       | Markdown lint（コンテンツおよびプロジェクト）。                               |
-| `check:registry`       | `data/registry/` 配下のレジストリ YAML を検証します。                         |
-| `check:spelling`       | コンテンツ、データ、レイアウト Markdown に対する cspell。                     |
-| `check:text`           | コンテンツとデータに対する textlint。                                         |
-| `check`                | もっとも一般的に必要なチェックスクリプトを順番に実行します。                  |
+| スクリプト                        | 説明                                                                                     |
+| --------------------------------- | ---------------------------------------------------------------------------------------- |
+| `check:all`                       | すべてのチェックスクリプトを順番に実行します。                                           |
+| `check:code-excerpts`             | コード抜粋をチェックし、更新が必要な場合は失敗します。                                   |
+| `check:codeowners`                | CODEOWNERS のロケールセクションがレジストリと一致することを検証します。                  |
+| `check:collector-sync`            | collector-sync チェックを実行します。                                                    |
+| `check:expired`                   | 期限切れのコンテンツ（フロントマターに基づく）をリストします。                           |
+| `check:filenames`                 | [ファイル名の検証と廃止されたファイル/フォルダの検出][fn]。                              |
+| `check:format`                    | Prettier と prose-wrap のチェック。                                                      |
+| `check:i18n`                      | ローカリゼーションフロントマター（`default_lang_commit`）を検証します。                  |
+| `check:l10n`                      | ローカリゼーションチェックを実行します。                                                 |
+| `check:links:internal`            | オフラインリンクチェック（内部リンクのみ）。最初にリーンビルドを実行。                   |
+| `check:links:production-internal` | [リーン構成で本番ビルドしたサイトの内部リンクをオフラインでチェックします][prod-check]。 |
+| `check:links`                     | Lychee で[リンクチェック][link check]。最初にリーンビルドを実行。                        |
+| `check:markdown:specs`            | `tmp/` 内の仕様フラグメントの Markdown lint。                                            |
+| `check:markdown`                  | Markdown lint（コンテンツおよびプロジェクト）。                                          |
+| `check:spelling`                  | コンテンツ、データ、レイアウト Markdown に対する cspell。                                |
+| `check:text`                      | コンテンツとデータに対する textlint。                                                    |
+| `check`                           | もっとも一般的に必要なチェックスクリプトを順番に実行します。                             |
 
 ## 修正 {#fixing}
 
-| スクリプト                    | 説明                                                                        |
-| ----------------------------- | --------------------------------------------------------------------------- |
-| `fix`                         | もっとも一般的に必要な修正スクリプトを実行します。                          |
-| `fix:code-excerpts`           | コード抜粋を更新します。                                                    |
-| `fix:codeowners`              | レジストリから CODEOWNERS ロケールセクションを再生成します。                |
-| `fix:all`                     | すべての修正スクリプトを実行します。                                        |
-| `fix:format`                  | Prettier を適用し、末尾の空白を削除します。                                 |
-| `fix:format:staged`           | ステージングされたファイルのみをフォーマットします。                        |
-| `fix:i18n`                    | i18n フロントマターを追加/修正します（`fix:i18n:new`、`fix:i18n:status`）。 |
-| `fix:l10n`                    | ローカリゼーションの修正を適用します。                                      |
-| `fix:link-cache`              | リンクチェックを実行し、コミット済みの [`.lycheecache`][] を更新します。    |
-| `fix:link-cache:double-check` | [ブラウザプローブで失敗したリンクを再検証します][dc]。                      |
-| `fix:link-cache:refresh`      | もっとも古いキャッシュエントリをプルーンし、`fix:link-cache` を実行します。 |
-| `fix:markdown`                | Markdown lint の問題と末尾の空白を修正します。                              |
-| `fix:submodule`               | サブモジュールの更新、再ピン、リビジョンの一覧表示。                        |
-| `fix:filenames`               | [ファイルのリネームと廃止されたファイル/フォルダの削除][fn]。               |
-| `fix:dict`                    | cspell ワードリストをソートし、フロントマターを正規化します。               |
-| `fix:expired`                 | `check:expired` で報告されたファイルを削除します。                          |
-| `fix:text`                    | --fix 付きで textlint を実行します。                                        |
-| `fix:collector-sync:lint`     | --fix 付きで collector-sync 内の ruff を実行します。                        |
-| `format`                      | Prettier write のエイリアス（コンテンツおよび nowrap パス）。               |
+| スクリプト                    | 説明                                                                         |
+| ----------------------------- | ---------------------------------------------------------------------------- |
+| `fix`                         | もっとも一般的に必要な修正スクリプトを実行します。                           |
+| `fix:code-excerpts`           | コード抜粋を更新します。                                                     |
+| `fix:codeowners`              | レジストリから CODEOWNERS ロケールセクションを再生成します。                 |
+| `fix:all`                     | すべての修正スクリプトを実行します。                                         |
+| `fix:format`                  | Prettier を適用し、末尾の空白を削除します。                                  |
+| `fix:format:staged`           | ステージングされたファイルのみをフォーマットします。                         |
+| `fix:i18n`                    | i18n フロントマターを追加/修正します（`fix:i18n:new`、`fix:i18n:status`）。  |
+| `fix:l10n`                    | ローカリゼーションの修正を適用します。                                       |
+| `fix:link-cache`              | リンクチェックを実行し、コミット済みの [`link-cache.jsonc`][] を更新します。 |
+| `fix:link-cache:double-check` | [ブラウザプローブで失敗したリンクを再検証します][dc]。                       |
+| `fix:link-cache:refresh`      | もっとも古いキャッシュエントリをプルーンし、`fix:link-cache` を実行します。  |
+| `fix:markdown`                | Markdown lint の問題と末尾の空白を修正します。                               |
+| `fix:submodule`               | サブモジュールの更新、再ピン、リビジョンの一覧表示。                         |
+| `fix:filenames`               | [ファイルのリネームと廃止されたファイル/フォルダの削除][fn]。                |
+| `fix:dict`                    | cspell ワードリストをソートし、フロントマターを正規化します。                |
+| `fix:expired`                 | `check:expired` で報告されたファイルを削除します。                           |
+| `fix:text`                    | --fix 付きで textlint を実行します。                                         |
+| `fix:collector-sync:lint`     | --fix 付きで collector-sync 内の ruff を実行します。                         |
+| `format`                      | Prettier write のエイリアス（コンテンツおよび nowrap パス）。                |
 
 ## サブモジュールとコンテンツ {#submodules-and-content}
 
@@ -142,22 +153,25 @@ default_lang_commit: 55db3f6bcc48358f9de9cd97f9132d1e3322ba48
 | ------------------------------ | ------------------------------------------------------------------------------------------------ |
 | `all`                          | 指定されたすべてのスクリプトを実行し、失敗があっても続行。いずれかが失敗した場合は非ゼロで終了。 |
 | `generate:config:links`        | `lychee.base.toml` とページフロントマターから git 無視の `lychee.toml` を生成します。            |
+| `link-cache`                   | コミット済みの [`link-cache.jsonc`][] を検査またはプルーンします（`-- --help`）。                |
 | `locale-auto-merge`            | [ロケール自動マージヘルパー CLI][locale-auto-merge]（`--help`）。                                |
 | `log:build`、`log:check:links` | 対応するスクリプトを実行し、出力を `tmp/` に tee し、スクリプトの終了コードを伝搬します。        |
 | `seq`                          | 指定されたスクリプト名を順番に実行します。最初の失敗で終了。                                     |
 
 <!-- prettier-ignore-start -->
-[`allowScripts` approval]: /site/build/dependencies/#script-bearing-packages
-[`.lycheecache`]: /site/build/link-checking/#link-cache
+[`link-cache.jsonc`]: ../link-checking/#link-cache
 [`package.json`]: https://github.com/open-telemetry/opentelemetry.io/blob/main/package.json
-[build kinds]: /site/build/#build-kinds
-[dc]: /site/build/link-checking/#double-check
-[fetch the pinned Hugo binary]: /site/build/dependencies/#install-contracts
+[build kinds]: ../#build-kinds
+[building with another Hugo version]: ../dependencies/#hugo-update
+[dc]: ../link-checking/#double-check
 [fn]: /docs/contributing/pr-checks/#filename-check
-[link check]: /site/build/link-checking/
-[locale-auto-merge]: /site/build/ci-workflows/#locale-auto-merge
-[lock-exact inert install]: /site/build/dependencies/#install-contracts
-[lock-exact local setup]: /site/build/dependencies/#install-contracts
-[lock-exact theme dependency install]: /site/build/dependencies/#install-contracts
-[release cooldown]: /site/build/dependencies/#release-cooldown
+[link check]: ../link-checking/
+[locale-auto-merge]: ../ci-workflows/#locale-auto-merge
+[lock-exact inert install]: ../dependencies/#install-contracts
+[lock-exact local setup]: ../dependencies/#install-contracts
+[lock-exact theme dependency install]: ../dependencies/#install-contracts
+[pinned Hugo binary]: ../dependencies/#hugo-download
+[prod-check]: ../link-checking/#production-internal
+[release cooldown]: ../dependencies/#release-cooldown
+[website telemetry]: ../../features/#website-telemetry
 <!-- prettier-ignore-end -->

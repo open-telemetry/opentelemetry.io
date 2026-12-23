@@ -117,8 +117,8 @@ to watch Pod, Node, and Service metadata, not only from its local node, but from
 the entire K8s cluster. This is done in order to enrich not only the source of
 the request, but the destination info (for example, getting the service name for
 an outbound HTTP request to add
-[peer](/docs/specs/semconv/registry/attributes/service/#service-attributes-for-peer-services)
-attributes, or for
+[peer](/docs/specs/semconv/registry/service/#service.peer.name) attributes, or
+for
 [service graph](https://github.com/open-telemetry/opentelemetry-collector-contrib/tree/main/connector/servicegraphconnector)
 metric destination). Querying the full K8s cluster metadata on large clusters
 from each OBI pod can overload the API server and affect the whole cluster.
@@ -142,6 +142,11 @@ through the cache `Service` and reconnect to a healthy replica on failure.
 
 When `k8sCache.replicas` is `0` (the default), the cache is not deployed and
 each OBI Pod uses its own local informers.
+
+For more background on what `k8s-cache` is and when to use it, see the
+[Kubernetes setup guide](../kubernetes/#centralizing-kubernetes-metadata-with-k8s-cache).
+For cache configuration options, see
+[Kubernetes decorator](../../configure/metrics-traces-attributes/#kubernetes-decorator).
 
 ## Providing secrets to the Helm configuration
 

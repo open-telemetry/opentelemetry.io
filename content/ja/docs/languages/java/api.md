@@ -8,12 +8,12 @@ logBridgeWarning: >-
   [Log Bridge API](/docs/specs/otel/logs/api/)を表しており、これは他のログAPI/フレームワークを通じて
   記録されたログをOpenTelemetryにブリッジするためのログアペンダーを作成するために存在します。
   これらはLog4j / SLF4J / Logback / などの代替として、エンドユーザーが使用することを意図していません。
-default_lang_commit: 9229908e7b567bc9c3f6352a5a8922caf5c1ac1c
+default_lang_commit: ef30b119c8091c5e3b948e6f1120ddcf5c54455e
 cSpell:ignore: kotlint updowncounter
 ---
 
 <!-- markdownlint-disable blanks-around-fences -->
-<?code-excerpt path-base="examples/java/api"?>
+<?code-excerpt path-base="content-modules/opentelemetry-java-examples/doc-snippets/api"?>
 
 APIは、主要なオブザーバビリティシグナル全体にわたってテレメトリーを記録するためのクラスとインターフェイスのセットです。
 [SDK](../sdk/)は、テレメトリーを処理およびエクスポートするように[設定](../configuration/)されたAPIの組み込み参照実装です。
@@ -640,7 +640,7 @@ public class GlobalOpenTelemetryNativeInstrumentationUsage {
 
 <!-- prettier-ignore-start -->
 <!-- temporarily change except path to resolve relative to configuration directory, and revert after -->
-<?code-excerpt path-base="examples/java/configuration"?>
+<?code-excerpt path-base="content-modules/opentelemetry-java-examples/doc-snippets/configuration"?>
 <?code-excerpt "src/main/java/otel/GlobalOpenTelemetryManualInstrumentationUsage.java"?>
 ```java
 package otel;
@@ -667,7 +667,7 @@ public class GlobalOpenTelemetryManualInstrumentationUsage {
   }
 }
 ```
-<?code-excerpt path-base="examples/java/api"?>
+<?code-excerpt path-base="content-modules/opentelemetry-java-examples/doc-snippets/api"?>
 <!-- prettier-ignore-end -->
 
 その結果として:
@@ -1461,7 +1461,7 @@ public class NoopUsage {
 ### セマンティック属性 {#semantic-attributes}
 
 [セマンティック規約](/docs/specs/semconv/)では、一般的な操作について標準化された方法でテレメトリーを収集する方法について説明します。
-これには、規約で参照されるすべての属性の定義をドメイン別に整理して列挙する[属性レジストリ](/docs/specs/semconv/registry/attributes/)が含まれます。
+これには、規約で参照されるすべての属性の定義をドメイン別に整理して列挙する[属性レジストリ](/docs/specs/semconv/registry/)が含まれます。
 [semantic-conventions-java](https://github.com/open-telemetry/semantic-conventions-java)プロジェクトは、セマンティック規約から定数を生成し、計装が適合するのに使用できます。
 
 | 説明                                                       | アーティファクト                                                                             |

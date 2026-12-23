@@ -1,6 +1,6 @@
 ---
 title: 非 Kubernetes 環境におけるインフラストラクチャとプロセス
-default_lang_commit: 87b4cea0e74dccab17d61601c4bd80e15dc95d08
+default_lang_commit: 8b4fc4b0fbc1d322b668ec065c515299abdd54cd
 ---
 
 ## 概要 {#summary}
@@ -177,7 +177,7 @@ OpenTelemetry では、リソースはテレメトリーを生成したエンテ
 実際には、組織は、サポートされている場合に自動検出された属性を使用して、次のリソースドメイン間でテレメトリーを相関させることができるようにする必要があります。
 
 - **[ホスト](/docs/specs/semconv/resource/host/)**
-- **[デバイス](/docs/specs/semconv/resource/device/)**（該当する場合）
+- **[デバイス](/docs/specs/semconv/registry/device/)**（該当する場合）
 - **[プロセス](/docs/specs/semconv/resource/process/)**
 - **[プロセスランタイム](/docs/specs/semconv/resource/process/#process-runtimes)**
 - **[オペレーティングシステム](/docs/specs/semconv/resource/os/)**
@@ -187,7 +187,7 @@ OpenTelemetry では、リソースはテレメトリーを生成したエンテ
 対応するすべての属性を手動で維持するのではなく、組織はホスト、プロセス、ランタイム、OS、コンテナのメタデータについて既存の計装とリソース検出を優先し、共有設定またはブートストラップアーティファクトを使用してその検出を一貫して有効にしておく必要があります。
 
 最も意図的な標準化が必要な領域は、通常、**サービスアイデンティティ** です。
-組織は、サービステレメトリーが `service.name` などの属性や、関連する場合は `service.version`、`service.namespace`、`service.instance.id`、`deployment.environment` を含む適切な[サービスセマンティック規約](/docs/specs/semconv/registry/attributes/service/)を使用するようにする必要があります。
+組織は、サービステレメトリーが `service.name` などの属性や、関連する場合は `service.version`、`service.namespace`、`service.instance.id`、`deployment.environment` を含む適切な[サービスセマンティック規約](/docs/specs/semconv/registry/service/)を使用するようにする必要があります。
 
 どのサービス属性を含めるべきかは、ワークロードのデプロイおよび識別方法によって異なります。
 たとえば、`service.namespace` は組織またはプラットフォームの境界を超えてサービスを区別するのに役立つ場合があり、`service.instance.id` は同じサービスの複製されたインスタンスを区別するために必要な場合があります。

@@ -2,7 +2,7 @@
 title: 計装の設定
 linkTitle: 計装の設定
 weight: 100
-default_lang_commit: d18938b8ff4dfb2ed696f976815225f7ad8ed2a3
+default_lang_commit: 13cf8792d303ab921aca5630fd5cd5038449b2bd
 cSpell:ignore: enduser hset serverlessapis
 ---
 
@@ -52,6 +52,11 @@ Java エージェントバージョン `1.31.0` 以降では、`peer.service` �
 - Redis コマンド `HSET map password "secret"` は、エクスポートされたスパンでは `HSET map password ?` として表示されます。
 
 この動作はすべてのデータベース計装でデフォルトで有効になっています。
+
+> [!WARNING] :warning: この機能を無効にすることは推奨されません。
+>
+> 無効にすると、個人を特定できる情報（PII）やセキュリティ資格情報などの機密情報がアプリケーションの境界外に漏洩する可能性があります。
+
 無効にするには、以下のプロパティを使用してください：
 
 {{% config_option
@@ -77,7 +82,7 @@ default=false
 
 ## エンドユーザー属性のキャプチャ {#capturing-enduser-attributes}
 
-[JavaEE/JakartaEE Servlet](https://github.com/open-telemetry/opentelemetry-java-instrumentation/tree/main/instrumentation/servlet) や [Spring Security](https://github.com/open-telemetry/opentelemetry-java-instrumentation/tree/main/instrumentation/spring/spring-security-config-6.0) などの計装ライブラリから、[一般的な ID 属性](/docs/specs/semconv/registry/attributes/enduser/)（`enduser.id`、`enduser.role`、`enduser.scope`）をキャプチャするようにエージェントを設定できます。
+[JavaEE/JakartaEE Servlet](https://github.com/open-telemetry/opentelemetry-java-instrumentation/tree/main/instrumentation/servlet) や [Spring Security](https://github.com/open-telemetry/opentelemetry-java-instrumentation/tree/main/instrumentation/spring/spring-security-config-6.0) などの計装ライブラリから、[一般的な ID 属性](/docs/specs/semconv/registry/enduser/)（`enduser.id`、`enduser.role`、`enduser.scope`）をキャプチャするようにエージェントを設定できます。
 
 > **Note**: 関係するデータの機密性を考慮して、この機能はデフォルトで無効になっていますが、特定の属性に対して選択的に有効化できます。
 > データの収集を有効にする前に、各属性のプライバシーへの影響を慎重に評価する必要があります。

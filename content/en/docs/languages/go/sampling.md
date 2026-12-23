@@ -73,12 +73,9 @@ The following example demonstrates a custom sampler that samples spans based on
 an attribute value while correctly preserving tracestate:
 
 ```go
-package main
+package sampler
 
 import (
-    "context"
-
-    "go.opentelemetry.io/otel/attribute"
     sdktrace "go.opentelemetry.io/otel/sdk/trace"
     "go.opentelemetry.io/otel/trace"
 )
