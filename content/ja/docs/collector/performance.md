@@ -3,6 +3,7 @@ title: パフォーマンス
 description: OpenTelemetry コレクターのパフォーマンスを測定および評価します。
 weight: 98
 default_lang_commit: 7b04ed7597d0da95f057283ceb1d00723417004d
+drifted_from_default: true
 ---
 
 OpenTelemetry コレクターのパフォーマンスは、その設定、処理するテレメトリーの特性と量、およびデプロイ環境で利用可能なリソースに依存します。
