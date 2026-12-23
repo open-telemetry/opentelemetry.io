@@ -88,7 +88,7 @@ Lightstep は、フォークしたバージョンのデモから自社のエク�
 - すべてのシグナルの手動計装
 - [Service Level Objective](https://github.com/OpenSLO/OpenSLO#slo)（SLO）の定義とトラッキング
 - 必要に応じた追加の計装ライブラリの導入
-- [バゲージ](https://github.com/open-telemetry/opentelemetry-demo/issues/100)やその他のカスタムタグを追加する機能のデモンストレーション
+- [バゲッジ](https://github.com/open-telemetry/opentelemetry-demo/issues/100)やその他のカスタムタグを追加する機能のデモンストレーション
 - 以下のようなその他のクラウドネイティブ技術の継続的な活用
   - Kubernetes
   - gRPC

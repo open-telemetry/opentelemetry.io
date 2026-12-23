@@ -75,14 +75,14 @@ const transactionsCounter = meter.createCounter('demo.payment.transactions');
 
 TBD
 
-## バゲージ {#baggage}
+## バゲッジ {#baggage}
 
-OpenTelemetry バゲージは、このサービスでリクエストが合成的なもの（負荷生成ツールからのもの）かどうかを確認するために利用されます。
+OpenTelemetry バゲッジは、このサービスでリクエストが合成的なもの（負荷生成ツールからのもの）かどうかを確認するために利用されます。
 合成リクエストには課金されず、そのことがスパン属性で示されます。
-実際の支払い処理を行う `charge.js` ファイルには、バゲージを確認するロジックがあります。
+実際の支払い処理を行う `charge.js` ファイルには、バゲッジを確認するロジックがあります。
 
 ```javascript
-// バゲージの synthetic_request=true を確認し、それに応じて charged 属性を追加する
+// バゲッジの synthetic_request=true を確認し、それに応じて charged 属性を追加する
 const baggage = propagation.getBaggage(context.active());
 if (
   baggage &&

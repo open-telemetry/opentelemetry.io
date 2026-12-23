@@ -321,6 +321,103 @@ supported. If batching is required within a processing pipeline, consider the
 For migration guidance and additional configuration considerations, see
 [Deprecating the Collector Batch Processor](/blog/2026/collector-batching-migration/).
 
+### Resource detection and attribute processing
+
+Resource detection and metadata enrichment add infrastructure context to
+telemetry, such as host, cloud, Kubernetes, and workload information. The
+performance impact depends on how this information is discovered, cached, and
+attached to incoming telemetry.
+
+Several Collector components can perform this enrichment, including the
+[resource detection processor](https://github.com/open-telemetry/opentelemetry-collector-contrib/tree/main/processor/resourcedetectionprocessor)
+and the
+[Kubernetes attributes processor](https://github.com/open-telemetry/opentelemetry-collector-contrib/tree/main/processor/k8sattributesprocessor).
+
+Consider the following performance characteristics:
+
+- **Resource detection:** Detectors can query host or cloud metadata sources.
+  External lookups introduce initialization overhead and may require additional
+  network requests. When periodic detection is configured using
+  `refresh_interval`, these operations can also occur during runtime.
+- **Kubernetes metadata caching:** The Kubernetes attributes processor maintains
+  an in-memory cache of Kubernetes resources to associate incoming telemetry
+  with pod metadata. Memory consumption depends on the number of monitored
+  resources and the metadata being retained.
+- **Metadata extraction:** Extracting additional Kubernetes labels, annotations,
+  and workload metadata increases the amount of information maintained and
+  attached to telemetry. Extract only the attributes needed by downstream
+  consumers.
+- **Pod association:** The processor evaluates association rules to match
+  incoming telemetry with Kubernetes resources. The configured association
+  sources and the availability of matching resource attributes influence this
+  processing.
+
+For Kubernetes deployments, consider filtering monitored pods by node or
+namespace where appropriate. For example, an agent deployed as a DaemonSet can
+use node filtering to limit the Kubernetes resources it monitors.
+
+Monitor Collector memory consumption, CPU usage, and telemetry throughput when
+changing resource detection or metadata extraction settings. For Kubernetes
+deployments, also consider the size of the metadata cache and the volume of
+Kubernetes resource updates.
+
+### Transforming telemetry attributes
+
+The
+[transform processor](https://github.com/open-telemetry/opentelemetry-collector-contrib/tree/main/processor/transformprocessor)
+uses the OpenTelemetry Transformation Language (OTTL) to modify telemetry
+through configured statements.
+
+Transformations can introduce processing overhead depending on the volume of
+telemetry and the complexity of the operations being performed.
+
+Consider the following:
+
+- The number of transformation statements executed for each telemetry item.
+- The complexity of conditions and expressions used to select telemetry.
+- Operations that parse, convert, or manipulate attribute values.
+- The number of attributes added, modified, or removed.
+
+For example, applying a transformation to every incoming span has a different
+processing cost from applying it only to spans matching a specific condition.
+
+When evaluating transformations, monitor CPU usage, memory consumption,
+telemetry throughput, and changes in telemetry payload size.
+
+For additional guidance, see the
+[Transform processor documentation](https://github.com/open-telemetry/opentelemetry-collector-contrib/tree/main/processor/transformprocessor)
+and the
+[OTTL documentation](https://github.com/open-telemetry/opentelemetry-collector-contrib/tree/main/pkg/ottl).
+
+### Receiver collection intervals
+
+Receivers that collect telemetry periodically can introduce different levels of
+resource consumption depending on their collection intervals and the amount of
+data collected.
+
+Shorter collection intervals can provide higher temporal resolution but can also
+increase collection overhead and the volume of telemetry processed by subsequent
+pipeline components.
+
+Longer collection intervals can reduce resource consumption and telemetry volume
+but might reduce visibility into short-lived changes.
+
+When evaluating receiver collection intervals, consider the following:
+
+- The frequency and cost of collecting telemetry.
+- The number of monitored resources and collected metrics.
+- The impact of telemetry volume on subsequent pipeline components.
+- The temporal resolution required by the monitoring use case.
+
+When modifying collection intervals, monitor CPU usage, memory consumption, the
+volume of collected telemetry, and telemetry throughput.
+
+Collection interval settings are receiver-specific. For configuration examples,
+see the
+[host metrics receiver](https://github.com/open-telemetry/opentelemetry-collector-contrib/tree/main/receiver/hostmetricsreceiver)
+and the
+[Prometheus receiver](https://github.com/open-telemetry/opentelemetry-collector-contrib/tree/main/receiver/prometheusreceiver).
+
 ## Related resources
 
 - [Collector internal telemetry](../internal-telemetry/)

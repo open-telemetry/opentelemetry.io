@@ -78,3 +78,6 @@ rules:
   - expected: パラメーター
     patterns:
       - /パラメータ(?!ー)/
+  - expected: バゲッジ
+    patterns:
+      - バゲージ
