@@ -53,7 +53,7 @@ const sdk = new NodeSDK({
 sdk.start();
 ```
 
-`BaggageSpanProcessor` は、ブラウザーから送信された `session.id` と `enduser.id` のバゲージエントリをすべてのサーバースパンにコピーします。
+`BaggageSpanProcessor` は、ブラウザーから送信された `session.id` と `enduser.id` のバゲッジエントリをすべてのサーバースパンにコピーします。
 これにより、リクエストのサーバースパンは、そのリクエストを開始したブラウザースパンと同じセッションを保持します。
 
 Node の required モジュールは `--require` コマンドライン引数を使って読み込まれます。
@@ -107,7 +107,7 @@ if (typeof window !== 'undefined') {
 
 スパンは `NEXT_PUBLIC_OTEL_EXPORTER_OTLP_TRACES_ENDPOINT` にエクスポートされ、イベントは `NEXT_PUBLIC_OTEL_EXPORTER_OTLP_LOGS_ENDPOINT` にエクスポートされます。
 どちらも `PUBLIC_OTEL_EXPORTER_OTLP_TRACES_ENDPOINT` と `PUBLIC_OTEL_EXPORTER_OTLP_LOGS_ENDPOINT` 環境変数から設定され、OpenTelemetry コレクターに転送する frontend-proxy の `/otlp-http` ルートを指します。
-シンセティックリクエストの場合は、[バゲージ](#baggage)で説明されているように、両方ともかわりにコレクターを直接指します。
+シンセティックリクエストの場合は、[バゲッジ](#baggage)で説明されているように、両方ともかわりにコレクターを直接指します。
 両方のエクスポート URL は fetch、XHR、リソースタイミングの計装から無視されるため、SDK は自身のエクスポートをトレースしません。
 
 各スパンおよびログレコードは、以下を追加するプロセッサーによってエンリッチされます。
@@ -258,13 +258,13 @@ logger.info(
 ブラウザー SDK が出力するブラウザーイベントは、イベント名と属性のみを持ち、ボディや重大度テキストは含みません。
 ログ UI で読みやすくするために、OpenTelemetry コレクターはログパイプラインで `transform/browser_events` プロセッサーを使用し、イベント名からログボディを設定し、重大度番号から重大度テキストを導出します。
 
-## バゲージ {#baggage}
+## バゲッジ {#baggage}
 
-OpenTelemetry のバゲージは、リクエストがシンセティック（負荷生成ツールからのもの）かどうかを確認するためにフロントエンドで活用されています。
-サーバーでページがレンダリングされる際、`pages/_document.tsx` は `synthetic_request` バゲージエントリを読み取ります。
+OpenTelemetry のバゲッジは、リクエストがシンセティック（負荷生成ツールからのもの）かどうかを確認するためにフロントエンドで活用されています。
+サーバーでページがレンダリングされる際、`pages/_document.tsx` は `synthetic_request` バゲッジエントリを読み取ります。
 シンセティックリクエストの場合、ブラウザーのエクスポートエンドポイントは frontend-proxy ではなくコレクターの OTLP/HTTP ポートを直接指し、`IS_SYNTHETIC_REQUEST` が `true` に設定されるため、ブラウザー SDK がリクエストスパンに `demo.synthetic_request` 属性を追加します。
 
-バゲージアイテムが設定されているかどうかを判定するには、`propagation` API を使ってバゲージヘッダーを解析し、`baggage` API を使ってエントリーを取得または設定します。
+バゲッジアイテムが設定されているかどうかを判定するには、`propagation` API を使ってバゲッジヘッダーを解析し、`baggage` API を使ってエントリーを取得または設定します。
 
 ```typescript
 const baggage = propagation.getBaggage(context.active());
@@ -276,7 +276,7 @@ const otlpTracesEndpoint = isSyntheticRequest
   : PUBLIC_OTEL_EXPORTER_OTLP_TRACES_ENDPOINT;
 ```
 
-バゲージは、ブラウザーセッションをバックエンドに伝搬するためにも使用されます。
+バゲッジは、ブラウザーセッションをバックエンドに伝搬するためにも使用されます。
 各 API 呼び出しの前に、`gateways/Api.gateway.ts` はブラウザー SDK セッションマネージャーからの `session.id` エントリとデモセッションのユーザー ID からの `enduser.id` エントリを設定します。
 サーバー側では、`BaggageSpanProcessor` が両方のエントリをサーバースパンにコピーします（[サーバー計装](#server-instrumentation)を参照）。
 
