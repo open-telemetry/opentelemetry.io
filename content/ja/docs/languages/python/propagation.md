@@ -2,7 +2,7 @@
 title: 伝搬
 description: Python SDK のコンテキスト伝搬
 weight: 65
-default_lang_commit: 6bf06ddb9fc057dd6e8092f26d988ffe7b1af5ed
+default_lang_commit: 1b0aaa99aa3991e382269405f3b3d88c262e1175
 cSpell:ignore: sqlcommenter
 ---
 
@@ -81,12 +81,14 @@ def hello():
     # 例: API 2 のリクエストで受信したヘッダーをログに出力
     headers = dict(request.headers)
     print(f"Received headers: {headers}")
-    carrier ={'traceparent': headers['Traceparent']}
+    # プロパゲーターは小文字のヘッダー名を参照するため、キーを正規化して
+    # キャリア全体を渡します。個別のヘッダーだけを取り出すと、
+    # 受信した tracestate が暗黙的に失われます。
+    carrier = {key.lower(): value for key, value in headers.items()}
     ctx = TraceContextTextMapPropagator().extract(carrier=carrier)
     print(f"Received context: {ctx}")
 
-    b2 ={'baggage': headers['Baggage']}
-    ctx2 = W3CBaggagePropagator().extract(b2, context=ctx)
+    ctx2 = W3CBaggagePropagator().extract(carrier, context=ctx)
     print(f"Received context2: {ctx2}")
 
     # 新しいスパンを開始
