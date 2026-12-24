@@ -185,7 +185,7 @@ $ java -javaagent:path/to/opentelemetry-javaagent.jar \
 
 - [`jetty`](https://github.com/open-telemetry/opentelemetry-java-instrumentation/blob/main/instrumentation/jmx/library/jetty.md)
 - [`tomcat`](https://github.com/open-telemetry/opentelemetry-java-instrumentation/blob/main/instrumentation/jmx/library/tomcat.md)
-- [`wildfly`](https://github.com/open-telemetry/opentelemetry-java-instrumentation/blob/main/instrumentation/jmx-metrics/library/wildfly.md)
+- [`wildfly`](https://github.com/open-telemetry/opentelemetry-java-instrumentation/blob/main/instrumentation/jmx/library/wildfly.md)
 
 {{% alert title="注意" %}}
 
