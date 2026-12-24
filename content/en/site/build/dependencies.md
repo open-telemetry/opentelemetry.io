@@ -84,7 +84,9 @@ Two Hugo versions are tracked in the repository:
 - [Minimum Hugo version](#min-hugo-version) required to build the site
 
 Dart Sass, the `sass-embedded` package, can run ahead of the version that the
-site's Docsy release pins.
+site's Docsy release pins, within the same major version. A new major version
+can break the theme's styles, so it waits for a Docsy release that supports it
+and is then updated by hand; [Renovate][] doesn't propose it.
 
 ### Minimum Hugo version {#min-hugo-version}
 
