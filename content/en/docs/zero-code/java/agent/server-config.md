@@ -217,4 +217,4 @@ The following application servers have predefined JMX metric definitions:
 
 For a list of metrics extracted from each application server, select the
 previous name, or refer to
-[Additional details and customization capabilities](https://github.com/open-telemetry/opentelemetry-java-instrumentation/tree/main/instrumentation/jmx-metrics#predefined-metrics).
+[Additional details and customization capabilities](https://github.com/open-telemetry/opentelemetry-java-instrumentation/tree/main/instrumentation/jmx#predefined-metrics).
