@@ -19358,9 +19358,10 @@
     "via": "lychee",
   },
   "https://medium.com/@cijo.thomas/dont-wrap-opentelemetry-you-re-probably-hurting-more-than-helping-96795803abeb": {
-    "result": "error",
-    "when": "2026-12-23T05:37:39Z",
-    "via": "lychee",
+    "result": 200,
+    "when": "2026-12-24T00:12:53Z",
+    "via": "manual",
+    "expires": "2028-08-08",
   },
   "https://medium.com/@horovits/fcc6c10c4987": {
     "result": 200,
