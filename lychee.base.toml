@@ -87,6 +87,7 @@ exclude = [
   '^https://github\.com/open-telemetry/opentelemetry\.io/tree/main/content/en/docs/[^s]',
   '^https://github\.com/open-telemetry/opentelemetry\.io/tree/main/content/en/docs/security',
   '^https://github\.com/open-telemetry/semantic-conventions/tree/main',
+  '^https://github\.com/open-telemetry/opentelemetry-specification/tree/main',
 
   # --- element-level skips, expressed as URL excludes ---
   # Docsy "last modified" page-meta links: these carry a `data-proofer-ignore`

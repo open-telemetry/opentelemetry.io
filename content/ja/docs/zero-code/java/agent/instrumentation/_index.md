@@ -2,8 +2,7 @@
 title: 計装の設定
 linkTitle: 計装の設定
 weight: 100
-default_lang_commit: ed268894012ca95058dedd3214ef9ce3c213cb2e
-drifted_from_default: true
+default_lang_commit: 13cf8792d303ab921aca5630fd5cd5038449b2bd
 cSpell:ignore: enduser hset serverlessapis
 ---
 
@@ -83,7 +82,7 @@ default=false
 
 ## エンドユーザー属性のキャプチャ {#capturing-enduser-attributes}
 
-[JavaEE/JakartaEE Servlet](https://github.com/open-telemetry/opentelemetry-java-instrumentation/tree/main/instrumentation/servlet) や [Spring Security](https://github.com/open-telemetry/opentelemetry-java-instrumentation/tree/main/instrumentation/spring/spring-security-config-6.0) などの計装ライブラリから、[一般的な ID 属性](/docs/specs/semconv/registry/attributes/enduser/)（`enduser.id`、`enduser.role`、`enduser.scope`）をキャプチャするようにエージェントを設定できます。
+[JavaEE/JakartaEE Servlet](https://github.com/open-telemetry/opentelemetry-java-instrumentation/tree/main/instrumentation/servlet) や [Spring Security](https://github.com/open-telemetry/opentelemetry-java-instrumentation/tree/main/instrumentation/spring/spring-security-config-6.0) などの計装ライブラリから、[一般的な ID 属性](/docs/specs/semconv/registry/enduser/)（`enduser.id`、`enduser.role`、`enduser.scope`）をキャプチャするようにエージェントを設定できます。
 
 > **Note**: 関係するデータの機密性を考慮して、この機能はデフォルトで無効になっていますが、特定の属性に対して選択的に有効化できます。
 > データの収集を有効にする前に、各属性のプライバシーへの影響を慎重に評価する必要があります。

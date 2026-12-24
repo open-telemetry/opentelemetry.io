@@ -6,8 +6,7 @@ author: >-
   [Juliano Costa](https://github.com/julianocosta89) (Datadog)
 sig: Demo
 issue: 10921
-default_lang_commit: 1338cb2423fbaba7da27b8e94d00293aac6922cc
-drifted_from_default: true
+default_lang_commit: 06adb6aa6721aac6637aa090957c0be3103256ac
 # prettier-ignore
 cSpell:ignore: agentic Bourgey Cijo cijothomas Dónal fali007 fbourgey firepit florianl Kielek Kiełkowicz Lehner martinjt mwimpelberg28 O'Sullivan osullivandonal Pratik ps48 Shenoy Thwaites Wimpelberg
 ---
@@ -48,7 +47,7 @@ OTel デモは常にリビングリファレンス実装であり、コミュニ
 しかし、なぜでしょうか。
 
 2022年に OTel デモを始めた頃、`app.*` は予約済みの属性ではなく、その名前空間ですべてのカスタム属性とメトリクスを構築していました。
-時が経ち、2023年に `app.*` が[クライアントサイドアプリケーション（ウェブアプリやモバイルアプリなど）に関連する属性を表す](/docs/specs/semconv/registry/attributes/app/)ためにプロジェクトに追加されました。
+時が経ち、2023年に `app.*` が[クライアントサイドアプリケーション（ウェブアプリやモバイルアプリなど）に関連する属性を表す](/docs/specs/semconv/registry/app/)ためにプロジェクトに追加されました。
 
 しかし、それが2023年に導入されたのに、なぜデモはまだ使い続けていたのでしょうか。
 
@@ -154,7 +153,7 @@ Locust は最初のリリースから使われていましたが、大きな Pyt
 k6 は単一の Go バイナリとして提供される負荷テストツールで、負荷テストスクリプトもゼロから再構築しました。
 
 中心となるのは新しいカスタムエクステンション xk6-otel で、OpenTelemetry Go SDK を k6 の JavaScript ランタイムに直接ブリッジします。
-すべてのシナリオがタスクごとに実際の OTel スパンを開き、すべてのリクエストに `W3C traceparent` を注入し、旧 Locust のフックが行っていたのと同じバゲージを伝搬するため、負荷生成ツールのトラフィックは以前のものと同じように見えます。
+すべてのシナリオがタスクごとに実際の OTel スパンを開き、すべてのリクエストに `W3C traceparent` を注入し、旧 Locust のフックが行っていたのと同じバゲッジを伝搬するため、負荷生成ツールのトラフィックは以前のものと同じように見えます。
 
 ただし、主な利点が2つあります。
 k6 自体の組み込みテストメトリクス（仮想ユーザー（VU）、リクエスト時間など）が OTLP 経由で出力されるため、「テストのパフォーマンス」と「テストが生成したもの」の両方が同じパイプラインに集約されます。
