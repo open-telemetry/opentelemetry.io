@@ -2,6 +2,7 @@
 title: クックブック
 weight: 100
 default_lang_commit: 06837fe15457a584f6a9e09579be0f0400593d57
+drifted_from_default: true
 ---
 
 このページは、よくあるシナリオのためのクックブックです。
