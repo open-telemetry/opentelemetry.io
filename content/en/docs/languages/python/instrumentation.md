@@ -396,8 +396,8 @@ meter.create_observable_gauge(
 
 ## Logs
 
-The logs API & SDK are currently under development. To start collecting logs,
-you need to initialize a
+The logs API and SDK are stable since version 1.46.0 of `opentelemetry-api`
+and `opentelemetry-sdk`. To start collecting logs, you need to initialize a
 [`LoggerProvider`](/docs/specs/otel/logs/api/#loggerprovider) and optionally set
 it as the global default. Then use Python's built-in logging module to create
 log records that OpenTelemetry can process.
@@ -410,9 +410,9 @@ removed in version 1.46.0. It now lives in the
 ```python
 import logging
 from opentelemetry.instrumentation.logging.handler import LoggingHandler
-from opentelemetry.sdk._logs import LoggerProvider
-from opentelemetry.sdk._logs.export import BatchLogRecordProcessor, ConsoleLogRecordExporter # ConsoleLogExporter on versions earlier than 1.39.0
-from opentelemetry._logs import set_logger_provider
+from opentelemetry.logs import set_logger_provider
+from opentelemetry.sdk.logs import LoggerProvider
+from opentelemetry.sdk.logs.export import BatchLogRecordProcessor, ConsoleLogRecordExporter
 
 provider = LoggerProvider()
 processor = BatchLogRecordProcessor(ConsoleLogRecordExporter())
@@ -430,8 +430,8 @@ logging.getLogger(__name__).info("This is an OpenTelemetry log record!")
 
 - [Logs Concepts](/docs/concepts/signals/logs/)
 - [Logs Specification](/docs/specs/otel/logs/)
-- [Python Logs API Documentation](https://opentelemetry-python.readthedocs.io/en/latest/api/_logs.html)
-- [Python Logs SDK Documentation](https://opentelemetry-python.readthedocs.io/en/latest/sdk/_logs.html)
+- [Python Logs API Documentation](https://opentelemetry-python.readthedocs.io/en/latest/api/logs.html)
+- [Python Logs SDK Documentation](https://opentelemetry-python.readthedocs.io/en/latest/sdk/logs.html)
 
 ## Semantic convention stability
 
