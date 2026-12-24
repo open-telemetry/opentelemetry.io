@@ -9,7 +9,7 @@ what-next: >
   website files. For details on how to submit changes, see [Submitting
   content](../pull-requests).
 weight: 60
-cSpell:ignore: TOCSS
+cSpell:ignore: libatomic TOCSS
 ---
 
 > [!WARNING] Supported build environments
@@ -20,23 +20,6 @@ cSpell:ignore: TOCSS
 > those for Linux using Windows Subsystem for Linux command line [WSL][].
 
 ## Cloud-IDE setup
-
-### Gitpod
-
-To work via [Gitpod.io][]:
-
-1.  Fork this repository. For help, see [Fork a repository][fork].
-2.  From [gitpod.io/workspaces][], create a new workspace (do this only once) or
-    open an existing workspace over your fork. You can also visit a link of the
-    form:
-    `https://gitpod.io#https://github.com/YOUR_GITHUB_ID/opentelemetry.io`.
-
-    > **Note**: If you have the necessary permissions to work from this
-    > repository, or just want to look around, open
-    > <https://gitpod.io/#https://github.com/open-telemetry/opentelemetry.io>.
-
-Gitpod automatically installs the repo-specific packages for you.
-{{% param what-next %}}
 
 ### Codespaces
 
@@ -59,8 +42,11 @@ Your development environment will be initialized via the
     ```
 
 3.  Install the Node.js release pinned in the `.nvmrc` file (an [active
-    LTS][nodejs-rel] version). We recommend [nvm][] to manage your Node
-    installation; under Linux, run:
+    LTS][nodejs-rel] version). Under Linux, including WSL, the official binaries
+    of Node.js 25 and later [need the `libatomic` runtime][nodejs-libatomic]: on
+    Debian and Ubuntu, install the `libatomic1` package first.
+
+    We recommend [nvm][] to manage your Node installation; under Linux, run:
 
     ```sh
     nvm install
@@ -81,7 +67,8 @@ Your development environment will be initialized via the
     npm run install:safe
     ```
 
-    Or, use a standard install:
+    Or, unless your npm config disables lifecycle scripts, use a standard
+    install:
 
     ```sh
     npm install
@@ -90,7 +77,8 @@ Your development environment will be initialized via the
     Both installs use the dependency versions pinned in the committed
     `package-lock.json`, and any dependency lifecycle script that runs is
     subject to the reviewed allowlist. Related: [updating
-    dependencies][dep-updates].
+    dependencies][dep-updates] and [building with another Hugo
+    version][hugo-versions].
 
 Launch your favorite IDE. {{% param what-next %}}
 
@@ -122,7 +110,7 @@ The generated site files are under `public`.
 > [local setup](#local-setup). In particular, (re)run this command:
 >
 > ```sh
-> npm install
+> npm run install:safe
 > ```
 
 ### Serve
@@ -172,8 +160,9 @@ Expert contributors can work directly in the submodule. You are then able to
 directly build and serve your (submodule) changes. By default, the CI scripts
 get submodules on every invocation. To prevent this behavior while you work
 within a submodule, set the environment variable `GET=no`. You also need to run
-`git fetch --unshallow` the submodule before you can submit a PR. Alternatively,
-set `DEPTH=100` and re-fetch submodules.
+`git fetch --unshallow` the submodule before you can submit a PR. Submodules are
+cloned 999 commits deep by default. To use another depth, set `DEPTH` to the Git
+option, such as `DEPTH='--depth 5000'`, before the submodules are first cloned.
 
 ## DevContainer support {#devcontainers}
 
@@ -183,7 +172,7 @@ such as (in alphabetical order):
 
 - [Codespaces][cs-devc]
 - [DevPod](https://devpod.sh/docs/developing-in-workspaces/devcontainer-json)
-- [Gitpod](https://ona.com/docs/ona/configuration/devcontainer/overview)
+- [Ona (formerly Gitpod)](https://ona.com/docs/ona/configuration/devcontainer/overview)
 - [VSCode](https://code.visualstudio.com/docs/devcontainers/containers#_installation)
 
 ## Tools
@@ -243,10 +232,10 @@ npm run check:code-excerpts
 [deploy preview]: ../pull-requests/#site-deploys-and-pr-previews
 [devcontainers]: https://containers.dev/
 [fork]: https://docs.github.com/en/get-started/quickstart/fork-a-repo
-[gitpod.io]: https://gitpod.io
-[gitpod.io/workspaces]: https://gitpod.io/workspaces
 [hugo]: https://gohugo.io
+[hugo-versions]: /site/build/dependencies/#hugo-update
 [localhost:1313]: http://localhost:1313
+[nodejs-libatomic]: https://github.com/nodejs/node/blob/main/BUILDING.md#official-binary-platforms-and-toolchains
 [nodejs-rel]: https://nodejs.org/en/about/previous-releases
 [nodejs-win]: https://docs.microsoft.com/windows/dev-environment/javascript/nodejs-on-windows
 [nvm-windows]: https://github.com/coreybutler/nvm-windows

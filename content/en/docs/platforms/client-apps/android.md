@@ -4,7 +4,7 @@ description: >-
   Use OpenTelemetry in apps running on Android platforms
 weight: 10
 vers:
-  ot-android: 1.8.1
+  ot-android: 1.9.0
 cSpell:ignore: inactivity
 ---
 
@@ -219,7 +219,7 @@ httpExport {
 
 - [OpenTelemetry Android GitHub](https://github.com/open-telemetry/opentelemetry-android)
 - [OpenTelemetry Java documentation](/docs/languages/java/)
-- [Android semantic conventions](/docs/specs/semconv/registry/attributes/android/)
+- [Android semantic conventions](/docs/specs/semconv/registry/android/)
 - [Example applications](https://github.com/open-telemetry/opentelemetry-android/tree/main/demo-app)
 
 ## Help and feedback

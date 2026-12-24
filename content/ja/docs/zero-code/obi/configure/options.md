@@ -3,7 +3,7 @@ title: OBI グローバル設定プロパティ
 linkTitle: グローバルプロパティ
 description: OBI コアに適用されるグローバル設定プロパティを設定する
 weight: 2
-default_lang_commit: b2eb2bb46b0da10900c8fc36e3ee39b22b9894d9
+default_lang_commit: 820ce0e5f9c942912b85fad25b6ec8ff424bf73f
 cSpell:ignore: healthz
 ---
 
@@ -68,6 +68,9 @@ OBI は TCP または Unix ドメインソケットを介して `/healthz` を�
 JSON レスポンスにはスキーマバージョン、現在の Unix 時刻、プロセスのアップタイムが含まれます。
 このエンドポイントはデフォルトで無効です。
 
+`/healthz` エンドポイントは、OBI プロセスが到達可能であることを報告します。
+アプリケーションの検出、プローブのアタッチ、テレメトリーのエクスポートが成功したかどうかは確認しません。
+
 ```yaml
 health_check:
   port: 8080
@@ -80,6 +83,18 @@ health_check:
 | `health_check.unix_socket_path`<br>`OTEL_EBPF_HEALTH_CHECK_UNIX_SOCKET_PATH` | ヘルスエンドポイントを絶対ファイルシステムパスまたは `@` 接頭辞付き抽象ソケットにバインドします。`port` より優先されます。 | string | 未設定      |
 
 たとえば、`unix_socket_path: /var/run/obi-health.sock` はファイルシステムソケットを作成し、`unix_socket_path: '@obi-health'` は抽象ソケットを使用します。
+
+TCP の例：
+
+```sh
+curl http://127.0.0.1:8080/healthz
+```
+
+Unix ドメインソケットの例：
+
+```sh
+curl --unix-socket /var/run/obi-health.sock http://localhost/healthz
+```
 
 ## 実行可能ファイル名のマッチング {#executable-name-matching}
 

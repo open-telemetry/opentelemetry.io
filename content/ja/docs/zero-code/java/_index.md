@@ -6,10 +6,10 @@ aliases:
   - /docs/languages/java/automatic_instrumentation
 cascade:
   vers:
-    instrumentation: 2.33.1
-    otel: 1.68.0
+    instrumentation: 2.34.0
+    otel: 1.69.1
     contrib: 1.54.0
-default_lang_commit: 17662c24ee2f9789a70287c4ad02707582e3de98
+default_lang_commit: ef30b119c8091c5e3b948e6f1120ddcf5c54455e
 ---
 
 Javaでゼロコード計装を行う一般的なオプションには、Java エージェント JAR、Spring Boot Starter、Quarkus OpenTelemetry Extension があります。

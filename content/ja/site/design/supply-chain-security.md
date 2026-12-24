@@ -3,7 +3,7 @@ title: サプライチェーンセキュリティ
 description: >-
   サイトの npm 依存関係制御の背景にある脅威モデルと根拠
 weight: 20
-default_lang_commit: 9303f8245fc0b7e9f51d9b42696b7144bfef2ae1
+default_lang_commit: f12d5c6d1b966713de91ecc3b39a478e6b897481
 ---
 
 制御の詳細と日常の手順については、[Dependency management](../../build/dependencies/) を参照してください。
@@ -44,8 +44,9 @@ default_lang_commit: 9303f8245fc0b7e9f51d9b42696b7144bfef2ae1
       ツリー全体でレジストリから常時取得しても、得られるのは定期的な推移的依存の更新にすぎず、それは[アラート駆動の修正][security updates]がすでにカバーしています。
   - **クールダウン済みのリリースのみを解決する**: <a id="cooldown-releases"></a> 意図的な解決であっても、[クールダウン期間][cooldown]より新しいリリースは無視します。
     悪意あるリリースのレジストリ側での削除には数日かかります。
-    - 設計上の例外が一つあります。
-      [Dependabot セキュリティアップデート][security updates]は、既知の脆弱性修正を即座に配信します。
+    - 設計上の例外:
+      - [Dependabot セキュリティアップデート][security updates]は、既知の脆弱性修正を即座に配信します。
+      - 意図的な更新では、レビュー済みの新しいリリースを名前を指定して、そのコマンドに限り[免除][exemption]できます。
     - クールダウンはレジストリで解決されるパッケージを対象としています。
       Node ツールチェーンのピンはかわりに[フロアポリシー][npm engines floor]に従います。
       署名済みのプロジェクトビルドはレジストリの削除遅延リスクを共有しないためです。
@@ -55,8 +56,8 @@ default_lang_commit: 9303f8245fc0b7e9f51d9b42696b7144bfef2ae1
     - レビューは拒否も記録するため、記録がないことは常に未レビューを意味します。
     - 例外は使用箇所でインラインで名前付きで再有効化されます。
       デフォルトの態勢を弱めることはありません。
-- _再有効化された唯一のフックはピン留めされた Hugo バイナリを取得する。インストーラーは、そのフェッチをリポイントまたはアンピンできる環境オーバーライドを尊重する。_
-  - **Hugo インストーラーのオーバーライドを拒否する**: <a id="hugo-env"></a> [リビルドラッパー][install contracts]は、それらのいずれかが設定されている間は実行を拒否します。
+- _Hugo バイナリはレジストリ外からのダウンロードであり、ロックファイルはそのピン留めも検証も行わない。_
+  - **Hugo ダウンロードをピン留めして検証する**: <a id="hugo"></a> [インストールステップ][Hugo download]はマニフェストがピン留めしたバージョンを取得し、リリースのチェックサムと一致する場合にのみアーカイブを保持します。
 - _Netlify の[独自の npm install][netlify-deps] は無人で実行され、このリポジトリが制御するスクリプトの範囲外であり、無効化できない。_
   - **自動インストールを無効化する**: <a id="auto-install"></a> 設定により[自動インストールを無効化][inert auto-install]し、ビルドコマンドが[実際のインストール][install contracts]を実行します。
 - _レジストリで解決可能な名前で呼び出された bin は、ローカルのインストールが古い場合にその名前を主張する者を実行する。6月に未登録の bin 名のスクワットがこれを証明した。_
@@ -71,18 +72,18 @@ default_lang_commit: 9303f8245fc0b7e9f51d9b42696b7144bfef2ae1
 
 適用方法の一覧:
 
-| 決定                                    | 適用方法                                                                                                                                             |
-| --------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------- |
-| [Minimize dependencies][]               | 依存関係レビュー時のメンテナーの判断。機械的な制御はなし                                                                                             |
-| [Install from the lock][]               | すべての[インストール契約][install contracts]での `npm ci`                                                                                           |
-| [Resolve deliberately][]                | [慣例][dep-updates]と [`renovate.jsonc`][] での無効化された [`lockFileMaintenance`][]                                                                |
-| [Resolve only cooled-down releases][]   | npm と [Renovate][`renovate.jsonc`] での[クールダウン][cooldown]                                                                                     |
-| [Run only reviewed lifecycle scripts][] | 厳格モードの[許可リスト][allowlist]。未レビューの場合はインストールが失敗する                                                                        |
-| [Refuse Hugo installer overrides][]     | [リビルドラッパー][install contracts]の環境スクリーン。リビルド試行前に実行                                                                          |
-| [Neutralize the auto-install][]         | [自動インストール無効化][inert auto-install]制御                                                                                                     |
-| [Invoke bins, not names][]              | [素の npx 禁止][no bare npx]ルール。レビュー規律による制御であり、機械的な制御はなし                                                                 |
-| [Fail closed on old npm][]              | 厳格なエンジンチェック付きの [npm エンジンフロア][npm engines floor]                                                                                 |
-| [Verify, don't trust][]                 | [サプライチェーン監査][Supply-chain audit]、[クリーンワーキングツリーチェック][install contracts]、ローカルでのロック書き換え時の `postinstall` 警告 |
+| 決定                                    | 適用方法                                                                                                                                                                    |
+| --------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| [Minimize dependencies][]               | 依存関係レビュー時のメンテナーの判断。機械的な制御はなし                                                                                                                    |
+| [Install from the lock][]               | すべての[インストール契約][install contracts]での `npm ci`                                                                                                                  |
+| [Resolve deliberately][]                | [慣例][dep-updates]と [`renovate.jsonc`][] での無効化された [`lockFileMaintenance`][]                                                                                       |
+| [Resolve only cooled-down releases][]   | npm と [Renovate][`renovate.jsonc`] での[クールダウン][cooldown]                                                                                                            |
+| [Run only reviewed lifecycle scripts][] | 厳格モードの[許可リスト][allowlist]。未レビューのスクリプトがあると、通常はインストールが、スクリプトを実行しない場合は[サプライチェーン監査][supply-chain audit]が失敗する |
+| [Pin and verify the Hugo download][]    | [Hugo ダウンロード][Hugo download]の制御：マニフェストでのバージョンのピン留め、インストーラーによるチェックサムの検証、監査によるインストーラーの制限                      |
+| [Neutralize the auto-install][]         | [自動インストール無効化][inert auto-install]制御                                                                                                                            |
+| [Invoke bins, not names][]              | [素の npx 禁止][no bare npx]ルール。レビュー規律による制御であり、機械的な制御はなし                                                                                        |
+| [Fail closed on old npm][]              | 厳格なエンジンチェック付きの [npm エンジンフロア][npm engines floor]                                                                                                        |
+| [Verify, don't trust][]                 | [サプライチェーン監査][Supply-chain audit]、[クリーンワーキングツリーチェック][install contracts]、ローカルでのロック書き換え時の `postinstall` 警告                        |
 
 ## 先行事例 {#prior-art}
 
@@ -106,7 +107,9 @@ default_lang_commit: 9303f8245fc0b7e9f51d9b42696b7144bfef2ae1
 [control]: ../../build/dependencies/#controls
 [cooldown]: ../../build/dependencies/#release-cooldown
 [dep-updates]: ../../build/dependencies/#updating
+[exemption]: ../../build/dependencies/#transitive-refresh
 [Fail closed on old npm]: #old-npm
+[Hugo download]: ../../build/dependencies/#hugo-download
 [inert auto-install]: ../../build/dependencies/#inert-netlify-auto-install
 [install contracts]: ../../build/dependencies/#install-contracts
 [Install from the lock]: #lock
@@ -119,9 +122,9 @@ default_lang_commit: 9303f8245fc0b7e9f51d9b42696b7144bfef2ae1
 [no bare npx]: ../../build/dependencies/#no-bare-npx
 [npm engines floor]: ../../build/dependencies/#npm-version-floor
 [openssf]: https://github.com/ossf/package-manager-best-practices/blob/main/published/npm.md
+[Pin and verify the Hugo download]: #hugo
 [pnpm defers]: https://pnpm.io/settings/dependency-resolution
 [pnpm]: https://pnpm.io/settings/build
-[Refuse Hugo installer overrides]: #hugo-env
 [renovate]: https://docs.renovatebot.com/presets-security/#securityminimumreleaseagenpm
 [Resolve deliberately]: #deliberate
 [Resolve only cooled-down releases]: #cooldown-releases
@@ -133,5 +136,5 @@ default_lang_commit: 9303f8245fc0b7e9f51d9b42696b7144bfef2ae1
 [Supply-chain audit]: ../../build/dependencies/#audit
 [tuf]: https://theupdateframework.io/docs/security/
 [Verify, don't trust]: #verify
-[Yarn]: https://yarnpkg.com/advanced/lifecycle-scripts
+[Yarn]: https://yarnpkg.com/appendix/lifecycle-scripts
 <!-- prettier-ignore-end -->
