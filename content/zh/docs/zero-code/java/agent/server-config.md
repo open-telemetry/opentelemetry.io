@@ -2,7 +2,7 @@
 title: 应用服务器配置
 linkTitle: 应用服务器配置
 description: 如何为 Java 应用服务器定义代理路径
-default_lang_commit: 086442fd859d3a316aac2b33aa7c97a4ac92079c # patched
+default_lang_commit: 086442fd859d3a316aac2b33aa7c97a4ac92079c
 drifted_from_default: true
 weight: 215
 cSpell:ignore: asadmin Glassfish Payara setenv
@@ -183,9 +183,9 @@ $ java -javaagent:path/to/opentelemetry-javaagent.jar \
 
 以下是 `otel.jmx.target.system` 的已知应用服务器值：
 
-- [`jetty`](https://github.com/open-telemetry/opentelemetry-java-instrumentation/blob/main/instrumentation/jmx/library/jetty.md)
-- [`tomcat`](https://github.com/open-telemetry/opentelemetry-java-instrumentation/blob/main/instrumentation/jmx/library/tomcat.md)
-- [`wildfly`](https://github.com/open-telemetry/opentelemetry-java-instrumentation/blob/main/instrumentation/jmx/library/wildfly.md)
+- [`jetty`](https://github.com/open-telemetry/opentelemetry-java-instrumentation/blob/main/instrumentation/jmx-metrics/library/jetty.md)
+- [`tomcat`](https://github.com/open-telemetry/opentelemetry-java-instrumentation/blob/main/instrumentation/jmx-metrics/library/tomcat.md)
+- [`wildfly`](https://github.com/open-telemetry/opentelemetry-java-instrumentation/blob/main/instrumentation/jmx-metrics/library/wildfly.md)
 
 {{% alert title="注意" %}}
 
@@ -194,4 +194,4 @@ $ java -javaagent:path/to/opentelemetry-javaagent.jar \
 {{% /alert %}}
 
 有关从每个应用服务器提取的指标列表，请选择前面的名称，
-或参考[其他详细信息和自定义功能](https://github.com/open-telemetry/opentelemetry-java-instrumentation/tree/main/instrumentation/jmx#predefined-metrics)。
+或参考[其他详细信息和自定义功能](https://github.com/open-telemetry/opentelemetry-java-instrumentation/tree/main/instrumentation/jmx-metrics#predefined-metrics)。
