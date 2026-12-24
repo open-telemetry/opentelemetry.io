@@ -3,6 +3,7 @@ title: トラブルシューティング
 description: Go コンパイル時計装の問題を診断します。
 weight: 50
 default_lang_commit: 849387f51615f3f2127385cae60454ced8c4560c
+drifted_from_default: true
 ---
 
 ## デバッグログの有効化 {#enable-debug-logging}
