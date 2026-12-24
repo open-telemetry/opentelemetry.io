@@ -4,6 +4,7 @@ linkTitle: コンパイル時
 description: ビルド時にコードを変更せずに Go アプリケーションを計装します。
 weight: 20
 default_lang_commit: 849387f51615f3f2127385cae60454ced8c4560c
+drifted_from_default: true
 ---
 
 Go のコンパイル時計装は、ビルド中にアプリケーションを自動的に計装し、ソースコードを変更することなく、多くの人気のあるライブラリやフレームワークからテレメトリーをキャプチャします。
