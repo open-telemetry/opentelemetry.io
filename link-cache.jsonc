@@ -12469,7 +12469,7 @@
     "when": "2026-12-22T05:37:52Z",
     "via": "lychee",
   },
-  "https://github.com/open-telemetry/opentelemetry-java-instrumentation/blob/main/instrumentation/jmx-metrics/library/jetty.md": {
+  "https://github.com/open-telemetry/opentelemetry-java-instrumentation/blob/main/instrumentation/jmx/library/jetty.md": {
     "result": 200,
     "when": "2026-12-17T05:37:36Z",
     "via": "lychee",
