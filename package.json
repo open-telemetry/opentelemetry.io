@@ -182,7 +182,7 @@
     "prettier": "3.10.2",
     "puppeteer": "26.3.0",
     "puppeteer-core": "26.3.0",
-    "sass-embedded": "1.109.0",
+    "sass-embedded": "2.1.0",
     "smol-toml": "1.9.1",
     "textlint": "16.1.4",
     "textlint-filter-rule-allowlist": "4.0.0",
