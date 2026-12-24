@@ -130,13 +130,13 @@ finally:
 ## トレースステートとトレースフラグの設定 {#setting-trace-state-and-trace-flags}
 
 スパンの[トレースステート](https://www.w3.org/TR/trace-context/#tracestate-header)は、[W3C Trace Context](https://www.w3.org/TR/trace-context/) のベンダー固有の `tracestate` ヘッダーを運びます。
-また、スパンの[トレースフラグ](https://www.w3.org/TR/trace-context/#trace-flags)は `start_span` や `start_as_current_span` のパラメーターではありません。
+トレースステートとスパンの[トレースフラグ](https://www.w3.org/TR/trace-context/#trace-flags)は、いずれも `start_span` や `start_as_current_span` のパラメーターではありません。
 これらはスパンを開始した結果であり、入力ではないため、設定する方法は2つしかありません。
 有効な親スパンコンテキストから継承するか、サンプラーに生成させるかです。
 
 よくある間違いは、トレースフィールドのプレーンな辞書から `Context` を構築することです。
 `Context` は `trace_id` や `span_id` フィールドを持つレコードではなく、実行時に生成されるキーを持つ不透明なキーバリューマッピングであるため、この方法は機能しません。
-これらの名前を書き込んでも、何も読み取らない値が格納されるだけで、スパンはトレースステートが空のルートスパンとして開始されます。
+これらの名前を書き込んでも、読み取られることのない値が格納されるだけで、スパンはトレースステートが空のルートスパンとして開始されます。
 
 ### 親からトレースステートを継承する {#inheriting-trace-state-from-a-parent}
 
@@ -276,10 +276,12 @@ with tracer.start_as_current_span("root") as span:
 
 作成したスパンの `sampled` ビットを直接設定することはできません。
 SDK はサンプリングの判断からそれを導出します。
-スパンがサンプル済みとしてマークされるのは、サンプラーがそのスパンを記録しサンプリングするサンプリング判断を返した場合に限ります。
+スパンがサンプル済みとしてマークされるのは、サンプラーがそのスパンの記録とサンプリングの両方を行うという判断を返した場合に限ります。
 
 つまり、トレースフラグはサンプラーの選択によって制御します。
-デフォルトのサンプラー `ParentBased(root=ALWAYS_ON)` はリモートの親の判断を尊重するため、上記のように `TraceFlags(TraceFlags.SAMPLED)` で作成された親スパンコンテキストはサンプル済みかつ記録中の子を生成し、`TraceFlags(TraceFlags.DEFAULT)` で作成されたものはどちらでもない子を生成します。
+デフォルトのサンプラー `ParentBased(root=ALWAYS_ON)` はリモートの親の判断を尊重します。
+そのため、上記のように `TraceFlags(TraceFlags.SAMPLED)` で作成された親スパンコンテキストからは、サンプリングされ、記録も行われる子スパンが生成されます。
+一方、`TraceFlags(TraceFlags.DEFAULT)` で作成された親スパンコンテキストからは、サンプリングも記録もされない子スパンが生成されます。
 どちらの場合もトレースステートは継承されます。
 トレースステートの継承はサンプリングの判断に依存しないためです。
 
