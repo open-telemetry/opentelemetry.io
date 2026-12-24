@@ -2,8 +2,7 @@
 title: Metrics
 weight: 2
 description: 在运行时捕获的测量值。
-default_lang_commit: 7c0e4db0b6c39b0ca0e7efb17df5610d1b77b8a3
-drifted_from_default: true
+default_lang_commit: 9044c6af689f311fc64aa890154dc907e1c56f00
 ---
 
 一个 **metric** 是在运行时捕获的服务的**测量值**。捕获测量值的时刻称为 **metric 事件**，它不仅包括测量值本身，还包括捕获它的时间和相关的元数据。
@@ -64,6 +63,40 @@ Metric Exporter 将度量数据发送给消费者。这个消费者可以是开�
 ## 视图 {#views}
 
 视图为 SDK 用户提供了灵活性，可以自定义 SDK 输出的指标。您可以自定义要处理或忽略的度量仪器。您还可以自定义聚合和您希望在指标上报告的属性。
+
+## 基数限制 {#cardinality-limits}
+
+metric 的**基数**（cardinality）是指为它上报的唯一属性组合的数量。由于 SDK 会为每个唯一属性组合在内存中保留一份独立的聚合状态（即一个数据点），基数决定了 metrics 的内存开销。与日志不同，这一开销随不同属性组合的数量而增长，而不是随请求量增长，因此像用户 ID 或原始 URL 路径这样的高基数属性可能导致内存无限增长。
+
+为了保护应用程序免受这一问题的影响，OpenTelemetry metrics SDK 强制实施**基数限制**（cardinality limit）：每个 metric 流（metric stream）可追踪的唯一属性组合数量上限。默认值为 2000，可以通过[视图](#views)覆盖。
+
+达到限制后，额外的属性组合并不会被直接丢弃，其测量值会被聚合到同一个**溢出数据点**（overflow data point）中，该数据点由属性 `otel.metric.overflow=true` 标识。这一设计有三个重要特性：
+
+- **不会丢失任何测量值。** 被丢弃的只是属性；记录下来的值会被并入溢出数据点，因此该 metric 的总量保持正确。
+- **内存是有界的。** SDK 追踪的组合数量永远不会超过配置值。
+- **溢出是可观测的。** 所有 SDK 都使用相同的 `otel.metric.overflow=true` 标记，因此只需一条查询，就能跨服务、跨语言、跨后端地检测到溢出。
+
+代价在于：对已发生溢出的 metric，任何**按属性过滤或分组**的查询都会少算，因为被并入溢出的测量值已不再携带该属性。
+
+这一点很容易被低估，因为溢出替换的是**整个**属性组合，而不只是其中高基数的部分。假设有一个请求计数器同时记录 `url.path`（高基数）和 `success`（布尔值）。一旦该 metric 流发生溢出，`{url.path=/checkout, success=false}` 这条测量值会被并入唯一的溢出数据点 `{otel.metric.overflow=true}`，`success` 便随 `url.path` 一起被丢弃。此后，查询 `success=false` 就会漏掉这条测量值，尽管 `success` 本身的基数已经低到极限。因此，基于 `success=false` 构建的错误率告警可能就此不再触发，而该 metric 的总量却依然正确。
+
+### 限制不适用于哪些属性 {#what-the-limit-does-not-apply-to}
+
+基数限制只适用于通过 metrics API 记录测量值时提供的属性。它**不**适用于：
+
+- [资源](/docs/concepts/resources/)（Resource）属性，例如 `service.name` 或 `service.instance.id`。
+- 创建 [Meter](#meter) 时设置的插桩范围（instrumentation scope）属性。
+
+资源和插桩范围属性中的值会记录在每一个数据点上（包括溢出数据点本身），因此即使处于溢出状态，这些值仍然可以被可靠地查询。但这并不是把测量属性挪到别处来绕开这一限制的理由。属性的放置应取决于它所描述的对象：资源描述产生遥测数据的实体，插桩范围描述进行插桩的库，而测量属性描述的是单个测量值。按这种方式建模时，进程生命周期内保持不变的上下文信息（例如服务名、环境或区域）自然属于资源，即使发生溢出也依然可查询。
+
+### 时间性与基数限制 {#temporality-and-cardinality-limits}
+
+对于同步仪器，[聚合时间性](/docs/specs/otel/metrics/data-model/#temporality)（temporality）决定了 SDK 能多快回收聚合状态，从而决定了多快会达到限制：
+
+- 采用 **delta**（增量）时间性时，SDK 会在每个周期结束后重置状态，因此限制只约束单个周期内处于活跃状态的组合数。
+- 采用 **cumulative**（累积）时间性时，SDK 会跨周期保留状态，因此一旦达到限制，新的组合会持续溢出，直到进程重启。
+
+异步仪器遵循不同的规则，超出了本概述的范围。
 
 ## 语言支持 {#language-support}
 
