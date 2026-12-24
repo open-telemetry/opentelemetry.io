@@ -1,8 +1,8 @@
 ---
 title: Helm chart del Operador de OpenTelemetry
 linkTitle: Helm chart del Operador
-cSpell:ignore: autofirmado
 default_lang_commit: bb3612a594cc1bbb36c720f8db9b3c46b655035b
+cSpell:ignore: autofirmado
 ---
 
 ## Introducción {#introduction}
