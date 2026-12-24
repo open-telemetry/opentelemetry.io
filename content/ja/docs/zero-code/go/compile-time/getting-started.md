@@ -3,6 +3,7 @@ title: はじめに
 description: 計装コードを書かずに Go アプリケーションからテレメトリーをキャプチャします。
 weight: 5
 default_lang_commit: 6c5fa98db5cb963c9605406c4190eb7af2ee9322
+drifted_from_default: true
 cSpell:ignore: GOFLAGS
 ---
 
