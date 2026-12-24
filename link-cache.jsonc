@@ -1703,6 +1703,11 @@
     "when": "2026-12-19T05:37:22Z",
     "via": "lychee",
   },
+  "https://docs.astral.sh/uv/guides/install-python/": {
+    "result": 200,
+    "when": "2026-12-24T01:58:12Z",
+    "via": "lychee",
+  },
   "https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-resource-lambda-eventsourcemapping.html": {
     "result": 200,
     "when": "2026-12-22T05:38:49Z",
@@ -19770,6 +19775,16 @@
   "https://opentelemetry-python.readthedocs.io/en/latest/index.html": {
     "result": 200,
     "when": "2026-12-19T05:37:22Z",
+    "via": "lychee",
+  },
+  "https://opentelemetry-python.readthedocs.io/en/latest/sdk/configuration.html": {
+    "result": 200,
+    "when": "2026-12-24T01:58:12Z",
+    "via": "lychee",
+  },
+  "https://opentelemetry-python.readthedocs.io/en/latest/sdk/configuration.html#environment-variable-substitution": {
+    "result": 200,
+    "when": "2026-12-24T01:58:12Z",
     "via": "lychee",
   },
   "https://opentelemetry-python.readthedocs.io/en/latest/sdk/logs.html": {
