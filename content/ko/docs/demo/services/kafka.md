@@ -1,6 +1,6 @@
 ---
 title: 카프카
-default_lang_commit: 10fe33751d6b62406aa77cf2c21fbb6b08a4cc12
+default_lang_commit: 10fe33751d6b62406aa77cf2c21fbb6b08a4cc12 # patched
 drifted_from_default: true
 cSpell:ignore: Dotel
 ---
@@ -25,7 +25,7 @@ cSpell:ignore: Dotel
 이 서비스는 오픈텔레메트리(OpenTelemetry) Java 에이전트와 내장된
 [JMX 메트릭 인사이트 모듈](https://github.com/open-telemetry/opentelemetry-java-instrumentation/tree/main/instrumentation/jmx-metrics/javaagent)을
 사용하여
-[카프카 브로커 메트릭](https://github.com/open-telemetry/opentelemetry-java-instrumentation/blob/main/instrumentation/jmx-metrics/library/kafka-broker.md)을
+[카프카 브로커 메트릭](https://github.com/open-telemetry/opentelemetry-java-instrumentation/blob/main/instrumentation/jmx/library/kafka-broker.md)을
 수집하고 OTLP를 통해 컬렉터로 전송한다.
 
 에이전트는 `-javaagent` 명령줄 인수를 사용하여 프로세스에 전달된다. 명령줄
