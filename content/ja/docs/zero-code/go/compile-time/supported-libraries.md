@@ -3,6 +3,7 @@ title: サポートされているライブラリ
 description: すぐに使える計装済みのライブラリとフレームワーク。
 weight: 10
 default_lang_commit: 9667281f4d05e607d2d7d466b3a55b954dced564
+drifted_from_default: true
 # prettier-ignore
 cSpell:ignore: anthropics gonic logrus openai runtimemetrics segmentio sirupsen
 ---
