@@ -9,17 +9,16 @@ cSpell:ignore: docker dokey gobin okey telemetrygen
 
 <!-- markdownlint-disable ol-prefix blanks-around-fences -->
 
-오픈텔레메트리 컬렉터(Collector)는
-[트레이스(traces)](/docs/concepts/signals/traces/),
-[메트릭(metrics)](/docs/concepts/signals/metrics/),
-[로그(logs)](/docs/concepts/signals/logs/)와 같은 텔레메트리 데이터를 수신하고
-처리한 뒤, 컴포넌트 파이프라인을 통해 하나 이상의 옵저버빌리티(observability)
-백엔드로 전달한다.
+오픈텔레메트리 컬렉터(Collector)는 [트레이스](/docs/concepts/signals/traces/),
+[메트릭](/docs/concepts/signals/metrics/),
+[로그](/docs/concepts/signals/logs/)와 같은 텔레메트리 데이터를 수신하고 처리한
+뒤, 컴포넌트 파이프라인을 통해 하나 이상의 옵저버빌리티(observability) 백엔드로
+전달한다.
 
 > [!NOTE]
 >
 > 이 빠른 시작 데모는 기본적인 로컬 환경을 구성한다. 프로덕션용 환경을 구축하는
-> 것이 아니라 컬렉터의 작동 방식을 보여주기 위한 목적이다.
+> 것이 아니라 컬렉터의 동작 방식을 보여주기 위한 목적이다.
 
 이 가이드에서는 다음 작업을 수행한다.
 
@@ -29,14 +28,13 @@ cSpell:ignore: docker dokey gobin okey telemetrygen
 
 이 과정을 마치면 로컬 머신에서 실행되는 간단한 파이프라인을 구축하게 되며,
 옵저버빌리티 스택에서 컬렉터가 어떤 역할을 하는지 더 잘 이해할 수 있다. 시작하기
-전에 더 자세한 배경지식이 필요하다면 [컬렉터(Collector)](/docs/collector) 개요를
-참고한다.
+전에 더 자세한 배경지식이 필요하다면 [컬렉터](/docs/collector) 개요를 참고한다.
 
 ## 사전 요구 사항 {#prerequisites}
 
 시작하기 전에 환경에 다음 도구가 설치되어 있는지 확인한다.
 
-- [Docker](https://www.docker.com/) 또는 호환되는 컨테이너 런타임 — 컬렉터를
+- [도커](https://www.docker.com/) 또는 호환되는 컨테이너 런타임 — 컬렉터를
   실행하는 데 사용된다.
 - [Go](https://go.dev/), 최신 마이너 버전 2개 중 하나 — 텔레메트리 생성기를
   설치하는 데 사용된다.
@@ -59,7 +57,7 @@ export GOBIN=${GOBIN:-$(go env GOPATH)/bin}
 ## 환경 설정 {#set-up-the-environment}
 
 1. 오픈텔레메트리 컬렉터 코어
-   [배포판(distribution)](/docs/collector/distributions/)의 Docker 이미지를
+   [배포판(distribution)](/docs/collector/distributions/)의 도커 이미지를
    가져온다(pull).
 
    ```sh
@@ -104,8 +102,7 @@ export GOBIN=${GOBIN:-$(go env GOPATH)/bin}
    2024-01-16T14:33:15.692-0500  INFO  traces/traces.go:58  stop the batch span processor
    ```
 
-5. 컬렉터 터미널로 돌아가면 다음과 유사한 트레이스 수집(ingest) 로그를 확인할 수
-   있다.
+5. 컬렉터 터미널로 돌아가면 다음과 유사한 트레이스 수집 활동을 확인할 수 있다.
 
    ```console
    $ grep -E '^Span|(ID|Name|Kind|time|Status \w+)\s+:' ./collector-output.txt
@@ -137,14 +134,14 @@ export GOBIN=${GOBIN:-$(go env GOPATH)/bin}
 ## 다음 단계 {#next-steps}
 
 지금까지 로컬에서 컬렉터를 실행하고 텔레메트리가 종단 간(end-to-end)으로
-처리되는 과정을 살펴보았다. 이제 실제 운영 환경에서 컬렉터가 어떻게 사용되는지
-자세히 알아보자.
+처리되는 과정을 살펴보았다. 이제 실제 환경에서 컬렉터가 어떻게 사용되는지 자세히
+알아보자.
 
-- [구성](/docs/collector/configuration): 컬렉터 구성 파일의 작동 방식과 Jaeger
+- [구성](/docs/collector/configuration): 컬렉터 구성 파일의 동작 방식과 Jaeger
   또는 Prometheus 같은 실제 백엔드에 연결하는 방법을 알아본다.
 - [배포 패턴](/docs/collector/deploy/): 컬렉터를 에이전트(agent)로 실행하는 것과
   게이트웨이(gateway)로 실행하는 것의 차이점을 이해한다.
-- [컬렉터 설치](/docs/collector/install/): Docker 외에 바이너리 및 Kubernetes를
+- [컬렉터 설치](/docs/collector/install/): 도커 외에 바이너리 및 쿠버네티스를
   포함한 다양한 설치 옵션을 살펴본다.
 - [컴포넌트 레지스트리](/ecosystem/registry/?language=collector): 파이프라인을
   확장하는 데 사용할 수 있는 리시버(receiver), 프로세서(processor),
