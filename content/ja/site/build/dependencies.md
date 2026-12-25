@@ -3,7 +3,7 @@ title: 依存関係の管理
 description: >-
   サイトの依存関係に対するインストール時の動作、Hugo のバージョン要件、更新手順、サプライチェーン制御
 weight: 5
-default_lang_commit: 045523136fd9fd60ce912cd917f6e3cdc1576f3f
+default_lang_commit: a24b8c5d6144482ee53aa18e9363199c4d6afd51
 cSpell:ignore: EBADENGINE ERESOLVE
 ---
 
@@ -73,7 +73,9 @@ Netlify は[デプロイコンテキスト][deploy context]ごとにビルドキ
 - **固定バージョン**: [`package.json`][] の `config.hugo`。サイトのビルドに使用される正確なバージョンであり、[`install:hugo` がダウンロード](#hugo-download)します。
 - サイトのビルドに必要な [Hugo の最小バージョン](#min-hugo-version)
 
-Dart Sass（`sass-embedded` パッケージ）は、サイトの Docsy リリースが固定しているバージョンよりも先のバージョンで実行できます。
+Dart Sass（`sass-embedded` パッケージ）は、同一メジャーバージョンの範囲内で、サイトの Docsy リリースが固定しているバージョンよりも先のバージョンで実行できます。
+新しいメジャーバージョンはテーマのスタイルを壊す可能性があるため、それをサポートする Docsy のリリースを待ってから手動で更新します。
+[Renovate][] は提案しません。
 
 ### Hugo の最小バージョン {#min-hugo-version}
 
