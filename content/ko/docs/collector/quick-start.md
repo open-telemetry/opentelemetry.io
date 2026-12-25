@@ -1,6 +1,6 @@
 ---
-title: 빠른 시작
-description: 몇 분 만에 텔레메트리를 설정하고 수집해 보자!
+title: 빠르게 시작하기
+description: 몇 분 만에 텔레메트리(telemetry)를 설정하고 수집해 보자!
 aliases: [getting-started]
 weight: 1
 default_lang_commit: 51e300212ab0e50fc87d96726fcae3ba865b2332
@@ -9,7 +9,8 @@ cSpell:ignore: docker dokey gobin okey telemetrygen
 
 <!-- markdownlint-disable ol-prefix blanks-around-fences -->
 
-오픈텔레메트리 컬렉터(Collector)는 [트레이스](/docs/concepts/signals/traces/),
+오픈텔레메트리(OpenTelemetry) 컬렉터(Collector)는
+[트레이스](/docs/concepts/signals/traces/),
 [메트릭](/docs/concepts/signals/metrics/),
 [로그](/docs/concepts/signals/logs/)와 같은 텔레메트리 데이터를 수신하고 처리한
 뒤, 컴포넌트 파이프라인을 통해 하나 이상의 옵저버빌리티(observability) 백엔드로
@@ -58,7 +59,7 @@ export GOBIN=${GOBIN:-$(go env GOPATH)/bin}
 
 1. 오픈텔레메트리 컬렉터 코어
    [배포판(distribution)](/docs/collector/distributions/)의 도커 이미지를
-   가져온다(pull).
+   가져온다.
 
    ```sh
    docker pull otel/opentelemetry-collector:{{% param vers %}}
@@ -85,9 +86,9 @@ export GOBIN=${GOBIN:-$(go env GOPATH)/bin}
    ```
 
    위 명령은 컬렉터를 로컬에서 실행하고 세 개의 포트를 연다.
-   - `4317` — gRPC 기반 OTLP (대부분의 SDK 기본값)
-   - `4318` — HTTP 기반 OTLP (gRPC를 지원하지 않는 클라이언트용)
-   - `55679` — ZPages (브라우저에서 열 수 있는 내장 디버그 UI)
+   - `4317` — gRPC 기반 OTLP, 대부분의 SDK 기본값
+   - `4318` — HTTP 기반 OTLP, gRPC를 지원하지 않는 클라이언트용
+   - `55679` — ZPages, 브라우저에서 열 수 있는 내장 디버그 UI
 
 4. 별도의 터미널에서 트레이스를 생성한다.
 
@@ -134,18 +135,18 @@ export GOBIN=${GOBIN:-$(go env GOPATH)/bin}
 ## 다음 단계 {#next-steps}
 
 지금까지 로컬에서 컬렉터를 실행하고 텔레메트리가 종단 간(end-to-end)으로
-처리되는 과정을 살펴보았다. 이제 실제 환경에서 컬렉터가 어떻게 사용되는지 자세히
-알아보자.
+처리되는 과정을 살펴보았다. 이제 실제 환경에서 컬렉터가 어떻게 사용되는지 알아볼
+수 있다.
 
-- [구성](/docs/collector/configuration): 컬렉터 구성 파일의 동작 방식과 Jaeger
-  또는 Prometheus 같은 실제 백엔드에 연결하는 방법을 알아본다.
-- [배포 패턴](/docs/collector/deploy/): 컬렉터를 에이전트(agent)로 실행하는 것과
-  게이트웨이(gateway)로 실행하는 것의 차이점을 이해한다.
+- [구성](/docs/collector/configuration): 컬렉터 구성 파일의 동작 방식과
+  예거(Jaeger) 또는 프로메테우스(Prometheus) 같은 실제 백엔드에 연결하는 방법을
+  알아본다.
+- [배포 패턴](/docs/collector/deploy/): 컬렉터를 에이전트로 실행하는 것과
+  게이트웨이로 실행하는 것의 차이점을 이해한다.
 - [컬렉터 설치](/docs/collector/install/): 도커 외에 바이너리 및 쿠버네티스를
   포함한 다양한 설치 옵션을 살펴본다.
 - [컴포넌트 레지스트리](/ecosystem/registry/?language=collector): 파이프라인을
-  확장하는 데 사용할 수 있는 리시버(receiver), 프로세서(processor),
-  익스포터(exporter)를 둘러본다.
+  확장하는 데 사용할 수 있는 리시버, 프로세서, 익스포터를 둘러본다.
 
 [gobin]: https://pkg.go.dev/cmd/go#hdr-Environment_variables
 [telemetrygen]:
