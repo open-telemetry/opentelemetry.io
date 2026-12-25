@@ -1,6 +1,7 @@
 ---
 title: 컬렉터
-description: 텔레메트리 데이터를 수신, 처리 및 내보내기 위한 벤더 중립적인 방법.
+description:
+  텔레메트리(telemetry) 데이터를 수신, 처리 및 내보내기 위한 벤더 중립적인 방법.
 aliases: [collector/about]
 sidebar_root_for: children
 cascade:
@@ -9,15 +10,16 @@ weight: 270
 default_lang_commit: d558317f9346023d49bf7fd1fecafef36601730c
 ---
 
-![Jaeger, OTLP 및 Prometheus가 통합된 오픈텔레메트리 컬렉터 다이어그램](img/otel-collector.svg)
+![예거, OTLP 및 프로메테우스가 통합된 오픈텔레메트리 컬렉터 다이어그램](img/otel-collector.svg)
 
 ## 소개 {#introduction}
 
-오픈텔레메트리 컬렉터는 텔레메트리 데이터를 수신, 처리 및 내보내는 방법에 대한
-벤더 중립적인 구현을 제공한다. 이를 통해 여러 에이전트나 컬렉터를 실행, 운영 및
-유지 관리할 필요가 없어진다. 또한 향상된 확장성으로 동작하며, 오픈소스
-옵저버빌리티(observability) 데이터 형식(예: Jaeger, Prometheus, Fluent Bit 등)을
-지원하여 하나 이상의 오픈소스 또는 상용 백엔드로 데이터를 전송할 수 있다.
+오픈텔레메트리(OpenTelemetry) 컬렉터(Collector)는 텔레메트리 데이터를 수신, 처리
+및 내보내는 방법에 대한 벤더 중립적인 구현을 제공한다. 이를 통해 여러 에이전트나
+컬렉터를 실행, 운영 및 유지 관리할 필요가 없어진다. 또한 향상된 확장성으로
+동작하며, 오픈소스 옵저버빌리티(observability) 데이터 형식(예: 예거(Jaeger),
+프로메테우스(Prometheus), Fluent Bit 등)을 지원하여 하나 이상의 오픈소스 또는
+상용 백엔드로 데이터를 전송할 수 있다.
 
 ## 목표 {#objectives}
 
@@ -32,8 +34,7 @@ default_lang_commit: d558317f9346023d49bf7fd1fecafef36601730c
 ## 컬렉터 사용 시기 {#when-to-use-a-collector}
 
 대부분의 언어별 계측(instrumentation) 라이브러리에는 널리 사용되는 백엔드 및
-OTLP용 익스포터(exporter)가 포함되어 있다. 그렇다면 다음과 같은 의문이 들 수
-있다.
+OTLP용 익스포터가 포함되어 있다. 그렇다면 다음과 같은 의문이 들 수 있다.
 
 > 각 서비스가 백엔드로 데이터를 직접 전송하는 대신, 어떤 상황에서 컬렉터를
 > 사용하여 데이터를 전송하는가?
