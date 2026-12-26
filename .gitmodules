@@ -2,7 +2,7 @@
 [submodule "themes/docsy"]
 	path = themes/docsy
 	url = https://github.com/docsy/docsy.git
-	docsy-pin = theme/v0.18.1
+	docsy-pin = theme/v0.18.1-77-g0bd002fd
 [submodule "content-modules/opentelemetry-specification"]
 	path = content-modules/opentelemetry-specification
 	url = https://github.com/open-telemetry/opentelemetry-specification.git
