@@ -18,7 +18,7 @@ OpenTelemetry JavaScript SDKは、[opentelemetry-js][]リポジトリへの各�
 > [!TIP]
 >
 > 下のグラフのポイントにマウスを合わせると、値とコミットが表示されます。
-> クリックすると該当コミットへのリンクが開きます。
+> クリックすると該当コミットへのリンクが表示されます。
 
 {{< benchmarks data_url="param:otel-benchmarks.data_url" >}}
 
