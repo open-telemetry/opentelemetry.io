@@ -4,6 +4,7 @@ description: >-
   サイトの依存関係に対するインストール時の動作、Hugo のバージョン要件、更新手順、サプライチェーン制御
 weight: 5
 default_lang_commit: a24b8c5d6144482ee53aa18e9363199c4d6afd51
+drifted_from_default: true
 cSpell:ignore: EBADENGINE ERESOLVE
 ---
 

@@ -2,6 +2,7 @@
 title: 宣言的設定
 weight: 25
 default_lang_commit: 867f1ba6a44275ce3bc7d8708765a78baaa0287f
+drifted_from_default: true
 cSpell:ignore: Customizer Dotel genai sqlcommenter
 ---
 

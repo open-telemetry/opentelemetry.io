@@ -3,6 +3,7 @@ title: ホームページアナウンス
 description: ホームページアナウンスページのフロントマターフィールドとレンダリング動作。
 weight: 60
 default_lang_commit: 38e36ae231c523f9e54499ad6ca05de7c49501c5
+drifted_from_default: true
 ---
 
 ホームページアナウンスには `content/<lang>/announcements/*.md` を使用してください。
