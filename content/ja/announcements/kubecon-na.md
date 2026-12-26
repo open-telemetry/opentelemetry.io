@@ -14,6 +14,7 @@ params:
   # blogPostURL: /blog/2026/kubecon-na/
   blogPostURL: *eventUrl
 default_lang_commit: e40bcd417c14310cf8855f302d7fcb3673cf550c # patched
+drifted_from_default: true
 ---
 
 [**{{% _param title %}}**][LF] • <span class="text-nowrap">11月9日〜12日</span> • ソルトレイクシティ • [詳細][blog]
