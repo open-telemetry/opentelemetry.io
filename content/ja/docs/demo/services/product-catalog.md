@@ -11,8 +11,8 @@ cSpell:ignore: otelcodes otelgrpc otelslog otlploghttp otlpmetrichttp otlptraceh
 すべての商品の取得、特定の商品の検索、または個別の商品の詳細を返すために使用できます。
 
 このサービスでは、後述のとおり OpenTelemetry SDK を手動でセットアップしています。
-デモに含まれるもう 1 つの Go サービスである[チェックアウトサービス](../checkout/)では、かわりに [`otelc`](https://github.com/open-telemetry/opentelemetry-go-compile-instrumentation) によるコンパイル時の計装を使用しています。
-これら 2 つのサービスにより、Go における 2 通りの計装方式（SDK の手動初期化と `otelc`）をどちらも示しています。
+[チェックアウトサービス](../checkout/)は、デモに含まれるもう 1 つの Go サービスです。
+こちらはかわりに [`otelc`](https://github.com/open-telemetry/opentelemetry-go-compile-instrumentation) を使ってコンパイル時に計装されるため、これら 2 つのサービスで Go における 2 通りの計装方式（SDK の手動初期化と `otelc`）を実演しています。
 
 [商品カタログサービスのソースコード](https://github.com/open-telemetry/opentelemetry-demo/blob/main/src/product-catalog/)
 
@@ -91,7 +91,7 @@ func initResource(ctx context.Context) *resource.Resource {
 
 ### シャットダウン {#shutdown}
 
-すべてのテレメトリーが確実にエクスポートされるよう、サービスのシャットダウン時にプロバイダーをシャットダウンする必要があります。
+すべてのテレメトリーが確実にエクスポートされるよう、サービスのシャットダウン時にプロバイダーをシャットダウンすることを推奨します。
 このサービスでは、`main` の遅延関数の中で `initOpenTelemetry` が返すシャットダウン関数を呼び出しています。
 
 ```go
@@ -112,7 +112,7 @@ defer func() {
 
 ### トレースの初期化 {#initializing-tracing}
 
-トレーサープロバイダーは `initTracerProvider` 関数で作成され、バッチスパンプロセッサー付きの OTLP/HTTP トレースエクスポーターを使用します。
+トレーサープロバイダーは `initTracerProvider` 関数で作成され、この関数では OTLP/HTTP トレースエクスポーターとバッチスパンプロセッサーを組み合わせて使用します。
 
 ```go
 func initTracerProvider(ctx context.Context, res *resource.Resource) (*sdktrace.TracerProvider, error) {
@@ -183,7 +183,7 @@ span.AddEvent(msg)
 
 ### メトリクスの初期化 {#initializing-metrics}
 
-メータープロバイダーは `initMeterProvider` 関数で作成され、定期リーダー付きの OTLP/HTTP メトリクスエクスポーターを使用します。
+メータープロバイダーは `initMeterProvider` 関数で作成され、この関数では OTLP/HTTP メトリクスエクスポーターと定期リーダーを組み合わせて使用します。
 
 ```go
 func initMeterProvider(ctx context.Context, res *resource.Resource) (*sdkmetric.MeterProvider, error) {
@@ -227,7 +227,7 @@ OpenTelemetry Collector にログを送信するには 2 つの方法があり�
 
 ### LoggerProvider の初期化 {#loggerprovider-initialization}
 
-ロガープロバイダーは `initLoggerProvider` 関数で作成され、バッチログレコードプロセッサー付きの OTLP/HTTP ログエクスポーターを使用します。
+ロガープロバイダーは `initLoggerProvider` 関数で作成され、この関数では OTLP/HTTP ログエクスポーターとバッチログレコードプロセッサーを組み合わせて使用します。
 
 ```go
 func initLoggerProvider(ctx context.Context, res *resource.Resource) (*sdklog.LoggerProvider, error) {
