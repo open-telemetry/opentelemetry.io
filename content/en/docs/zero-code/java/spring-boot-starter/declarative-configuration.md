@@ -142,7 +142,7 @@ map to `otel.instrumentation/development.java.*`:
 3. Place under `otel.instrumentation/development.java.`
 4. A `/development` suffix on a key indicates an experimental feature (see the
    `translateName` method in
-   [`ConfigPropertiesBackedDeclarativeConfigProperties`](https://github.com/open-telemetry/opentelemetry-java-instrumentation/blob/main/declarative-config-bridge/src/main/java/io/opentelemetry/instrumentation/declarativeconfig/bridge/ConfigPropertiesBackedDeclarativeConfigProperties.java)
+   [`ConfigPropertiesBackedDeclarativeConfigProperties`](https://github.com/open-telemetry/opentelemetry-java-instrumentation/blob/00d923c6fcde01fdc82558b5b1896759f27bf01a/declarative-config-bridge/src/main/java/io/opentelemetry/instrumentation/config/bridge/ConfigPropertiesBackedDeclarativeConfigProperties.java)
    for the reverse mapping)
 
 For example:

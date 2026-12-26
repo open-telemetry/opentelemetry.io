@@ -3826,7 +3826,7 @@
   },
   "https://git-scm.com/docs/gitmergeconflicts#markers": {
     "result": 200,
-    "when": "2026-12-26T12:54:31Z",
+    "when": "2026-12-26T12:55:54Z",
     "via": "lychee",
   },
   "https://gitea.io/": {
@@ -12409,6 +12409,11 @@
     "when": "2026-12-22T05:37:57Z",
     "via": "lychee",
   },
+  "https://github.com/open-telemetry/opentelemetry-java-instrumentation/blob/00d923c6fcde01fdc82558b5b1896759f27bf01a/declarative-config-bridge/src/main/java/io/opentelemetry/instrumentation/config/bridge/ConfigPropertiesBackedDeclarativeConfigProperties.java": {
+    "result": 200,
+    "when": "2026-12-26T12:55:54Z",
+    "via": "lychee",
+  },
   "https://github.com/open-telemetry/opentelemetry-java-instrumentation/blob/e661d314d032e30aea0db8b4030a64a20aae17ae/docs/instrumentation-list.yaml?from_branch=main": {
     "result": 200,
     "when": "2026-12-23T05:37:59Z",
@@ -12422,11 +12427,6 @@
   "https://github.com/open-telemetry/opentelemetry-java-instrumentation/blob/main/declarative-config-bridge/src/main/java/io/opentelemetry/instrumentation/config/bridge/ConfigPropertiesBackedDeclarativeConfigProperties.java": {
     "result": "error",
     "when": "2026-12-26T05:37:51Z",
-    "via": "lychee",
-  },
-  "https://github.com/open-telemetry/opentelemetry-java-instrumentation/blob/main/declarative-config-bridge/src/main/java/io/opentelemetry/instrumentation/declarativeconfig/bridge/ConfigPropertiesBackedDeclarativeConfigProperties.java": {
-    "result": 200,
-    "when": "2026-12-26T12:54:31Z",
     "via": "lychee",
   },
   "https://github.com/open-telemetry/opentelemetry-java-instrumentation/blob/main/docs/contributing/javaagent-structure.md": {
