@@ -22,10 +22,8 @@ otelc --debug go build -o myapp .
 2. アプリケーションが実際に[サポートされているライブラリ](../supported-libraries)を使用していること、
    そして依存しているバージョンが計装ルールで宣言されたサポート範囲内であることを確認してください。
 3. `otelc` のバージョンが要件を満たしていることを確認してください。
-   `opentelemetry-go-compile-contrib` には一般に `otelc >= v1.2.0` が必要であり、
-   GLS 依存の計装（`go.opentelemetry.io/otel/sdk/trace`、`go.opentelemetry.io/otel/trace`、およびログ相関パッケージ）には `otelc >= v1.3.0` が必要です。
-4. `otel.instrumentation.go`（`otelc pin` またはマニュアルで生成）を使用している場合、
-   必要な計装パッケージがインポートされていることと、`go mod tidy` が実行済みであることを確認してください。
+   `opentelemetry-go-compile-contrib` には一般に `otelc >= v1.2.0` が必要であり、GLS に依存する計装（`go.opentelemetry.io/otel/sdk/trace`、`go.opentelemetry.io/otel/trace`、およびログ相関パッケージ）には `otelc >= v1.3.0` が必要です。
+4. `otel.instrumentation.go`（`otelc pin` または手動で生成）を使用している場合、必要な計装パッケージがインポートされていることと、`go mod tidy` が実行済みであることを確認してください。
    `otel.instrumentation.go` が存在する場合、`otelc` は宣言されたパッケージのみを読み込み、自動マニフェスト検出をスキップします。
 5. エクスポーターの設定を確認してください。
    `OTEL_EXPORTER_OTLP_ENDPOINT` が未設定または誤っている場合、テレメトリーの送信先がありません。
@@ -42,12 +40,12 @@ otelc cleanup
 
 ## 詳細なトラブルシューティングガイド {#detailed-troubleshooting-guides}
 
-より深い診断については、各リポジトリの上流トラブルシューティングガイドを参照してください。
+より詳細な診断については、上流の各リポジトリにあるトラブルシューティングガイドを参照してください。
 
 - [ツールチェーンのトラブルシューティング（`otelc`）](https://github.com/open-telemetry/opentelemetry-go-compile-instrumentation/blob/main/docs/troubleshooting.md)：
   `-toolexec` ビルドの失敗、ルールマッチングの診断、計装の差分、およびビルドキャッシュの問題
 - [計装のトラブルシューティング（`otelc-contrib`）](https://github.com/open-telemetry/opentelemetry-go-compile-contrib/blob/main/docs/troubleshooting.md)：
-  ランタイム選択、ラッパーライブラリとの重複スパン、およびフックまたは GLS の制限
+  ランタイムの選択、ラッパーライブラリ使用時のスパンの重複、およびフックまたは GLS の制限
 
 ## ヘルプの入手 {#getting-help}
 
