@@ -14,16 +14,16 @@ Go のビルドプロセスにフックし、アプリケーションのコン�
 >
 > `otelc` コンパイラーツールチェーンは v1.0.0 時点で安定しており、本番環境で使用できます。
 > 一方、`opentelemetry-go-compile-contrib` は現在実験的です。
-> 開発状況を追跡したり、参加するには、コンパイラーツールチェーンについては [opentelemetry-go-compile-instrumentation リポジトリ](https://github.com/open-telemetry/opentelemetry-go-compile-instrumentation)を、計装パッケージについては [opentelemetry-go-compile-contrib リポジトリ](https://github.com/open-telemetry/opentelemetry-go-compile-contrib)をご覧ください。
+> 開発状況を確認したり、開発に参加したりするには、コンパイラーツールチェーンについては [opentelemetry-go-compile-instrumentation リポジトリ](https://github.com/open-telemetry/opentelemetry-go-compile-instrumentation)を、計装パッケージについては [opentelemetry-go-compile-contrib リポジトリ](https://github.com/open-telemetry/opentelemetry-go-compile-contrib)をご覧ください。
 
 ## アーキテクチャとリポジトリ {#architecture-and-repositories}
 
 コンパイル時計装は2つのリポジトリに分かれています。
 
 - [**opentelemetry-go-compile-instrumentation**](https://github.com/open-telemetry/opentelemetry-go-compile-instrumentation)
-  （`otelc`）：`otelc` CLI、`-toolexec` ビルド統合、ルールエンジン、フックインターフェイス（`pkg/hook`）を含む、コアコンパイラー計装ツールチェーンを提供します。
+  （`otelc`）：`otelc` CLI、`-toolexec` によるビルドプロセスへの統合、ルールエンジン、フックインターフェイス（`pkg/hook`）を含む、コンパイラーによる計装の中核を担うツールチェーンを提供します。
 - [**opentelemetry-go-compile-contrib**](https://github.com/open-telemetry/opentelemetry-go-compile-contrib)
-  （`otelc-contrib`）：コンパイル時計装パッケージ（`instrumentation/...`）とサポートランタイムヘルパーパッケージをホストします。
+  （`otelc-contrib`）：コンパイル時計装パッケージ（`instrumentation/...`）と、それらを支えるランタイムヘルパーパッケージをホストします。
 
 > [!IMPORTANT]
 >
