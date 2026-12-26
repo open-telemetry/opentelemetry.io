@@ -7,7 +7,7 @@ type: default
 layout: registry
 body_class: registry td-content
 weight: 20
-default_lang_commit: e4a94862ebc3eb2c87fdbdd5baf72545a449db98
+default_lang_commit: e4a94862ebc3eb2c87fdbdd5baf72545a449db98 # patched
 ---
 
 {{% blocks/lead color="dark" %}}
@@ -16,7 +16,7 @@ default_lang_commit: e4a94862ebc3eb2c87fdbdd5baf72545a449db98
 
 <h1>{{% param title %}}</h1>
 
-{{% param description %}}
+{{% _param description %}}
 
 {{% /blocks/lead %}}
 

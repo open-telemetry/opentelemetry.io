@@ -29,7 +29,7 @@ outputs: [HTML, markdown, JSON]
 
 <h1>{{% param title %}}</h1>
 
-{{% param description %}}
+{{% _param description %}}
 
 {{% /blocks/lead %}}
 
