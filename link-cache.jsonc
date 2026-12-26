@@ -13959,6 +13959,11 @@
     "when": "2026-12-24T05:38:34Z",
     "via": "lychee",
   },
+  "https://github.com/open-telemetry/opentelemetry-specification/blob/v1.64.0/oteps/0232-maturity-of-otel.md": {
+    "result": 200,
+    "when": "2026-12-24T10:32:36Z",
+    "via": "lychee",
+  },
   "https://github.com/open-telemetry/opentelemetry-specification/issues/1413": {
     "result": 200,
     "when": "2026-12-22T05:38:11Z",
@@ -14957,6 +14962,11 @@
   "https://github.com/open-telemetry/semantic-conventions-mainframe": {
     "result": 200,
     "when": "2026-12-25T05:39:16Z",
+    "via": "lychee",
+  },
+  "https://github.com/open-telemetry/semantic-conventions/blob/46de20fa5ee8413b55c0675a2799d7464b7eb4d5/model/README.md#annotations": {
+    "result": 200,
+    "when": "2026-12-24T10:32:36Z",
     "via": "lychee",
   },
   "https://github.com/open-telemetry/semantic-conventions/blob/v1.21.0/docs/system/process-metrics.md": {
@@ -18034,6 +18044,11 @@
     "when": "2026-12-24T05:38:35Z",
     "via": "lychee",
   },
+  "https://kubernetes.io/docs/reference/generated/kubernetes-api/v1.34/#objectmeta-v1-meta": {
+    "result": 200,
+    "when": "2026-12-24T10:32:37Z",
+    "via": "lychee",
+  },
   "https://kubernetes.io/docs/reference/generated/kubernetes-api/v1.34/#podspec-v1-core": {
     "result": 200,
     "when": "2026-12-23T05:38:32Z",
@@ -20945,6 +20960,11 @@
   "https://web.dev/articles/fcp": {
     "result": 200,
     "when": "2026-12-24T05:38:35Z",
+    "via": "lychee",
+  },
+  "https://web.dev/articles/fid": {
+    "result": 200,
+    "when": "2026-12-24T10:32:37Z",
     "via": "lychee",
   },
   "https://web.dev/articles/inp": {
