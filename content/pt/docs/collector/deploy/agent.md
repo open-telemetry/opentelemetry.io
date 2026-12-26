@@ -4,8 +4,7 @@ linkTitle: Padrão de agente
 description: Envie sinais para Collectors e, em seguida, exporte para backends
 aliases: [/docs/collector/deployment/agent]
 weight: 200
-default_lang_commit: 6cebc46de450dd44481a8a6f17c9b3d6f04aa0f2
-drifted_from_default: true
+default_lang_commit: e54edb9d673c8f70765acdaab44485e8d00896b8
 ---
 
 No padrão de implantação de agente, os sinais de telemetria podem vir de:
@@ -73,7 +72,7 @@ receivers:
         endpoint: 0.0.0.0:4318
 
 exporters:
-  prometheusremotewrite: # o exportador PRW, para ingestão de métricas no backend
+  prometheus_remote_write: # o exportador PRW, para ingestão de métricas no backend
     endpoint: https://prw.example.com/v1/api/remote_write
     sending_queue:
       batch:
@@ -82,7 +81,7 @@ service:
   pipelines:
     metrics/prod:
       receivers: [otlp]
-      exporters: [prometheusremotewrite]
+      exporters: [prometheus_remote_write]
 ```
 
 {{% /tab %}} {{% tab Logs %}}
