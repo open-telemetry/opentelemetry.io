@@ -10,10 +10,10 @@ params:
   # Use this when the blog post is ready:
   # blogPostURL: /blog/2026/kubecon-india/
   blogPostURL: *eventUrl
-default_lang_commit: ef30b119c8091c5e3b948e6f1120ddcf5c54455e
+default_lang_commit: ef30b119c8091c5e3b948e6f1120ddcf5c54455e # patched
 ---
 
-[**{{% param title %}}**][LF]が **<span class="text-nowrap">6月18日〜19日</span>にムンバイで開催**。
+[**{{% _param title %}}**][LF]が **<span class="text-nowrap">6月18日〜19日</span>にムンバイで開催**。
 <span class="d-none d-md-inline"><br></span><span class="d-none d-sm-inline">Cloud Native コミュニティと一緒に</span>[協力し、学び、共有しましょう][blog]！
 
 [blog]: <{{% param blogPostURL %}}>

@@ -1,12 +1,6 @@
 _filename-error
 The following package was not found and will be installed
 
-# FIXME: Hugo 0.169+ deprecates reading a page's title by the `param` shortcode,
-# as registry and announcement pages do. Drop this once Docsy's `_param` handles
-# `title`, and use it there.
-
-WARN  deprecated: Using .Param "title" to get the title front matter field
-
 # Missing translation IDs as reported by Hugo's --printI18nWarnings
 #
 # Note that the pt and zh warnings are related to

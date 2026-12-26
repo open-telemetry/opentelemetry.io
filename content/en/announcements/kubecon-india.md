@@ -12,7 +12,7 @@ params:
   blogPostURL: *eventUrl
 ---
 
-[**{{% param title %}}**][LF], **<span class="text-nowrap">18–19 June,</span>
+[**{{% _param title %}}**][LF], **<span class="text-nowrap">18–19 June,</span>
 Mumbai**. <span class="d-none d-md-inline"><br></span> Come [collaborate, learn,
 and share][blog]<span class="d-none d-sm-inline"> with the Cloud Native
 community</span>!
