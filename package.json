@@ -4,7 +4,7 @@
     "scripts/generate-community-data"
   ],
   "config": {
-    "hugo": "0.166.0"
+    "hugo": "0.173.1"
   },
   "scripts": {
     "__check:format:nowrap": "npm run _check:format:any -- --prose-wrap preserve",

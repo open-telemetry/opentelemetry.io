@@ -7,7 +7,7 @@ type: default
 layout: registry
 body_class: registry td-content
 weight: 20
-default_lang_commit: 08e4eeca06e07113e2f9a15be7b47f87b3cf4da6
+default_lang_commit: 08e4eeca06e07113e2f9a15be7b47f87b3cf4da6 # patched
 drifted_from_default: true
 ---
 
@@ -15,9 +15,9 @@ drifted_from_default: true
 
 <!-- markdownlint-disable single-h1 -->
 
-<h1>{{% param title %}}</h1>
+<h1>{{% _param title %}}</h1>
 
-{{% param description %}}
+{{% _param description %}}
 
 {{% /blocks/lead %}}
 

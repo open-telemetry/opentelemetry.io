@@ -6,7 +6,8 @@ developer_note: blocks/coverコラム（以下で使用）は、ファイル名�
 params:
   btn-lg: class="btn btn-lg btn-{1}" role="button"
   show_banner: true
-default_lang_commit: 502a015a5c012b6abc6e042d6f3850f47776234d
+default_lang_commit: 502a015a5c012b6abc6e042d6f3850f47776234d # patched
+drifted_from_default: true
 ---
 
 {{% blocks/cover image_anchor="top" height="max td-below-navbar" %}}
@@ -15,7 +16,7 @@ default_lang_commit: 502a015a5c012b6abc6e042d6f3850f47776234d
 ![OpenTelemetry](/img/logos/opentelemetry-horizontal-color.svg)
 {.otel-logo}
 
-{{% param description %}}
+{{% _param description %}}
 {.display-6}
 
 <div class="td-cta-buttons my-5">
