@@ -396,17 +396,23 @@ meter.create_observable_gauge(
 
 ## Logs
 
-The logs API & SDK are currently under development. To start collecting logs,
-you need to initialize a
+The logs API and SDK are stable since version 1.46.0 of `opentelemetry-api`
+and `opentelemetry-sdk`. To start collecting logs, you need to initialize a
 [`LoggerProvider`](/docs/specs/otel/logs/api/#loggerprovider) and optionally set
 it as the global default. Then use Python's built-in logging module to create
 log records that OpenTelemetry can process.
 
+`LoggingHandler` was deprecated in `opentelemetry-sdk` version 1.40.0 and
+removed in version 1.46.0. It now lives in the
+`opentelemetry-instrumentation-logging` package, so install it with
+`pip install opentelemetry-instrumentation-logging`.
+
 ```python
 import logging
-from opentelemetry.sdk._logs import LoggerProvider, LoggingHandler
-from opentelemetry.sdk._logs.export import BatchLogRecordProcessor, ConsoleLogRecordExporter # ConsoleLogExporter on versions earlier than 1.39.0
-from opentelemetry._logs import set_logger_provider
+from opentelemetry.instrumentation.logging.handler import LoggingHandler
+from opentelemetry.logs import set_logger_provider
+from opentelemetry.sdk.logs import LoggerProvider
+from opentelemetry.sdk.logs.export import BatchLogRecordProcessor, ConsoleLogRecordExporter
 
 provider = LoggerProvider()
 processor = BatchLogRecordProcessor(ConsoleLogRecordExporter())
