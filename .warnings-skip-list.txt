@@ -1,6 +1,12 @@
 _filename-error
 The following package was not found and will be installed
 
+# FIXME: Hugo 0.169+ deprecates reading a page's title or description by the
+# `param` shortcode, as home, registry and announcement pages do.
+
+WARN  deprecated: Using .Param "title" to get the title front matter field
+WARN  deprecated: Using .Param "description" to get the description front matter field
+
 # Missing translation IDs as reported by Hugo's --printI18nWarnings
 #
 # Note that the pt and zh warnings are related to
