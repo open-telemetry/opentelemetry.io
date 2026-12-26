@@ -15,7 +15,7 @@ params:
 ![OpenTelemetry](/img/logos/opentelemetry-horizontal-color.svg)
 {.otel-logo}
 
-{{% param description %}}
+{{% _param description %}}
 {.display-6}
 
 <div class="td-cta-buttons my-5">

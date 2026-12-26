@@ -2,8 +2,7 @@
 title: はじめに
 description: 計装コードを書かずに Go アプリケーションからテレメトリーをキャプチャします。
 weight: 5
-default_lang_commit: 6c5fa98db5cb963c9605406c4190eb7af2ee9322
-drifted_from_default: true
+default_lang_commit: 7082e29308d8a9a44d63afe1b54e3fd457968b21
 cSpell:ignore: GOFLAGS
 ---
 
@@ -11,7 +10,7 @@ cSpell:ignore: GOFLAGS
 
 ## 前提条件 {#prerequisites}
 
-- [Go](https://go.dev/) 1.25 以降
+- [Go](https://go.dev/) 1.26 以降
 
 ## otelc のインストール {#install-otelc}
 
@@ -53,9 +52,29 @@ otelc go build -o myapp .
 
 `go` の後に続くすべての引数はツールチェーンに転送されるため、ビルドの残りの部分は変わりません。
 このツールはビルドをインターセプトし、アプリケーションとその依存関係にマッチする計装ルールを適用して、計装済みバイナリを生成します。
-フラグ、パッケージ引数、出力パスなど、ビルドのその他すべては通常の `go build` とまったく同じように動作します。
+ビルドのその他すべて（フラグ、パッケージ引数、出力パス）は通常の `go build` とまったく同じように動作します。
 
-デフォルトでは、`otelc` はモジュール内のサポートされているライブラリを検出し、設定やコード変更なしで自動的に計装します。
+`otelc go install`、`otelc go run`、`otelc go test` も同様に動作します。
+`otelc go run` では、パッケージの後の引数は `go run` と同様にプログラムに転送され、プログラム終了後に `go.mod` が復元されます。
+
+```sh
+otelc go run . -addr :8080
+```
+
+デフォルトでは、`otelc` は [`opentelemetry-go-compile-contrib`](https://github.com/open-telemetry/opentelemetry-go-compile-contrib) マニフェストから適用可能な計装を検出し、ビルドの間だけ有効な一時的な設定を生成します。
+設定やコード変更は不要です。
+
+### 計装を Go モジュールの依存関係として固定する {#pin-instrumentations-as-go-module-dependencies}
+
+再現可能で監査可能なビルドのために、モジュールディレクトリで `otelc pin` を実行します。
+
+```sh
+otelc pin
+```
+
+`otelc pin` は依存関係に適用可能な計装を検出し、`otel.instrumentation.go` ファイルにブランクインポートを書き込み（標準の `//go:build tools` 制約を使用）、`go mod tidy` を実行します。
+`otel.instrumentation.go`、`go.mod`、`go.sum` をコミットすることで、通常の Go モジュール依存関係と同様にコンパイル時計装の追跡、固定、監査、更新が可能になります。
+詳細は[設定](../configuration)を参照してください。
 
 ### go build をそのまま使い続ける {#keep-using-go-build}
 
@@ -76,7 +95,7 @@ go build -o myapp .
 
 ```dockerfile
 # ビルドステージ
-FROM golang:1.25 AS build
+FROM golang:1.26 AS build
 WORKDIR /src
 COPY . .
 RUN go install go.opentelemetry.io/otelc/tool/cmd/otelc@latest
@@ -89,7 +108,7 @@ ENTRYPOINT ["/myapp"]
 ```
 
 計装はバイナリにコンパイルされるため、ランタイムステージでは追加のものは不要です。
-アタッチするエージェントも、追加の起動ステップもありません。
+アタッチするエージェントも追加の起動ステップもありません。
 
 ## アプリケーションの実行とテレメトリーのエクスポート {#run-the-application-and-export-telemetry}
 
