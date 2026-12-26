@@ -85,7 +85,7 @@ OBI は、テレメトリーにスキーマ URL `https://open-telemetry.github.i
 > - v0.12.1 以降、サーバー側の Redis および Memcached の計測値では `db.client.operation.duration` のかわりに `db.server.operation.duration` を使用します。
 >   これらのサーバー側計測値をクエリするダッシュボードやアラートを更新してください。
 
-.NET のプロセッサー数とヒープサイズのインストゥルメントは、OTLP では UpDownCounter、Prometheus では Gauge を使用します。
+.NET のプロセッサー数とヒープサイズの計装は、OTLP では UpDownCounter、Prometheus では Gauge を使用します。
 
 OBI は[スパンメトリクス](https://github.com/open-telemetry/opentelemetry-collector-contrib/tree/main/connector/spanmetricsconnector)と[サービスグラフメトリクス](https://github.com/open-telemetry/opentelemetry-collector-contrib/tree/main/connector/servicegraphconnector)もエクスポートできます。
 これらは [`features`](../configure/options/) 構成オプションで有効にできます。
