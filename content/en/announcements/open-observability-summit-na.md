@@ -9,7 +9,7 @@ params:
     https://events.linuxfoundation.org/observability-summit-north-america/
 ---
 
-[**{{% param title %}}**][event], **<span class="text-nowrap">May 21–22,</span>
+[**{{% _param title %}}**][event], **<span class="text-nowrap">May 21–22,</span>
 Minneapolis**. <span class="d-none DISABLE-d-md-inline"><br></span> [Register][]
 now or view the [schedule][]!
 

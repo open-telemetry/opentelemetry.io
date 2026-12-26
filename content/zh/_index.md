@@ -16,7 +16,7 @@ drifted_from_default: true
 {.otel-logo}
 
 <!-- prettier-ignore -->
-{{% param description %}}
+{{% _param description %}}
 {.display-6}
 
 <div class="l-primary-buttons mt-5">
