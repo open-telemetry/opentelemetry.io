@@ -3,8 +3,7 @@ title: 依存関係の管理
 description: >-
   サイトの依存関係に対するインストール時の動作、Hugo のバージョン要件、更新手順、サプライチェーン制御
 weight: 5
-default_lang_commit: a24b8c5d6144482ee53aa18e9363199c4d6afd51
-drifted_from_default: true
+default_lang_commit: 3d9e1a69d92ee9e956f3e4ec7af3c4a3a0da48dc
 cSpell:ignore: EBADENGINE ERESOLVE
 ---
 
@@ -85,10 +84,8 @@ Dart Sass（`sass-embedded` パッケージ）は、同一メジャーバージ�
 - [`module-template.yaml`][] の `module.hugoVersion.min` として宣言されています。
 - これを下回ると Hugo がビルド時に警告を出し、[ビルドログチェック][build-log check]がその警告を CI の失敗に変えます。
 
-[Docsy][] が要求する Hugo の最小バージョンと一致しますが、このサイトがより新しい Hugo の機能や修正に依存する場合は例外であり、各機能や修正はここに記載されます。
-
-- **0.166.0**。マウントの `files` パターンは、修正後の glob エンジンにおける `**/` のマッチング規則を使用します。
-  この規則では、`**/` はゼロ個のディレクトリにはマッチしなくなりました。
+[Docsy][] が要求する Hugo の最小バージョンと一致しますが、このサイトがより新しい Hugo の機能や修正に依存する場合は例外です。
+各機能や修正はここに記載してください。
 
 ## 依存関係の更新 {#updating}
 
