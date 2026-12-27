@@ -5,6 +5,10 @@ date: 2027-01-14
 author: '[anarwal](https://github.com/anarwal)'
 issue: https://github.com/open-telemetry/opentelemetry.io/issues/13161
 sig: 'Collector SIG'
+announcement:
+  Reliability and security teams can query the same OpenTelemetry signals.
+  Part three of our series covers a shared model for both teams, so they use
+  the same names and attributes during an incident.
 cSpell:ignore: anarwal
 ---
 
