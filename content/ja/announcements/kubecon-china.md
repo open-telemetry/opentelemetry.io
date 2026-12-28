@@ -11,8 +11,7 @@ params:
   # Use this when the blog post is ready:
   # blogPostURL: /blog/2026/kubecon-china/
   blogPostURL: *eventUrl
-default_lang_commit: 2b88c43e50fb99c601ededa24b1f3a461fef9ac0 # patched
-drifted_from_default: true
+default_lang_commit: fa6c26b982ffce48f50264e598bcc3e7b0e9eb12
 ---
 
 [**{{% _param title %}}**][LF] • <span class="text-nowrap">9月7日〜9日</span> •

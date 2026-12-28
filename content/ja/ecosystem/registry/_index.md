@@ -6,8 +6,7 @@ type: default
 layout: registry
 body_class: registry td-content
 weight: 20
-default_lang_commit: f5b3c44e7ed3e98a7307379e8c867750dd2f1dea # patched
-drifted_from_default: true
+default_lang_commit: fa6c26b982ffce48f50264e598bcc3e7b0e9eb12
 ---
 
 {{% blocks/lead color="dark" %}}
