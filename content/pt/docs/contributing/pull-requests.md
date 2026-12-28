@@ -6,6 +6,7 @@ description:
 aliases: [new-content]
 weight: 15
 default_lang_commit: 6ce0f45ce4b7bbb4e85bef99709711edccec8a21
+drifted_from_default: true
 ---
 
 Para contribuir com novos conteúdos ou melhorar a documentação existente,
