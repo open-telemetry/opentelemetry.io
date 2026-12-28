@@ -97,11 +97,7 @@ The minimum Hugo version this site can be built with:
   warning into a CI failure.
 
 It matches the minimum Hugo version required by [Docsy][], except when this site
-depends on a later Hugo feature or fix, with each such feature or fix named
-here:
-
-- **0.166.0**. The mount `files` patterns use the fixed glob engine semantics of
-  `**/`, which no longer matches zero directories.
+depends on a later Hugo feature or fix. Name each such feature or fix here.
 
 ## Updating dependencies {#updating}
 

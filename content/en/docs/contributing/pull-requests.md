@@ -527,7 +527,7 @@ create a merge conflict. You must resolve all merge conflicts in your PR.
    and `===`. Resolve the conflict and delete the conflict marker.
 
    For more information, see
-   [How conflicts are presented](https://git-scm.com/docs/git-merge#_how_conflicts_are_presented).
+   [Merge conflict markers](https://git-scm.com/docs/gitmergeconflicts#markers).
 
 1. Add the files to the changeset:
 

@@ -40,7 +40,7 @@ duplicate the cascaded parameters.
 Keep the banner text short and concise. A common body template is:
 
 ```markdown
-[**{{%/* param title */%}}**][LF], **<span class="text-nowrap">March
+[**{{%/* _param title */%}}**][LF], **<span class="text-nowrap">March
 23–26,</span> Amsterdam**. <span class="d-none d-md-inline"><br></span> Come
 [collaborate, learn, and share][blog]<span class="d-none d-sm-inline"> with the
 Cloud Native community</span>!

@@ -1,7 +1,7 @@
 ---
 title: 宣言的設定
 weight: 25
-default_lang_commit: 867f1ba6a44275ce3bc7d8708765a78baaa0287f
+default_lang_commit: 66eeec618f69b4bfb59739377998c76bd373c788
 cSpell:ignore: Customizer Dotel genai sqlcommenter
 ---
 
@@ -121,7 +121,7 @@ otel:
 1. `otel.instrumentation.` 接頭辞を取り除く
 2. 各セグメントで `-` を `_` に置き換える
 3. `otel.instrumentation/development.java.` 配下に配置する
-4. キーの `/development` 接尾辞は実験的な機能を示す（逆マッピングについては [`ConfigPropertiesBackedDeclarativeConfigProperties`](https://github.com/open-telemetry/opentelemetry-java-instrumentation/blob/main/declarative-config-bridge/src/main/java/io/opentelemetry/instrumentation/config/bridge/ConfigPropertiesBackedDeclarativeConfigProperties.java) の `translateName` メソッドを参照）
+4. キーの `/development` 接尾辞は実験的な機能を示す（逆マッピングについては [`ConfigPropertiesBackedDeclarativeConfigProperties`](https://github.com/open-telemetry/opentelemetry-java-instrumentation/blob/00d923c6fcde01fdc82558b5b1896759f27bf01a/declarative-config-bridge/src/main/java/io/opentelemetry/instrumentation/config/bridge/ConfigPropertiesBackedDeclarativeConfigProperties.java) の `translateName` メソッドを参照）
 
 例:
 

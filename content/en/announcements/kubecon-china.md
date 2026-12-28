@@ -13,7 +13,7 @@ params:
   blogPostURL: *eventUrl
 ---
 
-[**{{% param title %}}**][LF] • <span class="text-nowrap">Sep 7–9</span> •
+[**{{% _param title %}}**][LF] • <span class="text-nowrap">Sep 7–9</span> •
 Shanghai • [Details][blog]
 
 [blog]: <{{% param blogPostURL %}}>

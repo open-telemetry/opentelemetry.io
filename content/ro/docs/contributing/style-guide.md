@@ -40,7 +40,7 @@ Următoarele secțiuni conțin îndrumări specifice proiectului OpenTelemetry.
 [pull request]:
   https://docs.github.com/en/get-started/learning-about-github/github-glossary#pull-request
 
-## Listă de cuvinte OpenTelemetry.io {#openTelemetry.io-word-list}
+## Listă de cuvinte OpenTelemetry.io {#opentelemetryio-word-list}
 
 O listă de termeni și cuvinte specifice OpenTelemetry care trebuie utilizate în
 mod consecvent pe tot site-ul:

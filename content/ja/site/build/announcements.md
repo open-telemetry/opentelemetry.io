@@ -2,7 +2,7 @@
 title: ホームページアナウンス
 description: ホームページアナウンスページのフロントマターフィールドとレンダリング動作。
 weight: 60
-default_lang_commit: 38e36ae231c523f9e54499ad6ca05de7c49501c5
+default_lang_commit: 3d9e1a69d92ee9e956f3e4ec7af3c4a3a0da48dc
 ---
 
 ホームページアナウンスには `content/<lang>/announcements/*.md` を使用してください。
@@ -36,7 +36,7 @@ default_lang_commit: 38e36ae231c523f9e54499ad6ca05de7c49501c5
 一般的な本文テンプレートは以下のとおりです。
 
 ```markdown
-[**{{%/* param title */%}}**][LF], **<span class="text-nowrap">March
+[**{{%/* _param title */%}}**][LF], **<span class="text-nowrap">March
 23–26,</span> Amsterdam**. <span class="d-none d-md-inline"><br></span> Come
 [collaborate, learn, and share][blog]<span class="d-none d-sm-inline"> with the
 Cloud Native community</span>!
