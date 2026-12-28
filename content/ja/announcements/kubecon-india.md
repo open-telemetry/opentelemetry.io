@@ -10,8 +10,7 @@ params:
   # Use this when the blog post is ready:
   # blogPostURL: /blog/2026/kubecon-india/
   blogPostURL: *eventUrl
-default_lang_commit: ef30b119c8091c5e3b948e6f1120ddcf5c54455e # patched
-drifted_from_default: true
+default_lang_commit: 3d9e1a69d92ee9e956f3e4ec7af3c4a3a0da48dc
 ---
 
 [**{{% _param title %}}**][LF]が **<span class="text-nowrap">6月18日〜19日</span>にムンバイで開催**。
