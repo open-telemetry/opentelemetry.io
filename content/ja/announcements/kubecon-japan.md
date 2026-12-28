@@ -8,8 +8,7 @@ params:
   eventUrl: &eventUrl >-
     https://events.linuxfoundation.org/kubecon-cloudnativecon-japan/
   blogPostURL: /blog/2026/kubecon-japan/
-default_lang_commit: 7cded84e3bd5923350bc541714655e12401a59cf # patched
-drifted_from_default: true
+default_lang_commit: e92d9ea8a73e7563325292a3e19b8a743b7026e5
 ---
 
 [**{{% _param title %}}**][LF], **<span class="text-nowrap">July 28–30,</span>
