@@ -3,6 +3,7 @@ title: Propagação
 description: Propagação de contexto para o SDK Python
 weight: 65
 default_lang_commit: 424d7671919b2bcf0850a027b4b24786c45e2afd
+drifted_from_default: true
 cSpell:ignore: desserializado sqlcommenter
 ---
 

@@ -4,7 +4,7 @@ linkTitle: 構成
 description: .NET の自動計装の構成と設定
 aliases: [/docs/languages/net/automatic/config]
 weight: 20
-default_lang_commit: f4d4541a2ea5a21c67422fc99c4260ae3feb2baa
+default_lang_commit: 4258fd688822ce81d7dc2c1770dffc54468629b7
 # prettier-ignore
 cSpell:ignore: AZUREAPPSERVICE AZURECONTAINERAPPS CLSID CORECLR dylib ILREWRITE LOGRECORD NETFX OPERATINGSYSTEM PROCESSRUNTIME SQLCLIENT UNHANDLEDEXCEPTION
 ---
@@ -99,13 +99,13 @@ cSpell:ignore: AZUREAPPSERVICE AZURECONTAINERAPPS CLSID CORECLR dylib ILREWRITE 
 
 | ID                   | 説明                              | ドキュメント                                                                                                                                                                                                                                        | ステータス                                                |
 | -------------------- | --------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------- |
-| `AZUREAPPSERVICE`    | Azure App Service ディテクター    | [Azure リソースディテクターのドキュメント](https://github.com/open-telemetry/opentelemetry-dotnet-contrib/blob/Resources.Azure-1.21.0-beta.1/src/OpenTelemetry.Resources.Azure/README.md)                                                           | [Experimental](/docs/specs/otel/versioning-and-stability) |
-| `AZURECONTAINERAPPS` | Azure Container Apps ディテクター | [Azure リソースディテクターのドキュメント](https://github.com/open-telemetry/opentelemetry-dotnet-contrib/blob/Resources.Azure-1.21.0-beta.1/src/OpenTelemetry.Resources.Azure/README.md) **.NET Framework ではサポートされていません**             | [Experimental](/docs/specs/otel/versioning-and-stability) |
-| `CONTAINER`          | Container ディテクター            | [Container リソースディテクターのドキュメント](https://github.com/open-telemetry/opentelemetry-dotnet-contrib/blob/Resources.Container-1.21.0-beta.1/src/OpenTelemetry.Resources.Container/README.md) **.NET Framework ではサポートされていません** | [Experimental](/docs/specs/otel/versioning-and-stability) |
-| `HOST`               | Host ディテクター                 | [Host リソースディテクターのドキュメント](https://github.com/open-telemetry/opentelemetry-dotnet-contrib/blob/Resources.Host-1.21.0-beta.1/src/OpenTelemetry.Resources.Host/README.md)                                                              | [Experimental](/docs/specs/otel/versioning-and-stability) |
-| `OPERATINGSYSTEM`    | Operating System ディテクター     | [Operating System リソースディテクターのドキュメント](https://github.com/open-telemetry/opentelemetry-dotnet-contrib/blob/Resources.OperatingSystem-1.21.0-beta.1/src/OpenTelemetry.Resources.OperatingSystem/README.md)                            | [Experimental](/docs/specs/otel/versioning-and-stability) |
-| `PROCESS`            | Process ディテクター              | [Process リソースディテクターのドキュメント](https://github.com/open-telemetry/opentelemetry-dotnet-contrib/blob/Resources.Process-1.21.0-rc.1/src/OpenTelemetry.Resources.Process/README.md)                                                       | [Experimental](/docs/specs/otel/versioning-and-stability) |
-| `PROCESSRUNTIME`     | Process Runtime ディテクター      | [Process Runtime リソースディテクターのドキュメント](https://github.com/open-telemetry/opentelemetry-dotnet-contrib/blob/Resources.ProcessRuntime-1.21.0-beta.1/src/OpenTelemetry.Resources.ProcessRuntime/README.md)                               | [Experimental](/docs/specs/otel/versioning-and-stability) |
+| `AZUREAPPSERVICE`    | Azure App Service ディテクター    | [Azure リソースディテクターのドキュメント](https://github.com/open-telemetry/opentelemetry-dotnet-contrib/blob/Resources.Azure-1.22.0-beta.1/src/OpenTelemetry.Resources.Azure/README.md)                                                           | [Experimental](/docs/specs/otel/versioning-and-stability) |
+| `AZURECONTAINERAPPS` | Azure Container Apps ディテクター | [Azure リソースディテクターのドキュメント](https://github.com/open-telemetry/opentelemetry-dotnet-contrib/blob/Resources.Azure-1.22.0-beta.1/src/OpenTelemetry.Resources.Azure/README.md) **.NET Framework ではサポートされていません**             | [Experimental](/docs/specs/otel/versioning-and-stability) |
+| `CONTAINER`          | Container ディテクター            | [Container リソースディテクターのドキュメント](https://github.com/open-telemetry/opentelemetry-dotnet-contrib/blob/Resources.Container-1.22.0-beta.1/src/OpenTelemetry.Resources.Container/README.md) **.NET Framework ではサポートされていません** | [Experimental](/docs/specs/otel/versioning-and-stability) |
+| `HOST`               | Host ディテクター                 | [Host リソースディテクターのドキュメント](https://github.com/open-telemetry/opentelemetry-dotnet-contrib/blob/Resources.Host-1.22.0-beta.1/src/OpenTelemetry.Resources.Host/README.md)                                                              | [Experimental](/docs/specs/otel/versioning-and-stability) |
+| `OPERATINGSYSTEM`    | Operating System ディテクター     | [Operating System リソースディテクターのドキュメント](https://github.com/open-telemetry/opentelemetry-dotnet-contrib/blob/Resources.OperatingSystem-1.22.0-beta.1/src/OpenTelemetry.Resources.OperatingSystem/README.md)                            | [Experimental](/docs/specs/otel/versioning-and-stability) |
+| `PROCESS`            | Process ディテクター              | [Process リソースディテクターのドキュメント](https://github.com/open-telemetry/opentelemetry-dotnet-contrib/blob/Resources.Process-1.22.0-rc.1/src/OpenTelemetry.Resources.Process/README.md)                                                       | [Experimental](/docs/specs/otel/versioning-and-stability) |
+| `PROCESSRUNTIME`     | Process Runtime ディテクター      | [Process Runtime リソースディテクターのドキュメント](https://github.com/open-telemetry/opentelemetry-dotnet-contrib/blob/Resources.ProcessRuntime-1.22.0-beta.1/src/OpenTelemetry.Resources.ProcessRuntime/README.md)                               | [Experimental](/docs/specs/otel/versioning-and-stability) |
 
 ## プロパゲーター {#propagators}
 
@@ -138,17 +138,29 @@ cSpell:ignore: AZUREAPPSERVICE AZURECONTAINERAPPS CLSID CORECLR dylib ILREWRITE 
 \[2\]: `traceidratio` および `parentbased_traceidratio` サンプラーの場合: サンプリング確率。[0..1] の範囲の数値です（例: "0.25"）。
 デフォルトは 1.0 です。
 
+## エグゼンプラー {#exemplars}
+
+エグゼンプラーは、計測が記録されたときにアクティブだったトレースとスパンに関連付けられたサンプル計測値です。
+詳細については、[OpenTelemetry .NET SDK のドキュメント](https://github.com/open-telemetry/opentelemetry-dotnet/blob/core-1.22.0/docs/metrics/customizing-the-sdk/README.md#exemplars)を参照してください。
+
+| 環境変数                       | 説明                                               | デフォルト値 | ステータス                                          |
+| ------------------------------ | -------------------------------------------------- | ------------ | --------------------------------------------------- |
+| `OTEL_METRICS_EXEMPLAR_FILTER` | どの計測値がエグゼンプラーになれるかを選択します。 | `always_off` | [Stable](/docs/specs/otel/versioning-and-stability) |
+
+フィルターは `always_off`、`always_on`、`trace_based` を受け付けます。
+`trace_based` フィルターは、サンプリングされたスパンがアクティブな間に記録された計測値を許可します。
+
+[ファイルベースの設定](https://github.com/open-telemetry/opentelemetry-dotnet-instrumentation/blob/v1.21.0/docs/file-based-configuration.md#exemplar-filter)では、`meter_provider.exemplar_filter` のデフォルトは `trace_based` です。
+
 ## エクスポーター {#exporters}
 
 エクスポーターはテレメトリーを出力します。
 
 | 環境変数                | 説明                                                                                                      | デフォルト値 | ステータス                                          |
 | ----------------------- | --------------------------------------------------------------------------------------------------------- | ------------ | --------------------------------------------------- |
-| `OTEL_TRACES_EXPORTER`  | カンマ区切りのエクスポーターのリスト。サポートされるオプション: `otlp`、`zipkin` [1]、`console`、`none`。 | `otlp`       | [Stable](/docs/specs/otel/versioning-and-stability) |
+| `OTEL_TRACES_EXPORTER`  | カンマ区切りのエクスポーターのリスト。サポートされるオプション: `otlp`、`console`、`none`。               | `otlp`       | [Stable](/docs/specs/otel/versioning-and-stability) |
 | `OTEL_METRICS_EXPORTER` | カンマ区切りのエクスポーターのリスト。サポートされるオプション: `otlp`、`prometheus`、`console`、`none`。 | `otlp`       | [Stable](/docs/specs/otel/versioning-and-stability) |
 | `OTEL_LOGS_EXPORTER`    | カンマ区切りのエクスポーターのリスト。サポートされるオプション: `otlp`、`console`、`none`。               | `otlp`       | [Stable](/docs/specs/otel/versioning-and-stability) |
-
-**[1]**: `zipkin` は非推奨であり、今後のリリースで削除されます。
 
 ### トレースエクスポーター {#traces-exporter}
 
@@ -178,7 +190,7 @@ cSpell:ignore: AZUREAPPSERVICE AZURECONTAINERAPPS CLSID CORECLR dylib ILREWRITE 
 
 OTLP エクスポーターを有効にするには、`OTEL_TRACES_EXPORTER`/`OTEL_METRICS_EXPORTER`/`OTEL_LOGS_EXPORTER` 環境変数を `otlp` に設定します。
 
-環境変数を使用して OTLP エクスポーターをカスタマイズするには、[OTLP エクスポーターのドキュメント](https://github.com/open-telemetry/opentelemetry-dotnet/tree/core-1.21.0/src/OpenTelemetry.Exporter.OpenTelemetryProtocol#environment-variables)を参照してください。
+環境変数を使用して OTLP エクスポーターをカスタマイズするには、[OTLP エクスポーターのドキュメント](https://github.com/open-telemetry/opentelemetry-dotnet/tree/core-1.22.0/src/OpenTelemetry.Exporter.OpenTelemetryProtocol#environment-variables)を参照してください。
 重要な環境変数は以下の通りです。
 
 | 環境変数                                            | 説明                                                                                                                                                                               | デフォルト値                                                                         | ステータス                                          |
@@ -253,20 +265,7 @@ Prometheus エクスポーターを有効にするには、`OTEL_METRICS_EXPORTE
 
 エクスポーターは `http://localhost:9464/metrics` でメトリクスの HTTP エンドポイントを公開し、レスポンスを 300 ミリ秒間キャッシュします。
 
-詳細については、[Prometheus Exporter HttpListener のドキュメント](https://github.com/open-telemetry/opentelemetry-dotnet/tree/coreunstable-1.21.0-beta.1/src/OpenTelemetry.Exporter.Prometheus.HttpListener)を参照してください。
-
-### Zipkin {#zipkin}
-
-**ステータス**: [Deprecated](/docs/specs/otel/versioning-and-stability)
-
-Zipkin エクスポーターを有効にするには、`OTEL_TRACES_EXPORTER` 環境変数を `zipkin` に設定します。
-
-環境変数を使用して Zipkin エクスポーターをカスタマイズするには、[Zipkin エクスポーターのドキュメント](https://github.com/open-telemetry/opentelemetry-dotnet/tree/core-1.21.0/src/OpenTelemetry.Exporter.Zipkin#configuration-using-environment-variables)を参照してください。
-重要な環境変数は以下の通りです。
-
-| 環境変数                        | 説明       | デフォルト値                         | ステータス                                          |
-| ------------------------------- | ---------- | ------------------------------------ | --------------------------------------------------- |
-| `OTEL_EXPORTER_ZIPKIN_ENDPOINT` | Zipkin URL | `http://localhost:9411/api/v2/spans` | [Stable](/docs/specs/otel/versioning-and-stability) |
+詳細については、[Prometheus Exporter HttpListener のドキュメント](https://github.com/open-telemetry/opentelemetry-dotnet/tree/coreunstable-1.22.0-beta.1/src/OpenTelemetry.Exporter.Prometheus.HttpListener)を参照してください。
 
 ## 追加設定 {#additional-settings}
 
@@ -282,8 +281,8 @@ Zipkin エクスポーターを有効にするには、`OTEL_TRACES_EXPORTER` �
 | `OTEL_DOTNET_AUTO_TRACES_ADDITIONAL_LEGACY_SOURCES` | 起動時にトレーサーに追加されるレガシーソース名のカンマ区切りリスト。`System.Diagnostics.ActivitySource` API を使用せずに作成された `System.Diagnostics.Activity` オブジェクトをキャプチャするために使用します。                                                                                                                                                                                                                                                                                                       |                                  | [Experimental](/docs/specs/otel/versioning-and-stability) |
 | `OTEL_DOTNET_AUTO_FLUSH_ON_UNHANDLEDEXCEPTION`      | [AppDomain.UnhandledException](https://docs.microsoft.com/dotnet/api/system.appdomain.unhandledexception) イベントが発生したときにテレメトリーデータをフラッシュするかどうかを制御します。テレメトリーデータの欠落と未処理の例外の両方が発生していると思われる場合に `true` に設定してください。                                                                                                                                                                                                                      | `false`                          | [Experimental](/docs/specs/otel/versioning-and-stability) |
 | `OTEL_DOTNET_AUTO_METRICS_ADDITIONAL_SOURCES`       | 起動時にメーターに追加される `System.Diagnostics.Metrics.Meter` 名のカンマ区切りリスト。手動で作成されたメトリクスをキャプチャするために使用します。                                                                                                                                                                                                                                                                                                                                                                  |                                  | [Experimental](/docs/specs/otel/versioning-and-stability) |
-| `OTEL_DOTNET_AUTO_PLUGINS`                          | `OpenTelemetry.AutoInstrumentation.PluginApi` プラグインタイプのコロン区切りリスト。[アセンブリ修飾名](https://docs.microsoft.com/dotnet/api/system.type.assemblyqualifiedname?view=net-6.0#system-type-assemblyqualifiedname)で指定します。_注: タイプ名にカンマが含まれる場合があるため、このリストはコロン区切りである必要があります。_ プラグインの書き方の詳細については、[plugins.md](https://github.com/open-telemetry/opentelemetry-dotnet-instrumentation/blob/v1.20.0/docs/plugins.md) を参照してください。 |                                  | [Experimental](/docs/specs/otel/versioning-and-stability) |
-| `OTEL_DOTNET_AUTO_APP_DOMAIN_STRATEGY`              | .NET Framework のみ。自動計装がデフォルト以外の AppDomain をどのように処理するかを定義します。サポートされる値: `LoaderOptimizationSingleDomain`、`AssemblyRedirect`、`None`。詳細については、[.NET Framework AppDomain strategy](https://github.com/open-telemetry/opentelemetry-dotnet-instrumentation/blob/v1.20.0/docs/netfx-appdomain-strategy.md) を参照してください。                                                                                                                                          | `LoaderOptimizationSingleDomain` | [Experimental](/docs/specs/otel/versioning-and-stability) |
+| `OTEL_DOTNET_AUTO_PLUGINS`                          | `OpenTelemetry.AutoInstrumentation.PluginApi` プラグインタイプのコロン区切りリスト。[アセンブリ修飾名](https://docs.microsoft.com/dotnet/api/system.type.assemblyqualifiedname?view=net-6.0#system-type-assemblyqualifiedname)で指定します。_注: タイプ名にカンマが含まれる場合があるため、このリストはコロン区切りである必要があります。_ プラグインの書き方の詳細については、[plugins.md](https://github.com/open-telemetry/opentelemetry-dotnet-instrumentation/blob/v1.21.0/docs/plugins.md) を参照してください。 |                                  | [Experimental](/docs/specs/otel/versioning-and-stability) |
+| `OTEL_DOTNET_AUTO_APP_DOMAIN_STRATEGY`              | .NET Framework のみ。自動計装がデフォルト以外の AppDomain をどのように処理するかを定義します。サポートされる値: `LoaderOptimizationSingleDomain`、`AssemblyRedirect`、`None`。詳細については、[.NET Framework AppDomain strategy](https://github.com/open-telemetry/opentelemetry-dotnet-instrumentation/blob/v1.21.0/docs/netfx-appdomain-strategy.md) を参照してください。                                                                                                                                          | `LoaderOptimizationSingleDomain` | [Experimental](/docs/specs/otel/versioning-and-stability) |
 
 ## RuleEngine {#ruleengine}
 

@@ -175,5 +175,5 @@ Enforcement at a glance:
 [Supply-chain audit]: ../../build/dependencies/#audit
 [tuf]: https://theupdateframework.io/docs/security/
 [Verify, don't trust]: #verify
-[Yarn]: https://yarnpkg.com/advanced/lifecycle-scripts
+[Yarn]: https://yarnpkg.com/appendix/lifecycle-scripts
 <!-- prettier-ignore-end -->

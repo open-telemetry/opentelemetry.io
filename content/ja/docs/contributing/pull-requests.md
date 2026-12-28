@@ -3,7 +3,7 @@ title: コンテンツの提出
 description: GitHub UI 利用して、またはローカルのフォークから、新しいコンテンツまたはコンテンツの変更を提出する方法を学びます
 aliases: [new-content]
 weight: 15
-default_lang_commit: 7f94db6f324d9c0e1828f4800fe6eeb789788afc
+default_lang_commit: 66eeec618f69b4bfb59739377998c76bd373c788
 ---
 
 新しいドキュメントの内容を追加や改善するには、[プルリクエスト][PR] （PR）を提出してください。
@@ -471,7 +471,7 @@ PR がマージされる前に、レビューと編集を数回繰り返すこ�
 
 1. コンフリクトが発生した各ファイルを開き、コンフリクトマーカー（`>>>`、`<<<` そして `===`） を探してください。 コンフリクトを解消してコンフリクトマーカーを削除してください。
 
-   詳細は、[How conflicts are presented](https://git-scm.com/docs/git-merge#_how_conflicts_are_presented) を確認してください。
+   詳細は、[マージコンフリクトマーカー](https://git-scm.com/docs/gitmergeconflicts#markers)を確認してください。
 
 1. ファイルをチェンジセットに追加してください。
 

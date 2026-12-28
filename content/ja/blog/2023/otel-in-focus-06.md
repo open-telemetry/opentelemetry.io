@@ -83,7 +83,7 @@ cSpell:ignore: Dyrmishi Farfetch Inet Ktor scraperhelper Skywalking
 - Exemplars 機能が内部としてマークされ、1.6.x プレリリースバージョンで再追加される予定です。
 - IServiceCollection が変更可能な状態で MeterProviderBuilders を設定するための新しいオーバーロードが追加されました。
 - Console および OpenTelemetryProtocol エクスポーターが Exemplars のエクスポートをサポートしなくなりました。
-- ASP.NET Core 計装が更新され、Activity 停止時にバゲージがクリアされる問題が修正され、System.Text.Encodings.Web への直接参照が追加されました。
+- ASP.NET Core 計装が更新され、Activity 停止時にバゲッジがクリアされる問題が修正され、System.Text.Encodings.Web への直接参照が追加されました。
 - HTTP 計装が更新され、ネットワーク障害時のメトリクスデータ欠落の問題が修正され、一般的なステータスコード値のボクシングを回避することでパフォーマンスが向上しました。
 
 ## プロジェクトとコミュニティの更新 {#project-and-community-updates}

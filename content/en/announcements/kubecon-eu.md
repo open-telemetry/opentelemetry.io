@@ -10,7 +10,7 @@ params:
   blogPostURL: /blog/2026/kubecon-eu/
 ---
 
-[**{{% param title %}}**][LF], **<span class="text-nowrap">March 23–26,</span>
+[**{{% _param title %}}**][LF], **<span class="text-nowrap">March 23–26,</span>
 Amsterdam**. <span class="d-none d-md-inline"><br></span> Come [collaborate,
 learn, and share][blog]<span class="d-none d-sm-inline"> with the Cloud Native
 community</span>!
