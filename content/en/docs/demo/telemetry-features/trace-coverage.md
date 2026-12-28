@@ -6,7 +6,7 @@ aliases: [trace_service_features, trace-features, ../trace-features]
 
 | Service         | Language   | Instrumentation Libraries | Manual Span Creation | Span Data Enrichment | RPC Context Propagation | Span Links | Baggage | Resource Detection |
 | --------------- | ---------- | ------------------------- | -------------------- | -------------------- | ----------------------- | ---------- | ------- | ------------------ |
-| Accounting      | .NET       | ✅                        | 🚧                   | 🚧                   | 🚧                      | 🚧         | 🚧      | ✅                 |
+| Accounting      | .NET       | ✅                        | ✅                   | 🚧                   | 🚧                      | 🚧         | 🚧      | ✅                 |
 | Ad              | Java       | ✅                        | ✅                   | ✅                   | 🔕                      | 🔕         | 🔕      | 🚧                 |
 | Agent           | Python     | ✅                        | 🚧                   | 🚧                   | 🔕                      | 🚧         | 🚧      | 🚧                 |
 | Cart            | .NET       | ✅                        | ✅                   | ✅                   | 🔕                      | 🔕         | 🔕      | ✅                 |
@@ -20,9 +20,9 @@ aliases: [trace_service_features, trace-features, ../trace-features]
 | Load Generator  | Python     | ✅                        | 🚧                   | 🚧                   | 🚧                      | 🚧         | 🚧      | 🚧                 |
 | MCP             | Python     | ✅                        | 🚧                   | 🚧                   | 🔕                      | 🚧         | 🚧      | 🚧                 |
 | Payment         | JavaScript | ✅                        | ✅                   | ✅                   | 🔕                      | 🔕         | ✅      | ✅                 |
-| Product Catalog | Go         | ✅                        | 🔕                   | ✅                   | 🔕                      | 🔕         | 🔕      | 🚧                 |
+| Product Catalog | Go         | ✅                        | 🔕                   | ✅                   | 🔕                      | 🔕         | 🔕      | ✅                 |
 | Quote Service   | PHP        | ✅                        | ✅                   | ✅                   | 🔕                      | 🔕         | 🔕      | 🚧                 |
-| Recommendation  | Python     | ✅                        | ✅                   | ✅                   | 🔕                      | 🔕         | 🔕      | 🚧                 |
+| Recommendation  | Java       | ✅                        | ✅                   | ✅                   | 🔕                      | 🔕         | 🔕      | 🚧                 |
 | Shipping        | Rust       | ✅                        | ✅                   | ✅                   | ✅                      | 🔕         | 🔕      | ✅                 |
 
 Emoji Legend:

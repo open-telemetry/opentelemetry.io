@@ -2,7 +2,7 @@
 title: リンクチェック
 weight: 12
 description: ローカルおよび CI でのサイトのリンクチェック方法。
-default_lang_commit: 2cc7b050cecdab1a7daadb6b78ce51b15a18bec8
+default_lang_commit: 502a015a5c012b6abc6e042d6f3850f47776234d
 ---
 
 サイトのリンクチェックには **[Lychee][]** を使用しており、コミット済みの[外部リンクのチェック結果のキャッシュ](#link-cache)によって裏付けられています。
@@ -56,6 +56,7 @@ npm run check:links
   例については [`content/en/blog/_index.md`][blog-index] を参照してください。
   - すべてのロケールをカバーするには、パターンを `^(../)?` で始めてください。
     オプションの `../` は `ja/` のような 2 文字のロケールパスセグメントにマッチします。
+  - スキップするページを所有する単一のページが存在しない場合は、かわりに [`lychee.base.toml`][] の `exclude_path` 配列にルールを追加してください。
 - **`drifted_from_default`**：[乖離したローカリゼーションページ][drifted]をマークします。
   ステータスは `true`（英語の対応ページが変更された）または `file not found`（英語の対応ページが削除された）です。
   - 乖離したページ*からの*リンクはチェックされません。

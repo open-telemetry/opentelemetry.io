@@ -9,12 +9,12 @@ redirects:
   - { from: /docs/java/*, to: ':splat' }
 cascade:
   vers:
-    instrumentation: 2.33.1
-    otel: 1.67.0
-    contrib: 1.61.0
-    semconv: 1.44.0
+    instrumentation: 2.34.0
+    otel: 1.69.1
+    contrib: 1.63.0
+    semconv: 1.45.0
 weight: 150
-default_lang_commit: afae27e30673d857278fcf0c1285d0ab0c51cd67
+default_lang_commit: 06adb6aa6721aac6637aa090957c0be3103256ac
 ---
 
 {{% docs/languages/index-intro java /%}}

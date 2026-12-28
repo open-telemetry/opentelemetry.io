@@ -1,7 +1,7 @@
 ---
 title: SDK configuration
 weight: 30
-cSpell:ignore: distro
+cSpell:ignore: distro Dotel
 ---
 
 <!-- markdownlint-disable blanks-around-fences -->
@@ -251,6 +251,10 @@ The service name depends on which resource detectors you include (see
 4. The default value is `unknown_service:java` (lowest precedence)
 
 {{% /tab %}} {{< /tabpane >}}
+
+> When the Java agent reads a multi-document `application.properties` file, it
+> uses the last `spring.application.name` value, regardless of the active Spring
+> profile. Set `OTEL_SERVICE_NAME` or `-Dotel.service.name` to override it.
 
 Use the following snippet in your pom.xml file to generate the
 `build-info.properties` file:

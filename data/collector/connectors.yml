@@ -67,7 +67,7 @@
   distributions:
     - contrib
   stability:
-    metrics_to_logs: development
+    metrics_to_logs: alpha
 - name: otlpjsonconnector
   display_name: OTLP JSON Connector
   repo: contrib

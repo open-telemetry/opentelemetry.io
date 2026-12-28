@@ -4,8 +4,8 @@ description: >-
   Android プラットフォーム上で動作するアプリで OpenTelemetry を使う
 weight: 10
 vers:
-  ot-android: 1.8.0
-default_lang_commit: ce13abdfc9fac8e92bf420b1f758451f63082c69
+  ot-android: 1.9.0
+default_lang_commit: 13cf8792d303ab921aca5630fd5cd5038449b2bd
 cSpell:ignore: inactivity
 ---
 
@@ -206,7 +206,7 @@ httpExport {
 
 - [OpenTelemetry Android GitHub](https://github.com/open-telemetry/opentelemetry-android)
 - [OpenTelemetry Java ドキュメント](/docs/languages/java/)
-- [Android セマンティック規約](/docs/specs/semconv/registry/attributes/android/)
+- [Android セマンティック規約](/docs/specs/semconv/registry/android/)
 - [サンプルアプリケーション](https://github.com/open-telemetry/opentelemetry-android/tree/main/demo-app)
 
 ## ヘルプとフィードバック {#help-and-feedback}

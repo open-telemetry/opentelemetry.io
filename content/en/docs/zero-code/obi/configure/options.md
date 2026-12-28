@@ -12,6 +12,9 @@ cSpell:ignore: healthz
 > Config v2, see the [Config v2 reference](../config-v2/). To convert an
 > existing file, use the [migration guide](../migrate-to-config-v2/).
 
+Config v1 remains supported, but receives no bug fixes or new features. Use
+Config v2 for new configurations.
+
 OBI can be configured via environment variables or via a YAML configuration file
 passed either with the `-config` command-line argument or the
 `OTEL_EBPF_CONFIG_PATH` environment variable. Environment variables have
@@ -70,6 +73,9 @@ OBI can expose `/healthz` over TCP or a Unix domain socket. The JSON response
 reports the schema version, current Unix time, and process uptime. The endpoint
 is disabled by default.
 
+The `/healthz` endpoint reports that the OBI process is reachable. It does not
+confirm successful application discovery, probe attachment, or telemetry export.
+
 ```yaml
 health_check:
   port: 8080
@@ -83,6 +89,18 @@ health_check:
 
 For example, `unix_socket_path: /var/run/obi-health.sock` creates a filesystem
 socket, while `unix_socket_path: '@obi-health'` uses an abstract socket.
+
+TCP example:
+
+```sh
+curl http://127.0.0.1:8080/healthz
+```
+
+Unix domain socket example:
+
+```sh
+curl --unix-socket /var/run/obi-health.sock http://localhost/healthz
+```
 
 ## Executable name matching
 

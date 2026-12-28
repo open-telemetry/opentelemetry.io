@@ -3,6 +3,7 @@ title: 쿠버네티스 배포
 linkTitle: 쿠버네티스
 aliases: [kubernetes_deployment]
 default_lang_commit: 4309389695c38fee3cb6e68bf1186e4a99d5da4c
+drifted_from_default: true
 cSpell:ignore: loadgen otlphttp spanmetrics
 ---
 

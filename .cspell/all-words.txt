@@ -87,9 +87,11 @@ otelcol
 otep
 otlp
 Otmar
+OTTL
 packagist
 Paixão
 Pavol
+pipefail
 postgresql
 Powerjob
 Pranay

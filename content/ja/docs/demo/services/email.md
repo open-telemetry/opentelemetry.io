@@ -2,8 +2,8 @@
 title: メールサービス
 linkTitle: メール
 aliases: [emailservice]
-default_lang_commit: cf9f44c2aaeb97ab9cd891f3de7d27a9f47ac8c9
-cSpell:ignore: sinatra
+default_lang_commit: 2ddea0da1cd546373ec1328ee757f7acc6733d6b
+cSpell:ignore: ofrep sinatra
 ---
 
 このサービスは、注文が行われたときにユーザーに確認メールを送信します。
@@ -43,14 +43,14 @@ current_span = OpenTelemetry::Trace.current_span
 
 ```ruby
 current_span.add_attributes({
-  "app.order.id" => data.order.order_id,
+  "demo.order.id" => data.order.order_id,
 })
 ```
 
 スパンオブジェクトの `set_attribute` を使用して、単一の属性のみを追加することもできます。
 
 ```ruby
-span.set_attribute("app.email.recipient", data.email)
+span.set_attribute("demo.order.id", data.order.order_id)
 ```
 
 ### 新しいスパンの作成 {#create-new-spans}
@@ -89,14 +89,14 @@ meter = OpenTelemetry.meter_provider.meter("email")
 メータープロバイダーを使用してメーターにアクセスでき、これを使ってグローバルなメトリクス（例: `counter`）を作成できます。
 
 ```ruby
-$confirmation_counter = meter.create_counter("app.confirmation.counter", unit: "1", description: "Counts the number of order confirmation emails sent")
+$confirmation_counter = meter.create_counter("demo.notification.confirmations", unit: "1", description: "Counts the number of order confirmation emails sent")
 ```
 
 ### カスタムメトリクス {#custom-metrics}
 
 現在、以下のカスタムメトリクスが利用可能です。
 
-- `app.confirmation.counter`: 送信された注文確認メールの累積カウント
+- `demo.notification.confirmations`: 送信された注文確認メールの累積カウント
 
 ## ログ {#logs}
 
@@ -114,19 +114,28 @@ Ruby SDK は OpenTelemetry 標準の環境変数を使用して、OTLP エクス
 OpenTelemetry ログ SDK を初期化する際に、グローバルなロガーを作成するためにロガープロバイダーが必要です。
 
 ```ruby
-$logger = OpenTelemetry.logger_provider.logger(name: "email")
+$logger = OpenTelemetry.logger_provider.logger(name: 'email')
 ```
 
 ### 構造化ログの出力 {#emitting-structured-logs}
 
 ロガーの `on_emit` メソッドを使用して構造化ログを書き込むことができます。
-`severity_text`（例: `INFO`、`ERROR`）、人間が読める `body`、そしてのちにログをクエリする際に役立つ `app.email.recipient` 属性を含めます。
+`severity_text`（例: `INFO`、`ERROR`）、人間が読める `body`、イベントの種類を識別する `event_name`、そしてのちにログをクエリする際に役立つ `demo.order.id` 属性を含めます。
 
 ```ruby
 $logger.on_emit(
   timestamp: Time.now,
-  severity_text: "INFO",
-  body: "Order confirmation email sent",
-  attributes: { "app.email.recipient" => data.email }
+  severity_text: 'INFO',
+  body: 'Order confirmation email sent',
+  attributes: { 'demo.order.id' => data.order.order_id },
+  event_name: 'email.confirmation_sent',
 )
 ```
+
+## フィーチャーフラグ {#feature-flags}
+
+このサービスは、OpenFeature SDK を通じて `emailMemoryLeak` [フィーチャーフラグ](../../feature-flags/)を読み取ります。
+`FLAGD_PROTOCOL` 環境変数は、サービスが flagd に接続する方法を選択します。flagd gRPC プロバイダー（`grpc`、デフォルト）または OFREP プロバイダー（`ofrep`）を使用し、後者は `FLAGD_HOST` と `FLAGD_OFREP_PORT` を使用します。
+
+フラグは `send_email` スパン内で評価されます。
+OFREP プロバイダーにはターゲティングキーが必要なため、評価コンテキストに注文 ID が渡されます。

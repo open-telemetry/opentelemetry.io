@@ -1,10 +1,10 @@
 #!/usr/bin/env node
-// Generate `lychee.toml` = `lychee.base.toml` (hand-maintained, committed) +
-// an `exclude_path` block derived from page front matter
-// (`link_check_exclude_path` patterns and `drifted_from_default` pages), plus
-// fragment-only `exclude` entries for links into drifted pages. Drift-pending
-// pages count as drifted (semantics: scripts/i18n/drift.mjs). For the
-// configuration model and front-matter semantics, see:
+// Generate `lychee.toml` from `lychee.base.toml` (hand-maintained, committed)
+// by splicing in entries derived from page front matter: `exclude_path`
+// entries (`link_check_exclude_path` patterns and `drifted_from_default`
+// pages), and fragment-only `exclude` entries for links into drifted pages.
+// Drift-pending pages count as drifted (semantics: scripts/i18n/drift.mjs).
+// For the configuration model and front-matter semantics, see:
 // https://opentelemetry.io/site/build/link-checking/#configuration
 //
 // Usage: node scripts/lychee/config/index.mjs (npm run generate:config:links)
@@ -116,25 +116,32 @@ export function fragmentExcludeOf(dir) {
   return `/public/${escaped}(/(index\\.html)?)?#`;
 }
 
-// Placeholder line in `lychee.base.toml`'s `exclude` array for the generated
-// fragment excludes (TOML allows only one `exclude` key, so they can't be
-// appended).
+// Marker lines in `lychee.base.toml` that the generated entries replace:
+// fragment excludes in its `exclude` array, page excludes in its
+// `exclude_path` array.
 export const EXCLUDE_MARKER =
   '# --- GENERATED: drifted-page fragment excludes ---';
+export const EXCLUDE_PATH_MARKER = '# --- GENERATED: page excludes ---';
 
-// Replace the base's marker line with the given `exclude` entries; throws
-// unless the marker occurs exactly once.
-export function withFragmentExcludes(baseText, entries) {
+// Replace the base's marker line with the given entries; throws unless the
+// marker occurs exactly once.
+function spliceAtMarker(baseText, marker, entries) {
   const lines = baseText.split('\n');
-  const at = lines.flatMap((l, i) => (l.trim() === EXCLUDE_MARKER ? [i] : []));
+  const at = lines.flatMap((l, i) => (l.trim() === marker ? [i] : []));
   if (at.length !== 1) {
     throw new Error(
-      `lychee.base.toml: expected one '${EXCLUDE_MARKER}' marker line in the exclude array, found ${at.length}`,
+      `lychee.base.toml: expected one '${marker}' marker line, found ${at.length}`,
     );
   }
   lines.splice(at[0], 1, ...entries.map((e) => `  '${e}',`));
   return lines.join('\n');
 }
+
+export const withFragmentExcludes = (baseText, entries) =>
+  spliceAtMarker(baseText, EXCLUDE_MARKER, entries);
+
+export const withPageExcludes = (baseText, entries) =>
+  spliceAtMarker(baseText, EXCLUDE_PATH_MARKER, entries);
 
 // Collect and translate the exclude_path entries for the given pages
 // ([filePath, fileText] pairs) plus any drift-pending ignore dirs:
@@ -219,19 +226,10 @@ async function mainCLI() {
     toExcludePaths(contentPages(rootDir), driftPendingDirs, isBuilt);
 
   const base = readFileSync(path.join(rootDir, 'lychee.base.toml'), 'utf8');
-  const lines = [
-    withFragmentExcludes(base, fragmentExcludes),
-    '# --- exclude_path (GENERATED) ---',
-    '# Pages the link checker skips (blog pagination, old blog posts, drifted',
-    '# localized pages), derived from page front matter and drift status. Do',
-    '# not edit here; regenerate with:',
-    '#   npm run generate:config:links',
-    'exclude_path = [',
-    ...entries.map((e) => `  '${e}',`),
-    ']',
-    '',
-  ];
-  writeFileSync(path.join(rootDir, 'lychee.toml'), lines.join('\n'));
+  writeFileSync(
+    path.join(rootDir, 'lychee.toml'),
+    withPageExcludes(withFragmentExcludes(base, fragmentExcludes), entries),
+  );
 
   console.error(
     `Translated ${patterns.length} front-matter + ${drifted.length} drifted-page ` +

@@ -9,20 +9,20 @@ aliases: [metric_service_features, metric-features, ../metric-features]
 | Accounting      | .NET       | ✅                        | 🚧                     | 🚧                   | 🚧    | 🚧                | 🚧                 | 🚧        |
 | Ad              | Java       | ✅                        | ✅                     | 🚧                   | 🚧    | ✅                | ✅                 | ✅        |
 | Agent           | Python     | 🚧                        | 🚧                     | 🚧                   | 🚧    | 🚧                | 🚧                 | 🚧        |
-| Cart            | .NET       | ✅                        | 🚧                     | 🚧                   | 🚧    | 🚧                | 🚧                 | ✅        |
+| Cart            | .NET       | ✅                        | ✅                     | 🚧                   | 🚧    | 🚧                | ✅                 | ✅        |
 | Chatbot         | Python     | 🚧                        | 🚧                     | 🚧                   | 🚧    | 🚧                | 🚧                 | 🚧        |
 | Checkout        | Go         | ✅                        | 🚧                     | 🚧                   | 🚧    | 🚧                | 🚧                 | 🚧        |
 | Currency        | C++        | 🔕                        | ✅                     | 🚧                   | 🚧    | 🚧                | 🚧                 | 🚧        |
 | Email           | Ruby       | 🚧                        | 🚧                     | 🚧                   | 🚧    | 🚧                | 🚧                 | 🚧        |
 | Flagd-ui        | Elixir     | 🚧                        | 🚧                     | 🚧                   | 🚧    | 🚧                | 🚧                 | 🚧        |
-| Fraud Detection | Kotlin     | ✅                        | 🚧                     | 🚧                   | 🚧    | 🚧                | ✅                 | 🚧        |
+| Fraud Detection | Kotlin     | ✅                        | ✅                     | 🚧                   | 🚧    | ✅                | ✅                 | 🚧        |
 | Frontend        | TypeScript | 🚧                        | 🚧                     | 🚧                   | 🚧    | 🚧                | 🚧                 | 🚧        |
 | Load Generator  | Python     | 🚧                        | 🚧                     | 🚧                   | 🚧    | 🚧                | 🚧                 | 🚧        |
 | MCP             | Python     | 🚧                        | 🚧                     | 🚧                   | 🚧    | 🚧                | 🚧                 | 🚧        |
 | Payment         | JavaScript | 🚧                        | ✅                     | 🚧                   | 🚧    | 🚧                | ✅                 | 🚧        |
-| Product Catalog | Go         | 🚧                        | 🚧                     | 🚧                   | 🚧    | 🚧                | 🚧                 | 🚧        |
+| Product Catalog | Go         | ✅                        | 🚧                     | 🚧                   | 🚧    | 🚧                | ✅                 | 🚧        |
 | Quote           | PHP        | 🚧                        | 🚧                     | 🚧                   | 🚧    | 🚧                | 🚧                 | 🚧        |
-| Recommendation  | Python     | ✅                        | ✅                     | 🚧                   | 🚧    | 🚧                | 🚧                 | 🚧        |
+| Recommendation  | Java       | ✅                        | ✅                     | 🚧                   | 🚧    | ✅                | 🚧                 | 🚧        |
 | Shipping        | Rust       | ✅                        | ✅                     | 🚧                   | 🚧    | 🚧                | ✅                 | 🚧        |
 
 Emoji Legend:

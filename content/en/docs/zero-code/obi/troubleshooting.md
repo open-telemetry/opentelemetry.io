@@ -118,11 +118,36 @@ OBI can expose a `pprof` port to allow performance profiling. To enable it, set
 the `profile_port` configuration value or the `OTEL_EBPF_PROFILE_PORT`
 environment variable to the desired port.
 
+See the
+[OBI profiling guide](https://github.com/open-telemetry/opentelemetry-ebpf-instrumentation/blob/82cd923dfbee956f95487b46e8371de12510cf11/devdocs/profiling.md)
+for commands to capture and analyze profiles.
+
 This is an advanced use case and typically not required.
 
 ## Common OBI issues
 
 This section covers how to resolve common OBI issues.
+
+### Missing application metrics after a Pod restart
+
+Application metrics can sometimes remain missing after a Kubernetes Pod starts
+or restarts. If this happens, try restarting OBI. The cause has not been
+confirmed. When testing a deployment, check that metrics appear after workload
+restarts.
+
+### Reported span timestamp anomalies
+
+[Issue #2568](https://github.com/open-telemetry/opentelemetry-ebpf-instrumentation/issues/2568)
+reports child span start timestamps earlier than their parents with OBI
+v0.9.0/v0.10.0 on OpenShift 4.16, in both same-node and cross-node traces. The
+reporter later said the symptoms
+[appeared limited to roughly the first 18 hours after OBI was created](https://github.com/open-telemetry/opentelemetry-ebpf-instrumentation/issues/2568#issuecomment-4885235257).
+
+The
+[v1.0.0 release notes](https://github.com/open-telemetry/opentelemetry-ebpf-instrumentation/releases/tag/v1.0.0)
+retain this as an unresolved limitation. The issue does not identify the
+application language or protocol, provide reproduction steps, or confirm a
+reproduction on v1.0.0.
 
 ### ClickHouse instances crash when OBI is running
 

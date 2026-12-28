@@ -23,12 +23,9 @@ This approach is useful when:
 
 ## Supported languages
 
-The following OpenTelemetry SDKs support declarative configuration:
-
-- [Java](/docs/zero-code/java/agent/declarative-configuration/)
-
-For details, refer to the
-[Compliance Matrix](https://github.com/open-telemetry/opentelemetry-specification/blob/main/spec-compliance-matrix.md#declarative-configuration)
+Support for declarative configuration varies by language. For the current status
+of each OpenTelemetry language implementation, see the
+[compliance matrix](https://github.com/open-telemetry/opentelemetry-specification/blob/main/spec-compliance-matrix.md#declarative-configuration).
 
 ## Getting started
 
@@ -131,11 +128,12 @@ as a starting point to migrate to declarative configuration.
 
 ## Available config options
 
-A complete list of config options can be found in the [configuration
-example][otel-sdk-config.yaml].
+A configuration example is available in [otel-sdk-config.yaml][]. For a complete
+list of configuration options, see the [Configuration Types Reference][].
 
 [otel-sdk-config.yaml]:
-  https://github.com/open-telemetry/opentelemetry-configuration/blob/v1.0.0-rc.1/examples/kitchen-sink.yaml
+  https://github.com/open-telemetry/opentelemetry-configuration/blob/v1.2.0/examples/otel-sdk-config.yaml
+[Configuration Types Reference]: /docs/specs/otel-config/types/
 
 ## Endpoint per signal
 

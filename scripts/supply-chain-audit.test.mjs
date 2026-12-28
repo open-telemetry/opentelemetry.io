@@ -16,8 +16,6 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { parse as parseToml } from 'smol-toml';
 
-import { UNSAFE_HUGO_ENV } from './rebuild-hugo-extended.mjs';
-
 const repoRoot = path.resolve(
   path.dirname(fileURLToPath(import.meta.url)),
   '..',
@@ -30,10 +28,6 @@ const readText = (relPath) =>
 
 const lock = readJSON('package-lock.json');
 const manifest = readJSON('package.json');
-
-// Dependencies allowed to bypass the npm registry in the lock check; a
-// reviewed exception populates this.
-const gitDependencyRepos = {};
 
 // A workspace member appears in the lock as a directory entry plus a
 // node_modules/ symlink, neither a registry artifact. Excluded from the
@@ -60,51 +54,34 @@ const lockEntries = Object.entries(lock.packages).filter(
     ),
 );
 
-// The helper's own unit test pins UNSAFE_HUGO_ENV's content literally.
-const unsafeHugoEnv = new Set(UNSAFE_HUGO_ENV);
 const envLeavesInstallConfigUntouched = (key) => {
   const normalized = key.toUpperCase();
-  return (
-    !normalized.startsWith('NPM_CONFIG_') &&
-    normalized !== 'HUGO' &&
-    normalized !== 'NODE_OPTIONS' &&
-    !unsafeHugoEnv.has(normalized)
-  );
+  return !normalized.startsWith('NPM_CONFIG_') && normalized !== 'NODE_OPTIONS';
 };
 
-test('lock: every package is registry+integrity or an allowlisted git pin', () => {
+test('lock: every package is registry+integrity', () => {
   let registryPackages = 0;
   for (const [key, pkg] of lockEntries) {
-    if (key in gitDependencyRepos) {
-      assert.match(
-        pkg.resolved ?? '',
-        new RegExp(
-          `^git\\+ssh://git@github\\.com/${gitDependencyRepos[key]}\\.git#[0-9a-f]{40}$`,
-        ),
-        `${key} is commit-pinned to its reviewed repo`,
-      );
-    } else {
-      const keyName = key.slice(
-        key.lastIndexOf('node_modules/') + 'node_modules/'.length,
-      );
-      // Identity per @npmcli/arborist script-allowed.js; adding an alias is
-      // a deliberate review event.
-      assert.ok(
-        pkg.name === undefined || pkg.name === keyName,
-        `${key} is not an alias`,
-      );
-      assert.equal(
-        pkg.resolved,
-        `https://registry.npmjs.org/${keyName}/-/${keyName.split('/').pop()}-${pkg.version}.tgz`,
-        `${key} resolves to its own name and version on the npm registry`,
-      );
-      assert.match(
-        pkg.integrity ?? '',
-        /^sha512-[A-Za-z0-9+/]{86}==$/,
-        `${key} carries a full sha512 integrity hash`,
-      );
-      registryPackages += 1;
-    }
+    const keyName = key.slice(
+      key.lastIndexOf('node_modules/') + 'node_modules/'.length,
+    );
+    // Identity per @npmcli/arborist script-allowed.js; adding an alias is
+    // a deliberate review event.
+    assert.ok(
+      pkg.name === undefined || pkg.name === keyName,
+      `${key} is not an alias`,
+    );
+    assert.equal(
+      pkg.resolved,
+      `https://registry.npmjs.org/${keyName}/-/${keyName.split('/').pop()}-${pkg.version}.tgz`,
+      `${key} resolves to its own name and version on the npm registry`,
+    );
+    assert.match(
+      pkg.integrity ?? '',
+      /^sha512-[A-Za-z0-9+/]{86}==$/,
+      `${key} carries a full sha512 integrity hash`,
+    );
+    registryPackages += 1;
   }
   assert.ok(registryPackages > 0, 'registry packages were audited');
 });
@@ -123,8 +100,7 @@ test('lock and manifest: install scripts stay inventoried in allowScripts', () =
       covered.add(name);
       continue;
     }
-    // A stale approval fails at the hugo-extended rebuild step and on
-    // script-enabled local installs:
+    // A stale approval fails script-enabled installs:
     // https://opentelemetry.io/site/build/dependencies/#lifecycle-script-allowlist
     assert.equal(
       allowScripts[`${name}@${pkg.version}`],
@@ -232,11 +208,17 @@ test('lock: no package provides a bin that shadows a trusted command', () => {
   // and npm-run scripts put that directory first on PATH. A bin named
   // after a command the install and build chain trusts (node, npm, git,
   // a shell) would hijack every later script step, so reserve those
-  // names outright. npm normalizes bin on lock write (object form,
-  // basenamed keys) and its linker basenames whatever it finds, so a
-  // non-canonical spelling (a string or array bin, a key carrying a
+  // names outright. So is hugo: install:hugo puts the binary in that
+  // directory, and scripts call it by name. hugo-gh-installer, which
+  // _install:hugo calls by name, is reserved for the package that
+  // supplies it (soleSupplier). npm normalizes bin on lock write (object
+  // form, basenamed keys) and its linker basenames whatever it finds, so
+  // a non-canonical spelling (a string or array bin, a key carrying a
   // path separator) is a hand-edited entry hiding the linked name
   // from this check: reject the spelling itself.
+  const soleSupplier = {
+    'hugo-gh-installer': 'node_modules/@docsy/hugo-gh-installer',
+  };
   const reservedBins = new Set([
     'node',
     'npm',
@@ -248,6 +230,9 @@ test('lock: no package provides a bin that shadows a trusted command', () => {
     'bash',
     'sh',
     'perl',
+    'grep',
+    'hugo',
+    ...Object.keys(soleSupplier),
   ]);
   let binNames = 0;
   for (const [key, pkg] of Object.entries(lock.packages)) {
@@ -263,8 +248,11 @@ test('lock: no package provides a bin that shadows a trusted command', () => {
         /[/\\:]/,
         `${key} bin ${name} is a basenamed key, linked as spelled`,
       );
+      // Case-fold: npm keeps a bin key's case, and macOS and Windows
+      // filesystems resolve `node` to a link named `Node`.
+      const folded = name.toLowerCase();
       assert.ok(
-        !reservedBins.has(name),
+        !reservedBins.has(folded) || soleSupplier[folded] === key,
         `${key} bin ${name} leaves trusted command names unshadowed`,
       );
     }
@@ -288,20 +276,56 @@ test('manifest: the engines floor keeps its binding shape', () => {
   );
 });
 
-// GHSA-xcpc-8h2w-3j85, GHSA-vwc7-r8mq-g2x9, GHSA-7q85-xj36-vmfc; drop with
-// the override once hugo-extended's range includes 0.6.1
-// (jakejarvis/hugo-extended#256).
-test('lock and manifest: the adm-zip override is applied and still needed', () => {
-  assert.match(
-    lock.packages['node_modules/adm-zip'].version,
-    /^0\.6\.[1-9]\d*$/,
-    'locked adm-zip carries the 0.6.1 fixes',
+// Security-override register. Rationale and maintenance:
+// https://opentelemetry.io/site/design/supply-chain-security/#verify
+// https://opentelemetry.io/site/build/dependencies/#security-updates
+const REVIEWED_OVERRIDES = {
+  // GHSA-238p-pmpm-9mq7. markdownlint loads katex but never renders with it.
+  katex: {
+    spec: '^0.19.0',
+    firstFixed: '0.18.2',
+    parent: 'micromark-extension-math',
+    parentRange: '^0.16.0',
+  },
+};
+
+// Release versions only: anything but numeric x.y.z fails closed.
+const versionAtLeast = (version, floor) => {
+  if (!/^\d+\.\d+\.\d+$/.test(version)) return false;
+  const [a, b] = [version, floor].map((v) => v.split('.').map(Number));
+  for (let i = 0; i < 3; i++) if (a[i] !== b[i]) return a[i] > b[i];
+  return true;
+};
+
+test('lock and manifest: security overrides are applied and still needed', () => {
+  assert.deepEqual(
+    manifest.overrides ?? {},
+    Object.fromEntries(
+      Object.entries(REVIEWED_OVERRIDES).map(([name, o]) => [name, o.spec]),
+    ),
+    'root overrides carries exactly the REVIEWED_OVERRIDES specs',
   );
-  assert.equal(
-    lock.packages['node_modules/hugo-extended'].dependencies['adm-zip'],
-    '^0.5.17',
-    'hugo-extended declares the adm-zip range that justifies the override',
-  );
+  for (const [name, o] of Object.entries(REVIEWED_OVERRIDES)) {
+    // Every copy, hoisted or nested: npm validates only where its ideal tree
+    // lands.
+    const nodes = Object.keys(lock.packages).filter((k) =>
+      k.endsWith(`node_modules/${name}`),
+    );
+    assert.ok(nodes.length > 0, `${name} is in the lock`);
+    for (const node of nodes) {
+      assert.ok(
+        versionAtLeast(lock.packages[node].version, o.firstFixed),
+        `${node} at ${lock.packages[node].version} carries the ${o.firstFixed} fix`,
+      );
+    }
+    const parent = lock.packages[`node_modules/${o.parent}`];
+    assert.ok(parent, `${o.parent} is hoisted in the lock`);
+    assert.equal(
+      parent.dependencies?.[name],
+      o.parentRange,
+      `${o.parent} still declares ${name} ${o.parentRange}, short of the ${o.firstFixed} fix`,
+    );
+  }
 });
 
 test('manifest and lock: unscoped markdownlint-rule-link-pattern stays absent', () => {
@@ -332,7 +356,9 @@ test('manifest: the install path keeps its locked, script-free form', () => {
   const pins = {
     'install:safe': 'npm ci --ignore-scripts && npm run ci:prepare',
     'ci:min': 'npm ci --ignore-scripts',
-    'ci:prepare': 'node scripts/rebuild-hugo-extended.mjs && npm run prepare',
+    'ci:prepare': 'npm run install:hugo && npm run prepare',
+    'install:hugo': 'npm run -s _install:hugo -- $npm_package_config_hugo',
+    '_install:hugo': 'hugo-gh-installer',
     '_netlify:prepare':
       'npm run -s is:clean && npm run install:safe && npm run -s is:clean',
     'netlify-build:preview':
@@ -349,13 +375,14 @@ test('manifest: the install path keeps its locked, script-free form', () => {
     'get:submodule':
       'bash -c \'npm run "_get:${GET:-submodule}" -- "$@" && npm run -s _postget:submodule\' -',
     '_get:submodule':
-      'set -x && git submodule update --init ${DEPTH:- --depth 999}',
+      'bash -c \'[ $# -gt 0 ] || git submodule status | grep -q "^[^ ]" || exit 0; set -x && git submodule update --init ${DEPTH:- --depth 999} "$@"\' -',
     '_get:no': 'echo SKIPPING get operation',
     '_postget:submodule':
       'npm run -s _git:submodule-status && echo && scripts/update-semconv-mounts.pl',
     '_git:submodule-status': 'git submodule',
     '_prepare:docsy': 'cd themes/docsy && npm run install:theme-deps',
-    postinstall:
+    postinstall: 'npm run -s _postinstall:check && npm run install:hugo',
+    '_postinstall:check':
       "git diff --quiet -- package-lock.json || echo '⚠️ package-lock.json differs after this install. If you changed dependencies, commit the lock together with package.json; otherwise restore the lock and investigate before committing.'",
   };
   for (const [name, pin] of Object.entries(pins)) {
@@ -419,7 +446,7 @@ test('netlify.toml: auto-install stays inert and build commands stay pinned', ()
   // The build table is the execution surface: command and any ignore
   // command run in the build container, and [build.environment] feeds
   // every build process (NPM_CONFIG_* outranks .npmrc, NODE_OPTIONS
-  // injects code, HUGO_* steers the installer).
+  // injects code).
   const { build, context } = config;
   assert.deepEqual(
     Object.keys(build).sort(),
@@ -439,25 +466,18 @@ test('netlify.toml: auto-install stays inert and build commands stay pinned', ()
   );
   assert.deepEqual(
     Object.keys(build.environment).sort(),
-    ['NPM_FLAGS', 'NPM_VERSION'],
+    ['NPM_FLAGS'],
     'the build environment carries exactly the reviewed keys',
   );
   for (const key of Object.keys(build.environment)) {
     assert.ok(
       envLeavesInstallConfigUntouched(key),
-      `Netlify env ${key} leaves npm, Node, and Hugo config untouched`,
+      `Netlify env ${key} leaves npm and Node config untouched`,
     );
   }
   assert.equal(
     build.environment.NPM_FLAGS,
     '--dry-run --ignore-scripts',
     'NPM_FLAGS constrains the Netlify auto-install to resolution only',
-  );
-  // NPM_VERSION's sufficiency is the floor's job at build time:
-  // https://opentelemetry.io/site/build/dependencies/#npm-version-floor
-  assert.match(
-    build.environment.NPM_VERSION,
-    /^\d+\.\d+\.\d+$/,
-    'NPM_VERSION is an exact npm version pin',
   );
 });

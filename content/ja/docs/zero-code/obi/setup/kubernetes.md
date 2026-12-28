@@ -3,7 +3,7 @@ title: KubernetesにOBIをデプロイする
 linkTitle: Kubernetes
 description: KubernetesにOBIをデプロイする方法を学びます。
 weight: 4
-default_lang_commit: afae27e30673d857278fcf0c1285d0ab0c51cd67
+default_lang_commit: 2ddea0da1cd546373ec1328ee757f7acc6733d6b
 # prettier-ignore
 cSpell:ignore: containerd goblog kubeadm microk8s replicaset statefulset tracefs
 ---
@@ -12,7 +12,7 @@ cSpell:ignore: containerd goblog kubeadm microk8s replicaset statefulset tracefs
 >
 > このドキュメントでは、必要なエンティティをすべて自分で設定して、KubernetesにOBIを手動でデプロイする方法について説明します。
 >
-> <!-- Helmを使用してKubernetesにOBIをデプロイする](../kubernetes-helm/)ドキュメントを参照することをお勧めします。 -->
+> <!-- [Helmを使用してKubernetesにOBIをデプロイする](../kubernetes-helm/)ドキュメントを参照することをお勧めします。 -->
 
 ## Kubernetesメタデータデコレーションを構成する {#configuring-kubernetes-metadata-decoration}
 
@@ -147,7 +147,7 @@ spec:
               name: https
         # OBIのサイドカーコンテナ - eBPF自動計装ツール
         - name: obi
-          image: otel/ebpf-instrument:v0.15.2
+          image: otel/ebpf-instrument:v1.0.0
           securityContext: # eBPFプローブのインストールには特権が必要
             privileged: true
           env:
@@ -178,8 +178,7 @@ OBIは(共有されたPID名前空間のため)同じPod内のプロセスにし
 
 Pod内で計装するプロセスをより細かく制御する必要がある場合は、ワイルドカードのかわりに実行可能ファイル名やオープンポートを指定できます。
 
-以下の例では、OBIをコンテナ(`otel/ebpf-instrument:v0.15.2` で利用可能なイメージ)としてアタッチすることで `goblog` Podを計装します。
-自動計装ツールは、同じ名前空間の `otelcol` サービスの背後にあるアクセス可能なOpenTelemetryコレクターにメトリクスとトレースを転送するように構成されています。
+以下の例では、`goblog` PodにOBIサイドカーを追加し、同じ名前空間の `otelcol` にある Collector にメトリクスとトレースを送信します。
 
 ```yaml
 apiVersion: apps/v1
@@ -212,7 +211,7 @@ spec:
               name: https
         # OBIのサイドカーコンテナ - eBPF自動計装ツール
         - name: obi
-          image: otel/ebpf-instrument:v0.15.2
+          image: otel/ebpf-instrument:v1.0.0
           securityContext: # eBPFプローブのインストールには特権が必要
             privileged: true
           env:
@@ -272,7 +271,7 @@ spec:
       serviceAccountName: obi # Kubernetesメタデータデコレーションが必要な場合
       containers:
         - name: autoinstrument
-          image: otel/ebpf-instrument:v0.15.2
+          image: otel/ebpf-instrument:v1.0.0
           securityContext:
             privileged: true
           env:
@@ -336,7 +335,7 @@ spec:
       containers:
         - name: obi
           terminationMessagePolicy: FallbackToLogsOnError
-          image: otel/ebpf-instrument:v0.15.2
+          image: otel/ebpf-instrument:v1.0.0
           env:
             - name: OTEL_EBPF_TRACE_PRINTER
               value: "text"
@@ -399,7 +398,7 @@ metadata:
 OBI を DaemonSet として実行する場合、各 OBI Pod はメトリクスとトレースのデコレートに必要なメタデータを取得するために、Kubernetes API サーバーに対して独自の `list` と `watch` 接続を開きます。
 これはローカルノードのメタデータだけでなく、クラスタ全体のメタデータを取得します。
 これは、ローカルノード外の情報を補完するために行われます。
-たとえば、クラスタ内のノード間でリクエストを行うスパンに[ピア](/docs/specs/semconv/registry/attributes/service/#service-attributes-for-peer-services)属性を追加する場合などです。
+たとえば、クラスタ内のノード間でリクエストを行うスパンに[ピア](/docs/specs/semconv/registry/service/#service.peer.name)属性を追加する場合などです。
 大規模なクラスタでは、このファンアウトが API サーバーに大きな負荷をかけ、クラスタ全体に影響を与える可能性があります。
 
 これを避けるために、OBI は `k8s-cache` というオプションのコンパニオンサービスを提供しています。
@@ -443,7 +442,7 @@ spec:
       serviceAccountName: obi # Pod、Node、Serviceに対するlist/watch権限が必要
       containers:
         - name: k8s-cache
-          image: ghcr.io/open-telemetry/opentelemetry-ebpf-instrumentation/opentelemetry-ebpf-k8s-cache:v0.15.2
+          image: ghcr.io/open-telemetry/opentelemetry-ebpf-instrumentation/opentelemetry-ebpf-k8s-cache:v1.0.0
           ports:
             - containerPort: 50055
               name: grpc
@@ -525,7 +524,7 @@ spec:
       hostPID: true # 重要！
       containers:
         - name: obi
-          image: otel/ebpf-instrument:v0.15.2
+          image: otel/ebpf-instrument:v1.0.0
           imagePullPolicy: IfNotPresent
           securityContext:
             privileged: true

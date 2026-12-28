@@ -424,8 +424,8 @@ logging.getLogger(__name__).info("This is an OpenTelemetry log record!")
 
 - [Logs Concepts](/docs/concepts/signals/logs/)
 - [Logs Specification](/docs/specs/otel/logs/)
-- [Python Logs API Documentation](https://opentelemetry-python.readthedocs.io/en/latest/api/_logs.html)
-- [Python Logs SDK Documentation](https://opentelemetry-python.readthedocs.io/en/latest/sdk/_logs.html)
+- [Python Logs API Documentation](https://opentelemetry-python.readthedocs.io/en/latest/api/logs.html)
+- [Python Logs SDK Documentation](https://opentelemetry-python.readthedocs.io/en/latest/sdk/logs.html)
 
 ## Semantic convention stability
 

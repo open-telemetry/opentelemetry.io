@@ -4,6 +4,7 @@ description: Obtenha telemetria para sua aplicação em menos de 5 minutos!
 aliases: [/docs/js/getting_started/nodejs]
 weight: 10
 default_lang_commit: ddf2415df2c47195339aaaa6d4cfb5c12a00b759
+drifted_from_default: true
 cSpell:ignore: autoinstrumentations rolldice
 ---
 

@@ -62,6 +62,8 @@ exclusions computed from two front-matter fields:
   example, see [`content/en/blog/_index.md`][blog-index].
   - To cover every locale, start a pattern with `^(../)?`: the optional `../`
     matches a two-letter locale path segment such as `ja/`.
+  - When no single page owns the pages to skip, add the rule to the
+    `exclude_path` array of [`lychee.base.toml`][] instead.
 - **`drifted_from_default`**: marks [drifted localized pages][drifted], with
   status `true` (EN counterpart changed) or `file not found` (EN counterpart
   deleted).

@@ -4,7 +4,7 @@ description: >-
   OpenTelemetry ウェブサイトのビルド、配信、検証、メンテナンスのための NPM スクリプト。
 weight: 20
 todo: Keep table entries sorted
-default_lang_commit: 8af8812b66ddfac83800951b4aa73da2a56e2c53
+default_lang_commit: 07e60842c73bbbb1a17274beb2d2345e2518be82
 ---
 
 スクリプトの定義はリポジトリルートの [`package.json`][] にあります。
@@ -13,9 +13,9 @@ default_lang_commit: 8af8812b66ddfac83800951b4aa73da2a56e2c53
 ## 命名規則 {#nomenclature}
 
 - **内部スクリプト**
-  - 名前が `_` で始まるスクリプトは内部ヘルパーであり、直接実行することを想定していません。
-  - `NAME::pre` および `NAME::post` スクリプトも同様です。
-    これらは `NAME` の明示的に呼び出される前処理・後処理ステップです。
+  - 名前が `_` で始まるスクリプトは内部ヘルパーです。
+    メンテナーや経験豊富なコントリビューターは、[別の Hugo バージョンでビルドする][building with another Hugo version]などタスクに応じて直接実行しますが、それ以外のコントリビューターは基本的に避けてください。
+  - `NAME::pre` および `NAME::post` スクリプトも内部的なものであり、`NAME` の明示的に呼び出される前処理・後処理ステップです。
 - **デフォルトと `:all` スクリプトバリアント**
   - **`check`**、**`fix`**、**`test`** スクリプトは、各アクションでもっとも一般的に必要とされるサブスクリプトを実行します。
   - **`*:all`** バリアント `check:all`、`fix:all`、`test:all` は、より広範なサブスクリプトセットを実行します。
@@ -23,27 +23,29 @@ default_lang_commit: 8af8812b66ddfac83800951b4aa73da2a56e2c53
 
 ## 依存関係のインストールと更新 {#installing-and-updating-dependencies}
 
-| スクリプト        | 説明                                                                                                              |
-| ----------------- | ----------------------------------------------------------------------------------------------------------------- |
-| `ci:min`          | CI 用の [Lock-exact inert install][]：ライフサイクルスクリプトなし。                                              |
-| `ci:prepare`      | `ci:min` 実行後のセットアップ：[ピンされた Hugo バイナリの取得][fetch the pinned Hugo binary]、そして `prepare`。 |
-| `install:safe`    | [Lock-exact local setup][]：inert インストール、そして `ci:prepare`。                                             |
-| `prepare`         | インストールステップ：`get:submodule` を実行し、Docsy の [lock-exact theme dependency install][]。                |
-| `update:hugo`     | 最新の hugo-extended をインストールし、スクリプトを有効化します。手順は [Hugo bump][] を参照してください。        |
-| `update:packages` | npm-check-updates を実行して依存関係を更新します（[release cooldown][] の対象）。                                 |
+| スクリプト        | 説明                                                                                                          |
+| ----------------- | ------------------------------------------------------------------------------------------------------------- |
+| `ci:min`          | CI 用の [Lock-exact inert install][]：ライフサイクルスクリプトなし。                                          |
+| `ci:prepare`      | `ci:min` 実行後のセットアップ：`install:hugo`、そして `prepare`。                                             |
+| `install:hugo`    | [ピンされた Hugo バイナリ][pinned Hugo binary]を `node_modules/.bin` に取得します。                           |
+| `install:safe`    | [Lock-exact local setup][]：inert インストール、そして `ci:prepare`。                                         |
+| `prepare`         | インストールステップ：`get:submodule` を実行し、Docsy の [lock-exact theme dependency install][]。            |
+| `uninstall:hugo`  | インストール済みの Hugo を削除し、`PATH` 上の `hugo` をスクリプトが使用するようにします。                     |
+| `update:packages` | npm-check-updates を実行して依存関係を更新します。[release cooldown][] はレジストリバージョンのみが対象です。 |
 
 ## ビルドと配信 {#build-and-serve}
 
-| スクリプト         | 説明                                                                   |
-| ------------------ | ---------------------------------------------------------------------- |
-| `build:full`       | サイトのフルビルドを実行します。詳細は [Build kinds][] を参照。        |
-| `build:lean`       | サイトのリーンビルドを実行します。詳細は [Build kinds][] を参照。      |
-| `build:preview`    | ミニファイ付きのフルビルド（例: Netlify プレビュー用）。               |
-| `build:production` | ミニファイ付きのプロダクション Hugo ビルド。                           |
-| `build`            | サイトをビルドします。デフォルトはリーンです。[Build kinds][] を参照。 |
-| `clean`            | `make clean` を実行します。                                            |
-| `serve:hugo`       | インメモリレンダリングで Hugo サーバーを起動します。                   |
-| `serve`            | Hugo 開発サーバーを起動します（デフォルト、フルレンダリング）。        |
+| スクリプト         | 説明                                                                    |
+| ------------------ | ----------------------------------------------------------------------- |
+| `build:full`       | サイトのフルビルドを実行します。詳細は [Build kinds][] を参照。         |
+| `build:lean`       | サイトのリーンビルドを実行します。詳細は [Build kinds][] を参照。       |
+| `build:preview`    | ミニファイ付きのフルビルド（例: Netlify プレビュー用）。                |
+| `build:production` | ミニファイ付きのプロダクション Hugo ビルド。                            |
+| `build`            | サイトをビルドします。デフォルトはリーンです。[Build kinds][] を参照。  |
+| `clean`            | `make clean` を実行します。                                             |
+| `hugo`             | インストール済みの Hugo を実行します（例: `npm run hugo -- version`）。 |
+| `serve:hugo`       | インメモリレンダリングで Hugo サーバーを起動します。                    |
+| `serve`            | Hugo 開発サーバーを起動します（デフォルト、フルレンダリング）。         |
 
 [ウェブサイトテレメトリー][website telemetry]を有効にしてサイトをビルドまたは配信するには、環境変数 `SITE_NAME` を `opentelemetry` に設定します。
 これにより、ローカルでのブラウジングがプロダクションと同様にプロジェクトの Collector にスパンをエクスポートします。
@@ -157,19 +159,19 @@ SITE_NAME=opentelemetry npm run serve
 | `seq`                          | 指定されたスクリプト名を順番に実行します。最初の失敗で終了。                                     |
 
 <!-- prettier-ignore-start -->
-[Hugo bump]: ../dependencies/#hugo
 [`link-cache.jsonc`]: ../link-checking/#link-cache
 [`package.json`]: https://github.com/open-telemetry/opentelemetry.io/blob/main/package.json
-[build kinds]: /site/build/#build-kinds
-[dc]: /site/build/link-checking/#double-check
-[fetch the pinned Hugo binary]: /site/build/dependencies/#install-contracts
+[build kinds]: ../#build-kinds
+[building with another Hugo version]: ../dependencies/#hugo-update
+[dc]: ../link-checking/#double-check
 [fn]: /docs/contributing/pr-checks/#filename-check
-[link check]: /site/build/link-checking/
-[locale-auto-merge]: /site/build/ci-workflows/#locale-auto-merge
-[lock-exact inert install]: /site/build/dependencies/#install-contracts
-[lock-exact local setup]: /site/build/dependencies/#install-contracts
-[lock-exact theme dependency install]: /site/build/dependencies/#install-contracts
+[link check]: ../link-checking/
+[locale-auto-merge]: ../ci-workflows/#locale-auto-merge
+[lock-exact inert install]: ../dependencies/#install-contracts
+[lock-exact local setup]: ../dependencies/#install-contracts
+[lock-exact theme dependency install]: ../dependencies/#install-contracts
+[pinned Hugo binary]: ../dependencies/#hugo-download
 [prod-check]: ../link-checking/#production-internal
-[release cooldown]: /site/build/dependencies/#release-cooldown
+[release cooldown]: ../dependencies/#release-cooldown
 [website telemetry]: ../../features/#website-telemetry
 <!-- prettier-ignore-end -->

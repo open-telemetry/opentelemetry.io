@@ -2,6 +2,7 @@
 title: Amostragem
 weight: 80
 default_lang_commit: 6ce0f45ce4b7bbb4e85bef99709711edccec8a21
+drifted_from_default: true
 ---
 
 A [Amostragem](/docs/concepts/sampling/) é um processo que restringe a

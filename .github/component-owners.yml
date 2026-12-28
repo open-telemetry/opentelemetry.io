@@ -26,13 +26,15 @@ components:
     - open-telemetry/docs-maintainers
   content/en/docs/demo:
     - open-telemetry/demo-approvers
+  content/en/docs/guidance:
+    - open-telemetry/sig-end-user-blueprints-approvers
   content/en/docs/platforms/kubernetes/collector:
     - open-telemetry/collector-approvers
   content/en/docs/platforms/kubernetes/helm:
     - open-telemetry/helm-approvers
   content/en/docs/platforms/kubernetes/operator:
     - open-telemetry/operator-approvers
-  content/en/docs/platforms/client-apps/android:
+  content/en/docs/platforms/client-apps/android.md:
     - open-telemetry/android-approvers
   content/en/docs/platforms/client-apps/ios:
     - open-telemetry/swift-approvers
@@ -48,7 +50,6 @@ components:
     - open-telemetry/erlang-approvers
   content/en/docs/languages/go:
     - open-telemetry/go-approvers
-    - open-telemetry/go-instrumentation-approvers
   content/en/docs/languages/java:
     - open-telemetry/java-approvers
     - open-telemetry/java-instrumentation-approvers
@@ -64,6 +65,8 @@ components:
   content/en/docs/languages/ruby:
     - open-telemetry/ruby-approvers
     - open-telemetry/ruby-contrib-approvers
+  content/en/docs/languages/kotlin:
+    - open-telemetry/kotlin-approvers
   content/en/docs/languages/rust:
     - open-telemetry/rust-approvers
   content/en/docs/languages/swift:
@@ -74,7 +77,10 @@ components:
     - open-telemetry/specs-approvers
   content/en/docs/zero-code/go:
     - open-telemetry/go-approvers
-    - open-telemetry/go-instrumentation-approvers
+    - open-telemetry/go-compile-instrumentation-approvers
+  content/en/docs/zero-code/go/autosdk.md:
+    - open-telemetry/go-approvers
+    - open-telemetry/ebpf-instrumentation-approvers
   content/en/docs/zero-code/go/compile-time:
     - open-telemetry/go-compile-instrumentation-approvers
   content/en/docs/zero-code/java:

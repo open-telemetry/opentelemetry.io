@@ -38,7 +38,7 @@ locales:
     approvers: [kota-sakuma]
   ko:
     maintainers: []
-    approvers: [abel9851, krapie]
+    approvers: [abel9851, Brilly-Bohyun, krapie]
   pl:
     maintainers: []
     approvers: [andrzej-stencel, Kielek, pellared]
@@ -47,7 +47,7 @@ locales:
     approvers: [joaopgrassi]
   ro:
     maintainers: [didiViking]
-    approvers: [elifsamedin, maryliag, svrnm]
+    approvers: [elifsamedin]
   uk:
     maintainers: []
     approvers: []

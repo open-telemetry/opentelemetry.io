@@ -171,7 +171,7 @@ spec:
               name: https
         # Sidecar container with OBI - the eBPF auto-instrumentation tool
         - name: obi
-          image: otel/ebpf-instrument:v0.15.2
+          image: otel/ebpf-instrument:v1.0.0
           securityContext: # Privileges are required to install the eBPF probes
             privileged: true
           env:
@@ -206,11 +206,8 @@ If you need more granular control over which processes to instrument within a
 pod, you can specify the executable name or open port instead of using the
 wildcard.
 
-The following example instruments the `goblog` pod by attaching OBI as a
-container (image available at `otel/ebpf-instrument:v0.15.2`). The
-auto-instrumentation tool is configured to forward metrics and traces to
-OpenTelemetry Collector, which is accessible behind the `otelcol` service in the
-same namespace:
+The following example adds an OBI sidecar to the `goblog` Pod and sends metrics
+and traces to the Collector at `otelcol` in the same namespace:
 
 ```yaml
 apiVersion: apps/v1
@@ -243,7 +240,7 @@ spec:
               name: https
         # Sidecar container with OBI - the eBPF auto-instrumentation tool
         - name: obi
-          image: otel/ebpf-instrument:v0.15.2
+          image: otel/ebpf-instrument:v1.0.0
           securityContext: # Privileges are required to install the eBPF probes
             privileged: true
           env:
@@ -308,7 +305,7 @@ spec:
       serviceAccountName: obi # required if you want kubernetes metadata decoration
       containers:
         - name: autoinstrument
-          image: otel/ebpf-instrument:v0.15.2
+          image: otel/ebpf-instrument:v1.0.0
           securityContext:
             privileged: true
           env:
@@ -378,7 +375,7 @@ spec:
       containers:
         - name: obi
           terminationMessagePolicy: FallbackToLogsOnError
-          image: otel/ebpf-instrument:v0.15.2
+          image: otel/ebpf-instrument:v1.0.0
           env:
             - name: OTEL_EBPF_TRACE_PRINTER
               value: "text"
@@ -443,10 +440,10 @@ connections against the Kubernetes API server to fetch the metadata it needs to
 decorate metrics and traces, not only the local node metadata, but metadata from
 the entire cluster. This is done to enrich information outside of the local
 node, for example to add
-[peer](/docs/specs/semconv/registry/attributes/service/#service-attributes-for-peer-services)
-attributes to spans making requests between nodes on the cluster. On large
-clusters this fan-out can put significant load on the API server, to the point
-where it can affect the whole cluster.
+[peer](/docs/specs/semconv/registry/service/#service.peer.name) attributes to
+spans making requests between nodes on the cluster. On large clusters this
+fan-out can put significant load on the API server, to the point where it can
+affect the whole cluster.
 
 To avoid that, OBI ships an optional companion service called `k8s-cache`. It
 runs as a small Deployment, watches the Kubernetes API once on behalf of every
@@ -496,7 +493,7 @@ spec:
       serviceAccountName: obi # needs list/watch on pods, nodes, services
       containers:
         - name: k8s-cache
-          image: ghcr.io/open-telemetry/opentelemetry-ebpf-instrumentation/opentelemetry-ebpf-k8s-cache:v0.15.2
+          image: ghcr.io/open-telemetry/opentelemetry-ebpf-instrumentation/opentelemetry-ebpf-k8s-cache:v1.0.0
           ports:
             - containerPort: 50055
               name: grpc
@@ -583,7 +580,7 @@ spec:
       hostPID: true #important!
       containers:
         - name: obi
-          image: otel/ebpf-instrument:v0.15.2
+          image: otel/ebpf-instrument:v1.0.0
           imagePullPolicy: IfNotPresent
           securityContext:
             privileged: true

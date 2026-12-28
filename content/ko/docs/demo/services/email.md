@@ -3,6 +3,7 @@ title: 이메일 서비스
 linkTitle: 이메일
 aliases: [emailservice]
 default_lang_commit: b48363c14a5a607749d12ca9ffe6d79739a3d3cc
+drifted_from_default: true
 cSpell:ignore: sinatra
 ---
 

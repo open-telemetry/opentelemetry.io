@@ -8,6 +8,8 @@
 /public
 /resources
 
+.hvm
+
 # npm assets
 node_modules/
 pnpm-lock.yaml

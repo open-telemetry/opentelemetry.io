@@ -2,7 +2,7 @@
 title: 宣言的設定
 linkTitle: 宣言的設定
 weight: 30
-default_lang_commit: a92bba88db05bd6684fabb0648c351f1c6d937ad
+default_lang_commit: c056094bded3bd5794319005aad71bfda3c374be
 ---
 
 <!-- markdownlint-disable blanks-around-fences -->
@@ -23,11 +23,8 @@ default_lang_commit: a92bba88db05bd6684fabb0648c351f1c6d937ad
 
 ## 対応言語 {#supported-languages}
 
-以下の OpenTelemetry SDK が宣言的設定をサポートしています。
-
-- [Java](/docs/zero-code/java/agent/declarative-configuration/)
-
-詳細は[準拠マトリクス](https://github.com/open-telemetry/opentelemetry-specification/blob/main/spec-compliance-matrix.md#declarative-configuration)を参照してください。
+宣言的設定のサポートは言語によって異なります。
+各 OpenTelemetry 言語実装の現在のステータスについては、[準拠マトリクス](https://github.com/open-telemetry/opentelemetry-specification/blob/main/spec-compliance-matrix.md#declarative-configuration)を参照してください。
 
 ## はじめに {#getting-started}
 
@@ -127,9 +124,11 @@ resource:
 
 ## 利用可能な設定オプション {#available-config-options}
 
-設定オプションの完全なリストは[設定の例][otel-sdk-config.yaml]に記載されています。
+設定の例は [otel-sdk-config.yaml][] で確認できます。
+設定オプションの完全なリストは[設定タイプリファレンス][Configuration Types Reference]を参照してください。
 
-[otel-sdk-config.yaml]: https://github.com/open-telemetry/opentelemetry-configuration/blob/v1.0.0-rc.1/examples/kitchen-sink.yaml
+[otel-sdk-config.yaml]: https://github.com/open-telemetry/opentelemetry-configuration/blob/v1.2.0/examples/otel-sdk-config.yaml
+[Configuration Types Reference]: /docs/specs/otel-config/types/
 
 ## シグナルごとのエンドポイント {#endpoint-per-signal}
 

@@ -3,6 +3,7 @@ title: 서비스별 트레이스 지원 현황
 linkTitle: 트레이스 지원 현황
 aliases: [trace_service_features, trace-features, ../trace-features]
 default_lang_commit: 10fe33751d6b62406aa77cf2c21fbb6b08a4cc12
+drifted_from_default: true
 ---
 
 | 서비스        | 언어       | 계측 라이브러리 | 수동 스팬 생성 | 스팬 데이터 보강 | RPC 컨텍스트 전파 | 스팬 링크 | 배기지(baggage) | 리소스 감지 |
