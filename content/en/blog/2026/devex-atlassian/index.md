@@ -24,9 +24,8 @@ Atlassian runs multiple observability teams, and this story features one of the 
 The instrumentation is "pre-collector" work, which means configuring telemetry before it reaches the collector, as a form of auto-instrumentation at the platform level. Tying it all together is an internal observability configuration layer, similar to how Spring Boot handles service configuration. It encodes Atlassian's conventions for libraries, standards, scaling, and integration patterns, so the telemetry stays consistently shaped across the stack.
 
 ## Architecture - Application Layer, Infrastructure, Pipeline 
-(Arch Diagram)
 
-![Atlassian Telemetry Pipeline Architecture](Telemetry Pipeline Architecture.png)
+![Atlassian Telemetry Pipeline Architecture](telemetry-pipeline-architecture.png)
 
 Telemetry at Atlassian starts at the service layer, where an internal observability configuration layer sits on top of auto-instrumentation, standardizing telemetry, handling context propagation, and applying environment-specific configuration so teams need no manual setup.
 From there, it reaches a node-local collector sidecar pair running on Micros, Atlassian's AWS-based IaaS platform. At scale, this means hundreds of thousands of collector pairs across the fleet.
@@ -82,7 +81,7 @@ If a tail sampling pod is shutting down, any traces still held in memory are flu
 
 Metrics follow a separate pipeline. After leaving the application sidecar, metric data passes through a dedicated metrics processing distribution and then an aggregation StatefulSet, where Atlassian's custom aggregation algorithm is applied before the data is exported to the metrics backend.
 
-![Atlassian Traces & Metrics Dual-Lane Pipeline diagram](Traces & Metrics Dual-Lane Pipeline.png)
+![Atlassian Traces & Metrics Dual-Lane Pipeline diagram](traces-metrics-dual-lane-pipeline.png)
 
 ### Tail Sampling at Scale: Why Spans Can't Be Dropped
 
@@ -92,7 +91,7 @@ Dropped spans are a reliability problem, not a cosmetic one. One missing span br
 
 That bar drives shutdown design. Rather than persist trace state to disk, Atlassian re-exports it back through the pipeline on shutdown: a routing connector forwards it to the load-balancing exporter, which redistributes it to the remaining pods to finish sampling. Since StatefulSet pods roll one at a time, only one pod flushes at once. The processor must finish flushing before the receiver shuts down, or there's no pipeline left to send it through.
 
-![Atlassian Sidecar Architecture](Sidecar Architecture.png)
+![Atlassian Sidecar Architecture](sidecar-architecture.png)
 
 ### Custom Components: 30–40 Bespoke Integrations
 
