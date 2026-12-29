@@ -12469,6 +12469,16 @@
     "when": "2026-12-23T05:37:53Z",
     "via": "lychee",
   },
+  "https://github.com/open-telemetry/opentelemetry-java-instrumentation/blob/main/instrumentation/jmx/README.md": {
+    "result": 200,
+    "when": "2026-12-29T18:04:24Z",
+    "via": "lychee",
+  },
+  "https://github.com/open-telemetry/opentelemetry-java-instrumentation/blob/main/instrumentation/jmx/README.md#predefined-metrics": {
+    "result": 200,
+    "when": "2026-12-29T18:04:24Z",
+    "via": "lychee",
+  },
   "https://github.com/open-telemetry/opentelemetry-java-instrumentation/blob/main/instrumentation/jmx/library/jetty.md": {
     "result": 200,
     "when": "2026-12-25T05:38:12Z",
@@ -12482,6 +12492,11 @@
   "https://github.com/open-telemetry/opentelemetry-java-instrumentation/blob/main/instrumentation/jmx/library/tomcat.md": {
     "result": 200,
     "when": "2026-12-25T05:38:12Z",
+    "via": "lychee",
+  },
+  "https://github.com/open-telemetry/opentelemetry-java-instrumentation/blob/main/instrumentation/jmx/library/weblogic.md": {
+    "result": 200,
+    "when": "2026-12-29T18:04:24Z",
     "via": "lychee",
   },
   "https://github.com/open-telemetry/opentelemetry-java-instrumentation/blob/main/instrumentation/jmx/library/wildfly.md": {
@@ -12609,6 +12624,11 @@
     "when": "2026-12-22T05:37:57Z",
     "via": "lychee",
   },
+  "https://github.com/open-telemetry/opentelemetry-java-instrumentation/tree/main/instrumentation/jmx": {
+    "result": 200,
+    "when": "2026-12-29T18:04:24Z",
+    "via": "lychee",
+  },
   "https://github.com/open-telemetry/opentelemetry-java-instrumentation/tree/main/instrumentation/jmx#predefined-metrics": {
     "result": 200,
     "when": "2026-12-25T05:38:12Z",
@@ -12622,6 +12642,11 @@
   "https://github.com/open-telemetry/opentelemetry-java-instrumentation/tree/main/instrumentation/jmx-metrics/javaagent": {
     "result": 200,
     "when": "2026-12-23T05:37:51Z",
+    "via": "lychee",
+  },
+  "https://github.com/open-telemetry/opentelemetry-java-instrumentation/tree/main/instrumentation/jmx/javaagent": {
+    "result": 200,
+    "when": "2026-12-29T18:04:23Z",
     "via": "lychee",
   },
   "https://github.com/open-telemetry/opentelemetry-java-instrumentation/tree/main/instrumentation/log4j/log4j-appender-2.17/library": {
