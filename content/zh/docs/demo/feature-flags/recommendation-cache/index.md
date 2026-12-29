@@ -14,7 +14,7 @@ OpenTelemetry 提供的应用遥测数据对于诊断分布式系统中的问题
 ## 设置 {#setup}
 
 要运行此场景，你需要部署演示应用程序并启用 `recommendationServiceCacheFailure` 功能标志。
-启用功能标志后，让应用程序运行约 10 分钟左右，以便填充数据。
+启用功能标志后，让应用程序运行约 10 分钟，以便填充数据。
 
 ## 诊断 {#diagnosis}
 

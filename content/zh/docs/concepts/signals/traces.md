@@ -2,8 +2,7 @@
 title: 链路（Trace）
 weight: 1
 description: 请求通过应用的路径。
-default_lang_commit: 7c0e4db0b6c39b0ca0e7efb17df5610d1b77b8a3
-drifted_from_default: true
+default_lang_commit: b22791ec7294b2d5e61678ffc8ac5b4344e792b3
 ---
 
 **链路**为我们提供了向应用发出请求时会发生什么的总览图。
@@ -11,12 +10,10 @@ drifted_from_default: true
 
 让我们通过三个用 [Span](#spans) 表示的工作单元来探讨这个问题：
 
-{{% alert title="Note" %}}
-
-以下 JSON 示例不表示特定格式，尤其是不表示
-[OTLP/JSON](/docs/specs/otlp/#json-protobuf-encoding)，因为 OTLP/JSON 更详细。
-
-{{% /alert %}}
+> [!NOTE]
+>
+> 以下 JSON 示例不表示特定格式，尤其是不表示
+> [OTLP/JSON](/docs/specs/otlp/#json-protobuf-encoding)，因为 OTLP/JSON 更详细。
 
 `hello` span:
 
@@ -117,7 +114,7 @@ drifted_from_default: true
 
 这三个 JSON 块的 `trace_id` 都相同，并且 `parent_id` 属性表示层次结构，它们构成了整个链路！
 
-你可能会发现，每个 Span 看起来都像一个结构化的日志，这就是 Span ！
+你可能会发现，每个 Span 看起来都像一个结构化的日志，这是因为它确实算是！
 将链路视为结构化日志的集合，其中包含上下文、关联关系、层次结构等。但是，
 这些“结构化日志”可能来自不同的进程、服务、虚拟机、数据中心等。因此链路可以表示任何系统的端到端视图。
 
@@ -132,7 +129,7 @@ OpenTelemetry 进行跟踪的第一步。在某些语言 SDK 中，已为你初�
 
 ## Tracer
 
-Tracer 创建的 Span 的中包含指定操作（例如服务中的请求）执行的更多信息。
+Tracer 创建的 Span 中包含指定操作（例如服务中的请求）执行的更多信息。
 Tracer 是从 Tracer Provider 创建的。
 
 ## 链路 Exporter {#trace-exporters}
@@ -240,7 +237,7 @@ Span 上下文是 Span 的一部分，它与 Span 一起序列化和传递[分�
 1. 跟踪页面加载
 2. 表示页面何时变为可交互的
 
-Span 最适合用于第一种情况，因为它是一个具有开始和结束的操作。
+Span 最适合用于跟踪第一种情况，因为它是一个具有开始和结束的操作。
 
 Span Event 最适合用于跟踪第二种情况，因为它表示有意义的单一时间点。
 
@@ -259,7 +256,7 @@ Span Event 最适合用于跟踪第二种情况，因为它表示有意义的单
 链接的存在以便你可以将一个 Span 与一个或多个 Span 相关联，从而表示因果关系。
 例如，假设我们有一个分布式系统，其中某些操作包含链路跟踪。
 
-为了响应某些些操作，其他操作将排队等待执行，其执行是异步的。我们也可以通过链路来跟踪这个后续操作。
+为了响应某些操作，其他操作将排队等待执行，其执行是异步的。我们也可以通过链路来跟踪这个后续操作。
 
 我们希望将后续操作的链路与第一个链路相关联，但无法预测后续操作何时开始。
 我们需要关联这两个链路，因此我们将使用 Span 链接。
@@ -269,7 +266,7 @@ Span。这样它们彼此之间就有了因果关系。
 
 链接是可选的，但它可以很好地将跟踪的 Span 彼此关联起来。
 
-有关 Span 链接的更多信息，请参阅[Span 链接](/docs/specs/otel/trace/api/#link)。
+更多信息请参阅[Span 链接](/docs/specs/otel/trace/api/#link)。
 
 ### Span 状态 {#span-status}
 
@@ -286,7 +283,7 @@ Span。这样它们彼此之间就有了因果关系。
 
 当 Span 状态为 `Ok`（正常） 时，这意味着应用开发人员已将该 Span 显式标记为无错误。
 虽然这不直观，但当已知 Span 已完成且没有错误时，不需要将 Span 状态设置为 `Ok`，因为
-`Unset` 涵盖了这一点。`Ok` 的作用是表示对用户**显式**设置的 Span 状态的明确“调用”。
+`Unset` 涵盖了这一点。`Ok` 的意义在于：对由用户显式设置的 Span 状态给出一个无歧义的“最终定论”。
 这在开发人员希望除了 “successful” 之外没有其他 Span 状态的情况下非常有用。
 
 重申一下：`Unset` 表示一个 Span 完成且没有错误。`Ok` 表示开发人员在某刻明确将 Span 显式标记为 `Ok`。
@@ -294,7 +291,7 @@ Span。这样它们彼此之间就有了因果关系。
 ### Span 类型 {#span-kind}
 
 创建 Span 时，它是 `Client`、`Server`、`Internal`、`Producer` 或 `Consumer` 之一。
-这些 Span 类型为跟踪后端提示提供如何组装链路的。根据 OpenTelemetry 规范，
+Span 类型向跟踪后端提示链路应如何组装。根据 OpenTelemetry 规范，
 服务端 Span 的父级通常是远程客户端 Span，而 client Span 的子级通常是服务端 Span。
 同样，消费者 Span 的父级始终是生产者，而生产者 Span 的子级始终是消费者。
 如果没有设置，默认 Span 类型为 internal。
