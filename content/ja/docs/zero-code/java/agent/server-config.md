@@ -4,6 +4,7 @@ linkTitle: アプリケーションサーバーの設定
 description: Java アプリケーションサーバーのエージェントパスの定義方法を学ぶ
 weight: 215
 default_lang_commit: a24b8c5d6144482ee53aa18e9363199c4d6afd51
+drifted_from_default: true
 # prettier-ignore
 cSpell:ignore: asadmin Djavax Glassfish jmxremote MBean mbeanserver Payara setenv weblogic wildfly WLSMBeanServerBuilder
 ---
