@@ -10,7 +10,7 @@ cSpell:ignore: prometheusremotewrite
 代理 Collect 部署模式既包含采用 [OpenTelemetry 协议（OTLP）][otlp]并通过
 OpenTelemetry SDK [插桩][instrumentation]的各类应用，
 也包含使用 OTLP 导出器将遥测信号发送到与应用一起运行的 [Collector][collector]
-实例或与应用（例如边车或 DaemonSet）所在主机上的的其他 Collector。
+实例或与应用（例如边车或 DaemonSet）所在主机上的其他 Collector。
 
 每个客户端 SDK 或下游 Collector 都会配置一个 Collector 位置：
 

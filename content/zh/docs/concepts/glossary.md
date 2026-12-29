@@ -2,8 +2,7 @@
 title: 术语表
 description: OpenTelemetry 中遥测术语的定义与惯例。
 weight: 200
-default_lang_commit: 7535ae5560fb961cbf02df25f92af65fb9c7c745 # patched
-drifted_from_default: true
+default_lang_commit: b22791ec7294b2d5e61678ffc8ac5b4344e792b3
 ---
 
 本术语表定义了 OpenTelemetry 项目中出现的新术语和[概念](/docs/concepts/)，
@@ -47,6 +46,20 @@ OpenTelemetry 中对[元数据](#metadata)的术语。为产生遥测数据的�
 
 传播[元数据](#metadata)的一种机制，帮助建立事件和服务之间的因果关系。
 参见 [baggage 规范][baggage]。
+
+### 基数 {#cardinality}
+
+给定[属性](#attribute)或属性集合的唯一值数量。高基数意味着唯一值很多，
+这会影响遥测后端的性能与存储需求，以及[指标](#metric) SDK 占用的内存。
+例如，`user_id` 属性的基数很高，而取值为 "200"、"404"、"500" 的
+`status_code` 属性基数则很低。
+
+### 基数限制 {#cardinality-limit}
+
+[指标](#metric) SDK 为单个 metric 流追踪的唯一属性组合数量的可配置上限，
+用于约束内存占用。达到上限后，后续组合会被聚合为一个由
+`otel.metric.overflow=true` 属性标识的溢出数据点。参见
+[基数限制](/docs/concepts/signals/metrics/#cardinality-limits)。
 
 ### 客户端库 {#client-library}
 
@@ -244,6 +257,11 @@ OpenTelemetry 的前身之一。详见[项目历史](/docs/what-is-opentelemetry
 
 OpenTelemetry 协议的缩写。参见 [/docs/specs/otlp/](/docs/specs/otlp/)。
 
+### OTTL
+
+OpenTelemetry 转换语言的缩写。参见
+[OTTL README](https://github.com/open-telemetry/opentelemetry-collector-contrib/blob/main/pkg/ottl/README.md)。
+
 ### 传播器 {#propagators}
 
 用于序列化和反序列化遥测数据的特定部分，如 [Span](#span)
@@ -347,10 +365,10 @@ Span 之间因果关系的链接。详细信息参见
 [Jaeger]: https://www.jaegertracing.io/
 [json]: https://en.wikipedia.org/wiki/JSON
 [log record]: /docs/specs/otel/glossary#log-record
-[log]: /docs/specs/otel/glossary#log
+[log]: /docs/concepts/signals/logs/
 [metric]: ../signals/metrics/
 [opentelemetry-proto]: https://github.com/open-telemetry/opentelemetry-proto
-[propagators]: /docs/languages/go/instrumentation/#propagators-and-context
+[propagators]: /docs/specs/otel/context/api-propagators/
 [Prometheus]: https://prometheus.io/
 [receiver]: /docs/collector/configuration/#receivers
 [rest]: https://en.wikipedia.org/wiki/Representational_state_transfer
