@@ -308,6 +308,8 @@ trace. Now, they are causally associated with one another.
 Links are optional but serve as a good way to associate trace spans with one
 another.
 
+For more information see [Links](/docs/specs/otel/trace/api/#link).
+
 ### Span Status
 
 Each span has a status. The three possible values are:
@@ -345,6 +347,9 @@ parent of a server span is often a remote client span, and the child of a client
 span is usually a server span. Similarly, the parent of a consumer span is
 always a producer and the child of a producer span is always a consumer. If not
 provided, the span kind is assumed to be internal.
+
+For more information regarding SpanKind, see
+[SpanKind](/docs/specs/otel/trace/api/#spankind).
 
 #### Client
 
