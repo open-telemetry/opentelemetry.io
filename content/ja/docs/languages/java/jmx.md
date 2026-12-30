@@ -2,8 +2,7 @@
 title: JMX メトリクス
 weight: 14
 description: OpenTelemetry を使用して JMX MBean からメトリクスを収集します
-default_lang_commit: 045523136fd9fd60ce912cd917f6e3cdc1576f3f
-drifted_from_default: true
+default_lang_commit: 70ed976aaaa4d9fc643f2067b0291d64560115dd
 cSpell:ignore: jconsole jmxremote mbean visualvm weblogic wildfly
 ---
 
@@ -107,7 +106,7 @@ java -javaagent:opentelemetry-javaagent.jar \
 
 利用可能なターゲットシステムの完全なリストは次を参照してください。
 
-- [Java エージェントの定義済みターゲットシステム](https://github.com/open-telemetry/opentelemetry-java-instrumentation/blob/main/instrumentation/jmx-metrics/README.md#predefined-metrics)
+- [Java エージェントの定義済みターゲットシステム](https://github.com/open-telemetry/opentelemetry-java-instrumentation/blob/main/instrumentation/jmx/README.md#predefined-metrics)
 - [JMX Scraper の定義済みターゲットシステム](https://github.com/open-telemetry/opentelemetry-java-contrib/tree/main/jmx-scraper#configuration-reference)
 
 ### リモート JMX 接続 {#remote-jmx-connections}
@@ -190,7 +189,7 @@ java -javaagent:opentelemetry-javaagent.jar \
   -jar myapp.jar
 ```
 
-YAML 構文の完全なリファレンスは [JMX メトリクス設定ドキュメント](https://github.com/open-telemetry/opentelemetry-java-instrumentation/tree/main/instrumentation/jmx-metrics) を参照してください。
+YAML 構文の完全なリファレンスは [JMX メトリクス設定ドキュメント](https://github.com/open-telemetry/opentelemetry-java-instrumentation/tree/main/instrumentation/jmx) を参照してください。
 
 ## 検証 {#verification}
 
@@ -232,7 +231,7 @@ java -Dotel.jmx.service.url=service:jmx:rmi:///jndi/rmi://myapp.example.com:9999
 
 - [JMX Scraper ドキュメント](https://github.com/open-telemetry/opentelemetry-java-contrib/tree/main/jmx-scraper) - 完全な設定リファレンスと例
 - [JMX Scraper 移行ガイド](https://github.com/open-telemetry/opentelemetry-java-contrib/tree/main/jmx-scraper#migration-from-jmx-gatherer) - 非推奨となった JMX Metric Gatherer からの移行
-- [JMX メトリクス（Java エージェント）](https://github.com/open-telemetry/opentelemetry-java-instrumentation/blob/main/instrumentation/jmx-metrics/README.md) - Java エージェントの JMX メトリクスドキュメント
+- [JMX メトリクス（Java エージェント）](https://github.com/open-telemetry/opentelemetry-java-instrumentation/blob/main/instrumentation/jmx/README.md) - Java エージェントの JMX メトリクスドキュメント
 - [定義済みターゲットシステム](https://github.com/open-telemetry/opentelemetry-java-contrib/tree/main/jmx-scraper#configuration-reference) - 人気のあるフレームワーク向けの組み込みメトリクスセット
 - [Java エージェントドキュメント](/docs/zero-code/java/agent/) - 一般的な Java エージェントの設定
 - [設定ガイド](../configuration/) - OpenTelemetry SDK 設定オプション
