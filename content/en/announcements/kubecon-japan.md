@@ -10,7 +10,7 @@ params:
   blogPostURL: /blog/2026/kubecon-japan/
 ---
 
-[**{{% param title %}}**][LF], **<span class="text-nowrap">July 28–30,</span>
+[**{{% _param title %}}**][LF], **<span class="text-nowrap">July 28–30,</span>
 Yokohama**. [Details][blog]
 
 [blog]: <{{% param blogPostURL %}}>

@@ -14,12 +14,12 @@ OpenTelemetry Collectorは、[opentelemetry-collector-contrib][]リポジトリ�
 テスト環境に関する詳細は、[Testbed][]で確認できます。
 
 このページにはベンチマーク[データ][data]の一部がグラフとして表示されています。
-すべての結果については、[Collector Benchmarks][]を参照してください。
+完全なダッシュボードについては、[Collector Benchmarks][]を参照してください。
 
 > [!TIP]
 >
 > 以下のグラフ上のポイントにカーソルを合わせると、値とコミットが表示されます。
-> ポイントをクリックすると、そのコミットへのリンクに移動できます。
+> ポイントをクリックすると、そのコミットへのリンクが表示されます。
 
 {{< benchmarks data_url="param:otel-benchmarks.data_url" filter="10kDPS,10kSPS" group_separator="/" series_separator=" - " >}}
 

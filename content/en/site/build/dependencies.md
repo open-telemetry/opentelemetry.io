@@ -84,7 +84,9 @@ Two Hugo versions are tracked in the repository:
 - [Minimum Hugo version](#min-hugo-version) required to build the site
 
 Dart Sass, the `sass-embedded` package, can run ahead of the version that the
-site's Docsy release pins.
+site's Docsy release pins, within the same major version. A new major version
+can break the theme's styles, so it waits for a Docsy release that supports it
+and is then updated by hand; [Renovate][] doesn't propose it.
 
 ### Minimum Hugo version {#min-hugo-version}
 
@@ -95,11 +97,7 @@ The minimum Hugo version this site can be built with:
   warning into a CI failure.
 
 It matches the minimum Hugo version required by [Docsy][], except when this site
-depends on a later Hugo feature or fix, with each such feature or fix named
-here:
-
-- **0.166.0**. The mount `files` patterns use the fixed glob engine semantics of
-  `**/`, which no longer matches zero directories.
+depends on a later Hugo feature or fix. Name each such feature or fix here.
 
 ## Updating dependencies {#updating}
 

@@ -34,5 +34,12 @@
       "groupName": "OpenTelemetry npm packages",
       "separateMajorMinor": false,
     },
+    {
+      // Dart Sass majors follow Docsy. Rationale:
+      // https://opentelemetry.io/site/build/dependencies/#hugo-docsy
+      "matchPackageNames": ["sass-embedded"],
+      "matchUpdateTypes": ["major"],
+      "enabled": false,
+    },
   ],
 }

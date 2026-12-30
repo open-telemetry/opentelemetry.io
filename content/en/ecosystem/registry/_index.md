@@ -27,9 +27,9 @@ outputs: [HTML, markdown, JSON]
 
 <!-- markdownlint-disable single-h1 -->
 
-<h1>{{% param title %}}</h1>
+<h1>{{% _param title %}}</h1>
 
-{{% param description %}}
+{{% _param description %}}
 
 {{% /blocks/lead %}}
 
