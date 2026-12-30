@@ -3,8 +3,7 @@ title: アプリケーションサーバーの設定
 linkTitle: アプリケーションサーバーの設定
 description: Java アプリケーションサーバーのエージェントパスの定義方法を学ぶ
 weight: 215
-default_lang_commit: a24b8c5d6144482ee53aa18e9363199c4d6afd51
-drifted_from_default: true
+default_lang_commit: f3b46c75cdc96123dfbd35628a13a01943f1f684
 # prettier-ignore
 cSpell:ignore: asadmin Djavax Glassfish jmxremote MBean mbeanserver Payara setenv weblogic wildfly WLSMBeanServerBuilder
 ---
@@ -193,7 +192,7 @@ $ java -javaagent:path/to/opentelemetry-javaagent.jar \
 
 - [`jetty`](https://github.com/open-telemetry/opentelemetry-java-instrumentation/blob/main/instrumentation/jmx/library/jetty.md)
 - [`tomcat`](https://github.com/open-telemetry/opentelemetry-java-instrumentation/blob/main/instrumentation/jmx/library/tomcat.md)
-- [`weblogic`](https://github.com/open-telemetry/opentelemetry-java-instrumentation/blob/main/instrumentation/jmx-metrics/library/weblogic.md)
+- [`weblogic`](https://github.com/open-telemetry/opentelemetry-java-instrumentation/blob/main/instrumentation/jmx/library/weblogic.md)
 - [`wildfly`](https://github.com/open-telemetry/opentelemetry-java-instrumentation/blob/main/instrumentation/jmx/library/wildfly.md)
 
 > [!NOTE]
