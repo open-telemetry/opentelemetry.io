@@ -1,4 +1,4 @@
 # DO NOT EDIT — written by tree-wide drift-status syncs (npm run fix:i18n).
 # The `main` commit that stored drift statuses are accurate as of; the
 # link-check config's drift-pending overlay starts its window here.
-commit: c52fbf5c848500ec415157d86fd3ca00df88e890
+commit: 52fdcd87114a9ab746799be496cade52d53ce112
