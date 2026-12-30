@@ -43,7 +43,7 @@ For how each service applies these settings, see the
 ## Auto-instrumentation
 
 This service relies on the OpenTelemetry Java agent and the built in
-[JMX Metric Insight Module](https://github.com/open-telemetry/opentelemetry-java-instrumentation/tree/main/instrumentation/jmx-metrics/javaagent)
+[JMX Metric Insight Module](https://github.com/open-telemetry/opentelemetry-java-instrumentation/tree/main/instrumentation/jmx/javaagent)
 to capture
 [Kafka broker metrics](https://github.com/open-telemetry/opentelemetry-java-instrumentation/blob/main/instrumentation/jmx/library/kafka-broker.md)
 and send them off to the collector via OTLP.
