@@ -9,6 +9,7 @@ aliases:
 weight: 10
 description: OpenTelemetry Javaにおける計装エコシステム
 default_lang_commit: bae0689d264b08de4272ae5cd76a3ed6121273d0
+drifted_from_default: true
 ---
 
 <!-- markdownlint-disable no-duplicate-heading -->

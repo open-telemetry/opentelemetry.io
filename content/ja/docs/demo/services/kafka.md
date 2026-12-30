@@ -1,6 +1,7 @@
 ---
 title: Kafka
 default_lang_commit: a24b8c5d6144482ee53aa18e9363199c4d6afd51
+drifted_from_default: true
 cSpell:ignore: Dotel PLAINTEXT SASL SCRAM
 ---
 
