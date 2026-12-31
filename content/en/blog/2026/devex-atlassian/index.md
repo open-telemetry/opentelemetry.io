@@ -5,7 +5,7 @@ title:
 linkTitle: 'How Atlassian deploys the OTel Collector'
 date: 2026-12-28
 author: >-
-  [Vidhya Divakar](https://github.com/VidhyaDivakar) (Community), [Juliano
+  [Vidhya Divakar](https://github.com/VidhyaDivakar) (community), [Juliano
   Costa](https://github.com/julianocosta89) (Dash0), [Johanna
   Öjeling](https://github.com/johannaojeling) (community), [Jordan
   Bertasso](https://github.com/jordanbertasso) (Atlassian), [James
@@ -28,11 +28,11 @@ built roughly 30–40 custom components into its pipeline. This isn't a standard
 deployment; it's a purpose-built observability platform shaped by years of
 production experience.
 
-The interview centers on James Moessis, a former Software Developer on one of
+The interview centers on [James Moessis](https://github.com/jamesmoessis), a former Software Developer on one of
 Atlassian's Observability Platform teams, where he was responsible for collector
 infrastructure, metrics pipelines, and service instrumentation.
 
-## Organization Structure
+## Organization structure
 
 Atlassian runs multiple observability teams, and this story features one of the
 Observability Platform teams. Its ownership runs end-to-end: service
@@ -46,7 +46,7 @@ layer, similar to how Spring Boot handles service configuration. It encodes
 Atlassian's conventions for libraries, standards, scaling, and integration
 patterns, so the telemetry stays consistently shaped across the stack.
 
-## Architecture - Application Layer, Infrastructure, Pipeline
+## Architecture - application Layer, infrastructure, pipeline
 
 ![Atlassian Telemetry Pipeline Architecture](telemetry-pipeline-architecture.png)
 
@@ -68,7 +68,7 @@ distributions compiled from an internal monorepo, each a purpose-built binary
 with its own receivers, processors, exporters, connectors, and extensions,
 deployable and updatable independently to keep things manageable at this scale.
 
-## Custom Collector Distributions
+## Custom collector distributions
 
 Atlassian started building its collector infrastructure before the OpenTelemetry
 Collector Builder (OCB) was available. By the time OCB was released, the team
@@ -86,7 +86,7 @@ As James quotes,
 The team is now trying OCB for some new distributions, but much of their
 existing setup continues to use the internal system they built over the years.
 
-## Instrumentation - Pre Collector Layer
+## Instrumentation - pre-collector layer
 
 For services running on Spring Boot, Atlassian has built an internal
 observability configuration layer on top of auto-instrumentation. Rather than
@@ -112,19 +112,21 @@ Once the telemetry reaches the sidecar collector, a custom processor reads
 platform environment variables and adds resource-level attributes, like the
 deployment environment and service name.
 
-### Sidecar Architecture - Two collectors per host
+## Collector Architecture
+
+### Sidecar architecture - two collectors per host
 
 Each node in Atlassian's infrastructure runs two collector sidecars for
 observability.
 
-**Application Data Sidecar:** This collector runs on the same node as the
+**Application data sidecar:** This collector runs on the same node as the
 microservice container and receives both traces and application metrics from it.
 It accepts traces over OTLP for newer services and Zipkin for older ones, and
 metrics over OTLP and StatsD. After receiving the data, it performs initial
 filtering, applies standard resource attributes using an environment-aware
 processor, and forwards everything to the appropriate pipeline.
 
-**Host Metrics Sidecar:** This collector gathers host-level infrastructure
+**Host metrics sidecar:** This collector gathers host-level infrastructure
 metrics such as CPU, memory, disk, network, and other platform-specific metrics.
 It requires elevated privileges because it accesses the Docker socket to collect
 accurate node-level information.
@@ -146,11 +148,11 @@ A collector distribution, in the team's own framing, is essentially a list of
 components, comparable to a main.go file listing everything to compile in.
 That's what makes spinning up a new one straightforward, and across the fleet
 the team draws on roughly 30 to 40 custom components to build them
-([here](https://github.com/atlassian-labs/atlassian-sampling-processor) is an
+(the [Atlassian Sampling Processor](https://github.com/atlassian-labs/atlassian-sampling-processor) is an
 example of Atlassian's custom component). Here's how that plays out across their
 six production distributions:
 
-### The Collector Pipeline: From Sidecar to Backend
+### The collector pipeline: from sidecar to backend
 
 After the per-node sidecar collectors receive and perform initial processing on
 telemetry, the data is forwarded to a shared processing pipeline. This is where
@@ -160,12 +162,12 @@ routing, and exporting data to the backends.
 For traces, telemetry passes through two main stages after leaving the
 application sidecar.
 
-**Stage 1 – Load Balancing:** The application sidecar forwards spans to a
+**Stage 1 – load balancing:** The application sidecar forwards spans to a
 load-balancing exporter. Its purpose is to route all spans with the same Trace
 ID to the same downstream collector, which is required for tail sampling.
 Atlassian uses a static resolver for this routing.
 
-**Stage 2 – Tail Sampling:** Tail sampling is implemented in two layers. The
+**Stage 2 – tail sampling:** Tail sampling is implemented in two layers. The
 first layer distributes spans based on Trace ID so that all spans belonging to a
 trace reach the same collector instance. The second layer is a stateful
 Kubernetes StatefulSet running Atlassian's custom tail sampler. Unlike the
@@ -188,7 +190,7 @@ applied before the data is exported to the metrics backend.
 
 ![Atlassian Traces & Metrics Dual-Lane Pipeline diagram](traces-metrics-dual-lane-pipeline.png)
 
-### Tail Sampling at Scale: Why Spans Can't Be Dropped
+### Tail sampling at scale: why spans can't be dropped
 
 Tail sampling is memory-hungry: the collector must hold every span of a trace
 until enough arrives to decide. At trillions of spans per week, that means large
@@ -208,9 +210,9 @@ the remaining pods to finish sampling. Since StatefulSet pods roll one at a
 time, only one pod flushes at once. The processor must finish flushing before
 the receiver shuts down, or there's no pipeline left to send it through.
 
-![Atlassian Sidecar Architecture](sidecar-architecture.png)
+![Atlassian tail sampling architecture](tail-sampling-architecture.png)
 
-### Custom Components: 30–40 Bespoke Integrations
+### Custom components: 30–40 bespoke integrations
 
 Atlassian ships around 30–40 custom components in its collector distributions.
 They cover requirements the upstream OpenTelemetry Collector doesn't support, or
@@ -221,19 +223,19 @@ distribution.
 
 The key components:
 
-- **Environment-Aware Processor:** Reads platform-specific environment variables
+- **Environment-Aware processor:** Reads platform-specific environment variables
   from Atlassian's Micros platform and maps them to OpenTelemetry semantic
   conventions. When a service is deployed, it detects the environment and sets
   resource attributes like environment and service name, so teams don't have to
   configure them by hand.
-- **Custom Configuration Providers:** Different environments need different
+- **Custom configuration providers:** Different environments need different
   collector configurations. A FedRAMP environment, for example, doesn't use the
   same config as a standard commercial one. Instead of one static YAML file, the
   provider detects where the collector is running and loads the matching
   configuration.
-- **Atlassian Sampling Processor:** A custom tail sampling processor, since
+- **Atlassian sampling processor:** A custom tail sampling processor, since
   open-sourced for the OpenTelemetry community.
-- **Feature Gate Extension:** Lets an external feature flag system change
+- **Feature gate extension:** Lets an external feature flag system change
   collector behavior at runtime, with no YAML edit, no build, and no redeploy.
   This matters because StatefulSet rollouts are slow on purpose: they replace
   one pod at a time across a large fleet. That's fine normally, but too slow
@@ -245,7 +247,7 @@ The key components:
 
 Two upstream features also carried a lot of weight:
 
-- **Routing Connector:** The core of the flush-back-through-pipeline approach.
+- **Routing connector:** The core of the flush-back-through-pipeline approach.
   It routes telemetry based on conditions, including sending the flushed state
   of a pod that's shutting down back through the active pipeline. Without
   built-in routing, doing this cleanly would have been much harder.
@@ -253,7 +255,7 @@ Two upstream features also carried a lot of weight:
   services migrate one at a time, instead of forcing thousands of services to
   switch over at once.
 
-### Lessons and pain points
+## Lessons and pain points
 
 At Atlassian's scale, the hardest problems were operational, and most of them
 centered on the load-balancing exporter. If even one sub-exporter fails, the
@@ -281,7 +283,7 @@ removes what it doesn't need. Because metric names can change between versions,
 integration tests also catch breakage in dashboards and alerts before an upgrade
 reaches production.
 
-### Advice for Teams Building Large-Scale OpenTelemetry Deployments
+## Advice for teams building large-scale opentelemetry deployments
 
 A few practical recommendations from the team's experience operating
 OpenTelemetry at this scale:
@@ -300,7 +302,7 @@ OpenTelemetry at this scale:
   wildly in size; batching by payload makes queue and memory planning
   predictable, a newer Collector capability Atlassian is adopting.
 
-### What’s next
+## What’s next
 
 Atlassian's story shows what it takes to run the OpenTelemetry Collector
 reliably at very large scale, and how many of those lessons carry over to
