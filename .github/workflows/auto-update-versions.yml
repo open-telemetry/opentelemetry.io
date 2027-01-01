@@ -42,7 +42,7 @@ jobs:
 
       # Minted only after dependency preparation so that no write credential is
       # present while `npm` lifecycle scripts run.
-      - uses: actions/create-github-app-token@f418cff399f7aef4c2f0ad47e25ca7a6abbdd6fc # v3.4.0
+      - uses: actions/create-github-app-token@acaece7d8da19e4b5d04e168913c70a76932682e # v3.5.0
         id: otelbot-token
         with:
           # The base otelbot App lacks contents permission; use the
