@@ -1,6 +1,6 @@
 # Old blog posts are no longer checked
 content/en/blog/2019/**
-content/en/blog/202[0-4]/**
+content/en/blog/202[0-5]/**
 
 # Frozen ecosystem lists:
 # https://github.com/open-telemetry/opentelemetry.io/issues/11377
