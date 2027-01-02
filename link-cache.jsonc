@@ -1393,6 +1393,11 @@
     "when": "2026-12-24T05:38:36Z",
     "via": "lychee",
   },
+  "https://datatracker.ietf.org/doc/html/rfc5280#section-6": {
+    "result": 200,
+    "when": "2026-12-19T02:29:53Z",
+    "via": "lychee",
+  },
   "https://datatracker.ietf.org/doc/html/rfc5424": {
     "result": 200,
     "when": "2026-12-23T05:38:33Z",
@@ -7702,6 +7707,16 @@
   "https://github.com/open-telemetry/opamp-spec/blob/v0.17.0/proto/opamp.proto": {
     "result": 200,
     "when": "2026-12-25T05:39:20Z",
+    "via": "lychee",
+  },
+  "https://github.com/open-telemetry/opamp-spec/blob/v0.21.0/proto/opamp/v1/opamp.proto": {
+    "result": 200,
+    "when": "2026-12-19T02:29:54Z",
+    "via": "lychee",
+  },
+  "https://github.com/open-telemetry/opamp-spec/issues/20": {
+    "result": 200,
+    "when": "2026-12-19T02:29:54Z",
     "via": "lychee",
   },
   "https://github.com/open-telemetry/opamp-spec/issues/new": {
@@ -20165,6 +20180,11 @@
   "https://promlabs.com/promql-cheat-sheet/": {
     "result": 200,
     "when": "2026-12-27T05:37:19Z",
+    "via": "lychee",
+  },
+  "https://protobuf.dev/programming-guides/serialization-not-canonical/": {
+    "result": 200,
+    "when": "2026-12-19T02:29:53Z",
     "via": "lychee",
   },
   "https://pub.dev/packages/dartastic_opentelemetry": {

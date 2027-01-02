@@ -17,22 +17,6 @@
 #     RocketMQ docs renumbered the consumer group page from 07 to 08.
 #     Upstreamed fix: open-telemetry/semantic-conventions#3771
 #
-- id: 2026-08-18-opamp-gnupg-manual-anchor
-  module: opamp
-  minVers: 0.17.0
-  maxVers: 0.21.0
-  file: ^tmp/opamp/index\.md$
-  search: 'https://www\.gnupg\.org/gph/en/manual/x135\.html#AEN160'
-  replace: 'https://www.gnupg.org/gph/en/manual.html#AEN161'
-  flags: g
-  notes: >-
-    gnupg.org merged its chunked manual into a single page and renumbered the
-    "Detached signatures" anchor; the old x135.html#AEN160 page 404s. Surfaced
-    by open-telemetry/opentelemetry.io#11364. Upstreamed fix:
-    open-telemetry/opamp-spec#393, merged after v0.20.0 and awaiting a release,
-    so the patch stays live through 0.20.x (opamp-spec releases by minor
-    version).
-
 - id: 2026-12-16-registry-annotations
   module: semconv
   minVers: 1.46.0
