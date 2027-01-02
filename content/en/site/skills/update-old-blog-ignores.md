@@ -14,7 +14,7 @@ year range in the configuration of each tool listed below.
 
 ## Configuration to update {#configuration}
 
-Each entry encodes the same policy: currently ignoring 2019 and `202[0-4]`. The
+Each entry encodes the same policy: currently ignoring 2019 and `202[0-5]`. The
 link checker omits 2020 since there are no posts in that year (the glob-based
 tools harmlessly include it). Adjust the year ignore glob/pattern as needed for
 each tool:
