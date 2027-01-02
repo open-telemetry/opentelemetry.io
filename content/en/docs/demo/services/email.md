@@ -154,7 +154,7 @@ $logger.on_emit(
 The service reads the `emailMemoryLeak` [feature flag](../../feature-flags/)
 through the OpenFeature SDK. The `FLAGD_PROTOCOL` environment variable selects
 how the service connects to flagd: the flagd gRPC provider (`grpc`, the default)
-or the OFREP provider (`ofrep`), which uses `FLAGD_HOST` and `FLAGD_OFREP_PORT`.
+or the OFREP provider (`ofrep`), which connects to the URL in `OFREP_ENDPOINT`.
 
 The flag is evaluated inside the `send_email` span. The OFREP provider requires
 a targeting key, so the order ID is passed in the evaluation context.

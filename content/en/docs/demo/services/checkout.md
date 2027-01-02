@@ -199,14 +199,16 @@ following environment variables to connect to flagd and Kafka.
 
 ### flagd
 
-| Variable           | Default     | Description                                                                                                        |
-| ------------------ | ----------- | ------------------------------------------------------------------------------------------------------------------ |
-| `FLAGD_PROTOCOL`   | `grpc`      | Protocol used to evaluate feature flags: `grpc` uses the flagd gRPC provider, `ofrep` uses flagd's OFREP endpoint. |
-| `FLAGD_HOST`       | `localhost` | Host name of flagd, used by both protocols. Docker Compose sets it to `flagd`.                                     |
-| `FLAGD_PORT`       | `8013`      | Port of flagd's gRPC endpoint on `FLAGD_HOST`, used when `FLAGD_PROTOCOL` is `grpc`.                               |
-| `FLAGD_OFREP_PORT` | `8016`      | Port of flagd's OFREP endpoint on `FLAGD_HOST`, used when `FLAGD_PROTOCOL` is `ofrep`.                             |
+| Variable         | Default     | Description                                                                                                                        |
+| ---------------- | ----------- | ---------------------------------------------------------------------------------------------------------------------------------- |
+| `FLAGD_PROTOCOL` | `grpc`      | Protocol used to evaluate feature flags: `grpc` uses the flagd gRPC provider, `ofrep` uses flagd's OFREP endpoint.                 |
+| `FLAGD_HOST`     | `localhost` | Host name of flagd, used when `FLAGD_PROTOCOL` is `grpc`. Docker Compose sets it to `flagd`.                                       |
+| `FLAGD_PORT`     | `8013`      | Port of flagd's gRPC endpoint on `FLAGD_HOST`, used when `FLAGD_PROTOCOL` is `grpc`.                                               |
+| `OFREP_ENDPOINT` |             | Full base URL of flagd's OFREP endpoint, required when `FLAGD_PROTOCOL` is `ofrep`. Docker Compose sets it to `http://flagd:8016`. |
 
-An unsupported `FLAGD_PROTOCOL` value makes the service fail at startup.
+An unsupported `FLAGD_PROTOCOL` value, or `ofrep` without `OFREP_ENDPOINT`,
+makes the service fail at startup. To use an HTTPS or remote flagd, override
+`OFREP_ENDPOINT`, for example in `.env.override`.
 
 ### Kafka
 
