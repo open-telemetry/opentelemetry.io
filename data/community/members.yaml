@@ -2462,6 +2462,11 @@ triagers:
       - javascript-contrib-triagers
     html_url: https://github.com/abhee11
     avatar_url: https://avatars.githubusercontent.com/u/6670495?v=4
+  - name: Abhimanyu9988
+    teams:
+      - collector-contrib-triagers
+    html_url: https://github.com/Abhimanyu9988
+    avatar_url: https://avatars.githubusercontent.com/u/32825278?v=4
   - name: anarwal
     teams:
       - sig-contributor-experience-triagers
@@ -2699,9 +2704,6 @@ members:
   - name: abhide
     html_url: https://github.com/abhide
     avatar_url: https://avatars.githubusercontent.com/u/2238473?v=4
-  - name: Abhimanyu9988
-    html_url: https://github.com/Abhimanyu9988
-    avatar_url: https://avatars.githubusercontent.com/u/32825278?v=4
   - name: AbhiPrasad
     html_url: https://github.com/AbhiPrasad
     avatar_url: https://avatars.githubusercontent.com/u/18689448?v=4
