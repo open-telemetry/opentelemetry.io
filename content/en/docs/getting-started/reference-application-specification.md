@@ -36,47 +36,63 @@ SDK exists.
 - The application must listen at port 8080 for HTTP requests by default. The
   port should be configurable via the environment variable APPLICATION_PORT.
 - For handling the HTTP requests, a library should be used for which an
-  instrumentation library is available. The application must provide the
-  endpoint `/rolldice?rolls=<n>` via `GET` (and optionally `POST`) and return
-  the following HTTP status codes and JSON results:
-  - if `rolls` is not set or has a valid input (positive integer > 0): status
-    code `200` and either a single number between 1 and 6 if `rolls` is not set
-    or 1, or an array of `n` numbers between 1 and 6 where `n` is the value of
-    `rolls`
-  - if `rolls` is set to an invalid input (not a number): status code `400` and
-    `{"status": "error", "message": "Parameter rolls must be a positive integer"}`
-  - if `rolls` is set to a `0` or a negative integer: status code `500` and no
-    JSON output. The error examples will be used to demonstrate how
-    OpenTelemetry can be used to identify errors.
-- There may be an optional attribute `player=name` to the `/rolldice` endpoint.
+  instrumentation library is available.
+
+### Roll dice
+
+The application must provide `GET /rolldice` and may also support
+`POST /rolldice`.
+
+The optional `rolls` query parameter defaults to `1` when omitted. When present,
+it must appear exactly once. Its decoded value must consist of one or more ASCII
+digits (`0` through `9`) and represent a decimal integer from `1` through
+`1000`, inclusive. Leading zeros are allowed.
+
+- For a valid count, return HTTP `200` with a JSON number from `1` through `6`
+  for one roll, or an array containing one such number per roll for multiple
+  rolls.
+- For an invalid `rolls` parameter, return HTTP `400` with this JSON body.
+
+  ```json
+  {
+    "status": "error",
+    "message": "Parameter rolls must be an integer from 1 to 1000"
+  }
+  ```
+
+The endpoint may also accept an optional `player` query parameter.
+
+### Simulated failure
+
+The application must provide `GET /fail`. This endpoint must call a separate
+library operation that deliberately fails, then return HTTP `500` with an empty
+body. Use this endpoint to demonstrate how OpenTelemetry reports a server
+failure. The failure operation is independent of dice rolling and its metrics.
+
+### Logging and code structure
+
 - The application must output the following log lines:
   - an INFO-level message for each HTTP request with a status code `<400`
   - a WARN-level message for each HTTP request with a status code between `400`
     and `499`, including the message which will be sent in the JSON result
-  - a ERROR-level message for each HTTP request with a status code above `499`
-  - if the optional `player` attribute is set, a DEBUG-level message that
-    outputs the value of `player` and the rolled number
-  - if the optional `player` attribute is not set, a DEBUG-level message that
-    outputs the static value `anonymous player` and the rolled number. The log
-    lines will be used to add a log bridge during instrumentation to demonstrate
-    how OpenTelemetry can connect to existing logging frameworks.
+  - an ERROR-level message for each HTTP request with a status code above `499`
+  - for each successful roll request, a DEBUG-level message with the rolled
+    numbers and the value of `player`, or `anonymous player` if the request
+    omits `player`. The log lines will be used to add a log bridge during
+    instrumentation to demonstrate how OpenTelemetry can connect to existing
+    logging frameworks.
 - The code of the application must be split into two files:
   - an `app` file that contains the handling of the HTTP requests
-  - a `library` file that contains the implementation of the roll dice function.
-    The names of those files should be idiomatic within the implementing
-    language, like `app.js` and `roll-the-dice.js`. The important point is that
-    by separating the two, the code demonstrates that the `library` only takes
-    dependency on the API and all the SDK code is initialized in the `app` code.
-- Error handling for `rolls` should be split as follows:
-  - the `app` checks if `rolls` is defined, and if not, sets it to `1`.
-  - the `app` only checks if `rolls` is a number. If yes, it calls the function
-    for rolling the dice in `library`. If no, it does the error handling with a
-    `400` error.
-  - the `library` checks if `rolls` is a positive number. If no, it throws an
-    exception. `app` is catching the error and sending back the `500` error.
-- The `library` should have an outer function that does the error handling as
-  described above. The outer function then does the following depending on the
-  value of `rolls`:
+  - a `library` file that contains the roll dice function and the simulated
+    failure operation. The names of those files should be idiomatic within the
+    implementing language, like `app.js` and `roll-the-dice.js`. The important
+    point is that by separating the two, the code demonstrates that the
+    `library` only takes dependency on the API and all the SDK code is
+    initialized in the `app` code.
+- The `app` must apply the default and validate `rolls` before passing the count
+  to the `library`.
+- The `library` should have an outer function that rolls the dice. The outer
+  function does the following depending on the value of `rolls`:
   - `rolls == 1`: Run the inner function once and return the value.
   - `rolls > 1`: Run a loop which calls the inner function `rolls` time and
     return the results in an array.
@@ -102,9 +118,8 @@ SDK exists.
   library. This instrumentation library should use the stable semantic
   conventions for HTTP. Prefer a library with a coverage for most signals,
   ideally they have traces and metrics.
-- If no instrumentation library is available, only then the function in `app`
-  which handles the `/rolldice` endpoint is instrumented by the user by adding a
-  span and metrics.
+- If no HTTP instrumentation library is available, manually add an HTTP server
+  span and HTTP metrics to each endpoint handler in `app`.
 - There should be a log bridge for the used logging mechanism such that all logs
   are automatically collected and exported.
 - There should be a span created for the outer function in `library`. The span
@@ -113,6 +128,8 @@ SDK exists.
 - There should be a span created for the inner function in `library`. The span
   tracks the time of the function. It adds the random number it generated as an
   attribute to the span.
+- The instrumented application should create a span for the simulated failure
+  operation, record the error on that span, and set its status to `Error`.
 - In the `library` file the following metrics should be created:
   - a counter for the calls of the outer function
   - a histogram for the distribution of the outcomes (1-6)
