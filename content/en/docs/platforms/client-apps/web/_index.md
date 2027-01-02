@@ -81,6 +81,32 @@ The instrumentation emits `browser.web_vital` log records. Use
 `browser.web_vital.name` to group the records by metric and
 `browser.web_vital.value` for the measurement.
 
+#### INP attribution
+
+Pass `includeAttribution: true` to add experimental `browser.web_vital.inp.*`
+attributes to INP events (`browser.web_vital.name` is `inp`):
+
+```javascript
+new WebVitalsInstrumentation({ includeAttribution: true });
+```
+
+When enabled, INP events include phase timings and load state (`input_delay`,
+`processing_duration`, `presentation_delay`, `load_state`), interaction fields
+when reported (`interaction_target`, `interaction_type`, `next_paint_time`), and
+`browser.web_vital.inp.longest_script.*` attributes (`invoker`, `source_url`,
+`source_function_name`, `duration`, `subpart`, `intersecting_duration`) when
+`web-vitals` reports a longest script (which requires Long Animation Frames).
+Nonempty script URL attributes and `classic-script` or `module-script` invokers
+run through `sanitizeUrl` (or `defaultSanitizeUrl` when unset), and a custom
+`LogRecordProcessor` can redact selectors before export.
+
+To record the raw JSON attribution object in the log record body for all Web
+Vitals, set `includeRawAttribution: true` instead of, or alongside,
+`includeAttribution`. It defaults to `false`, sanitizes INP script URLs the same
+way, and leaves these experimental attribute names open to change until client
+semantic conventions settle. See the [instrumentation
+reference][instrumentation] for the full attribute table.
+
 ## Configuration
 
 `quickStartBrowserSdk` configures both logs and traces. Its options include:
