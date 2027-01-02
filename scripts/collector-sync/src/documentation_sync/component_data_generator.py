@@ -43,7 +43,8 @@ class ComponentDataGenerator:
         """
         name = component.get("name", "unknown")
         source_repo = component.get("source_repo", "contrib")
-        metadata = component.get("metadata", {})
+        raw_metadata = component.get("metadata")
+        metadata = raw_metadata if isinstance(raw_metadata, dict) else {}
         subtype = component.get("subtype")
 
         distributions = component_utils.get_distributions(component)

@@ -25,19 +25,19 @@ def get_stability_by_signal(
         For extensions: {"extension": "beta"}
         For others: {"traces": "beta", "metrics": "alpha", "logs": "-"}
     """
-    if not metadata or "status" not in metadata:
+    if not isinstance(metadata, dict) or not isinstance(metadata.get("status"), dict):
         if diagnostics and component and component_type:
             # Check if component is missing metadata field entirely
-            if "metadata" not in component:
+            if not isinstance(component.get("metadata"), dict):
                 diagnostics.record_missing_metadata(component, component_type)
             else:
                 diagnostics.record_missing_status(component, component_type)
         return {}
 
-    status = metadata.get("status", {})
-    stability = status.get("stability", {})
+    status = metadata["status"]
+    stability = status.get("stability")
 
-    if not stability:
+    if not isinstance(stability, dict) or not stability:
         if diagnostics and component and component_type:
             diagnostics.record_missing_stability(component, component_type)
         return {}
@@ -61,13 +61,13 @@ def get_distributions(component: dict[str, Any]) -> list[str]:
     Returns:
         List of distribution names (e.g., ["core", "contrib"])
     """
-    metadata = component.get("metadata", {})
-    status = metadata.get("status", {})
-    distributions = status.get("distributions", [])
+    metadata = component.get("metadata")
+    status = metadata.get("status") if isinstance(metadata, dict) else None
+    distributions = status.get("distributions") if isinstance(status, dict) else None
 
-    if not distributions:
+    if not isinstance(distributions, list) or not distributions:
         # Use source_repo as fallback when distributions are empty
-        source_repo = component.get("source_repo", "contrib")
+        source_repo = component.get("source_repo") or "contrib"
         return [source_repo]
 
     return sorted(distributions)
@@ -86,11 +86,16 @@ def is_unmaintained(component: dict[str, Any]) -> bool:
     Returns:
         True if component is unmaintained
     """
-    metadata = component.get("metadata", {})
-    if not metadata:
+    metadata = component.get("metadata")
+    if not isinstance(metadata, dict):
         return False
 
-    status = metadata.get("status", {})
-    stability = status.get("stability", {})
+    status = metadata.get("status")
+    if not isinstance(status, dict):
+        return False
+
+    stability = status.get("stability")
+    if not isinstance(stability, dict):
+        return False
 
     return "unmaintained" in stability
