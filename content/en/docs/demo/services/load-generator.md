@@ -18,14 +18,24 @@ several different routes from the frontend.
 Since this service is a
 [locustfile](https://docs.locust.io/en/stable/writing-a-locustfile.html), the
 OpenTelemetry SDK is initialized after the import statements. This code will
-create a tracer provider, and establish a Span Processor to use. Export
-endpoints, resource attributes, and service name are automatically set using
+create a tracer provider, and establish a Span Processor that exports spans with
+the OTLP/HTTP exporter. Export endpoints, resource attributes, and service name
+are automatically set using
 [OpenTelemetry environment variables](/docs/specs/otel/configuration/sdk-environment-variables/).
+Because the exporters use HTTP, `OTEL_EXPORTER_OTLP_ENDPOINT` points at the
+collector's OTLP/HTTP port (`4318`) rather than its gRPC port.
 
 ```python
-tracer_provider = TracerProvider()
+from opentelemetry.exporter.otlp.proto.http.trace_exporter import OTLPSpanExporter
+
+tracer_provider = TracerProvider(meter_provider=meter_provider)
 trace.set_tracer_provider(tracer_provider)
-tracer_provider.add_span_processor(BatchSpanProcessor(OTLPSpanExporter(insecure=True)))
+tracer_provider.add_span_processor(
+    BatchSpanProcessor(
+        OTLPSpanExporter(),
+        meter_provider=meter_provider,
+    )
+)
 ```
 
 ### Adding instrumentation libraries
@@ -50,14 +60,15 @@ RequestsInstrumentor().instrument()
 URLLib3Instrumentor().instrument()
 ```
 
-Once initialized, every Locust request made by this load generator will have its
-own trace with a span for each of the `Requests` and `URLLib3` libraries.
+Once initialized, every Locust request made by this load generator gets a span
+from each of the `Requests` and `URLLib3` libraries.
 
 ### Manual spans
 
 Each simulated user action (browsing a product, viewing the cart, checking out,
 and so on) also gets its own manual span, created with
-`tracer.start_as_current_span`. Attributes such as `demo.product.id`,
+`tracer.start_as_current_span`, and the spans of the requests made during that
+action are its children. Attributes such as `demo.product.id`,
 `demo.ad.category`, and `demo.cart.items.count` are attached where relevant.
 These attributes are declared for `service.load_generator` in the
 [telemetry schema](https://github.com/open-telemetry/opentelemetry-demo/blob/main/telemetry-schema/services/load_generator.yaml).
@@ -65,16 +76,60 @@ These attributes are declared for `service.load_generator` in the
 ## Metrics
 
 A `MeterProvider` is configured with a `PeriodicExportingMetricReader` and an
-OTLP exporter. The `SystemMetricsInstrumentor` uses it to report process-level
-system metrics (CPU, memory, and so on) for the load generator itself.
+OTLP/HTTP exporter. The `SystemMetricsInstrumentor` uses it to report
+process-level system metrics (CPU, memory, and so on) for the load generator
+itself.
+
+```python
+from opentelemetry.exporter.otlp.proto.http.metric_exporter import OTLPMetricExporter
+
+metric_exporter = OTLPMetricExporter()
+meter_provider = MeterProvider(
+    [PeriodicExportingMetricReader(metric_exporter)]
+)
+set_meter_provider(meter_provider)
+```
+
+The same meter provider is passed to the tracer provider, the logger provider,
+and their batch processors, so the SDK can also report metrics about its own
+export pipelines when `OTEL_PYTHON_SDK_INTERNAL_METRICS_ENABLED` is set to
+`true`.
 
 ## Logs
 
-A `LoggerProvider` batches and exports log records over OTLP. The standard
-library's `logging` module is attached to it through a `LoggingHandler`, and
-`LoggingInstrumentor` injects the active trace and span IDs into each log
-record, so calls like `logging.info(...)` throughout the locustfile show up
-correlated with their span.
+A `LoggerProvider` batches log records and exports them with the OTLP/HTTP
+exporter.
+
+```python
+from opentelemetry.exporter.otlp.proto.http._log_exporter import OTLPLogExporter
+
+logger_provider = LoggerProvider(meter_provider=meter_provider)
+set_logger_provider(logger_provider)
+
+log_exporter = OTLPLogExporter()
+logger_provider.add_log_record_processor(
+    BatchLogRecordProcessor(
+        log_exporter,
+        meter_provider=meter_provider,
+    )
+)
+```
+
+The standard library's `logging` module is connected to it by
+`LoggingInstrumentor`, which attaches an OpenTelemetry log handler to the root
+logger at `INFO` level. Calls like `logging.info(...)` throughout the locustfile
+are therefore exported correlated with the active span. With
+`set_logging_format=True`, the instrumentor also adds the trace and span IDs to
+the console log format.
+
+```python
+logging.getLogger().setLevel(logging.INFO)
+
+LoggingInstrumentor().instrument(set_logging_format=True, log_handler_level=logging.INFO)
+```
+
+The instrumentor's handler is the only OpenTelemetry log handler: adding the
+SDK's `LoggingHandler` on top of it would export every log record twice.
 
 ## Baggage
 
