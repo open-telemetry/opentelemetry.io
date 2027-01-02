@@ -87,7 +87,6 @@ For more information about the approver role, see the
 These are the members of [@open-telemetry/docs-triagers][] (members-only):
 
 - [Bohyun Choi](https://github.com/Brilly-Bohyun), Outschool
-- [Emídio Neto](https://github.com/emdneto)
 - [Yoshi Yamaguchi](https://github.com/ymotongpoo), Grafana Labs
 
 For more information about the triager role, see the
@@ -95,6 +94,7 @@ For more information about the triager role, see the
 
 ### Emeritus
 
+- [Emídio Neto](https://github.com/emdneto), Triager
 - [Ezzio Moreira](https://github.com/EzzioMoreira), Triager
 - [Fabrizio Ferri-Benedetti](https://github.com/theletterf), Maintainer
 - [jparsana](https://github.com/jparsana), Maintainer
