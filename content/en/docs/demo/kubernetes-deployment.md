@@ -166,6 +166,26 @@ components:
         value: http://otel-demo.my-domain.com/otlp-http/v1/logs
 ```
 
+#### Enable the storefront assistant
+
+Use a Demo image that includes the storefront assistant and a chart that sets
+`AGENT_ADDR` to `agent:8010` on the frontend. Demo 3.2.0 predates the panel. The
+panel is off by default. If you configured browser telemetry above, append the
+`ASSISTANT_ENABLED` entry to the existing `envOverrides` list so that both
+exporter endpoints stay in place. Otherwise, add this block to your values file.
+
+```yaml
+components:
+  frontend:
+    envOverrides:
+      - name: ASSISTANT_ENABLED
+        value: 'true'
+```
+
+Open the chat button in the bottom-right corner of the storefront and choose a
+sample question. To turn the panel off, change the override to `'false'` and
+apply the values again.
+
 ## Bring your own backend
 
 Likely you want to use the web store as a demo application for an observability
